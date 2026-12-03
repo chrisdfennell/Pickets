@@ -137,7 +137,7 @@ namespace Pickets.Services
 
         // A special (CLSID) desktop icon is shown unless its HideDesktopIcons flag is 1.
         // Recycle Bin defaults to shown (flag absent); the others default to hidden.
-        private static bool IsSpecialShown(string clsid)
+        internal static bool IsSpecialShown(string clsid)
         {
             try
             {
@@ -151,7 +151,7 @@ namespace Pickets.Services
             catch { return false; }
         }
 
-        private static IEnumerable<string> SafeEntries(string root)
+        internal static IEnumerable<string> SafeEntries(string root)
         {
             if (!Directory.Exists(root)) return Enumerable.Empty<string>();
             try
