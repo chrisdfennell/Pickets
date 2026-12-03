@@ -1361,6 +1361,28 @@ namespace Pickets.UiTests.ItemFindSpecs
         }
 
         [Fact]
+        public void Activating_a_fence_with_nothing_selected_makes_no_tile_current()
+        {
+            Spec.Run(() =>
+            {
+                var f = Ten(Ui.TempFolder(), out int cols);
+                Spec.Set(f, "_cursorIndex", -1);
+                f.FocusCurrentTile();
+                Assert.True(Current(f) == -1, "ITEM-118 with nothing selected no tile becomes current");
+                Assert.True(f.IsKeyboardFocusWithin, "ITEM-118 keyboard focus is in the fence");
+                Assert.True(f.SelectedCount == 0, "ITEM-118 nothing gets selected");
+                Spec.Press(f, Key.Down);
+                Assert.True(Current(f) == 0, "ITEM-118 the first arrow goes to the first tile, not the second row");
+
+                Spec.Set(f, "_cursorIndex", -1);
+                foreach (var i in f.ItemsSource) i.IsSelected = false;
+                f.ItemsSource[3].IsSelected = true;
+                f.FocusCurrentTile();
+                Assert.True(Current(f) == 3, "ITEM-118 with a tile selected, it becomes current");
+            });
+        }
+
+        [Fact]
         public void Keys_select_the_tile_they_move_to_and_shift_adds()
         {
             Spec.Run(() =>

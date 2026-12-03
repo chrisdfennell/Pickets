@@ -541,13 +541,20 @@ namespace Pickets
                 Scroller.Focus();
         }
 
-        /// <summary>Focus the tile the keyboard is on, else the first selected one, else the first.</summary>
+        /// <summary>Focus the tile the keyboard is on, else the first selected one, else the first.
+        /// With nothing selected the fence gets focus but no current tile, so the first arrow goes
+        /// to the first tile and Space opens nothing (ITEM-118).</summary>
         internal void FocusCurrentTile()
         {
             if (IsMonitor) { if (!MonitorItems.IsKeyboardFocusWithin) FocusFirstMonitorTile(); return; }
             if (ItemsSource.Count == 0) { Scroller.Focus(); return; }
             if (_cursorIndex < 0 || _cursorIndex >= ItemsSource.Count)
-                _cursorIndex = Math.Max(0, ItemsSource.ToList().FindIndex(i => i.IsSelected));
+            {
+                int selected = ItemsSource.ToList().FindIndex(i => i.IsSelected);
+                FocusTile(Math.Max(0, selected));
+                _cursorIndex = selected; // -1: no current tile until a key or click picks one
+                return;
+            }
             FocusTile(_cursorIndex);
         }
 

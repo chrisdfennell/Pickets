@@ -171,6 +171,9 @@ folder portal (PORTAL) or a system monitor (MON); the lasso across fences on the
 - **ITEM-116** Delete starts the delete (ITEM-090), Enter opens (ITEM-100), F2 renames (ITEM-080), Space opens
   Quick Look (FIND-020); in a system monitor Delete and Enter do nothing to items.
 - **ITEM-117** Arrow keys and letters with Ctrl or Alt held don't move the keyboard's place in the fence.
+- **ITEM-118** Activating a fence (clicking it, F6, after an undo) with nothing selected puts keyboard focus in
+  the fence without making any tile current: the first arrow goes to the first tile (ITEM-110) and Space opens
+  nothing (FIND-020). With a tile selected, that tile becomes current.
 
 ## Details
 - **ITEM-120** Resting the mouse on a tile shows its full name, then its type, size, modified date and folder on
