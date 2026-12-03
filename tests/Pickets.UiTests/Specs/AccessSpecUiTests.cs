@@ -243,4 +243,36 @@ namespace Pickets.UiTests.Specs
             foreach (var w in windows) FocusManager.SetFocusedElement(w, null);
         }
     }
+
+    public class SettingSwitchSpecUiTests
+    {
+        [Fact]
+        public void A_switch_toggled_by_a_screen_reader_acts_as_if_clicked()
+        {
+            Ui.Run(() =>
+            {
+                var sw = new SettingSwitch();
+                int clicks = 0;
+                sw.Click += (_, __) => clicks++;
+                var window = new Window { Content = sw, Width = 200, Height = 100, ShowActivated = false };
+                window.Show();
+                try
+                {
+                    var peer = UIElementAutomationPeer.CreatePeerForElement(sw);
+                    var toggle = (IToggleProvider)peer.GetPattern(PatternInterface.Toggle);
+                    toggle.Toggle();
+                    Assert.True(sw.IsChecked == true, "A11Y-035 toggling through UI Automation flips the switch");
+                    Assert.True(clicks == 1, $"A11Y-035 and runs its click handler, as a click does ({clicks})");
+
+                    sw.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent, sw));
+                    Assert.True(clicks == 2, "A11Y-035 a click still runs the handler once");
+
+                    sw.IsEnabled = false;
+                    Assert.Throws<ElementNotEnabledException>(() => toggle.Toggle()); // A11Y-035 a disabled switch can't be toggled
+                    Assert.True(clicks == 2 && sw.IsChecked == true, "A11Y-035 nothing happened while disabled");
+                }
+                finally { window.Close(); }
+            });
+        }
+    }
 }

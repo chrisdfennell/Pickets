@@ -216,4 +216,17 @@ namespace Pickets.Tests.Specs
             if (error != null) ExceptionDispatchInfo.Capture(error).Throw();
         }
     }
+
+    public class SettingSwitchXamlSpecTests
+    {
+        [Fact]
+        public void Every_switch_in_the_Pickets_window_is_a_SettingSwitch()
+        {
+            var xaml = CfgSpecKit.ReadRepoFile(@"Pickets\MainWindow.xaml");
+            int plain = System.Text.RegularExpressions.Regex.Matches(xaml, @"<CheckBox\b[^>]*StaticResource Hub\.Toggle").Count;
+            int switches = System.Text.RegularExpressions.Regex.Matches(xaml, @"<controls:SettingSwitch\b[^>]*StaticResource Hub\.Toggle").Count;
+            Assert.True(plain == 0, $"A11Y-035 no switch is a plain CheckBox ({plain} are)");
+            Assert.True(switches == 18, $"A11Y-035 all 18 switches are SettingSwitches ({switches})");
+        }
+    }
 }

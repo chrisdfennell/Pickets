@@ -42,6 +42,9 @@ names, and under a Windows high-contrast theme Pickets uses the theme's own colo
   portal's back button as `Back`.
 - **A11Y-034** A message dialog gives its message as help text both on itself and on its default button, so a screen
   reader reads it when the dialog opens.
+- **A11Y-035** Every switch in the Pickets window (Settings and the monitor tile editor) does the same when a screen
+  reader or voice control toggles it (UI Automation Toggle) as when it is clicked: it flips, and its setting is
+  applied and saved.
 
 ## High contrast
 - **A11Y-040** Under a Windows high-contrast theme every palette color of the Pickets window, dialogs, menus and
