@@ -257,8 +257,8 @@ is in STYLE; the right-drag gesture that can draw a monitor is in DESK.
 - **MON-181** Repairing the fences leaves monitors alone, even one with the same name as a fence.
 - **MON-182** While searching every fence, a monitor's tiles fade to 25% and count as no matches.
 - **MON-183** A rolled-up monitor shows no item count.
-- **MON-184** A monitor whose last tile is removed shows the hint "Pick what to show: fence menu → Show"; one
-  that opens without tiles shows no hint.
+- **MON-184** A system monitor without tiles, whether it opened that way or its last tile was removed, shows the
+  hint "Pick what to show: fence menu → Add tile" while it is open; the hint goes away when a tile is added.
 - **MON-185** A monitor is saved with `IsMonitor`, its `Tiles` and (from 1.13) its `Metrics`, and loads back the
   same.
 

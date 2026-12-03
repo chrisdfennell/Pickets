@@ -2088,7 +2088,7 @@ namespace Pickets
         // An empty fence says what to do instead of being a blank box.
         private void UpdateEmptyHint()
         {
-            EmptyHint.Text = IsMonitor ? "Pick what to show: fence menu → Show"
+            EmptyHint.Text = IsMonitor ? "Pick what to show: fence menu → Add tile"
                 : !IsPortal ? "Drag items here"
                 : Pickets.Services.PortalFilter.IsActive(_model.PortalFilter, _model.PortalMaxAgeDays) ? "Nothing matches the filter"
                 : "This folder is empty";

@@ -72,6 +72,7 @@ namespace Pickets
             };
             MonitorTiles.CollectionChanged += (_, __) => { UpdateEmptyHint(); QueueAutoFit(); };
             SyncMonitorTiles(SystemMonitor.Latest);
+            UpdateEmptyHint(); // a monitor that opens without tiles says so too (MON-184)
         }
 
         /// <summary>The monitor's tiles, in order (Settings edits this list, then calls

@@ -329,12 +329,20 @@ namespace Pickets.UiTests.Specs
                 Assert.Equal(Visibility.Collapsed, w.CountBadge.Visibility); // MON-183 no item count rolled up
 
                 var empty = Open(Monitor("Empty"));
+                Ui.Pump(300);
                 Assert.Equal("no tiles", empty.MonitorSummary); // MON-032
-                Assert.Equal(Visibility.Collapsed, empty.EmptyHint.Visibility); // MON-184 opened without tiles: no hint
+                // MON-184 opened without tiles: the hint shows, naming the real menu entry
+                Assert.Equal("Pick what to show: fence menu → Add tile", empty.EmptyHint.Text);
+                Assert.Equal(Visibility.Visible, empty.EmptyHint.Visibility); // MON-184 opened without tiles
+                Assert.Equal("Add tile", empty.MiMonitorAdd.Header); // MON-184 the entry the hint names exists
                 empty.AddTile(new MonitorTileConfig { Kind = "clock" });
+                Assert.Equal(Visibility.Collapsed, empty.EmptyHint.Visibility); // MON-184 a tile added: the hint goes
                 empty.RemoveTile(empty.MonitorTiles[0]);
-                Assert.Equal("Pick what to show: fence menu → Show", empty.EmptyHint.Text); // MON-184 its last tile removed
+                Assert.Equal("Pick what to show: fence menu → Add tile", empty.EmptyHint.Text); // MON-184 its last tile removed
                 Assert.Equal(Visibility.Visible, empty.EmptyHint.Visibility); // MON-184
+                empty.ToggleCollapsed();
+                Ui.Pump(700);
+                Assert.Equal(Visibility.Collapsed, empty.EmptyHint.Visibility); // MON-184 only while it is open
             });
         }
 
