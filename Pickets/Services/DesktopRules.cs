@@ -19,19 +19,6 @@ namespace Pickets.Services
             return ext is ".exe" or ".bat" or ".cmd" or ".ps1" or ".msi" or ".appref-ms";
         }
 
-        public static bool IsDocumentExtension(string ext)
-        {
-            return new[]
-            {
-                ".txt",".md",".rtf",".pdf",
-                ".doc",".docx",".odt",
-                ".xls",".xlsx",".csv",
-                ".ppt",".pptx",
-                ".png",".jpg",".jpeg",".gif",".bmp",".webp",
-                ".json",".xml",".zip",".7z",".rar"
-            }.Contains(ext);
-        }
-
         /// <summary>The fence Auto-Import puts an item in: Windows' own items in "System", apps
         /// (as the Apps rule sees them, never a folder) in "Apps", everything else in "Documents"
         /// (ORG-060, ORG-061).</summary>

@@ -33,9 +33,6 @@ namespace Pickets
         private static DispatcherTimer? _guardTimer;
         private static readonly TimeSpan GuardInterval = TimeSpan.FromMilliseconds(900);
 
-        // Tiny delay so we don't contend with Explorer's mouse processing
-        private static readonly TimeSpan DelayBeforeToggle = TimeSpan.FromMilliseconds(200);
-
         public static bool IsRunning => _hook != IntPtr.Zero;
 
         public static void Start(Action onDoubleClick)

@@ -342,7 +342,6 @@ namespace Pickets
             StartupHelper.SetRunAtStartup(o.RunAtStartup);
             if (!o.DoubleClickPeekFences && _peeked) SetFencesHidden(false); // un-peek when turning it off
             ApplyDoubleClickSetting();
-            ApplyAutoOrganizeSetting();
             ApplyHotkeySetting();
             UpdateHotkeyStatus();
 

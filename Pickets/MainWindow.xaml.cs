@@ -66,14 +66,11 @@ namespace Pickets
             StartupHelper.RefreshAtStart(_config.Options.RunAtStartup); // only this copy's own entry (CFG-041)
 
             TakenOver = DesktopTakeover.IsTakenOver(_config.Options.DesktopTakenOver, _fences);
-            if (TakenOver && _config.Options.HideIconsOnStartup)
-                DesktopHelper.SetDesktopIconsVisible(false);
 
             // Double-click-empty-desktop behavior (toggle icons and/or peek fences)
             ApplyDoubleClickSetting();
 
             // Continuous auto-organize of new desktop items
-            ApplyAutoOrganizeSetting();
 
             // Cross-fence drops route through here so an item leaves any prior fence.
             FenceWindow.RequestAssignItems = (target, paths) =>
@@ -1214,7 +1211,7 @@ namespace Pickets
 
         private void ToggleDesktopIcons_Click(object? sender, RoutedEventArgs? e)
         {
-            DesktopHelper.ToggleDesktopIcons();
+            DesktopHelper.ToggleDesktopIconsRobust();
         }
 
         // Show All also reopens fences closed with ✕.
@@ -1435,11 +1432,6 @@ namespace Pickets
         }
 
         // ========== Rules engine: continuous auto-organize ==========
-        private void ApplyAutoOrganizeSetting()
-        {
-            // The live desktop watcher (StartDesktopWatcher) always runs and reads this flag at
-            // event time, so there's no separate organizer to start/stop here.
-        }
 
         // ========== Double-click empty desktop: peek fences and/or toggle icons ==========
         private bool _peeked;

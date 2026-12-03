@@ -72,6 +72,19 @@ namespace Pickets.Tests.Specs
         }
 
         [Fact]
+        public void An_old_config_with_the_removed_HideIconsOnStartup_key_still_loads()
+        {
+            var path = Path.Combine(_dir, "config.json");
+            File.WriteAllText(path, """{ "Fences": [ { "Name": "Work" } ], "Options": { "HideIconsOnStartup": true, "DesktopTakenOver": true, "DoubleClickPeekFences": true } }""");
+            var args = new object?[] { path, null };
+            var ok = (bool)typeof(MainWindow).GetMethod("TryReadConfig", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!.Invoke(null, args)!;
+            var cfg = (AppConfig)args[1]!;
+            Assert.True(ok && cfg.Fences.Single().Name == "Work", "DESK-010 a settings file with the removed key still loads");
+            Assert.True(cfg.Options.DesktopTakenOver == true && cfg.Options.DoubleClickPeekFences,
+                        "DESK-010 its other settings are kept (the taken-over desktop still hides the icons)");
+        }
+
+        [Fact]
         public void Before_the_takeover_a_double_click_never_touches_the_desktop_icons()
         {
             Assert.False(DesktopTakeover.DoubleClickTogglesIcons(toggleIconsSetting: true, takenOver: false),
