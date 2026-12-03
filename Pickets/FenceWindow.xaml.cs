@@ -2718,7 +2718,7 @@ namespace Pickets
             else AddItems(desktopPaths);
         }
 
-        private ContextMenu? _dropMenu;
+        internal ContextMenu? _dropMenu;
 
         private void PromptPortalFolderDrop(string folder)
         {
@@ -2902,7 +2902,7 @@ namespace Pickets
         private void TitleBar_ContextMenuOpening(object sender, ContextMenuEventArgs e) => RefreshMenuChecks();
 
         // Tick the active option in each submenu.
-        private void RefreshMenuChecks()
+        internal void RefreshMenuChecks()
         {
             var inv = System.Globalization.CultureInfo.InvariantCulture;
             CheckByTag(SortMenu, _model.Sort.ToString());
