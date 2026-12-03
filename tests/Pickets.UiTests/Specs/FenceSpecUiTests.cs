@@ -967,8 +967,11 @@ namespace Pickets.UiTests.Specs.Fences
                 SpecUi.Click(SpecUi.ByTag(fence.IconSizeMenu, "Large"));
                 Settle();
                 Assert.True(fence.ActualHeight > narrow, "FENCE-072 bigger icons: the height follows");
-                // FENCE-072 no scrollbar after the icon size change
-                Assert.Equal(0, fence.Scroller.ScrollableHeight, 0);
+                // FENCE-072 no scrollbar after the icon size change, unless the fence reached the bottom of the
+                // work area, where FENCE-070 stops it (small screens, such as CI's)
+                var workArea = ScreenLayout.WorkAreas().First(a => a.Contains(new Point(fence.Left + 10, fence.Top + 10)));
+                Assert.True(fence.Scroller.ScrollableHeight < 0.5 || Math.Abs(fence.Top + fence.ActualHeight - workArea.Bottom) < 1,
+                            $"FENCE-072 no scrollbar after the icon size change, or stopped at the screen's bottom ({fence.Scroller.ScrollableHeight}, bottom {fence.Top + fence.ActualHeight} of {workArea.Bottom})");
 
                 foreach (var f in files) fence.RemoveItemPath(f);
                 Settle();

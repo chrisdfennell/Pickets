@@ -601,8 +601,14 @@ namespace Pickets.UiTests.Specs
                     Quit(fresh);
                 }
                 o = ReadConfig(data).GetProperty("Options");
-                // APP-004 1080 × 720 by default
-                Assert.Equal((1080.0, 720.0), (Math.Round(o.GetProperty("MainWidth").GetDouble()), Math.Round(o.GetProperty("MainHeight").GetDouble())));
+                double w = Math.Round(o.GetProperty("MainWidth").GetDouble()), h = Math.Round(o.GetProperty("MainHeight").GetDouble());
+                var area = SystemParameters.WorkArea;
+                if (area.Width >= 1200 && area.Height >= 840)
+                    // APP-004 1080 × 720 by default
+                    Assert.Equal((1080.0, 720.0), (w, h));
+                else
+                    // APP-004 on a smaller screen (such as CI's) the default is kept on screen (APP-012): never larger
+                    Assert.True(w <= 1080 && h <= 720 && w >= 860 && h >= 560, $"APP-004 the default size fitted to a small screen: {w} × {h}");
                 // APP-010 Home was showing
                 Assert.Equal("Home", o.GetProperty("MainPage").GetString());
             }
