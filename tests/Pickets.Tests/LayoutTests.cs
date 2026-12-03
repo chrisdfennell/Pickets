@@ -67,10 +67,11 @@ namespace Pickets.Tests
         public void A_move_snaps_the_nearest_edge_onto_a_line()
         {
             var r = R(13, 100, 213, 300); // left edge 13px from the x=0 screen edge… too far
-            Assert.False(FenceSnapper.SnapToLines(ref r, 0, new List<int> { 0 }, new List<int>(), 10, 0));
+            Assert.False(FenceSnapper.SnapToLines(ref r, 0, new List<int> { 0 }, new List<int>(), 10, 0), "FENCE-040 13 px is too far");
 
             r = R(7, 100, 207, 300); // …7px is within the 10px threshold
-            Assert.True(FenceSnapper.SnapToLines(ref r, 0, new List<int> { 0 }, new List<int>(), 10, 0));
+            Assert.True(FenceSnapper.SnapToLines(ref r, 0, new List<int> { 0 }, new List<int>(), 10, 0), "FENCE-040 7 px is within reach");
+            // FENCE-042 whole rect shifted, size unchanged
             Assert.Equal(R(0, 100, 200, 300), r); // whole rect shifted, size unchanged
         }
 
@@ -79,7 +80,7 @@ namespace Pickets.Tests
         {
             // Left edge sits exactly on 0; the right edge is 4px from 504. Staying put wins.
             var r = R(0, 0, 500, 100);
-            Assert.False(FenceSnapper.SnapToLines(ref r, 0, new List<int> { 0, 504 }, new List<int>(), 10, 0));
+            Assert.False(FenceSnapper.SnapToLines(ref r, 0, new List<int> { 0, 504 }, new List<int>(), 10, 0), "FENCE-042 an edge on a line stays put");
         }
 
         [Fact]
@@ -87,7 +88,8 @@ namespace Pickets.Tests
         {
             const int WMSZ_RIGHT = 2;
             var r = R(100, 100, 395, 300);
-            Assert.True(FenceSnapper.SnapToLines(ref r, WMSZ_RIGHT, new List<int> { 90, 400 }, new List<int>(), 10, 0));
+            Assert.True(FenceSnapper.SnapToLines(ref r, WMSZ_RIGHT, new List<int> { 90, 400 }, new List<int>(), 10, 0), "FENCE-043 the dragged edge snaps");
+            // FENCE-043 only the right edge moved
             Assert.Equal(R(100, 100, 400, 300), r);
         }
 
@@ -95,7 +97,8 @@ namespace Pickets.Tests
         public void Grid_snapping_rounds_to_the_grid()
         {
             var r = R(43, 18, 243, 218);
-            Assert.True(FenceSnapper.SnapToLines(ref r, 0, new List<int>(), new List<int>(), 10, 20));
+            Assert.True(FenceSnapper.SnapToLines(ref r, 0, new List<int>(), new List<int>(), 10, 20), "FENCE-044 the grid pulls");
+            // FENCE-044 onto the 20 px grid
             Assert.Equal(R(40, 20, 240, 220), r);
         }
     }
