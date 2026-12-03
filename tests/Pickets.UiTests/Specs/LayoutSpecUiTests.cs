@@ -162,7 +162,7 @@ namespace Pickets.UiTests.Specs
                 // LAYOUT-004 newest first
                 Assert.True(TopOf(main, "Before Auto-Import") < TopOf(main, "Old auto 10") && TopOf(main, "Old auto 10") < TopOf(main, "From my old PC"),
                             "LAYOUT-004 the list is newest first");
-                K.Find(main, ControlType.Text, "Saved automatically · Jan 10, 2020 12:00 AM · 1 fences"); // LAYOUT-004 the details of an automatic one
+                K.Find(main, ControlType.Text, "Saved automatically · Jan 10, 2020 12:00 AM · 1 fence"); // LAYOUT-004 the details of an automatic one
                 K.Find(main, ControlType.Text, "Jun 1, 2019 12:00 AM · 2 fences"); // LAYOUT-004 and of one the user saved
                 Assert.Null(K.TryFind(main, ControlType.Text, "(unreadable)"));
                 var restoreButtons = main.FindAll(TreeScope.Descendants, new AndCondition(

@@ -420,7 +420,7 @@ namespace Pickets
             {
                 Title = s.Name,
                 Details = (s.Automatic ? "Saved automatically · " : "") +
-                          $"{s.Created:MMM d, yyyy h:mm tt} · {s.Fences.Count} fences",
+                          $"{s.Created:MMM d, yyyy h:mm tt} · {LayoutSnapshots.FenceCount(s.Fences.Count)}",
                 Snapshot = s
             }).ToList();
             LayoutList.ItemsSource = rows;

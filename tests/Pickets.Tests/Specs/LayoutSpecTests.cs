@@ -22,6 +22,14 @@ namespace Pickets.Tests.Specs
 
         // ----- Saved layouts (saving and listing touch the settings folder: see tests/Pickets.UiTests/Specs) -----
 
+        [Theory]
+        [InlineData(1, "1 fence")]
+        [InlineData(2, "2 fences")]
+        [InlineData(0, "0 fences")]
+        public void The_layout_details_count_fences_in_plain_english(int n, string expected) =>
+            // LAYOUT-004 "1 fence" or "<n> fences"
+            Assert.Equal(expected, LayoutSnapshots.FenceCount(n));
+
         [Fact]
         public void A_saved_layout_is_a_full_copy_that_shares_nothing()
         {

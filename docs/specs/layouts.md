@@ -13,7 +13,7 @@ without ever leaving it off-screen.
 - **LAYOUT-003** Settings → Layouts → "Save current layout…" asks "Name this layout:" (titled "Save Layout") with
   "Layout <MMM d>" (today) suggested and saves a layout with the name given; an empty name saves nothing.
 - **LAYOUT-004** The Layouts list shows the saved layouts newest first, each with its name and the details "Saved
-  automatically · " (automatic ones only), the date as "MMM d, yyyy h:mm tt" and "<n> fences".
+  automatically · " (automatic ones only), the date as "MMM d, yyyy h:mm tt" and "1 fence" or "<n> fences".
 - **LAYOUT-005** Files in the layouts folder that can't be read as a layout are left out of the list. With no layouts
   the list says "No saved layouts yet. Pickets also saves one automatically before big changes."
 - **LAYOUT-006** Pickets saves a layout automatically before Auto-Import ("Before Auto-Import"), before Settings →
