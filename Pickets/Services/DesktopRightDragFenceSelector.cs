@@ -45,9 +45,9 @@ namespace Pickets.Services
         private LowLevelMouseProc? _proc;
 
         // Drag state (screen pixels)
-        private bool _rightDownOnDesktop;   // we've taken over the current right-press
-        private bool _dragging;             // movement passed the drag threshold
-        private POINT _ptStartPx;
+        internal bool _rightDownOnDesktop;   // we've taken over the current right-press
+        internal bool _dragging;             // movement passed the drag threshold
+        internal POINT _ptStartPx;
         private POINT _ptLastPx;
 
         private const int DragThresholdPx = 6;
@@ -58,7 +58,7 @@ namespace Pickets.Services
         // Overlay
         private ScreenOverlay? _overlay;
 
-        private DesktopRightDragFenceSelector(Action<Rect> onConfirm, Action<Rect> onPortal, Action<Rect> onMonitor)
+        internal DesktopRightDragFenceSelector(Action<Rect> onConfirm, Action<Rect> onPortal, Action<Rect> onMonitor)
         {
             _onConfirm = onConfirm;
             _onPortal = onPortal;
@@ -89,7 +89,7 @@ namespace Pickets.Services
         }
 
         // ---------- Mouse hook ----------
-        private IntPtr MouseHookProc(int nCode, IntPtr wParam, IntPtr lParam)
+        internal IntPtr MouseHookProc(int nCode, IntPtr wParam, IntPtr lParam)
         {
             if (nCode >= 0)
             {
@@ -294,7 +294,7 @@ namespace Pickets.Services
         }
 
         [StructLayout(LayoutKind.Sequential)]
-        private struct POINT { public int X; public int Y; }
+        internal struct POINT { public int X; public int Y; }
 
         [StructLayout(LayoutKind.Sequential)]
         private struct MSLLHOOKSTRUCT

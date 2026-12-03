@@ -137,7 +137,7 @@ namespace Pickets.UiTests
             {
                 var welcome = Retry(() => FindWindow(app.Id, "Welcome to Pickets"), timeoutMs: 30000);
                 Thread.Sleep(1500); // time for anything that would take over to happen
-                Assert.Null(FindWindow(app.Id, "Desktop fence"));
+                Assert.Null(FindWindow(app.Id, "Desktop fence")); // DESK-001 no Desktop fence on a first start
 
                 Click(welcome, "I'll set it up myself");
                 var main = WaitForWindow(app.Id, "Pickets");
@@ -145,8 +145,9 @@ namespace Pickets.UiTests
                 Assert.True(app.WaitForExit(20000), "Pickets didn't quit after its window was closed.");
 
                 using var saved = JsonDocument.Parse(File.ReadAllText(Path.Combine(data, "config.json")));
+                // DESK-001 saved with no fences
                 Assert.Equal(0, saved.RootElement.GetProperty("Fences").GetArrayLength());
-                Assert.False(saved.RootElement.GetProperty("Options").GetProperty("DesktopTakenOver").GetBoolean());
+                Assert.False(saved.RootElement.GetProperty("Options").GetProperty("DesktopTakenOver").GetBoolean(), "DESK-001 DesktopTakenOver saved false");
             }
             finally
             {

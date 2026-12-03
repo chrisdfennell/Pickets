@@ -18,10 +18,11 @@ namespace Pickets.Tests
             var big = Fence("Desktop", "a", "b", "c");
             var fences = new List<FenceModel> { Fence("Desktop", "d"), big, Fence("desktop", "a", "e") };
 
-            Assert.True(FenceRepair.Repair(fences, "Desktop"));
+            Assert.True(FenceRepair.Repair(fences, "Desktop"), "DESK-050 duplicates are a change");
 
-            var only = Assert.Single(fences);
+            var only = Assert.Single(fences); // DESK-050 merged into one
             Assert.Same(big, only); // keeps its position/settings
+            // DESK-050 the biggest copy's items, then the others' it didn't have
             Assert.Equal(new[] { "a", "b", "c", "d", "e" }, only.ItemPaths);
         }
 
@@ -32,9 +33,11 @@ namespace Pickets.Tests
             var apps = Fence("Apps", "y");
             var fences = new List<FenceModel> { desktop, apps };
 
-            Assert.True(FenceRepair.Repair(fences, "Desktop"));
+            Assert.True(FenceRepair.Repair(fences, "Desktop"), "DESK-051 an item in two fences is a change");
 
+            // DESK-051 the Desktop fence loses the item
             Assert.Equal(new[] { "x" }, desktop.ItemPaths);
+            // DESK-051 the specific fence keeps it
             Assert.Equal(new[] { "y" }, apps.ItemPaths);
         }
 
@@ -46,13 +49,14 @@ namespace Pickets.Tests
                 new() { Name = "Projects", IsPortal = true, FolderPath = @"C:\A" },
                 new() { Name = "Projects", IsPortal = true, FolderPath = @"C:\B" },
             };
-            Assert.False(FenceRepair.Repair(fences, "Desktop"));
+            Assert.False(FenceRepair.Repair(fences, "Desktop"), "DESK-052 same-named portals aren't merged");
+            // DESK-052 both portals stay
             Assert.Equal(2, fences.Count);
         }
 
         [Fact]
         public void A_clean_config_is_unchanged() =>
-            Assert.False(FenceRepair.Repair(new List<FenceModel> { Fence("Apps", "a"), Fence("Desktop", "b") }, "Desktop"));
+            Assert.False(FenceRepair.Repair(new List<FenceModel> { Fence("Apps", "a"), Fence("Desktop", "b") }, "Desktop"), "DESK-053 a clean config is left as it is");
     }
 
     public class SnapTests

@@ -44,8 +44,9 @@ namespace Pickets.Tests
         public void Desktop_items_follow_explorers_show_hidden_settings(FileAttributes attributes, bool showHidden, bool showSystem, bool shown)
         {
             var shows = new DesktopItems.ExplorerShows(showHidden, showSystem);
+            // DESK-031 hidden items with Show hidden items, hidden system ones with protected files shown too
             Assert.Equal(shown, shows.Shows(@"C:\Users\a\Desktop\settings.ini", attributes));
-            Assert.False(shows.Shows(@"C:\Users\a\Desktop\~WRD0000.tmp", FileAttributes.Normal));
+            Assert.False(shows.Shows(@"C:\Users\a\Desktop\~WRD0000.tmp", FileAttributes.Normal), "DESK-031 .tmp files never");
         }
 
         // ----- A shortcut loop doesn't take the process down -----

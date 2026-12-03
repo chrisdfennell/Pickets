@@ -40,15 +40,15 @@ namespace Pickets.Services
         private IntPtr _hook = IntPtr.Zero;
         private LowLevelMouseProc? _proc;
 
-        private bool _armed;     // left button went down over empty desktop
-        private bool _dragging;  // moved past threshold → actually lassoing
-        private bool _additive;
-        private POINT _startPx, _lastPx;
+        internal bool _armed;     // left button went down over empty desktop
+        internal bool _dragging;  // moved past threshold → actually lassoing
+        internal bool _additive;
+        internal POINT _startPx, _lastPx;
 
-        private ScreenOverlay? _overlay;
+        internal ScreenOverlay? _overlay;
         private const int ThresholdPx = 4;
 
-        private DesktopLeftDragLasso(Action<Rect, bool> onUpdate, Action onEnd)
+        internal DesktopLeftDragLasso(Action<Rect, bool> onUpdate, Action onEnd)
         {
             _onUpdate = onUpdate;
             _onEnd = onEnd;
@@ -76,7 +76,7 @@ namespace Pickets.Services
             _overlay = null;
         }
 
-        private IntPtr MouseHookProc(int nCode, IntPtr wParam, IntPtr lParam)
+        internal IntPtr MouseHookProc(int nCode, IntPtr wParam, IntPtr lParam)
         {
             if (nCode >= 0)
             {
@@ -179,7 +179,7 @@ namespace Pickets.Services
         }
 
         [StructLayout(LayoutKind.Sequential)]
-        private struct POINT { public int X; public int Y; }
+        internal struct POINT { public int X; public int Y; }
 
         [StructLayout(LayoutKind.Sequential)]
         private struct MSLLHOOKSTRUCT
