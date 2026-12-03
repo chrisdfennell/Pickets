@@ -32,6 +32,12 @@ namespace Pickets.Services
             }.Contains(ext);
         }
 
+        /// <summary>The fence Auto-Import puts an item in: Windows' own items in "System", apps
+        /// (as the Apps rule sees them, never a folder) in "Apps", everything else in "Documents"
+        /// (ORG-060, ORG-061).</summary>
+        internal static string AutoImportFence(string path, bool isSpecial) =>
+            isSpecial ? "System" : !Directory.Exists(path) && IsExecutableItem(path) ? "Apps" : "Documents";
+
         /// <summary>True if the item is (or points at) a runnable application.</summary>
         public static bool IsExecutableItem(string path)
         {

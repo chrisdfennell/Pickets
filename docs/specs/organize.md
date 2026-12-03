@@ -97,8 +97,8 @@ Taking over the desktop and the Desktop fence itself are DESK; the welcome dialo
 - **ORG-052** Without a Desktop fence, re-sorting does nothing and says nothing.
 
 ## Auto-Import
-- **ORG-060** "Auto-import desktop" on the Home page puts every desktop item into a fence: apps (as in ORG-002,
-  folders included by name) into `Apps` and everything else, folders too, into `Documents`; the user's rules
+- **ORG-060** "Auto-import desktop" on the Home page puts every desktop item into a fence: apps (as in ORG-002, never
+  a folder, whatever its name) into `Apps` and everything else, folders too, into `Documents`; the user's rules
   aren't used.
 - **ORG-061** The Windows items on the desktop (This PC, Recycle Bin…) go into `System`. [manual]
 - **ORG-062** A missing fence is created at a fixed place: `Apps` at 80, 80, `Documents` at 520, 80, `System` at

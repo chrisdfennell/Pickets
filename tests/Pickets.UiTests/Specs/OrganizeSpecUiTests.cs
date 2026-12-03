@@ -552,16 +552,16 @@ namespace Pickets.UiTests.Specs
                 OrgPortalUi.WaitForWindow(app.Id, "Work fence");
                 OrgPortalUi.ClickTile(main, "Auto-import desktop");
                 var text = OrgPortalUi.MessageAndOk(app.Id, "Auto-import");
-                Assert.True(text == "Auto-import complete.\n\nApps: 3\nDocuments: 2\nSystem: 0", "ORG-060 ORG-064 the counts: " + text);
+                Assert.True(text == "Auto-import complete.\n\nApps: 2\nDocuments: 3\nSystem: 0", "ORG-060 ORG-064 the counts: " + text);
                 var apps = OrgPortalUi.WaitForWindow(app.Id, "APPS fence");
-                Assert.True(OrgPortalUi.WaitForTiles(apps, "APPS", n => n.Length == 3), "ORG-062 the closed APPS fence opens again with the apps");
+                Assert.True(OrgPortalUi.WaitForTiles(apps, "APPS", n => n.Length == 2), "ORG-062 the closed APPS fence opens again with the apps");
 
                 var saved = OrgPortalUi.QuitAndReadConfig(app, data);
                 var fences = saved.GetProperty("Fences").EnumerateArray().ToDictionary(f => f.GetProperty("Name").GetString()!, f => f);
                 string[] Items(string fence) => fences[fence].GetProperty("ItemPaths").EnumerateArray().Select(p => Path.GetFileName(p.GetString()!)).OrderBy(n => n).ToArray();
-                Assert.True(Items("APPS").SequenceEqual(new[] { "Setup.exe", "Site.url", "Tools.exe" }),
-                            "ORG-060 programs, web links and a folder named like a program are apps: " + string.Join(", ", Items("APPS")));
-                Assert.True(Items("Documents").SequenceEqual(new[] { "Notes.txt", "Projects" }), "ORG-060 everything else, folders too");
+                Assert.True(Items("APPS").SequenceEqual(new[] { "Setup.exe", "Site.url" }),
+                            "ORG-060 programs and web links are apps, a folder named like a program isn't: " + string.Join(", ", Items("APPS")));
+                Assert.True(Items("Documents").SequenceEqual(new[] { "Notes.txt", "Projects", "Tools.exe" }), "ORG-060 everything else, every folder too");
                 Assert.True(Items("Work").Length == 0, "ORG-063 Notes.txt left Work");
                 Assert.True(OrgPortalUi.Near(fences["APPS"], 300, 300, 400, 240) && !fences["APPS"].GetProperty("Closed").GetBoolean(),
                             "ORG-062 an existing fence (any case) stays where it is and is open");

@@ -1253,9 +1253,9 @@ namespace Pickets
                 int apps = 0, docs = 0, sys = 0;
                 foreach (var entry in entries)
                 {
-                    if (entry.IsSpecial) { AddTo("System", entry.Path); sys++; continue; }
-                    if (DesktopRules.IsExecutableItem(entry.Path)) { AddTo("Apps", entry.Path); apps++; }
-                    else { AddTo("Documents", entry.Path); docs++; }
+                    var fence = DesktopRules.AutoImportFence(entry.Path, entry.IsSpecial);
+                    AddTo(fence, entry.Path);
+                    if (fence == "System") sys++; else if (fence == "Apps") apps++; else docs++;
                 }
 
                 var pos = new Dictionary<string, (double l, double t)>(StringComparer.OrdinalIgnoreCase)

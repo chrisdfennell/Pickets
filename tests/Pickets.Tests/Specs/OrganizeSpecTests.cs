@@ -29,6 +29,24 @@ namespace Pickets.Tests.Specs
 
         private string NewFolder(string name) => Directory.CreateDirectory(Path.Combine(_dir, name)).FullName;
 
+        [Fact]
+        public void Auto_import_puts_apps_in_Apps_and_every_folder_in_Documents()
+        {
+            // ORG-060 a folder named like a program is a folder: Documents
+            Assert.Equal("Documents", DesktopRules.AutoImportFence(NewFolder("Tools.exe"), isSpecial: false));
+            // ORG-060 a folder named like a web link too
+            Assert.Equal("Documents", DesktopRules.AutoImportFence(NewFolder("Links.url"), isSpecial: false));
+            // ORG-060 and any other folder
+            Assert.Equal("Documents", DesktopRules.AutoImportFence(NewFolder("Projects"), isSpecial: false));
+            // ORG-060 programs and web links are apps
+            Assert.Equal("Apps", DesktopRules.AutoImportFence(NewFile("Setup.exe"), isSpecial: false));
+            Assert.Equal("Apps", DesktopRules.AutoImportFence(NewFile("Site.url"), isSpecial: false));
+            // ORG-060 everything else is a document
+            Assert.Equal("Documents", DesktopRules.AutoImportFence(NewFile("Notes.txt"), isSpecial: false));
+            // ORG-061 Windows' own items go to System
+            Assert.Equal("System", DesktopRules.AutoImportFence("shell:::{20D04FE0-3AEA-1069-A2D8-08002B30309D}", isSpecial: true));
+        }
+
         private static List<FenceRule> One(RuleKind kind, string target = "Target", double amount = 0,
                                            string pattern = "", params string[] extensions) =>
             new() { new FenceRule { Kind = kind, Amount = amount, Pattern = pattern, Extensions = new(extensions), TargetFence = target } };
