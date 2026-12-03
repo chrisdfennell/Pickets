@@ -61,9 +61,9 @@ folder portal (PORTAL) or a system monitor (MON); the lasso across fences on the
   the change is saved (tiles from a portal count as files from elsewhere).
 - **ITEM-043** Files dropped from Explorer that are already on the desktop (the user's or the public desktop
   folder) join the fence as they are, like tiles from another fence; special items count as on the desktop.
-- **ITEM-044** Files dropped from anywhere else open a menu at the drop point: `Move “name” to the desktop` (curly
-  quotes, as everywhere in Pickets; or "Move N items to the desktop"), "Create a shortcut on the desktop" and
-  "Cancel".
+- **ITEM-044** Files dropped from anywhere else open a menu at the drop point: `Move “name” to the desktop` for one
+  file (curly quotes, as everywhere in Pickets) or "Move N files to the desktop" for several, "Create a shortcut on
+  the desktop" and "Cancel".
 - **ITEM-045** Move to the desktop moves each dropped file into the user's desktop folder and adds it to the
   fence; dropped folders are not moved.
 - **ITEM-046** Create a shortcut puts a shortcut named after the item (`<name>.lnk`) on the user's desktop,
@@ -71,6 +71,9 @@ folder portal (PORTAL) or a system monitor (MON); the lasso across fences on the
 - **ITEM-047** A dropped item never overwrites or takes over something already on the desktop: it gets the first
   free name, "Notes.lnk", "Notes (2).lnk", "Notes (3).lnk" and so on (folders "Report (2)").
 - **ITEM-048** An item that can't be moved or linked is skipped; the other dropped items still go.
+- **ITEM-049** When the drop holds folders, the menu shows the grayed-out line "Folders can't be moved onto the
+  desktop: use Create a shortcut" under the Move entry, and Move counts and moves only the files; with only folders
+  there is no Move entry.
 
 ## Move to fence
 - **ITEM-050** Move to fence… shows a menu at the mouse: this fence's other tabs ("This fence › Tab"), then every

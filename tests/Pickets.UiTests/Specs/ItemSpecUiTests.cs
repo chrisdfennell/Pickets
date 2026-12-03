@@ -776,7 +776,41 @@ namespace Pickets.UiTests.ItemFindSpecs
                 menu.IsOpen = false;
                 Spec.Drop(f, Spec.Files(Spec.File(dir, "b.txt"), Spec.File(dir, "c.txt")), null);
                 menu = Spec.Get<ContextMenu>(f, "_dropMenu");
-                Assert.True(Spec.Headers(menu)[0] == "Move 2 items to the desktop", "ITEM-044 several files: Move N items to the desktop");
+                Assert.True(Spec.Headers(menu)[0] == "Move 2 files to the desktop", "ITEM-044 several files: Move N files to the desktop");
+                Assert.True(!Spec.Headers(menu).Any(h => h.StartsWith("Folders", StringComparison.Ordinal)), "ITEM-049 only files: no folder line");
+                menu.IsOpen = false;
+            });
+        }
+
+        [Fact]
+        public void A_drop_with_folders_says_they_cant_be_moved()
+        {
+            Spec.Run(() =>
+            {
+                var dir = Ui.TempFolder();
+                var f = Spec.Open(Spec.Model("Work"));
+                FenceWindow.RequestAssignItems = (_, __) => { };
+                var folder = Directory.CreateDirectory(Path.Combine(dir, "Photos")).FullName;
+                const string note = "Folders can't be moved onto the desktop: use Create a shortcut";
+
+                Spec.Drop(f, Spec.Files(Spec.File(dir, "a.txt"), folder), null);
+                var menu = Spec.Get<ContextMenu>(f, "_dropMenu");
+                Assert.True(Spec.Headers(menu).SequenceEqual(new[] { "Move “a.txt” to the desktop", note, "Create a shortcut on the desktop", "—", "Cancel" }),
+                            "ITEM-049 a file and a folder: Move names the file, the folder line follows (" + string.Join(" | ", Spec.Headers(menu)) + ")");
+                var line = menu.Items.OfType<MenuItem>().Single(m => Convert.ToString(m.Header) == note);
+                Assert.True(!line.IsEnabled, "ITEM-049 the folder line is grayed out");
+                menu.IsOpen = false;
+
+                var other = Directory.CreateDirectory(Path.Combine(dir, "Music")).FullName;
+                Spec.Drop(f, Spec.Files(folder, other), null);
+                menu = Spec.Get<ContextMenu>(f, "_dropMenu");
+                Assert.True(Spec.Headers(menu).SequenceEqual(new[] { note, "Create a shortcut on the desktop", "—", "Cancel" }),
+                            "ITEM-049 only folders: no Move entry (" + string.Join(" | ", Spec.Headers(menu)) + ")");
+                menu.IsOpen = false;
+
+                Spec.Drop(f, Spec.Files(Spec.File(dir, "b.txt"), Spec.File(dir, "c.txt"), folder), null);
+                menu = Spec.Get<ContextMenu>(f, "_dropMenu");
+                Assert.True(Spec.Headers(menu)[0] == "Move 2 files to the desktop", "ITEM-044 the Move entry counts only the files");
                 menu.IsOpen = false;
             });
         }

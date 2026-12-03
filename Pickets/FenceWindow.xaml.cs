@@ -2748,20 +2748,29 @@ namespace Pickets
         private void PromptOffDesktopDrop(List<string> sources)
         {
             string userDesktop = Pickets.Services.Sandbox.UserDesktop;
-            string what = sources.Count == 1 ? $"“{Path.GetFileName(sources[0])}”" : $"{sources.Count} items";
+            // Folders are never moved onto the desktop (ITEM-045): Move counts only the files, and
+            // the menu says so up front instead of skipping folders silently (ITEM-049).
+            var files = sources.Where(p => !Directory.Exists(p)).ToList();
+            bool hasFolders = files.Count < sources.Count;
 
             var menu = _dropMenu = new ContextMenu
             {
                 Placement = System.Windows.Controls.Primitives.PlacementMode.MousePoint
             };
 
-            var move = new MenuItem { Header = $"Move {what} to the desktop" };
-            move.Click += (_, __) => CompleteOffDesktopDrop(sources, userDesktop, asShortcut: false);
+            if (files.Count > 0)
+            {
+                string what = files.Count == 1 ? $"“{Path.GetFileName(files[0])}”" : $"{files.Count} files";
+                var move = new MenuItem { Header = $"Move {what} to the desktop" };
+                move.Click += (_, __) => CompleteOffDesktopDrop(files, userDesktop, asShortcut: false);
+                menu.Items.Add(move);
+            }
+            if (hasFolders)
+                menu.Items.Add(new MenuItem { Header = "Folders can't be moved onto the desktop: use Create a shortcut", IsEnabled = false });
 
             var link = new MenuItem { Header = "Create a shortcut on the desktop" };
             link.Click += (_, __) => CompleteOffDesktopDrop(sources, userDesktop, asShortcut: true);
 
-            menu.Items.Add(move);
             menu.Items.Add(link);
             menu.Items.Add(new Separator());
             menu.Items.Add(new MenuItem { Header = "Cancel" });
