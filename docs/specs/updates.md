@@ -30,15 +30,18 @@ tells which kind of install it is, and the two installers built from `Pickets.In
 - **UPD-010** The window (titled "Pickets Update") says "Pickets <x.y.z> is available", shows the release notes under
   "What's new" (trimmed, or "No release notes." when there are none) and has the buttons "Skip this version",
   "Later" and the install button.
-- **UPD-011** A portable copy, or a release without an installer for this copy, says "You have <x.y.z>. This copy
-  wasn't installed with the installer, so download the new version from the release page." and its button "Open
-  download page" opens the release page and closes the window.
+- **UPD-011** A portable copy says "You have <x.y.z>. This copy wasn't installed with the installer, so download the
+  new version from the release page." and its button "Open download page" opens the release page and closes the
+  window.
 - **UPD-012** An installed copy with an installer in the release says "You have <x.y.z>. Installing closes Pickets,
   updates it, and starts it again. Your fences are kept.", with " (Windows will ask for permission)" after "updates
   it" for an install for everyone, and its button is "Install now". [manual]
 - **UPD-013** "Skip this version" and "Later" (or Esc) close the window without installing.
 - **UPD-014** After "Skip this version", Pickets stores the version as `SkippedVersion` (x.y.z) in config.json.
   [manual]
+- **UPD-015** An installed copy offered a release without an installer for this copy says "You have <x.y.z>. This
+  release has no installer for this copy, so download the new version from the release page.", with the same "Open
+  download page" button.
 
 ## Installing
 - **UPD-020** "Install now" downloads the installer to `%TEMP%\Pickets-Update` as `Pickets-<x.y.z>-<arch>.msi` (or

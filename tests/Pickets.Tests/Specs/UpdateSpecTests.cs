@@ -286,6 +286,24 @@ namespace Pickets.Tests.Specs
         }
 
         [Fact]
+        public void The_window_says_why_it_can_or_cant_install()
+        {
+            var v = new Version(1, 17, 1);
+            // UPD-011 a portable copy
+            Assert.Equal("You have 1.17.1. This copy wasn't installed with the installer, so download the new version from the release page.",
+                         UpdateDialog.Subtitle(v, installedCopy: false, hasInstaller: true, forEveryone: false));
+            // UPD-015 an installed copy whose release has no installer for it
+            Assert.Equal("You have 1.17.1. This release has no installer for this copy, so download the new version from the release page.",
+                         UpdateDialog.Subtitle(v, installedCopy: true, hasInstaller: false, forEveryone: false));
+            // UPD-012 an installed copy with its installer, just for me
+            Assert.Equal("You have 1.17.1. Installing closes Pickets, updates it, and starts it again. Your fences are kept.",
+                         UpdateDialog.Subtitle(v, installedCopy: true, hasInstaller: true, forEveryone: false));
+            // UPD-012 for everyone: Windows asks for permission
+            Assert.Equal("You have 1.17.1. Installing closes Pickets, updates it (Windows will ask for permission), and starts it again. Your fences are kept.",
+                         UpdateDialog.Subtitle(v, installedCopy: true, hasInstaller: true, forEveryone: true));
+        }
+
+        [Fact]
         public void Skip_and_later_close_without_installing()
         {
             CfgSpecKit.Sta(() =>
