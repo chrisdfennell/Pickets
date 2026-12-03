@@ -45,6 +45,8 @@ names, and under a Windows high-contrast theme Pickets uses the theme's own colo
 - **A11Y-035** Every switch in the Pickets window (Settings and the monitor tile editor) does the same when a screen
   reader or voice control toggles it (UI Automation Toggle) as when it is clicked: it flips, and its setting is
   applied and saved.
+- **A11Y-036** A button whose words change while the window is open (the Search tile's hint, APP-021) is read by
+  its current words: its name follows the change.
 
 ## High contrast
 - **A11Y-040** Under a Windows high-contrast theme every palette color of the Pickets window, dialogs, menus and

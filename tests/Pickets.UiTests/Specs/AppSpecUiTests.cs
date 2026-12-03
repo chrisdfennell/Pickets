@@ -734,6 +734,16 @@ namespace Pickets.UiTests.Specs
                     Assert.False(box.Current.IsEnabled, "KEY-004 with global shortcuts off the boxes are disabled");
                 }
 
+                // The Search tile's name follows its hint when global shortcuts are turned on.
+                PressSpace(mainHwnd, Find(main, ControlType.CheckBox, "Use global shortcuts"));
+                Assert.True(ConfigBecomes(data, c => c.GetProperty("Options").GetProperty("GlobalHotkeys").GetBoolean()), "global shortcuts on");
+                Page(main, "Home");
+                Assert.True(Eventually(() => RawNames(main).Any(n => n.Type == ControlType.Button && n.Name.Contains("Find any item (Ctrl\u2060+\u2060Alt\u2060+\u2060F)"))),
+                            "A11Y-036 the Search tile is read with its current hint");
+                Page(main, "Settings");
+                PressSpace(mainHwnd, Find(main, ControlType.CheckBox, "Use global shortcuts"));
+                Assert.True(ConfigBecomes(data, c => !c.GetProperty("Options").GetProperty("GlobalHotkeys").GetBoolean()), "global shortcuts off again");
+
                 // Turning "double-click to hide" off while the fences are hidden shows them again.
                 Page(main, "Home");
                 Invoke(main, "Hide all fences");

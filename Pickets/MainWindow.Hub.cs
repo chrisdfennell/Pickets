@@ -250,6 +250,7 @@ namespace Pickets
             SearchTileHint.Text = _config.Options.GlobalHotkeys
                 ? $"Find any item ({HotkeyText.NoBreak(_config.Options.SearchHotkey)})"
                 : "Find any item in any fence";
+            Pickets.Services.Accessibility.NameFromWords(SearchTile); // its name follows the hint (A11Y-036)
         }
 
         private void ToggleAllFences_Click(object sender, RoutedEventArgs e)
