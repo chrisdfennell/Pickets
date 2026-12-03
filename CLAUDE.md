@@ -1,29 +1,46 @@
 # Pickets: working rules
 
-Pickets is spec-driven. `docs/specs/` says what Pickets does, as numbered requirements; the tests say which
-requirement they check; CI fails when the two drift apart. Don't veer from this, whatever the size of the change.
+Pickets follows spec-driven development with GitHub Spec Kit. The rules are in the constitution,
+`.specify/memory/constitution.md`; read it before any change. Don't veer from it, whatever the size of the change.
 
-## Every change starts in the spec
+Two kinds of spec, both required:
+- **The living spec, `docs/specs/`**: what Pickets does today, as numbered requirements (`PREFIX-NNN`). Tests name
+  the IDs they check; CI fails when the two drift apart. This is the source of truth.
+- **A feature folder per change, `specs/NNN-short-name/`** (Spec Kit): `spec.md`, `plan.md`, `tasks.md`. It records
+  why and how one change was made, and its spec names the living-spec requirements it adds, changes or retires.
 
-A feature, a bug fix, a GitHub issue, a "small tweak": the order is always the same.
+## Every change goes through Spec Kit
 
-1. **Spec.** Find the area file in `docs/specs/` (the index is `docs/specs/README.md`; the map below says which
-   area a source file belongs to) and change it first:
+A feature, a bug fix, a GitHub issue, a "small tweak": the flow is always the same, with the `/speckit-*` skills
+in `.claude/skills/`:
+
+1. `/speckit-specify <what and why>` creates `specs/NNN-short-name/spec.md`: user stories with Given/When/Then
+   acceptance scenarios, functional requirements, and the mandatory **Living Spec Changes** table: every
+   `docs/specs` requirement this change adds, changes or retires, with its exact new text. For that table:
    - new behavior gets a **new number** (next free one in its section; a new section starts at the next multiple
      of ten);
    - changed behavior: edit the requirement's text when the ID still means the same thing; otherwise strike the
      old one through and add a new number: `- ~~**FENCE-012**~~ Retired in 1.18.0, replaced by FENCE-031.`
-   - a bug: when a requirement describes the buggy behavior, fix the requirement first; when none covers it, add
-     one for the right behavior;
+   - a bug: when a requirement describes the buggy behavior, fix the requirement; when none covers it, add one
+     for the right behavior;
    - **never reuse a number, never delete a requirement.**
-2. **Test.** Write or change a test that names the ID at an assertion that fails without the change:
-   `Assert.True(ok, "FENCE-031 ...")`, or `// FENCE-031 <what>` on the line directly above an `Assert.Equal`.
-   Never cite an ID without such an assertion. Unit tests (`tests/Pickets.Tests`) first; `tests/Pickets.UiTests`
-   only when a real window is needed. `[manual]` only for what needs the app on a real desktop (look and feel,
-   Win32 z-order, real shell menus, real gestures); split the logic out and test it. `[todo]` = agreed, not built.
-3. **Code.** Then make the change. Nothing ships that the spec doesn't say.
-4. **Docs.** When README.md states a number or promises a feature, a requirement says the same thing; update both
-   together.
+2. `/speckit-clarify` when anything is open: no `[NEEDS CLARIFICATION]` survives into the plan.
+3. `/speckit-plan` writes `plan.md` and passes the Constitution Check.
+4. `/speckit-tasks` writes `tasks.md` in the fixed order: living spec, failing tests, code, validate.
+5. `/speckit-analyze` checks spec, plan and tasks agree.
+6. `/speckit-implement`:
+   - **Living spec first**: write the table's requirements into `docs/specs/<area>.md` (the map below says which
+     area a source file belongs to; the index is `docs/specs/README.md`).
+   - **Test**: a test that names the ID at an assertion that fails without the change:
+     `Assert.True(ok, "FENCE-031 ...")`, or `// FENCE-031 <what>` on the line directly above an `Assert.Equal`.
+     See it fail. Never cite an ID without such an assertion. Unit tests (`tests/Pickets.Tests`) first;
+     `tests/Pickets.UiTests` only when a real window is needed. `[manual]` only for what needs the app on a real
+     desktop (look and feel, Win32 z-order, real shell menus, real gestures); split the logic out and test it.
+     `[todo]` = agreed, not built.
+   - **Code**: then make the change. Nothing ships that the living spec doesn't say.
+   - **Docs**: when README.md states a number or promises a feature, a requirement says the same thing; update
+     both together.
+7. **Validate**: `/speckit-converge` until "Converged", and the checks below pass.
 
 ## Before every commit
 
@@ -35,7 +52,7 @@ dotnet test tests/Pickets.UiTests -c Release    # when windows, the app's start-
 
 The pre-commit hook runs the spec check; turn it on once per clone with `git config core.hooksPath .githooks`.
 
-## Format
+## Living spec format
 
 Fixed by DTM-Mods/.github `ci/README.md`, section "Specs" (and `ci/sdd-playbook.md`):
 `# Area name (PREFIX)`, a short intro, `##` sections, one requirement per list item

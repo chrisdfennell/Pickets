@@ -209,7 +209,7 @@ Ideas and votes are welcome in [issues](https://github.com/chrisdfennell/Pickets
 
 PRs and issues welcome! If you're proposing a new feature, please include a quick mock or description of the UI.
 
-- Pickets is spec-driven: what it does is written down as numbered requirements in [docs/specs](docs/specs/README.md), and the tests name the requirement they check. A change starts there: add or change the requirement, then a test that names it, then the code.
+- Pickets is spec-driven, with [GitHub Spec Kit](https://github.com/github/spec-kit): what it does is written down as numbered requirements in [docs/specs](docs/specs/README.md), and the tests name the requirement they check. Every change gets a feature folder in `specs/` (spec, plan, tasks) and starts with the requirement, then a test that names it, then the code. The rules are in the [constitution](.specify/memory/constitution.md).
 - Fork and create a feature branch.
 - Make sure `dotnet build`, `dotnet test tests/Pickets.Tests` and `pwsh tools/spec-check.ps1` pass (CI runs the tests and the spec check on every push).
 - Open a PR with a clear summary, and screenshots if the UI changes.
