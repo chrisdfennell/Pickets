@@ -54,6 +54,12 @@ jobs:
           done
           python .dtm-ci/spec_coverage.py --strict --github --summary "$GITHUB_STEP_SUMMARY"
 
+      # The app's own text, comments and tests are American English too (REL-053).
+      - name: American English in the app
+        if: matrix.arch == 'x64'
+        shell: bash
+        run: python .dtm-ci/american_english.py $(git ls-files 'Pickets/*.cs' 'Pickets/*.xaml' 'Pickets.Installer/*.wxs' 'site/*.html' 'tests/*.cs')
+
       # Spec Kit: every change to the app comes with its feature folder specs/NNN-name/ (spec, plan, tasks).
       # See .specify/memory/constitution.md, principle II.
       - name: Spec Kit feature folder

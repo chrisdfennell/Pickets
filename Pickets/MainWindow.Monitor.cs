@@ -31,7 +31,7 @@ namespace Pickets
                 GraphVisibility = visual == MonitorVisual.None ? Visibility.Collapsed : Visibility.Visible;
                 GraphWord = visual == MonitorVisual.Bar ? "Bar" : "Graph";
                 GraphName = $"Show {GraphWord.ToLowerInvariant()} for {Title}";
-                // Hidden rather than greyed out, so the buttons still line up.
+                // Hidden rather than grayed out, so the buttons still line up.
                 UpVisibility = index > 0 ? Visibility.Visible : Visibility.Hidden;
                 DownVisibility = index < count - 1 ? Visibility.Visible : Visibility.Hidden;
             }

@@ -204,5 +204,20 @@ namespace Pickets.Tests.Specs
             Assert.True(gate.Contains("This pull request changes the app but has no Spec Kit feature folder"), "REL-052 the message");
             Assert.True(gate.Contains("exit 1"), "REL-052 and the build fails");
         }
+        [Fact]
+        public void CI_and_the_local_check_scan_the_app_for_British_English()
+        {
+            var steps = RelSpecWorkflow.Steps("build");
+            int spec = steps.FindIndex(s => s.Name == "Spec coverage");
+            int scan = steps.FindIndex(s => s.Name == "American English in the app");
+            Assert.True(scan > spec && spec >= 0, "REL-053 the scan runs after the spec check fetched the script");
+            var text = steps[scan].Text;
+            Assert.True(text.Contains("if: matrix.arch == 'x64'"), "REL-053 in the x64 build");
+            const string files = "python .dtm-ci/american_english.py $(git ls-files 'Pickets/*.cs' 'Pickets/*.xaml' 'Pickets.Installer/*.wxs' 'site/*.html' 'tests/*.cs')";
+            Assert.True(text.Contains(files), "REL-053 over the app's C# and XAML, the installer, the website and the tests");
+            var local = CfgSpecKit.ReadRepoFile(@"tools\spec-check.ps1");
+            Assert.True(local.Contains("american_english.py") && local.Contains("git ls-files -- 'Pickets/*.cs' 'Pickets/*.xaml' 'Pickets.Installer/*.wxs' 'site/*.html' 'tests/*.cs'"),
+                        "REL-053 tools/spec-check.ps1 runs the same scan");
+        }
     }
 }

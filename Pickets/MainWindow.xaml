@@ -439,7 +439,7 @@
                                     <Button x:Name="MonitorAddButton" Style="{StaticResource Hub.PrimaryButton}" Margin="8,0,0,0" Content="Add tile  ▾" Click="MonitorAdd_Click"/>
                                 </StackPanel>
                                 <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="Add a tile"/>
-                                    <TextBlock Style="{StaticResource Hub.RowText}" Text="Readings this PC can't give are greyed out. You can also right-click a tile on the monitor."/></StackPanel>
+                                    <TextBlock Style="{StaticResource Hub.RowText}" Text="Readings this PC can't give are grayed out. You can also right-click a tile on the monitor."/></StackPanel>
                             </DockPanel>
                         </StackPanel>
                     </Border>

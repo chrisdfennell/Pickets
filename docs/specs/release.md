@@ -56,3 +56,6 @@ Releasing by hand is described in `docs/RELEASING.md`.
 - **REL-052** On a pull request that changes a file under `Pickets/` or `Pickets.Installer/`, CI fails with "This
   pull request changes the app but has no Spec Kit feature folder" unless the pull request also adds or changes a
   file under `specs/NNN-name/`.
+- **REL-053** In the x64 build, CI runs `american_english.py` on every C# and XAML file of the app, the installer's
+  `.wxs`, the website's HTML and the tests' C# (as git lists them): any British spelling fails the build.
+  `tools/spec-check.ps1` runs the same scan.

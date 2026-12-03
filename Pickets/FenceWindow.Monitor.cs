@@ -325,7 +325,7 @@ namespace Pickets
         // ---------- Adding, removing and changing tiles ----------
 
         /// <summary>The fence menu's Add tile submenu: every kind of tile, disk space by drive.
-        /// Ones already on the fence, or that this PC can't show, are greyed out.</summary>
+        /// Ones already on the fence, or that this PC can't show, are grayed out.</summary>
         private void FillAddTileMenu(MenuItem parent)
         {
             parent.Items.Clear();

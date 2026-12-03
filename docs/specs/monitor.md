@@ -250,6 +250,8 @@ is in STYLE; the right-drag gesture that can draw a monitor is in DESK.
   tiles of a new monitor (MON-010), without the user's names.
 - **MON-176** Switching Show speeds in bits, Warning colors or Show public IP (in Settings or on a Network info
   tile) applies to every monitor at once and is saved. [manual]
+- **MON-177** The "Add a tile" row in Settings → System monitor says "Readings this PC can't give are grayed out.
+  You can also right-click a tile on the monitor."
 
 ## Monitors and desktop items
 - **MON-180** A monitor holds no desktop items: items added or dropped on it are ignored, and config.json says so

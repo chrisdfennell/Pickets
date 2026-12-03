@@ -24,5 +24,12 @@ if (-not $Report) { $checkerArgs += '--strict' }
 Push-Location $root
 try {
     python (Join-Path $dir 'spec_coverage.py') @checkerArgs
-    exit $LASTEXITCODE
+    $specExit = $LASTEXITCODE
+    # The app's own text, comments and tests are American English too (REL-053), as CI checks.
+    $sources = @(git ls-files -- 'Pickets/*.cs' 'Pickets/*.xaml' 'Pickets.Installer/*.wxs' 'site/*.html' 'tests/*.cs')
+    if ($sources.Count -eq 0) { Write-Error "No source files found to check for American English."; exit 1 }
+    python (Join-Path $dir 'american_english.py') @sources
+    $englishExit = $LASTEXITCODE
+    if ($Report) { exit 0 }
+    exit ([Math]::Max($specExit, $englishExit))
 } finally { Pop-Location }

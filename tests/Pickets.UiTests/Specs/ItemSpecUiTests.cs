@@ -1275,7 +1275,8 @@ namespace Pickets.UiTests.ItemFindSpecs
                 var many = Enumerable.Range(1, 12).Select(i => Path.Combine(dir, $"f{i}.txt")).ToList();
                 string? text = null;
                 Spec.Answering(() => FenceWindow.ReportDeleteFailures(many), d => { text = Spec.Text(d); d.Close(); });
-                Assert.True(text != null && text.StartsWith("These items couldn't be deleted"), "ITEM-094 failures are listed");
+                Assert.True(text != null && text.StartsWith("These items couldn't be deleted (they may be in use, need admin rights, or the delete was canceled):\n\n"),
+                            "ITEM-094 failures are listed under the message, in American English");
                 Assert.True(text!.Split('\n').Count(l => l.StartsWith("• ")) == 10 && text.EndsWith("\n…and 2 more"), "ITEM-094 at most 10 names, then …and N more");
                 var none = Spec.Answering(() => FenceWindow.ReportDeleteFailures(new List<string>()), d => d.Close());
                 Assert.True(none.Count == 0, "ITEM-094 nothing to report, nothing shown");

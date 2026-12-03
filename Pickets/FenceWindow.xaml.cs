@@ -693,7 +693,7 @@ namespace Pickets
         }
 
         /// <summary>Stack this fence above every other fence (still below normal app windows),
-        /// so an opened roll-up or a clicked fence isn't hidden behind its neighbours.</summary>
+        /// so an opened roll-up or a clicked fence isn't hidden behind its neighbors.</summary>
         public void BringToFrontOfFences()
         {
             var others = AllFences
@@ -1598,7 +1598,7 @@ namespace Pickets
                 _tempExpanded = true;
                 UpdateBackgroundPlayback();
                 UpdateCountBadge();
-                BringToFrontOfFences(); // in front of neighbouring fences
+                BringToFrontOfFences(); // in front of neighboring fences
                 Scroller.Visibility = Visibility.Visible;
                 AnimateHeight(Math.Max(_model.Height, MinExpandedHeight), onCompleted: null);
 
@@ -1641,7 +1641,7 @@ namespace Pickets
 
         // User-driven collapse/expand. Bring this fence to the front of the other fences (still
         // in the desktop layer) first, so expanding never leaves its body hidden behind a
-        // neighbouring fence. Activated only re-stacks when the fence wasn't already active,
+        // neighboring fence. Activated only re-stacks when the fence wasn't already active,
         // so re-stack explicitly too.
         internal void ToggleCollapsed()
         {
@@ -2357,7 +2357,7 @@ namespace Pickets
             var names = string.Join("\n", failed.Take(10).Select(p => "• " + Path.GetFileName(p)));
             if (failed.Count > 10) names += $"\n…and {failed.Count - 10} more";
             MessageBox.Show($"These items couldn't be deleted (they may be in use, need admin rights, " +
-                            $"or the delete was cancelled):\n\n{names}",
+                            $"or the delete was canceled):\n\n{names}",
                             "Delete", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
 

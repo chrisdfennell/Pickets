@@ -995,4 +995,15 @@ namespace Pickets.Tests.Specs
             }
         }
     }
+
+    public class MonitorSettingsTextSpecTests
+    {
+        [Fact]
+        public void The_add_a_tile_hint_reads_in_American_English()
+        {
+            var xaml = CfgSpecKit.ReadRepoFile(@"Pickets\MainWindow.xaml");
+            Assert.True(xaml.Contains("Text=\"Readings this PC can't give are grayed out. You can also right-click a tile on the monitor.\""),
+                        "MON-177 the Add a tile row's hint");
+        }
+    }
 }

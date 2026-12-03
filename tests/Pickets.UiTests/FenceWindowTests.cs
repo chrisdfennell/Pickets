@@ -244,15 +244,15 @@ namespace Pickets.UiTests
                 row.Children.Add(toggle);
                 row.Children.Add(text);
                 var glyphButton = new System.Windows.Controls.Button { Content = "", ToolTip = "Delete fence…" };
-                var labelled = new System.Windows.Controls.Button { Content = new StackPanel { Children = { new TextBlock { Text = "" }, new TextBlock { Text = "Hide to tray" } } } };
-                var root = new StackPanel { Children = { row, glyphButton, labelled } };
+                var labeled = new System.Windows.Controls.Button { Content = new StackPanel { Children = { new TextBlock { Text = "" }, new TextBlock { Text = "Hide to tray" } } } };
+                var root = new StackPanel { Children = { row, glyphButton, labeled } };
 
                 Pickets.Services.Accessibility.NameControls(root, rowStyle);
 
                 Assert.Equal("Snap to a grid", AutomationProperties.GetName(toggle));
                 Assert.Equal("Line fences up on a 20-pixel grid.", AutomationProperties.GetHelpText(toggle));
                 Assert.Equal("Delete fence…", AutomationProperties.GetName(glyphButton));
-                Assert.Equal("Hide to tray", AutomationProperties.GetName(labelled));
+                Assert.Equal("Hide to tray", AutomationProperties.GetName(labeled));
             });
         }
 

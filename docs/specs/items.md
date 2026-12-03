@@ -136,8 +136,9 @@ folder portal (PORTAL) or a system monitor (MON); the lasso across fences on the
   on a drive without a Recycle Bin, Windows asks before deleting for good. [manual]
 - **ITEM-093** A deleted item leaves its fence and the fence's saved list; a special item (This PC…) is only taken
   out of the fence, never deleted; an item that is already gone counts as deleted.
-- **ITEM-094** Items that couldn't be deleted stay in their fence and are listed afterwards ("These items couldn't
-  be deleted…"), at most 10 names and then "…and N more".
+- **ITEM-094** Items that couldn't be deleted stay in their fence and are listed afterwards under "These items
+  couldn't be deleted (they may be in use, need admin rights, or the delete was canceled):", at most 10 names and
+  then "…and N more".
 
 ## Open, Open all, Close all
 - **ITEM-100** Enter opens the selected items of every shown fence.
