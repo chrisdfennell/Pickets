@@ -104,3 +104,5 @@ Desktop.ini
 *.jpeg.binary
 *.gif.binary
 *.ico.binary
+# Spec checker downloaded by tools/spec-check.ps1 and CI
+.dtm-ci/

@@ -1,0 +1,5 @@
+#!/bin/sh
+# Runs the spec check before every commit (tools/spec-check.ps1), so code, tests and docs/specs can't drift.
+# Turn it on once per clone:  git config core.hooksPath .githooks
+if command -v pwsh >/dev/null 2>&1; then ps=pwsh; else ps=powershell; fi
+exec "$ps" -NoProfile -ExecutionPolicy Bypass -File tools/spec-check.ps1

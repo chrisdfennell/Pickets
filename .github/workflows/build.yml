@@ -39,6 +39,19 @@ jobs:
           "version=$v" >> $env:GITHUB_OUTPUT
           Write-Host "Version = $v"
 
+      # Spec-driven: every requirement in docs/specs must be named by a test (or tagged [manual]/[todo]) and
+      # everything people read must be in American English. Fails the build otherwise (tools/spec-check.ps1
+      # runs the same check locally).
+      - name: Spec coverage
+        if: matrix.arch == 'x64'
+        shell: bash
+        run: |
+          mkdir -p .dtm-ci
+          for f in spec_coverage.py american_english.py; do
+            curl -fsSL "https://raw.githubusercontent.com/DTM-Mods/.github/main/ci/$f" -o ".dtm-ci/$f"
+          done
+          python .dtm-ci/spec_coverage.py --strict --github --summary "$GITHUB_STEP_SUMMARY"
+
       - name: Restore
         run: dotnet restore Pickets/Pickets.csproj
 

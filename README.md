@@ -200,7 +200,7 @@ Ideas and votes are welcome in [issues](https://github.com/chrisdfennell/Pickets
 - Z-order on the desktop can vary by Windows build; fences are kept in the desktop layer behind normal windows (search and Locate bring them to the front briefly).
 - A folder portal whose folder is missing or on a disconnected drive shows as *(unavailable)* until it can be reached again (checked every few seconds), or until you point it at another folder with **Change folder…**.
 - A global shortcut that another app already uses can't be registered; Settings flags it so you can pick another.
-- System monitor GPU, CPU cores and disk activity tiles read Windows' performance counters. Where those are turned off or missing (some virtual machines, older graphics drivers), the tiles are greyed out in **Add tile** and left off the monitor. Temperatures and fan speeds aren't shown: Windows only offers them through hardware drivers that need admin rights.
+- System monitor GPU, CPU cores and disk activity tiles read Windows' performance counters. Where those are turned off or missing (some virtual machines, older graphics drivers), the tiles are grayed out in **Add tile** and left off the monitor. Temperatures and fan speeds aren't shown: Windows only offers them through hardware drivers that need admin rights.
 - Background videos need Windows' codecs: MP4 and WMV work out of the box; MKV and WebM may need the free extensions from the Microsoft Store. Animated GIFs show their first frame.
 
 ---
@@ -209,8 +209,9 @@ Ideas and votes are welcome in [issues](https://github.com/chrisdfennell/Pickets
 
 PRs and issues welcome! If you're proposing a new feature, please include a quick mock or description of the UI.
 
+- Pickets is spec-driven: what it does is written down as numbered requirements in [docs/specs](docs/specs/README.md), and the tests name the requirement they check. A change starts there: add or change the requirement, then a test that names it, then the code.
 - Fork and create a feature branch.
-- Make sure `dotnet build` and `dotnet test tests/Pickets.Tests` pass (CI runs the tests on every push).
+- Make sure `dotnet build`, `dotnet test tests/Pickets.Tests` and `pwsh tools/spec-check.ps1` pass (CI runs the tests and the spec check on every push).
 - Open a PR with a clear summary, and screenshots if the UI changes.
 - Maintainers: see [docs/RELEASING.md](docs/RELEASING.md) for releases, code signing and winget.
 
