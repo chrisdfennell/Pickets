@@ -33,3 +33,5 @@
 *.csproj merge=union
 *.props merge=union
 *.targets merge=union
+# Git hooks run in bash: keep LF
+.githooks/* text eol=lf
