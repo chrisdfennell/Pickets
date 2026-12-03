@@ -18,10 +18,11 @@ namespace Pickets.Tests
             var big = Fence("Desktop", "a", "b", "c");
             var fences = new List<FenceModel> { Fence("Desktop", "d"), big, Fence("desktop", "a", "e") };
 
-            Assert.True(FenceRepair.Repair(fences, "Desktop"));
+            Assert.True(FenceRepair.Repair(fences, "Desktop"), "DESK-050 duplicates are a change");
 
-            var only = Assert.Single(fences);
+            var only = Assert.Single(fences); // DESK-050 merged into one
             Assert.Same(big, only); // keeps its position/settings
+            // DESK-050 the biggest copy's items, then the others' it didn't have
             Assert.Equal(new[] { "a", "b", "c", "d", "e" }, only.ItemPaths);
         }
 
@@ -32,9 +33,11 @@ namespace Pickets.Tests
             var apps = Fence("Apps", "y");
             var fences = new List<FenceModel> { desktop, apps };
 
-            Assert.True(FenceRepair.Repair(fences, "Desktop"));
+            Assert.True(FenceRepair.Repair(fences, "Desktop"), "DESK-051 an item in two fences is a change");
 
+            // DESK-051 the Desktop fence loses the item
             Assert.Equal(new[] { "x" }, desktop.ItemPaths);
+            // DESK-051 the specific fence keeps it
             Assert.Equal(new[] { "y" }, apps.ItemPaths);
         }
 
@@ -46,13 +49,14 @@ namespace Pickets.Tests
                 new() { Name = "Projects", IsPortal = true, FolderPath = @"C:\A" },
                 new() { Name = "Projects", IsPortal = true, FolderPath = @"C:\B" },
             };
-            Assert.False(FenceRepair.Repair(fences, "Desktop"));
+            Assert.False(FenceRepair.Repair(fences, "Desktop"), "DESK-052 same-named portals aren't merged");
+            // DESK-052 both portals stay
             Assert.Equal(2, fences.Count);
         }
 
         [Fact]
         public void A_clean_config_is_unchanged() =>
-            Assert.False(FenceRepair.Repair(new List<FenceModel> { Fence("Apps", "a"), Fence("Desktop", "b") }, "Desktop"));
+            Assert.False(FenceRepair.Repair(new List<FenceModel> { Fence("Apps", "a"), Fence("Desktop", "b") }, "Desktop"), "DESK-053 a clean config is left as it is");
     }
 
     public class SnapTests
@@ -63,10 +67,11 @@ namespace Pickets.Tests
         public void A_move_snaps_the_nearest_edge_onto_a_line()
         {
             var r = R(13, 100, 213, 300); // left edge 13px from the x=0 screen edge… too far
-            Assert.False(FenceSnapper.SnapToLines(ref r, 0, new List<int> { 0 }, new List<int>(), 10, 0));
+            Assert.False(FenceSnapper.SnapToLines(ref r, 0, new List<int> { 0 }, new List<int>(), 10, 0), "FENCE-040 13 px is too far");
 
             r = R(7, 100, 207, 300); // …7px is within the 10px threshold
-            Assert.True(FenceSnapper.SnapToLines(ref r, 0, new List<int> { 0 }, new List<int>(), 10, 0));
+            Assert.True(FenceSnapper.SnapToLines(ref r, 0, new List<int> { 0 }, new List<int>(), 10, 0), "FENCE-040 7 px is within reach");
+            // FENCE-042 whole rect shifted, size unchanged
             Assert.Equal(R(0, 100, 200, 300), r); // whole rect shifted, size unchanged
         }
 
@@ -75,7 +80,7 @@ namespace Pickets.Tests
         {
             // Left edge sits exactly on 0; the right edge is 4px from 504. Staying put wins.
             var r = R(0, 0, 500, 100);
-            Assert.False(FenceSnapper.SnapToLines(ref r, 0, new List<int> { 0, 504 }, new List<int>(), 10, 0));
+            Assert.False(FenceSnapper.SnapToLines(ref r, 0, new List<int> { 0, 504 }, new List<int>(), 10, 0), "FENCE-042 an edge on a line stays put");
         }
 
         [Fact]
@@ -83,7 +88,8 @@ namespace Pickets.Tests
         {
             const int WMSZ_RIGHT = 2;
             var r = R(100, 100, 395, 300);
-            Assert.True(FenceSnapper.SnapToLines(ref r, WMSZ_RIGHT, new List<int> { 90, 400 }, new List<int>(), 10, 0));
+            Assert.True(FenceSnapper.SnapToLines(ref r, WMSZ_RIGHT, new List<int> { 90, 400 }, new List<int>(), 10, 0), "FENCE-043 the dragged edge snaps");
+            // FENCE-043 only the right edge moved
             Assert.Equal(R(100, 100, 400, 300), r);
         }
 
@@ -91,7 +97,8 @@ namespace Pickets.Tests
         public void Grid_snapping_rounds_to_the_grid()
         {
             var r = R(43, 18, 243, 218);
-            Assert.True(FenceSnapper.SnapToLines(ref r, 0, new List<int>(), new List<int>(), 10, 20));
+            Assert.True(FenceSnapper.SnapToLines(ref r, 0, new List<int>(), new List<int>(), 10, 20), "FENCE-044 the grid pulls");
+            // FENCE-044 onto the 20 px grid
             Assert.Equal(R(40, 20, 240, 220), r);
         }
     }
@@ -104,6 +111,7 @@ namespace Pickets.Tests
         public void A_fence_on_screen_is_left_where_it_is()
         {
             var r = new Rect(2000, 100, 400, 300);
+            // LAYOUT-033
             Assert.Equal(r, ScreenLayout.FitOnScreen(r, TwoMonitors));
         }
 
@@ -111,6 +119,7 @@ namespace Pickets.Tests
         public void A_fence_on_a_disconnected_monitor_moves_onto_the_nearest_one()
         {
             var fit = ScreenLayout.FitOnScreen(new Rect(4200, 300, 400, 300), TwoMonitors);
+            // LAYOUT-034
             Assert.Equal(new Rect(3440, 300, 400, 300), fit); // pulled onto the right-hand monitor
         }
 
@@ -118,6 +127,7 @@ namespace Pickets.Tests
         public void A_fence_above_the_screen_comes_down_so_its_title_bar_is_reachable()
         {
             var fit = ScreenLayout.FitOnScreen(new Rect(100, -500, 400, 300), TwoMonitors);
+            // LAYOUT-035
             Assert.Equal(0, fit.Top);
         }
 
@@ -125,6 +135,7 @@ namespace Pickets.Tests
         public void A_fence_bigger_than_the_screen_is_shrunk_to_fit()
         {
             var fit = ScreenLayout.FitOnScreen(new Rect(-5000, 0, 3000, 2000), TwoMonitors);
+            // LAYOUT-036
             Assert.True(fit.Width <= 1920 && fit.Height <= 1040);
         }
     }

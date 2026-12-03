@@ -12,7 +12,7 @@ namespace Pickets.Services
     internal static class RecycleBin
     {
         /// <summary>Returns true if the item is gone afterwards; false if it failed or the
-        /// user cancelled.</summary>
+        /// user canceled.</summary>
         public static bool Send(string path)
         {
             if (!File.Exists(path) && !Directory.Exists(path)) return true;

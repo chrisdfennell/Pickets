@@ -19,18 +19,11 @@ namespace Pickets.Services
             return ext is ".exe" or ".bat" or ".cmd" or ".ps1" or ".msi" or ".appref-ms";
         }
 
-        public static bool IsDocumentExtension(string ext)
-        {
-            return new[]
-            {
-                ".txt",".md",".rtf",".pdf",
-                ".doc",".docx",".odt",
-                ".xls",".xlsx",".csv",
-                ".ppt",".pptx",
-                ".png",".jpg",".jpeg",".gif",".bmp",".webp",
-                ".json",".xml",".zip",".7z",".rar"
-            }.Contains(ext);
-        }
+        /// <summary>The fence Auto-Import puts an item in: Windows' own items in "System", apps
+        /// (as the Apps rule sees them, never a folder) in "Apps", everything else in "Documents"
+        /// (ORG-060, ORG-061).</summary>
+        internal static string AutoImportFence(string path, bool isSpecial) =>
+            isSpecial ? "System" : !Directory.Exists(path) && IsExecutableItem(path) ? "Apps" : "Documents";
 
         /// <summary>True if the item is (or points at) a runnable application.</summary>
         public static bool IsExecutableItem(string path)
@@ -68,7 +61,7 @@ namespace Pickets.Services
                     RuleKind.NamePattern => PortalFilter.ParsePatterns(rule.Pattern)
                         .Any(p => FileSystemName.MatchesSimpleExpression(p, name, ignoreCase: true)),
                     RuleKind.OlderThan => rule.Amount > 0 &&
-                        LastWrite(path, isDir) < (now ?? DateTime.Now).AddDays(-rule.Amount),
+                        LastWrite(path, isDir) < AgeCutoff(now ?? DateTime.Now, rule.Amount),
                     RuleKind.LargerThan => !isDir && rule.Amount > 0 &&
                         SizeOf(path) > rule.Amount * 1024 * 1024,
                     RuleKind.Any => true,
@@ -80,9 +73,20 @@ namespace Pickets.Services
             return null;
         }
 
+        /// <summary>The moment an item must have last changed before to be older than <paramref name="days"/>.
+        /// A number reaching back past the year 1 (or infinity) gives DateTime.MinValue, which nothing is
+        /// older than, instead of throwing (ORG-006).</summary>
+        internal static DateTime AgeCutoff(DateTime now, double days) =>
+            days >= (now - DateTime.MinValue).TotalDays ? DateTime.MinValue : now.AddDays(-days);
+
         private static DateTime LastWrite(string path, bool isDir)
         {
-            try { return isDir ? Directory.GetLastWriteTime(path) : File.GetLastWriteTime(path); }
+            try
+            {
+                // Windows reports 1601 for an item that's gone; that must not count as "old".
+                if (isDir ? !Directory.Exists(path) : !File.Exists(path)) return DateTime.MaxValue;
+                return isDir ? Directory.GetLastWriteTime(path) : File.GetLastWriteTime(path);
+            }
             catch { return DateTime.MaxValue; } // unreadable: never "old"
         }
 

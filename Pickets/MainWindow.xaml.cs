@@ -63,18 +63,14 @@ namespace Pickets
             };
 
             // Apply settings effects at startup
-            if (_config.Options.RunAtStartup || StartupHelper.IsRunAtStartupEnabled())
-                StartupHelper.SetRunAtStartup(true);
+            StartupHelper.RefreshAtStart(_config.Options.RunAtStartup); // only this copy's own entry (CFG-041)
 
             TakenOver = DesktopTakeover.IsTakenOver(_config.Options.DesktopTakenOver, _fences);
-            if (TakenOver && _config.Options.HideIconsOnStartup)
-                DesktopHelper.SetDesktopIconsVisible(false);
 
             // Double-click-empty-desktop behavior (toggle icons and/or peek fences)
             ApplyDoubleClickSetting();
 
             // Continuous auto-organize of new desktop items
-            ApplyAutoOrganizeSetting();
 
             // Cross-fence drops route through here so an item leaves any prior fence.
             FenceWindow.RequestAssignItems = (target, paths) =>
@@ -504,6 +500,20 @@ namespace Pickets
         // SaveConfig keeps the previous good config here, so a damaged config.json can be recovered.
         private string BackupConfigPath => _configPath + ".bak";
 
+        // Set when a damaged config.json couldn't be set aside: the next save must not turn the
+        // damaged file into config.json.bak, or the last good backup is lost (CFG-014).
+        private bool _skipBackupOnce;
+
+        /// <summary>A name for setting a damaged config.json aside that no file has yet:
+        /// config.damaged-yyyyMMdd-HHmmss.json, then -2, -3… when that's taken (CFG-011).</summary>
+        internal static string FreeDamagedPath(string dir, DateTime now)
+        {
+            var stem = $"config.damaged-{now:yyyyMMdd-HHmmss}";
+            var path = Path.Combine(dir, stem + ".json");
+            for (int n = 2; File.Exists(path); n++) path = Path.Combine(dir, $"{stem}-{n}.json");
+            return path;
+        }
+
         private void LoadConfig()
         {
             bool mainExists = File.Exists(_configPath);
@@ -517,11 +527,10 @@ namespace Pickets
             {
                 try
                 {
-                    damagedCopy = Path.Combine(Path.GetDirectoryName(_configPath)!,
-                        $"config.damaged-{DateTime.Now:yyyyMMdd-HHmmss}.json");
+                    damagedCopy = FreeDamagedPath(Path.GetDirectoryName(_configPath)!, DateTime.Now);
                     File.Move(_configPath, damagedCopy);
                 }
-                catch { damagedCopy = null; }
+                catch { damagedCopy = null; _skipBackupOnce = true; }
             }
 
             if (TryReadConfig(BackupConfigPath, out var backup))
@@ -583,9 +592,11 @@ namespace Pickets
                 }
 
                 if (File.Exists(_configPath))
-                    File.Replace(tmp, _configPath, BackupConfigPath, ignoreMetadataErrors: true);
+                    // A damaged config.json that's still in place never becomes the backup.
+                    File.Replace(tmp, _configPath, _skipBackupOnce ? null : BackupConfigPath, ignoreMetadataErrors: true);
                 else
                     File.Move(tmp, _configPath);
+                _skipBackupOnce = false;
             }
             catch (Exception ex)
             {
@@ -823,6 +834,7 @@ namespace Pickets
             BuildCatchAll();
             SaveConfig(); // BuildCatchAll only saves when it placed something
             DesktopHelper.SetDesktopIconsVisible(false);
+            ApplyDoubleClickSetting(); // the icon toggle only works once taken over
         }
 
         // After fences were replaced or restored: anything they don't place goes to the Desktop
@@ -1199,7 +1211,7 @@ namespace Pickets
 
         private void ToggleDesktopIcons_Click(object? sender, RoutedEventArgs? e)
         {
-            DesktopHelper.ToggleDesktopIcons();
+            DesktopHelper.ToggleDesktopIconsRobust();
         }
 
         // Show All also reopens fences closed with ✕.
@@ -1237,9 +1249,9 @@ namespace Pickets
                 int apps = 0, docs = 0, sys = 0;
                 foreach (var entry in entries)
                 {
-                    if (entry.IsSpecial) { AddTo("System", entry.Path); sys++; continue; }
-                    if (DesktopRules.IsExecutableItem(entry.Path)) { AddTo("Apps", entry.Path); apps++; }
-                    else { AddTo("Documents", entry.Path); docs++; }
+                    var fence = DesktopRules.AutoImportFence(entry.Path, entry.IsSpecial);
+                    AddTo(fence, entry.Path);
+                    if (fence == "System") sys++; else if (fence == "Apps") apps++; else docs++;
                 }
 
                 var pos = new Dictionary<string, (double l, double t)>(StringComparer.OrdinalIgnoreCase)
@@ -1296,6 +1308,7 @@ namespace Pickets
                 TakenOver = false;
                 DesktopHelper.SetDesktopIconsVisible(true);
                 SaveConfig();
+                ApplyDoubleClickSetting();
             });
         }
 
@@ -1419,18 +1432,14 @@ namespace Pickets
         }
 
         // ========== Rules engine: continuous auto-organize ==========
-        private void ApplyAutoOrganizeSetting()
-        {
-            // The live desktop watcher (StartDesktopWatcher) always runs and reads this flag at
-            // event time, so there's no separate organizer to start/stop here.
-        }
 
         // ========== Double-click empty desktop: peek fences and/or toggle icons ==========
         private bool _peeked;
 
         private void ApplyDoubleClickSetting()
         {
-            if (!Sandbox.IsActive && (_config.Options.DoubleClickDesktopToToggleIcons || _config.Options.DoubleClickPeekFences))
+            if (!Sandbox.IsActive && DesktopTakeover.WatchDoubleClicks(
+                    _config.Options.DoubleClickPeekFences, _config.Options.DoubleClickDesktopToToggleIcons, TakenOver))
                 DesktopDoubleClickMonitor.Start(OnDesktopDoubleClick);
             else
                 DesktopDoubleClickMonitor.Stop();
@@ -1439,7 +1448,8 @@ namespace Pickets
         private void OnDesktopDoubleClick()
         {
             if (_config.Options.DoubleClickPeekFences) TogglePeek();
-            if (_config.Options.DoubleClickDesktopToToggleIcons) DesktopHelper.ToggleDesktopIconsRobust();
+            if (DesktopTakeover.DoubleClickTogglesIcons(_config.Options.DoubleClickDesktopToToggleIcons, TakenOver))
+                DesktopHelper.ToggleDesktopIconsRobust();
         }
 
         // Shared by the double-click peek, Ctrl+Alt+H and the Show/Hide All menu items, so

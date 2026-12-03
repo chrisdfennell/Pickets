@@ -19,7 +19,7 @@ namespace Pickets.Services
     internal sealed class ScreenOverlay : Window
     {
         private readonly Canvas _canvas = new();
-        private readonly System.Windows.Shapes.Rectangle _rect = new();
+        internal readonly System.Windows.Shapes.Rectangle _rect = new();
 
         public ScreenOverlay(Brush stroke, double strokeThickness, Brush fill, double cornerRadius, bool topmost)
         {

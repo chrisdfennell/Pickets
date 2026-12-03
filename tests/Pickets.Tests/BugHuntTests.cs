@@ -23,13 +23,16 @@ namespace Pickets.Tests
         [Fact]
         public void A_dropped_item_gets_a_free_name_when_the_desktop_already_has_one()
         {
+            // ITEM-047 a free name is kept as it is
             Assert.Equal(Path.Combine(_dir, "Notes.lnk"), FenceWindow.UniqueDesktopPath(_dir, "Notes.lnk"));
 
             File.WriteAllText(Path.Combine(_dir, "Notes.lnk"), "x");
             File.WriteAllText(Path.Combine(_dir, "Notes (2).lnk"), "x");
+            // ITEM-047 Notes (2), Notes (3)… when taken
             Assert.Equal(Path.Combine(_dir, "Notes (3).lnk"), FenceWindow.UniqueDesktopPath(_dir, "Notes.lnk"));
 
             Directory.CreateDirectory(Path.Combine(_dir, "Report"));
+            // ITEM-047 folders too
             Assert.Equal(Path.Combine(_dir, "Report (2)"), FenceWindow.UniqueDesktopPath(_dir, "Report"));
         }
 
@@ -44,8 +47,9 @@ namespace Pickets.Tests
         public void Desktop_items_follow_explorers_show_hidden_settings(FileAttributes attributes, bool showHidden, bool showSystem, bool shown)
         {
             var shows = new DesktopItems.ExplorerShows(showHidden, showSystem);
+            // DESK-031 hidden items with Show hidden items, hidden system ones with protected files shown too
             Assert.Equal(shown, shows.Shows(@"C:\Users\a\Desktop\settings.ini", attributes));
-            Assert.False(shows.Shows(@"C:\Users\a\Desktop\~WRD0000.tmp", FileAttributes.Normal));
+            Assert.False(shows.Shows(@"C:\Users\a\Desktop\~WRD0000.tmp", FileAttributes.Normal), "DESK-031 .tmp files never");
         }
 
         // ----- A shortcut loop doesn't take the process down -----
@@ -73,7 +77,7 @@ namespace Pickets.Tests
             });
             t.SetApartmentState(ApartmentState.STA);
             t.Start();
-            Assert.True(t.Join(TimeSpan.FromSeconds(30)), "Getting the icon didn't finish.");
+            Assert.True(t.Join(TimeSpan.FromSeconds(30)), "ITEM-134 Getting the icon didn't finish.");
             Assert.Null(failed);
             Assert.NotNull(result); // before the fix this recursed until the process died
         }
@@ -88,7 +92,8 @@ namespace Pickets.Tests
         [InlineData(@"\\?\C:\Users\a\Desktop\x.txt", false)]
         [InlineData(@"C:\Users\a\Desktop\x.txt", false)]
         [InlineData(@"shell:::{20D04FE0-3AEA-1069-A2D8-08002B30309D}", false)]
-        public void Network_paths_are_recognised(string path, bool network) =>
+        public void Network_paths_are_recognized(string path, bool network) =>
+            // LAYOUT-027
             Assert.Equal(network, LayoutSnapshots.IsNetworkPath(path));
 
         [Fact]
@@ -109,6 +114,7 @@ namespace Pickets.Tests
             var snap = LayoutSnapshots.Import(file);
 
             var docs = snap.Fences.Single(f => f.Name == "Docs");
+            // LAYOUT-025
             Assert.Equal(new[] { @"C:\Users\a\Desktop\ok.txt" }, docs.ItemPaths);
             Assert.Null(docs.BackgroundMedia);
             Assert.Equal(new[] { @"\\nas\photos" }, snap.NetworkFolders);
@@ -131,6 +137,7 @@ namespace Pickets.Tests
 
             var snap = LayoutSnapshots.Import(file);
 
+            // LAYOUT-028
             var a = Assert.Single(snap.Fences);
             Assert.Empty(a.ItemPaths);
             Assert.Empty(a.Tabs[0].ItemPaths);

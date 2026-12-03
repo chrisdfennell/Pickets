@@ -72,7 +72,7 @@ After that, Pickets checks GitHub for new versions and installs them when you sa
 - **Warning colors.** Readings turn amber, then red, when the CPU, GPU or memory is busy, a drive is nearly full or the battery is low.
 - **One click to the details.** Double-click a tile (or press Enter) to open Task Manager, the drive in Explorer, or the matching Windows settings.
 - **Local and public IP.** Network info shows your local address, and your public one too if you turn on **Show public IP** (Settings → System monitor, or the tile's right-click menu). That's the one reading that comes from outside your PC: Pickets asks Cloudflare's icanhazip.com, which sees your address. It's off until you turn it on, and then asks only when your connection changes or every 15 minutes.
-- **Light on your PC.** Readings come from Windows itself (no extra software, no admin rights) every 1 to 10 seconds, as you choose. A monitor only reads what its tiles show, and nothing at all while it's rolled up, hidden or closed, or while the PC is locked.
+- **Light on your PC.** Readings come from Windows itself (no extra software, no admin rights) every 1 to 10 seconds, as you choose. A monitor only reads what its tiles show; rolled up, it only keeps its graphs up to date, and it reads nothing at all while it's hidden or closed, while the PC is locked, or while a fullscreen app or game is in front.
 - **Add one** from the Home page, the tray, **Settings → System monitor**, or by right-dragging a box on the desktop.
 
 ### Make it yours
@@ -89,12 +89,12 @@ After that, Pickets checks GitHub for new versions and installs them when you sa
 ### Stays out of your way
 
 - **One home for everything.** The Pickets window lists every fence with its state (shown, rolled up, closed) and buttons to open, close, locate or delete it, plus quick actions, a **Settings** page with simple switches, and About. It hides to the system tray and reopens where you left it.
-- **Global shortcuts.** **Ctrl+Alt+H** hides or shows all fences from anywhere; all three shortcuts can be changed in Settings.
+- **Global shortcuts.** **Ctrl+Alt+H** hides or shows all fences from anywhere; all four shortcuts (hide or show, search, fences in front, next profile) can be changed in Settings.
 - **Multi-monitor aware.** Each fence remembers where you put it for every monitor setup (docked, undocked, projector) and is never left off-screen.
 - **Desktop profiles.** Keep several fence arrangements, such as Work and Home, and switch from the Home page, the tray, **Ctrl+Alt+P**, or automatically at a time of day.
 - **Layouts you can undo.** Save and restore whole layouts; one is saved automatically before big changes such as Auto-Import. **Export** and **Import** move your fences and rules to another PC.
 - **Sharp on every monitor.** Fences and windows render at each monitor's own scaling, so a 150% laptop next to a 100% monitor looks crisp on both.
-- **Updates itself.** Checks GitHub at startup and once a day, shows what's new and installs on request, keeping your fences. Just-for-you installs update without an admin prompt; for-everyone installs show one Windows permission prompt. Can be turned off.
+- **Updates itself.** Checks GitHub shortly after it starts and once a day, shows what's new and installs on request, keeping your fences. Just-for-you installs update without an admin prompt; for-everyone installs show one Windows permission prompt. Can be turned off.
 - **Safe settings.** Saved continuously with a backup copy that's restored automatically if the file is ever damaged.
 - **Accessible.** Press **F1** for every keyboard shortcut. Screen readers such as Narrator read each fence and tile (with its position and whether it's selected), **F6** moves between fences, and rolling up, switching tabs and undo are announced. Under a Windows high-contrast theme, fences, menus and the Pickets window use the theme's own colors.
 
@@ -136,7 +136,7 @@ After that, Pickets checks GitHub for new versions and installs them when you sa
 - **Start over:** **Settings → Start over → Delete all fences…** gives you your normal desktop back (the current layout is saved first).
 - **Bring back the window:** double-click the tray icon, or start Pickets again.
 - **See every shortcut:** press **F1** in a fence or in the Pickets window.
-- **Desktop icons missing after a crash:** Start menu → **Pickets - Restore desktop icons**, or run `Pickets.exe --restore-icons`. Exiting Pickets normally always brings them back.
+- **Desktop icons missing after a crash:** Start menu → **Pickets - Restore desktop icons**, or run `Pickets.exe --restore-icons`. Exiting Pickets normally brings back the icons it hid.
 - **Report a problem:** **About → Copy diagnostics** copies your version, Windows, monitors, settings and recent errors (with your user and PC names replaced) to paste into an [issue](https://github.com/chrisdfennell/Pickets/issues).
 
 ---
@@ -172,7 +172,7 @@ dotnet test tests/Pickets.UiTests   # opens real windows for a few seconds
 $env:PICKETS_SANDBOX = "$env:TEMP\PicketsSandbox"; dotnet run --project Pickets/Pickets.csproj
 ```
 
-In Visual Studio, open `Pickets.sln`, set **Pickets** as the startup project and press F5. The MSI installer is built with WiX (`Pickets.Installer`); CI builds it for x64 and ARM64 on every tagged release.
+In Visual Studio, open `Pickets.sln`, set **Pickets** as the startup project and press F5. The MSI installer is built with WiX (`Pickets.Installer`); CI builds it for x64 and ARM64 on every push and pull request, and publishes it with every tagged release.
 
 ---
 
@@ -200,7 +200,7 @@ Ideas and votes are welcome in [issues](https://github.com/chrisdfennell/Pickets
 - Z-order on the desktop can vary by Windows build; fences are kept in the desktop layer behind normal windows (search and Locate bring them to the front briefly).
 - A folder portal whose folder is missing or on a disconnected drive shows as *(unavailable)* until it can be reached again (checked every few seconds), or until you point it at another folder with **Change folder…**.
 - A global shortcut that another app already uses can't be registered; Settings flags it so you can pick another.
-- System monitor GPU, CPU cores and disk activity tiles read Windows' performance counters. Where those are turned off or missing (some virtual machines, older graphics drivers), the tiles are greyed out in **Add tile** and left off the monitor. Temperatures and fan speeds aren't shown: Windows only offers them through hardware drivers that need admin rights.
+- System monitor GPU, CPU cores and disk activity tiles read Windows' performance counters. Where those are turned off or missing (some virtual machines, older graphics drivers), the tiles are grayed out in **Add tile** and left off the monitor. Temperatures and fan speeds aren't shown: Windows only offers them through hardware drivers that need admin rights.
 - Background videos need Windows' codecs: MP4 and WMV work out of the box; MKV and WebM may need the free extensions from the Microsoft Store. Animated GIFs show their first frame.
 
 ---
@@ -209,8 +209,9 @@ Ideas and votes are welcome in [issues](https://github.com/chrisdfennell/Pickets
 
 PRs and issues welcome! If you're proposing a new feature, please include a quick mock or description of the UI.
 
+- Pickets is spec-driven, with [GitHub Spec Kit](https://github.com/github/spec-kit): what it does is written down as numbered requirements in [docs/specs](docs/specs/README.md), and the tests name the requirement they check. Every change gets a feature folder in `specs/` (spec, plan, tasks) and starts with the requirement, then a test that names it, then the code. The rules are in the [constitution](.specify/memory/constitution.md).
 - Fork and create a feature branch.
-- Make sure `dotnet build` and `dotnet test tests/Pickets.Tests` pass (CI runs the tests on every push).
+- Make sure `dotnet build`, `dotnet test tests/Pickets.Tests` and `pwsh tools/spec-check.ps1` pass (CI runs the tests and the spec check on every push).
 - Open a PR with a clear summary, and screenshots if the UI changes.
 - Maintainers: see [docs/RELEASING.md](docs/RELEASING.md) for releases, code signing and winget.
 

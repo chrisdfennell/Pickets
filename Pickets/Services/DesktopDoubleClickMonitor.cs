@@ -16,7 +16,7 @@ namespace Pickets
 
         private static IntPtr _hook = IntPtr.Zero;
         private static LowLevelMouseProc? _proc;
-        private static Action? _onDoubleClick;
+        internal static Action? _onDoubleClick;
 
         // Double-click detection (use system thresholds)
         private static long _lastDownTick;
@@ -29,12 +29,9 @@ namespace Pickets
         private const int SM_CYDOUBLECLK = 37;
 
         // Re-entry guard to avoid "toggle twice" flicker while Explorer rebuilds view
-        private static bool _guardBusy;
+        internal static bool _guardBusy;
         private static DispatcherTimer? _guardTimer;
         private static readonly TimeSpan GuardInterval = TimeSpan.FromMilliseconds(900);
-
-        // Tiny delay so we don't contend with Explorer's mouse processing
-        private static readonly TimeSpan DelayBeforeToggle = TimeSpan.FromMilliseconds(200);
 
         public static bool IsRunning => _hook != IntPtr.Zero;
 
@@ -74,7 +71,7 @@ namespace Pickets
             _guardBusy = false;
         }
 
-        private static IntPtr HookProc(int nCode, IntPtr wParam, IntPtr lParam)
+        internal static IntPtr HookProc(int nCode, IntPtr wParam, IntPtr lParam)
         {
             try
             {

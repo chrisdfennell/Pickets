@@ -49,13 +49,17 @@ namespace Pickets.UiTests
                 top.ToggleCollapsed();
                 Settle();
 
-                Assert.True(top.IsCollapsed);
+                Assert.True(top.IsCollapsed, "FENCE-060 rolled up");
+                // FENCE-091 the fence below follows
                 Assert.InRange(Px(middle).Top - before[0].Top, shift - 2, shift + 2);
+                // FENCE-091 all the way down
                 Assert.InRange(Px(bottom).Top - before[1].Top, shift - 2, shift + 2);
+                // FENCE-091 a fence outside the stack stays
                 Assert.Equal(before[2].Top, Px(apart).Top);
 
                 top.ToggleCollapsed(); // and back down again
                 Settle();
+                // FENCE-091 opening pushes it back down
                 Assert.InRange(Px(middle).Top, before[0].Top - 2, before[0].Top + 2);
             });
         }
@@ -73,11 +77,11 @@ namespace Pickets.UiTests
                 lower.ToggleCollapsed();
                 Settle();
 
-                Assert.True(upper.IsCollapsed);
-                Assert.False(lower.IsCollapsed);
+                Assert.True(upper.IsCollapsed, "FENCE-093 the other fence of the stack rolled up");
+                Assert.False(lower.IsCollapsed, "FENCE-093 the opened one is open");
                 // Still stacked: the lower fence moved up under the rolled-up one.
                 Assert.True(FenceStacks.Touches(Px(upper), Px(lower), FenceSnapper.GapDip * Scale(upper)),
-                            $"upper {Px(upper)}, lower {Px(lower)}");
+                            $"FENCE-093 the stack closes up: upper {Px(upper)}, lower {Px(lower)}");
             });
         }
 
@@ -89,7 +93,9 @@ namespace Pickets.UiTests
                 FenceWindow.Options = new AppOptions { MoveStacksTogether = true };
                 var (dx, dy, below, apart) = DragTopOfStack();
                 Assert.NotEqual(0, dx);
+                // FENCE-092 a plain drag moves just that fence
                 Assert.Equal(below.Start, below.End);
+                // FENCE-092 nothing else moves
                 Assert.Equal(apart.Start, apart.End);
             });
         }
@@ -102,8 +108,11 @@ namespace Pickets.UiTests
                 FenceWindow.Options = new AppOptions { MoveStacksTogether = true, DragStacksTogether = true };
                 var (dx, dy, below, apart) = DragTopOfStack();
                 Assert.NotEqual(0, dx);
+                // FENCE-092 with Drag the whole stack on, a plain drag takes the stack along
                 Assert.Equal(below.Start.Left + dx, below.End.Left);
+                // FENCE-092 by the same amount
                 Assert.Equal(below.Start.Top + dy, below.End.Top);
+                // FENCE-092 fences outside the stack stay
                 Assert.Equal(apart.Start, apart.End);
             });
         }
@@ -151,6 +160,7 @@ namespace Pickets.UiTests
                 var fence = Open(model);
                 Settle();
                 double empty = fence.ActualHeight;
+                // FENCE-072 a fence without items is 120 px
                 Assert.Equal(120, empty, 0); // the smallest a fence gets
 
                 var files = Enumerable.Range(1, 12).Select(i => Path.Combine(dir, $"File {i}.txt")).ToList();
@@ -159,7 +169,8 @@ namespace Pickets.UiTests
                 Settle();
 
                 var scroller = (ScrollViewer)fence.FindName("Scroller");
-                Assert.True(fence.ActualHeight > empty);
+                Assert.True(fence.ActualHeight > empty, "FENCE-072 the fence grew with its items");
+                // FENCE-072 all of them fit
                 Assert.Equal(0, scroller.ScrollableHeight, 0);
             });
         }
@@ -178,12 +189,13 @@ namespace Pickets.UiTests
                 var portal = Open(model);
                 var title = (TextBlock)portal.FindName("TitleText");
                 Settle();
+                // PORTAL-020 a missing folder shows as unavailable
                 Assert.EndsWith("(unavailable)", title.Text);
 
                 Directory.CreateDirectory(folder);
                 File.WriteAllText(Path.Combine(folder, "Report.txt"), "x");
 
-                Assert.True(Ui.WaitUntil(() => !title.Text.EndsWith("(unavailable)") && portal.ItemsSource.Count == 1), title.Text);
+                Assert.True(Ui.WaitUntil(() => !title.Text.EndsWith("(unavailable)") && portal.ItemsSource.Count == 1), "PORTAL-021 it comes back by itself: " + title.Text);
             });
         }
 
@@ -201,20 +213,25 @@ namespace Pickets.UiTests
                 var fence = Open(model);
                 Settle();
 
+                // A11Y-001 the fence's name for screen readers
                 Assert.Equal("Work fence", fence.Title);
                 var list = UIElementAutomationPeer.CreatePeerForElement((UIElement)fence.FindName("Items"));
+                // A11Y-002 the tiles are a list
                 Assert.Equal(AutomationControlType.List, list.GetAutomationControlType());
+                // A11Y-002 named after the fence
                 Assert.Equal("Work", list.GetName());
 
                 var tiles = list.GetChildren();
+                // A11Y-002 each tile named by its label
                 Assert.Equal(new[] { "Budget.xlsx", "Notes.txt" }, tiles.Select(t => t.GetName()));
+                // A11Y-002 as list items
                 Assert.All(tiles, t => Assert.Equal(AutomationControlType.ListItem, t.GetAutomationControlType()));
 
                 // Selecting through UI Automation selects the item.
                 var second = (ISelectionItemProvider)tiles[1].GetPattern(PatternInterface.SelectionItem);
                 second.Select();
-                Assert.True(fence.ItemsSource[1].IsSelected);
-                Assert.False(fence.ItemsSource[0].IsSelected);
+                Assert.True(fence.ItemsSource[1].IsSelected, "A11Y-004 selecting through UI Automation selects the tile");
+                Assert.False(fence.ItemsSource[0].IsSelected, "A11Y-004 and only that tile");
             });
         }
 
@@ -232,15 +249,19 @@ namespace Pickets.UiTests
                 row.Children.Add(toggle);
                 row.Children.Add(text);
                 var glyphButton = new System.Windows.Controls.Button { Content = "", ToolTip = "Delete fence…" };
-                var labelled = new System.Windows.Controls.Button { Content = new StackPanel { Children = { new TextBlock { Text = "" }, new TextBlock { Text = "Hide to tray" } } } };
-                var root = new StackPanel { Children = { row, glyphButton, labelled } };
+                var labeled = new System.Windows.Controls.Button { Content = new StackPanel { Children = { new TextBlock { Text = "" }, new TextBlock { Text = "Hide to tray" } } } };
+                var root = new StackPanel { Children = { row, glyphButton, labeled } };
 
                 Pickets.Services.Accessibility.NameControls(root, rowStyle);
 
+                // A11Y-031 a switch is read by its row's title
                 Assert.Equal("Snap to a grid", AutomationProperties.GetName(toggle));
+                // A11Y-031 with the row's description as help text
                 Assert.Equal("Line fences up on a 20-pixel grid.", AutomationProperties.GetHelpText(toggle));
+                // A11Y-030 a glyph button is read by its tooltip
                 Assert.Equal("Delete fence…", AutomationProperties.GetName(glyphButton));
-                Assert.Equal("Hide to tray", AutomationProperties.GetName(labelled));
+                // A11Y-030 words next to a glyph are read without it
+                Assert.Equal("Hide to tray", AutomationProperties.GetName(labeled));
             });
         }
 
@@ -258,8 +279,9 @@ namespace Pickets.UiTests
                 SendMessage(new WindowInteropHelper(fence).Handle, 0x0112 /*WM_SYSCOMMAND*/, new IntPtr(0xF060) /*SC_CLOSE*/, IntPtr.Zero);
                 Settle();
 
-                Assert.True(model.Closed);             // closed like ✕: kept, and reopenable
-                Assert.False(fence.IsVisible);
+                Assert.True(model.Closed, "FENCE-081 saved as closed, like ✕");             // closed like ✕: kept, and reopenable
+                Assert.False(fence.IsVisible, "FENCE-081 hidden");
+                // FENCE-081 not destroyed
                 Assert.Contains(fence, FenceWindow.AllFences); // the window wasn't destroyed
             });
         }
@@ -282,10 +304,12 @@ namespace Pickets.UiTests
                 selectOnly.Invoke(a, new object?[] { a.ItemsSource[0] });   // a click in A
                 Assert.Equal(1, a.SelectedCount);
                 selectOnly.Invoke(b, new object?[] { b.ItemsSource[0] });   // then a click in B
+                // ITEM-030 a click in one fence clears the selection in the others
                 Assert.Equal(0, a.SelectedCount); // Delete in B now can't take A's item along
                 Assert.Equal(1, b.SelectedCount);
 
                 b.CloseFence();
+                // ITEM-035 closing a fence clears its selection
                 Assert.Equal(0, b.SelectedCount);
             });
         }
@@ -304,8 +328,9 @@ namespace Pickets.UiTests
                 ShowWindow(new WindowInteropHelper(fence).Handle, 6 /*SW_MINIMIZE*/);
                 Settle();
 
+                // FENCE-034 back to normal
                 Assert.Equal(WindowState.Normal, fence.WindowState);
-                Assert.True(fence.IsVisible);
+                Assert.True(fence.IsVisible, "FENCE-034 and visible");
             });
         }
 

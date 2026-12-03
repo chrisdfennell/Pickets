@@ -101,9 +101,6 @@ namespace Pickets
             timer.Start();
         }
 
-        // Legacy names kept for callers — single definitions only.
-        public static void ToggleDesktopIcons() => ToggleDesktopIconsRobust();
-        public static void ShowDesktopIcons(bool visible) => SetDesktopIconsVisible(visible);
 
         /// <summary>
         /// Synchronously restore desktop icons on app exit. Unlike SetDesktopIconsVisible,
@@ -327,17 +324,6 @@ namespace Pickets
             var sb = new StringBuilder(256);
             GetClassName(hwnd, sb, sb.Capacity);
             return sb.ToString().Equals(className, StringComparison.Ordinal);
-        }
-
-        private static bool AncestorHasClass(IntPtr hwnd, string className)
-        {
-            IntPtr cur = hwnd;
-            while (cur != IntPtr.Zero)
-            {
-                if (IsClass(cur, className)) return true;
-                cur = GetParent(cur);
-            }
-            return false;
         }
 
         private static IntPtr FindChildByClass(IntPtr parent, string className)

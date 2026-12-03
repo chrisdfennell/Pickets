@@ -60,15 +60,19 @@ namespace Pickets.UiTests
                         new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.CheckBox)).Cast<AutomationElement>().ToList();
                     return found.Count > 5 ? found : null;
                 });
-                Assert.All(toggles, t => Assert.False(string.IsNullOrWhiteSpace(t.Current.Name), "A Settings switch has no name."));
+                Assert.All(toggles, t => Assert.False(string.IsNullOrWhiteSpace(t.Current.Name), "A11Y-031 A Settings switch has no name."));
+                // A11Y-031 named after its row
                 Assert.Contains(toggles, t => t.Current.Name == "Keep stacked fences together");
 
                 ((WindowPattern)main.GetCurrentPattern(WindowPattern.Pattern)).Close();
-                Assert.True(app.WaitForExit(20000), "Pickets didn't quit after its window was closed.");
+                Assert.True(app.WaitForExit(20000), "APP-043 Pickets didn't quit after its window was closed.");
+                // APP-110 a clean exit
                 Assert.Equal(0, app.ExitCode);
 
                 var saved = File.ReadAllText(Path.Combine(data, "config.json"));
+                // APP-110 quitting saved the fences
                 Assert.Contains("\"Work\"", saved);
+                // APP-110 including the item placed at startup
                 Assert.Contains("Budget.xlsx", saved);
             }
             finally
@@ -106,7 +110,9 @@ namespace Pickets.UiTests
                 File.Delete(oldCopy);
                 Thread.Sleep(3500); // past the 2-second settle
 
+                // ITEM-088 an Office-style save keeps the document in its fence
                 Assert.Equal(new[] { "Report.docx" }, TileNames(work, "Work"));
+                // ITEM-088 and it doesn't move to the Desktop fence
                 Assert.Null(FindWindow(app.Id, "Desktop fence")); // nothing else on this desktop to show
 
                 ((WindowPattern)WaitForWindow(app.Id, "Pickets").GetCurrentPattern(WindowPattern.Pattern)).Close();
@@ -137,7 +143,7 @@ namespace Pickets.UiTests
             {
                 var welcome = Retry(() => FindWindow(app.Id, "Welcome to Pickets"), timeoutMs: 30000);
                 Thread.Sleep(1500); // time for anything that would take over to happen
-                Assert.Null(FindWindow(app.Id, "Desktop fence"));
+                Assert.Null(FindWindow(app.Id, "Desktop fence")); // DESK-001 no Desktop fence on a first start
 
                 Click(welcome, "I'll set it up myself");
                 var main = WaitForWindow(app.Id, "Pickets");
@@ -145,8 +151,9 @@ namespace Pickets.UiTests
                 Assert.True(app.WaitForExit(20000), "Pickets didn't quit after its window was closed.");
 
                 using var saved = JsonDocument.Parse(File.ReadAllText(Path.Combine(data, "config.json")));
+                // DESK-001 saved with no fences
                 Assert.Equal(0, saved.RootElement.GetProperty("Fences").GetArrayLength());
-                Assert.False(saved.RootElement.GetProperty("Options").GetProperty("DesktopTakenOver").GetBoolean());
+                Assert.False(saved.RootElement.GetProperty("Options").GetProperty("DesktopTakenOver").GetBoolean(), "DESK-001 DesktopTakenOver saved false");
             }
             finally
             {
@@ -172,8 +179,11 @@ namespace Pickets.UiTests
                     new PropertyCondition(AutomationElement.NameProperty, "OK"))) != null));
                 Click(done, "OK");
 
+                // ORG-067 the program goes to Apps
                 Assert.Equal(new[] { "Setup.exe" }, TileNames(WaitForWindow(app.Id, "Apps fence"), "Apps"));
+                // ORG-067 the rest to Documents
                 Assert.Equal(new[] { "Notes.txt" }, TileNames(WaitForWindow(app.Id, "Documents fence"), "Documents"));
+                // ORG-067 and no Desktop fence is made
                 Assert.Null(FindWindow(app.Id, "Desktop fence"));
             }
             finally

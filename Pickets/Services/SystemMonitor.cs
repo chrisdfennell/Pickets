@@ -74,15 +74,15 @@ namespace Pickets.Services
 
         public static TimeSpan Interval { get; private set; } = TimeSpan.FromSeconds(2);
 
-        private static readonly Dictionary<object, HashSet<string>> Viewers = new();
-        private static HashSet<string> _needs = new();
-        private static DispatcherTimer? _timer;
-        private static bool _locked, _busy, _sessionHooked;
+        internal static readonly Dictionary<object, HashSet<string>> Viewers = new();
+        internal static HashSet<string> _needs = new();
+        internal static DispatcherTimer? _timer;
+        internal static bool _locked, _busy, _sessionHooked;
 
         /// <summary>Settings → how often monitors read.</summary>
         public static void SetInterval(int seconds)
         {
-            Interval = TimeSpan.FromSeconds(Math.Clamp(seconds, 1, 60));
+            Interval = TimeSpan.FromSeconds(Math.Clamp(seconds, 1, 10));
             if (_timer != null) _timer.Interval = Interval;
         }
 
@@ -101,7 +101,7 @@ namespace Pickets.Services
             if (kinds != null && had && more && _timer?.IsEnabled == true) SampleNow();
         }
 
-        private static void UpdateTimer()
+        internal static void UpdateTimer()
         {
             if (!_sessionHooked)
             {
@@ -162,7 +162,7 @@ namespace Pickets.Services
         }
 
         // ---------- What this PC has ----------
-        private static readonly Dictionary<string, bool> Available = new();
+        internal static readonly Dictionary<string, bool> Available = new();
 
         private static readonly HashSet<string> Probing = new();
         private static readonly Lazy<bool> CoresReadable = new(() => ProcessorTimes().Count > 0);
@@ -210,7 +210,7 @@ namespace Pickets.Services
         }
 
         // ---------- The performance counter thread ----------
-        private static readonly SerialWorker Pdh = CreatePdhWorker();
+        internal static readonly SerialWorker Pdh = CreatePdhWorker();
 
         // Opening the GPU counters can take a few seconds on some PCs; a call that's still going
         // well after that is stuck.
@@ -232,7 +232,7 @@ namespace Pickets.Services
         public static List<DriveSample> FixedDrives() => ReadDrives();
 
         // ---------- Made-up readings (tools/Screenshots) ----------
-        private static bool _fixed;
+        internal static bool _fixed;
 
         /// <summary>Stop reading this PC and show <paramref name="readings"/> instead, oldest first so
         /// the graphs have some history. Every kind of tile counts as available. For screenshots,
@@ -249,9 +249,9 @@ namespace Pickets.Services
         }
 
         // ---------- Readings ----------
-        private const string GpuPath = @"\GPU Engine(*)\Utilization Percentage";
-        private const string DiskReadPath = @"\PhysicalDisk(_Total)\Disk Read Bytes/sec";
-        private const string DiskWritePath = @"\PhysicalDisk(_Total)\Disk Write Bytes/sec";
+        internal const string GpuPath = @"\GPU Engine(*)\Utilization Percentage";
+        internal const string DiskReadPath = @"\PhysicalDisk(_Total)\Disk Read Bytes/sec";
+        internal const string DiskWritePath = @"\PhysicalDisk(_Total)\Disk Write Bytes/sec";
 
         private static CpuTimes? _lastCpu;
         private static List<CpuTimes>? _lastCores;
@@ -259,9 +259,9 @@ namespace Pickets.Services
         private static DateTime _lastNetAt;
 
         /// <summary>The readings that come from performance counters (null when not read).</summary>
-        private readonly record struct PdhReadings(double? Gpu, double? DiskRead, double? DiskWrite);
+        internal readonly record struct PdhReadings(double? Gpu, double? DiskRead, double? DiskWrite);
 
-        private static SystemSnapshot Read(HashSet<string> needs, PdhReadings pdh)
+        internal static SystemSnapshot Read(HashSet<string> needs, PdhReadings pdh)
         {
             bool Needs(params string[] kinds) => kinds.Any(needs.Contains);
 
@@ -473,10 +473,10 @@ namespace Pickets.Services
         public static readonly TimeSpan PublicIpRefresh = TimeSpan.FromMinutes(15);
 
         private static readonly object PublicIpLock = new();
-        private static bool _publicIpEnabled, _publicIpBusy, _publicIpFailed;
+        internal static bool _publicIpEnabled, _publicIpBusy, _publicIpFailed;
         private static string? _publicIp, _publicIpFor;
         private static DateTime _publicIpAt;
-        private static System.Net.Http.HttpClient? _publicIpHttp;
+        internal static System.Net.Http.HttpClient? _publicIpHttp;
 
         /// <summary>Settings → Show public IP.</summary>
         public static bool PublicIpEnabled
@@ -495,7 +495,7 @@ namespace Pickets.Services
 
         /// <summary>The last public address (or that the lookup failed), starting a new lookup
         /// in the background when one is due.</summary>
-        private static (string? address, bool failed) PublicIp(string? localAddress)
+        internal static (string? address, bool failed) PublicIp(string? localAddress)
         {
             lock (PublicIpLock)
             {
@@ -519,7 +519,7 @@ namespace Pickets.Services
                 ? (null, false)
                 : (address, failed && address == null);
 
-        private static async Task LookUpPublicIp(string localAddress)
+        internal static async Task LookUpPublicIp(string localAddress)
         {
             string? found = null;
             try
@@ -540,7 +540,7 @@ namespace Pickets.Services
             }
         }
 
-        private static System.Net.Http.HttpClient CreatePublicIpClient()
+        internal static System.Net.Http.HttpClient CreatePublicIpClient()
         {
             var http = new System.Net.Http.HttpClient { Timeout = TimeSpan.FromSeconds(10) };
             http.DefaultRequestHeaders.UserAgent.ParseAdd("Pickets/" + UpdateService.CurrentVersion.ToString(3));

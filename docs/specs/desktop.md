@@ -1,0 +1,191 @@
+# The desktop (DESK)
+How Pickets uses the Windows desktop. It leaves the desktop alone until desktop items are first put in a fence;
+from then on every desktop item shows in exactly one fence, Windows' own desktop icons are hidden, and quitting
+brings them back. It also watches the desktop for gestures (right-drag, lasso, double-click) and for Show desktop,
+and keeps fences in the desktop layer, sharp on every monitor.
+
+## Taking over the desktop
+- **DESK-001** A first start (no config.json and no config.json.bak) leaves the desktop alone, even with items on
+  it: no Desktop fence appears, and config.json is saved with no fences and `DesktopTakenOver` false.
+- **DESK-002** Whether Pickets has taken over the desktop is saved in config.json as `Options.DesktopTakenOver`. A
+  saved true or false wins over what the fences hold: with false, a fence holding desktop items brings no Desktop
+  fence, and the false stays saved.
+- **DESK-003** A config without `DesktopTakenOver` (from before it existed) counts as taken over exactly when a
+  fence for desktop items has at least one item; empty fences, folder portals and system monitors don't count.
+- **DESK-004** Pickets takes over the first time a fence holds desktop items after Auto-Import (the welcome's
+  "Organize my desktop for me" too), dragging items into a fence, restoring a layout or switching profiles: it saves
+  `DesktopTakenOver` true, puts every desktop item no fence holds into the Desktop fence (DESK-040) and hides
+  Windows' own desktop icons (DESK-010). Items in a folder portal or system monitor never start it.
+- **DESK-005** Until the takeover, a file that appears on the desktop goes into no fence.
+- **DESK-006** Settings → Start over → "Delete all fences…" (after OK) gives the desktop back: every fence and
+  portal goes, `DesktopTakenOver` is saved false and Windows' own desktop icons are shown again; nothing is taken
+  over until items are put in a fence again.
+
+## Windows' own desktop icons
+- **DESK-010** While Pickets has taken over, Windows' own desktop icons are hidden (Explorer's View → Show desktop
+  icons turned off), at start and at the takeover, and everything shows in fences instead. [manual]
+- **DESK-011** Quitting Pickets brings Windows' own desktop icons back, but only while Pickets has taken over the
+  desktop, and only when Explorer's `HideIcons` setting says they're hidden: someone who keeps Windows' desktop icons
+  off and whose fences hold no desktop items keeps them off. [manual]
+- **DESK-012** The icons also come back when Pickets ends through an unhandled error or `Environment.Exit` (a
+  killed process can't, which is what `--restore-icons` is for). A copy that only hands over to the running one, or
+  that runs `--restore-icons`, never restores them on its own exit. [manual]
+- **DESK-013** The Home page's "Show desktop icons" button and the tray menu's "Toggle Desktop Icons" show or hide
+  Windows' own desktop icons behind the fences. [manual]
+
+## Restoring the icons after a crash
+- **DESK-020** `Pickets.exe --restore-icons` (or `/restore-icons`, in any upper or lower case) only tries to bring
+  the desktop icons back, says how it went in a box titled "Pickets" and quits: no fences, no welcome, no
+  config.json written. When it couldn't, it says "Pickets couldn't bring your desktop icons back by itself." and
+  "Right-click an empty spot on the desktop and choose View → Show desktop icons." as a warning.
+- **DESK-021** When the icons are showing afterwards, it says "Your desktop icons are back." [manual]
+- **DESK-022** In a sandbox (`PICKETS_SANDBOX`), `--restore-icons` leaves the real desktop alone and says it couldn't
+  bring the icons back.
+- **DESK-023** While a Pickets that answers is running, `--restore-icons` leaves the icons alone and says "Pickets is
+  running. While it runs, your desktop items show inside fences instead of as desktop icons." and "To get your normal
+  desktop back, exit Pickets from its tray icon."; the running copy keeps running. A running copy too old to answer
+  (before 1.16.3) counts as answering.
+- **DESK-024** When the running copy doesn't answer within 5 seconds (hung, or left behind after Windows couldn't
+  end it), both `--restore-icons` and a plain start say "Another copy of Pickets is stuck and isn't responding. If
+  Task Manager can't end it either, restart Windows before starting Pickets again.", then try to bring the icons
+  back and add the result (DESK-020), as a warning, and quit without starting fences.
+- **DESK-025** The installer's Start menu has a "Pickets - Restore desktop icons" shortcut that starts the installed
+  Pickets.exe with `--restore-icons` (see updates.md for the installers).
+
+## Which items are on the desktop
+- **DESK-030** The desktop's items are the files and folders directly in the user's Desktop folder and the Public
+  Desktop folder (in a sandbox only `<sandbox>\Desktop`), folders first; a desktop folder that doesn't exist has
+  none.
+- **DESK-031** Only what Explorer itself shows counts: hidden items only with View → Show hidden items on, items that
+  are hidden and system (desktop.ini, Thumbs.db) only when protected operating system files are shown too, `.tmp`
+  files never (any case); a system file that isn't hidden counts. An item that's gone counts as not shown.
+- **DESK-032** Explorer's two settings are read from `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced`
+  each time: `Hidden` = 1 shows hidden items, `ShowSuperHidden` = 1 shows protected system files; any other or a
+  missing value means off.
+- **DESK-033** Windows' special desktop icons are items too when Windows shows them on the desktop: This PC, User's
+  Files, Network, Recycle Bin and Control Panel, as `shell:::{CLSID}` items. Each shows when its value under
+  `HideDesktopIcons\NewStartPanel` is 0; without a value only the Recycle Bin shows. A sandbox desktop has none.
+- **DESK-034** Tiles are labeled like the desktop: shortcuts (`.lnk`, `.url`, any case) without their extension, other
+  files with it, folders by their whole name, special icons by their English name.
+- **DESK-035** A path counts as a desktop item when it's directly in one of the desktop folders (any case, not in a
+  subfolder) or is a `shell:` item; an empty path doesn't.
+- **DESK-036** Fences from old configs that list items by name (`IconNames`) get them as paths at start: a special
+  icon's name (any case) gives its `shell:` item, the user's account name gives the profile folder, otherwise a
+  folder, a file, or the first file with that name plus an extension in a desktop folder; names that match nothing
+  are dropped, and `IconNames` is emptied.
+
+## The Desktop fence
+- **DESK-040** Once taken over, each desktop item shows in exactly one fence: at start, after the desktop is checked
+  again, and after a layout or profile change, every desktop item no fence holds goes into the fence named "Desktop"
+  (in any case; folder portals and system monitors never count), and an item another fence holds isn't shown there
+  too.
+- **DESK-041** A Desktop fence that's needed and doesn't exist is created at 80, 80, 420 × 260. With nothing to put
+  in it, it's created (empty) only when there's no fence for desktop items at all; when other fences hold
+  everything, there's no Desktop fence.
+
+## Repairing a config
+- **DESK-050** At start, fences for desktop items with the same name (any case) are merged into the copy with the
+  most items, which keeps its position and settings; the other copies' items are added after its own, each once
+  (any case), and the other copies are removed. A repaired config is saved.
+- **DESK-051** Then each desktop item is kept in only one fence: a fence other than "Desktop" (any case) wins over
+  the Desktop fence, and between two others the first in config.json keeps it; repeats inside one fence are
+  dropped.
+- **DESK-052** Folder portals and system monitors are never merged or changed by the repair, even when they share a
+  name, and their paths don't count as held.
+- **DESK-053** A config without duplicates is left as it is.
+
+## New, removed and renamed desktop items
+- **DESK-060** Once taken over, a file or folder that appears on the desktop shows in the Desktop fence, or in the
+  fence an auto-organize rule names (see organize.md). Items Explorer wouldn't show (DESK-031) don't appear, and an
+  item a fence already holds stays where it is.
+- **DESK-061** A deleted desktop item leaves its fence 2 seconds after the last delete or rename on the desktop, if
+  it's still gone then; one that's back by then (an app saving by deleting and renaming) stays in its fence.
+- **DESK-062** A renamed desktop item stays in its fence, in the same place, under its new name, once the
+  rename has settled (2 seconds after the last delete or rename on the desktop). Renamed back within that time (a
+  save by renaming), it stays as it was; renamed and then gone, it leaves its fence. An item renamed while in no
+  fence counts as a new item (DESK-060).
+- **DESK-063** When the desktop watcher misses changes (more at once than its 64 KB buffer holds, or a desktop folder
+  goes away), Pickets writes that to the error log, watches again and checks the whole desktop: items whose files
+  are gone leave their fences (special icons stay), and items in no fence are placed as at start. [manual]
+
+## Right-drag: a new fence, portal or monitor in a box
+- **DESK-070** A right press on empty desktop (Explorer's desktop window, not a folder window or a Pickets window) is
+  taken by Pickets, press and release, so Explorer doesn't see it. [manual]
+- **DESK-071** Moving the mouse 6 px or more (across or up and down) from where the button went down draws the
+  box; less than that is a plain right-click.
+- **DESK-072** A plain right-click on the desktop is passed on to Explorer, which shows its own desktop menu as
+  usual. [manual]
+- **DESK-073** The box is a light blue rectangle with rounded corners that follows the mouse over every monitor
+  (DESK-122). [manual]
+- **DESK-074** On release, a box at least 16 × 16 in the units of the monitor where it started opens a menu: "Create
+  fence here", "Create folder portal here…", "Create system monitor here", a separator and "Cancel"; a smaller box
+  opens nothing.
+- **DESK-075** The chosen item runs once the menu has closed, with the box from press to release converted with
+  the scale of the monitor where it started (see layouts.md): a new fence, a folder portal (after picking the folder)
+  or a system monitor in that box. Cancel, or closing the menu, does nothing.
+- **DESK-076** A fence made this way is empty, named "Fence N" with the lowest free N, and at least 160 × 120.
+  [manual]
+
+## Lasso
+- **DESK-080** While Windows' own desktop icons are hidden, a left drag that starts on the desktop draws a light blue
+  selection box over every monitor; with them showing, Explorer draws its own and Pickets does nothing. [manual]
+- **DESK-081** The lasso starts once the mouse has moved more than 4 px (across or up and down) from where the
+  button went down, and its box spans from there to the mouse; a click is no lasso. The left button always reaches
+  Explorer and other apps as usual.
+- **DESK-082** While dragging, every tile in a shown fence whose bounds touch the box is selected and the others are
+  deselected; with Ctrl held when the drag starts, tiles outside the box keep their selection.
+- **DESK-083** Releasing ends the lasso and removes the box; the selection stays for Delete, Enter or the right-click
+  menu.
+
+## Double-click on empty desktop
+- **DESK-090** Settings has "Double-click the desktop to hide fences" (`DoubleClickPeekFences`, off by default) and
+  "Double-click the desktop to show desktop icons" (`DoubleClickDesktopToToggleIcons`, on by default).
+- **DESK-091** With the first on, a double-click on empty desktop hides or shows all fences, the same as
+  Ctrl+Alt+H; with the second on and the desktop taken over (DESK-095), it toggles Windows' own desktop icons behind
+  the fences. With neither on, clicks aren't watched; turning the first off while fences are hidden shows them
+  again. [manual]
+- **DESK-092** A double-click only counts on empty desktop: Explorer's desktop window, not a desktop icon (when
+  those show), a folder window or any other window. [manual]
+- **DESK-093** Two left presses count as a double-click when the second comes within Windows' double-click time and
+  within its double-click distance (across and up and down) of the first; after one, further double-clicks are
+  ignored for 0.9 seconds.
+- **DESK-094** A double-click on a Pickets window never counts as one on the desktop.
+- **DESK-095** Until Pickets has taken over the desktop (DESK-001), a double-click never hides or shows Windows' own
+  desktop icons, whatever `DoubleClickDesktopToToggleIcons` says; clicks are then only watched when
+  `DoubleClickPeekFences` is on. The icon toggle starts working the moment the desktop is taken over and stops again
+  after Delete all fences.
+
+## Show desktop (Win+D)
+- **DESK-100** On Show desktop (Win+D, or the far corner of the taskbar) the fences stay visible above the shown
+  desktop. [manual]
+- **DESK-101** Fences are lifted only when a desktop window (Progman or WorkerW) sits above every fence, not after a
+  plain click on the desktop.
+- **DESK-102** After the desktop comes to the front, Pickets looks up to 8 times, 125 ms apart, since Windows lifts it
+  a moment later. [manual]
+- **DESK-103** Lifted fences keep their order among themselves and don't take the focus.
+- **DESK-104** While lifted, clicking a fence keeps them up; anything else coming to the front, the Pickets window
+  and its dialogs too, puts them back in the desktop layer, as does quitting. [manual]
+- **DESK-105** A fence shown, created or clicked while the fences are lifted goes above the shown desktop too, and
+  back to the desktop layer otherwise.
+- **DESK-106** A fence never stays minimized: it goes back to normal at once.
+
+## The desktop layer
+- **DESK-110** Fences sit in the desktop layer: just above the desktop window (WorkerW, or Progman), below every
+  normal app window, when they start, are shown and are clicked. [manual]
+- **DESK-111** Fences aren't in Alt+Tab or on the taskbar.
+- **DESK-112** A clicked fence goes directly above the highest other shown fence, still below app windows; one that's
+  already above all of them stays put.
+- **DESK-113** Search and fences in front lift fences above app windows and drop them back afterwards (see find.md).
+- **DESK-114** Dragging Windows' own desktop icons (when they show) doesn't move items between fences: Pickets
+  doesn't follow those drags. [manual]
+
+## Sharp on every monitor
+- **DESK-120** Pickets is per-monitor DPI aware: its manifest asks for PerMonitorV2, falling back to PerMonitor, and
+  declares Windows 10 and 11.
+- **DESK-121** Fences and windows are placed in screen pixels: a window ends up at its spot (converted with the scale
+  of the monitor that spot is on, see layouts.md) and is sized with the scale of the monitor it ended up on; a window
+  that sizes to its content is only moved. Before the window exists it takes the position and size as given and is
+  placed once it does.
+- **DESK-122** The right-drag box and the lasso are drawn by one overlay over the whole virtual screen, sized in
+  pixels and never activated, which draws the box at its screen-pixel spot whatever each monitor's scale; it shows
+  nothing until the first box and ignores a box with a negative size.

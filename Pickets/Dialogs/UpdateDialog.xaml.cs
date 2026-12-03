@@ -28,16 +28,25 @@ namespace Pickets
             _canInstall = UpdateService.IsInstalledCopy && update.MsiUrl != null;
 
             TitleText.Text = $"Pickets {update.Version.ToString(3)} is available";
-            SubtitleText.Text = _canInstall
-                ? $"You have {UpdateService.CurrentVersion.ToString(3)}. Installing closes Pickets, updates it" +
-                  (UpdateService.Kind == InstallKind.AllUsers ? " (Windows will ask for permission)" : "") +
-                  ", and starts it again. Your fences are kept."
-                : $"You have {UpdateService.CurrentVersion.ToString(3)}. This copy wasn't installed with the " +
-                  "installer, so download the new version from the release page.";
+            SubtitleText.Text = Subtitle(UpdateService.CurrentVersion, UpdateService.IsInstalledCopy,
+                                         update.MsiUrl != null, UpdateService.Kind == InstallKind.AllUsers);
             NotesBox.Text = string.IsNullOrWhiteSpace(update.Notes) ? "No release notes." : update.Notes.Trim();
             InstallButton.Content = _canInstall ? "Install now" : "Open download page";
 
             Closing += (_, __) => _download?.Cancel();
+        }
+
+        /// <summary>What the window says under its title (UPD-011, UPD-012, UPD-015).</summary>
+        internal static string Subtitle(Version current, bool installedCopy, bool hasInstaller, bool forEveryone)
+        {
+            string have = $"You have {current.ToString(3)}. ";
+            if (installedCopy && hasInstaller)
+                return have + "Installing closes Pickets, updates it" +
+                       (forEveryone ? " (Windows will ask for permission)" : "") +
+                       ", and starts it again. Your fences are kept.";
+            if (installedCopy)
+                return have + "This release has no installer for this copy, so download the new version from the release page.";
+            return have + "This copy wasn't installed with the installer, so download the new version from the release page.";
         }
 
         private async void Install_Click(object sender, RoutedEventArgs e)

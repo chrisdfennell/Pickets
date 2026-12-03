@@ -30,6 +30,28 @@ namespace Pickets
             }
         }
 
+        /// <summary>Whether the startup entry should be written again when Pickets starts (CFG-041).</summary>
+        /// Only this copy's own entry is kept up to date: missing while the setting is on, pointing at
+        /// this exe, or pointing at a file that is gone. Another copy's entry (the installed Pickets,
+        /// when a portable one starts; they share their settings) is left alone.
+        internal static bool ShouldRefreshAtStart(bool settingOn, string? entry, string thisExe, Func<string, bool> exists)
+        {
+            if (string.IsNullOrWhiteSpace(entry)) return settingOn;
+            var target = entry.Trim().Trim('"');
+            return string.Equals(target, thisExe, StringComparison.OrdinalIgnoreCase) || !exists(target);
+        }
+
+        /// <summary>At start: write the entry again for this copy when it is this copy's (CFG-041).</summary>
+        public static void RefreshAtStart(bool settingOn)
+        {
+            if (Pickets.Services.Sandbox.IsActive) return;
+            string? entry;
+            using (var key = Registry.CurrentUser.OpenSubKey(RUN_KEY, false))
+                entry = key?.GetValue(VALUE_NAME) as string;
+            if (ShouldRefreshAtStart(settingOn, entry, GetExecutablePath(), File.Exists))
+                SetRunAtStartup(true);
+        }
+
         public static bool IsRunAtStartupEnabled()
         {
             if (Pickets.Services.Sandbox.IsActive) return false;

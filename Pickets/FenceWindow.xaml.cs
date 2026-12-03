@@ -541,13 +541,20 @@ namespace Pickets
                 Scroller.Focus();
         }
 
-        /// <summary>Focus the tile the keyboard is on, else the first selected one, else the first.</summary>
+        /// <summary>Focus the tile the keyboard is on, else the first selected one, else the first.
+        /// With nothing selected the fence gets focus but no current tile, so the first arrow goes
+        /// to the first tile and Space opens nothing (ITEM-118).</summary>
         internal void FocusCurrentTile()
         {
             if (IsMonitor) { if (!MonitorItems.IsKeyboardFocusWithin) FocusFirstMonitorTile(); return; }
             if (ItemsSource.Count == 0) { Scroller.Focus(); return; }
             if (_cursorIndex < 0 || _cursorIndex >= ItemsSource.Count)
-                _cursorIndex = Math.Max(0, ItemsSource.ToList().FindIndex(i => i.IsSelected));
+            {
+                int selected = ItemsSource.ToList().FindIndex(i => i.IsSelected);
+                FocusTile(Math.Max(0, selected));
+                _cursorIndex = selected; // -1: no current tile until a key or click picks one
+                return;
+            }
             FocusTile(_cursorIndex);
         }
 
@@ -686,7 +693,7 @@ namespace Pickets
         }
 
         /// <summary>Stack this fence above every other fence (still below normal app windows),
-        /// so an opened roll-up or a clicked fence isn't hidden behind its neighbours.</summary>
+        /// so an opened roll-up or a clicked fence isn't hidden behind its neighbors.</summary>
         public void BringToFrontOfFences()
         {
             var others = AllFences
@@ -1149,7 +1156,7 @@ namespace Pickets
         }
 
         // Folder events come in bursts (a download, a save); reload once things settle.
-        private System.Windows.Threading.DispatcherTimer? _reloadTimer;
+        internal System.Windows.Threading.DispatcherTimer? _reloadTimer;
 
         private void ScheduleReload()
         {
@@ -1163,7 +1170,7 @@ namespace Pickets
         }
 
         // With "changed within N days", items age out without any file event; re-check now and then.
-        private System.Windows.Threading.DispatcherTimer? _ageTimer;
+        internal System.Windows.Threading.DispatcherTimer? _ageTimer;
 
         private void EnsureAgeRefresh()
         {
@@ -1591,7 +1598,7 @@ namespace Pickets
                 _tempExpanded = true;
                 UpdateBackgroundPlayback();
                 UpdateCountBadge();
-                BringToFrontOfFences(); // in front of neighbouring fences
+                BringToFrontOfFences(); // in front of neighboring fences
                 Scroller.Visibility = Visibility.Visible;
                 AnimateHeight(Math.Max(_model.Height, MinExpandedHeight), onCompleted: null);
 
@@ -1634,7 +1641,7 @@ namespace Pickets
 
         // User-driven collapse/expand. Bring this fence to the front of the other fences (still
         // in the desktop layer) first, so expanding never leaves its body hidden behind a
-        // neighbouring fence. Activated only re-stacks when the fence wasn't already active,
+        // neighboring fence. Activated only re-stacks when the fence wasn't already active,
         // so re-stack explicitly too.
         internal void ToggleCollapsed()
         {
@@ -2081,7 +2088,7 @@ namespace Pickets
         // An empty fence says what to do instead of being a blank box.
         private void UpdateEmptyHint()
         {
-            EmptyHint.Text = IsMonitor ? "Pick what to show: fence menu → Show"
+            EmptyHint.Text = IsMonitor ? "Pick what to show: fence menu → Add tile"
                 : !IsPortal ? "Drag items here"
                 : Pickets.Services.PortalFilter.IsActive(_model.PortalFilter, _model.PortalMaxAgeDays) ? "Nothing matches the filter"
                 : "This folder is empty";
@@ -2169,8 +2176,10 @@ namespace Pickets
         {
             UpdateLayout();
             double chrome = ActualHeight - Scroller.ViewportHeight;
-            double content = IsMonitor ? (MonitorTiles.Count > 0 ? MonitorItems.ActualHeight : 0)
-                                       : (ItemsSource.Count > 0 ? Items.ActualHeight : 0);
+            // The tiles' own height (measured without a height limit), not ActualHeight, which the
+            // scroll area stretches to fill the fence: with that, a fence could only ever grow.
+            double content = IsMonitor ? (MonitorTiles.Count > 0 ? MonitorItems.DesiredSize.Height : 0)
+                                       : (ItemsSource.Count > 0 ? Items.DesiredSize.Height : 0);
             double wanted = chrome + content + 4;
             double maxHeight = Pickets.Services.ScreenLayout.WorkAreas()
                 .Where(a => a.Contains(new Point(Left + 10, Top + 10)))
@@ -2348,7 +2357,7 @@ namespace Pickets
             var names = string.Join("\n", failed.Take(10).Select(p => "• " + Path.GetFileName(p)));
             if (failed.Count > 10) names += $"\n…and {failed.Count - 10} more";
             MessageBox.Show($"These items couldn't be deleted (they may be in use, need admin rights, " +
-                            $"or the delete was cancelled):\n\n{names}",
+                            $"or the delete was canceled):\n\n{names}",
                             "Delete", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
 
@@ -2683,8 +2692,8 @@ namespace Pickets
                     try
                     {
                         if (Directory.Exists(p)) continue;
-                        var dest = Path.Combine(_currentFolder, Path.GetFileName(p));
-                        if (!File.Exists(dest)) File.Copy(p, dest);
+                        // Never over a file: a taken name gets the first free one, "b (2).txt" (PORTAL-044).
+                        File.Copy(p, UniqueDesktopPath(_currentFolder, Path.GetFileName(p)));
                     }
                     catch { /* ignore */ }
                 }
@@ -2718,7 +2727,7 @@ namespace Pickets
             else AddItems(desktopPaths);
         }
 
-        private ContextMenu? _dropMenu;
+        internal ContextMenu? _dropMenu;
 
         private void PromptPortalFolderDrop(string folder)
         {
@@ -2739,20 +2748,29 @@ namespace Pickets
         private void PromptOffDesktopDrop(List<string> sources)
         {
             string userDesktop = Pickets.Services.Sandbox.UserDesktop;
-            string what = sources.Count == 1 ? $"\"{Path.GetFileName(sources[0])}\"" : $"{sources.Count} items";
+            // Folders are never moved onto the desktop (ITEM-045): Move counts only the files, and
+            // the menu says so up front instead of skipping folders silently (ITEM-049).
+            var files = sources.Where(p => !Directory.Exists(p)).ToList();
+            bool hasFolders = files.Count < sources.Count;
 
             var menu = _dropMenu = new ContextMenu
             {
                 Placement = System.Windows.Controls.Primitives.PlacementMode.MousePoint
             };
 
-            var move = new MenuItem { Header = $"Move {what} to the desktop" };
-            move.Click += (_, __) => CompleteOffDesktopDrop(sources, userDesktop, asShortcut: false);
+            if (files.Count > 0)
+            {
+                string what = files.Count == 1 ? $"“{Path.GetFileName(files[0])}”" : $"{files.Count} files";
+                var move = new MenuItem { Header = $"Move {what} to the desktop" };
+                move.Click += (_, __) => CompleteOffDesktopDrop(files, userDesktop, asShortcut: false);
+                menu.Items.Add(move);
+            }
+            if (hasFolders)
+                menu.Items.Add(new MenuItem { Header = "Folders can't be moved onto the desktop: use Create a shortcut", IsEnabled = false });
 
             var link = new MenuItem { Header = "Create a shortcut on the desktop" };
             link.Click += (_, __) => CompleteOffDesktopDrop(sources, userDesktop, asShortcut: true);
 
-            menu.Items.Add(move);
             menu.Items.Add(link);
             menu.Items.Add(new Separator());
             menu.Items.Add(new MenuItem { Header = "Cancel" });
@@ -2902,7 +2920,7 @@ namespace Pickets
         private void TitleBar_ContextMenuOpening(object sender, ContextMenuEventArgs e) => RefreshMenuChecks();
 
         // Tick the active option in each submenu.
-        private void RefreshMenuChecks()
+        internal void RefreshMenuChecks()
         {
             var inv = System.Globalization.CultureInfo.InvariantCulture;
             CheckByTag(SortMenu, _model.Sort.ToString());
@@ -2973,7 +2991,8 @@ namespace Pickets
             if (parent is null) return;
             foreach (var obj in parent.Items)
                 if (obj is MenuItem mi)
-                    mi.IsChecked = string.Equals(Convert.ToString(mi.Tag), activeTag, StringComparison.Ordinal);
+                    // An entry without a tag (Custom…) is an action, never a value: never ticked (STYLE-010).
+                    mi.IsChecked = mi.Tag != null && string.Equals(Convert.ToString(mi.Tag), activeTag, StringComparison.Ordinal);
         }
 
         // ✕ closes the fence but keeps it (and its items); it stays closed until reopened.

@@ -16,8 +16,9 @@ namespace Pickets.Tests
         [InlineData(true, true, false)]   // …and Alt-drag just the fence
         public void A_title_bar_drag_moves_the_stack_with_alt_or_with_drag_the_whole_stack_on(bool dragTogether, bool alt, bool expected)
         {
+            // FENCE-092 Alt or Drag the whole stack, not both
             Assert.Equal(expected, FenceStacks.DragsWholeStack(stacksOn: true, dragTogether, alt));
-            Assert.False(FenceStacks.DragsWholeStack(stacksOn: false, dragTogether, alt)); // stacks off: never
+            Assert.False(FenceStacks.DragsWholeStack(stacksOn: false, dragTogether, alt), "FENCE-092 stacks off: never"); // stacks off: never
         }
 
         [Theory]
@@ -30,6 +31,7 @@ namespace Pickets.Tests
         {
             var upper = new Rect(100, 100, 300, 200); // bottom at 300
             var lower = new Rect(120, lowerTop, 300, 150);
+            // FENCE-090 top at the other's bottom, give or take the gap
             Assert.Equal(expected, FenceStacks.Touches(upper, lower, Gap));
         }
 
@@ -38,7 +40,7 @@ namespace Pickets.Tests
         {
             var upper = new Rect(100, 100, 300, 200);
             var beside = new Rect(408, 300, 300, 150); // starts right of upper
-            Assert.False(FenceStacks.Touches(upper, beside, Gap));
+            Assert.False(FenceStacks.Touches(upper, beside, Gap), "FENCE-090 side by side is no stack");
         }
 
         [Fact]
@@ -51,7 +53,9 @@ namespace Pickets.Tests
             var elsewhere = new Rect(600, 216, 300, 100);
             var others = new[] { top, under, underUnder, elsewhere };
 
+            // FENCE-090 the stack below, all the way down
             Assert.Equal(new[] { 1, 2 }, FenceStacks.Below(others, self, Gap));
+            // FENCE-090 the whole stack, up and down
             Assert.Equal(new[] { 0, 1, 2 }, FenceStacks.Column(others, self, Gap).OrderBy(i => i));
         }
     }

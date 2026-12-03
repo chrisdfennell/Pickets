@@ -212,6 +212,9 @@ namespace Pickets.Services
             if (automatic) PruneAutomatic();
         }
 
+        /// <summary>"1 fence", "2 fences": the count in a layout's details (LAYOUT-004).</summary>
+        public static string FenceCount(int n) => n == 1 ? "1 fence" : $"{n} fences";
+
         public static void Delete(Snapshot snap)
         {
             try { File.Delete(snap.FilePath); } catch { /* ignore */ }

@@ -72,6 +72,7 @@ namespace Pickets
             };
             MonitorTiles.CollectionChanged += (_, __) => { UpdateEmptyHint(); QueueAutoFit(); };
             SyncMonitorTiles(SystemMonitor.Latest);
+            UpdateEmptyHint(); // a monitor that opens without tiles says so too (MON-184)
         }
 
         /// <summary>The monitor's tiles, in order (Settings edits this list, then calls
@@ -121,13 +122,13 @@ namespace Pickets
 
         // Rolled up, a reading may leave out what the other tiles show (network info, battery…),
         // so only the graphs take it; the rest would otherwise flash "Offline" or 0 on opening.
-        private void OnSampled(SystemSnapshot snap) => SyncMonitorTiles(snap, MonitorOpen ? null : GraphedKinds());
+        internal void OnSampled(SystemSnapshot snap) => SyncMonitorTiles(snap, MonitorOpen ? null : GraphedKinds());
 
         // A kind of tile can't be read after all (no GPU counters, or they stopped answering): drop those tiles.
-        private void OnAvailabilityChanged() => SyncMonitorTiles(SystemMonitor.Latest, MonitorOpen ? null : GraphedKinds());
+        internal void OnAvailabilityChanged() => SyncMonitorTiles(SystemMonitor.Latest, MonitorOpen ? null : GraphedKinds());
 
         // A fullscreen game was in front, so nothing was read: the graphs this fence keeps leave a gap.
-        private void OnSkipped()
+        internal void OnSkipped()
         {
             if (!IsVisible) return; // not reading anyway
             foreach (var tile in MonitorTiles)
@@ -136,7 +137,7 @@ namespace Pickets
 
         /// <summary>A tile is left out while this PC can't give its reading: no battery, no GPU
         /// counters, or a drive that isn't there.</summary>
-        private static bool CanShow(MonitorTileConfig t, SystemSnapshot? snap) => t.Kind switch
+        internal static bool CanShow(MonitorTileConfig t, SystemSnapshot? snap) => t.Kind switch
         {
             MonitorMetrics.Disk => snap == null || snap.Drives.Count == 0 || snap.Drives.Any(d => d.Name == t.Drive),
             MonitorMetrics.Battery or MonitorMetrics.Gpu or MonitorMetrics.Cores or MonitorMetrics.DiskIo =>
@@ -173,7 +174,7 @@ namespace Pickets
             }
         }
 
-        private static void UpdateTile(MonitorTile tile, SystemSnapshot s, AppOptions o)
+        internal static void UpdateTile(MonitorTile tile, SystemSnapshot s, AppOptions o)
         {
             int level = 0;
             switch (tile.Metric)
@@ -313,7 +314,7 @@ namespace Pickets
                 };
         }
 
-        private static string Uptime()
+        internal static string Uptime()
         {
             var t = TimeSpan.FromMilliseconds(Environment.TickCount64);
             return t.TotalDays >= 1 ? $"{(int)t.TotalDays} d {t.Hours} h"
@@ -324,7 +325,7 @@ namespace Pickets
         // ---------- Adding, removing and changing tiles ----------
 
         /// <summary>The fence menu's Add tile submenu: every kind of tile, disk space by drive.
-        /// Ones already on the fence, or that this PC can't show, are greyed out.</summary>
+        /// Ones already on the fence, or that this PC can't show, are grayed out.</summary>
         private void FillAddTileMenu(MenuItem parent)
         {
             parent.Items.Clear();
@@ -366,21 +367,21 @@ namespace Pickets
             }
         }
 
-        private void AddTile(MonitorTileConfig config)
+        internal void AddTile(MonitorTileConfig config)
         {
             MonitorConfig.Add(config);
             ApplyMonitorChanges();
             Announce($"Added {MonitorLayout.Label(config)}");
         }
 
-        private void RemoveTile(MonitorTile tile)
+        internal void RemoveTile(MonitorTile tile)
         {
             if (!MonitorConfig.Remove(tile.Config)) return;
             ApplyMonitorChanges();
             Announce($"Removed {tile.Label}");
         }
 
-        private void MoveTile(MonitorTile tile, int direction)
+        internal void MoveTile(MonitorTile tile, int direction)
         {
             var list = MonitorConfig;
             int i = list.IndexOf(tile.Config), j = i + direction;
@@ -417,7 +418,7 @@ namespace Pickets
         }
 
         /// <summary>A tile's own menu: rename, graph on or off, move, remove, add another.</summary>
-        private void ShowTileMenu(MonitorTile tile, UIElement target)
+        internal void ShowTileMenu(MonitorTile tile, UIElement target)
         {
             var menu = new ContextMenu { PlacementTarget = target, Placement = System.Windows.Controls.Primitives.PlacementMode.MousePoint };
             void Add(string header, Action action, bool enabled = true)
