@@ -173,8 +173,11 @@ namespace Pickets.UiTests
                     new PropertyCondition(AutomationElement.NameProperty, "OK"))) != null));
                 Click(done, "OK");
 
+                // ORG-067 the program goes to Apps
                 Assert.Equal(new[] { "Setup.exe" }, TileNames(WaitForWindow(app.Id, "Apps fence"), "Apps"));
+                // ORG-067 the rest to Documents
                 Assert.Equal(new[] { "Notes.txt" }, TileNames(WaitForWindow(app.Id, "Documents fence"), "Documents"));
+                // ORG-067 and no Desktop fence is made
                 Assert.Null(FindWindow(app.Id, "Desktop fence"));
             }
             finally

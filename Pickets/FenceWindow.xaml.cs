@@ -1149,7 +1149,7 @@ namespace Pickets
         }
 
         // Folder events come in bursts (a download, a save); reload once things settle.
-        private System.Windows.Threading.DispatcherTimer? _reloadTimer;
+        internal System.Windows.Threading.DispatcherTimer? _reloadTimer;
 
         private void ScheduleReload()
         {
@@ -1163,7 +1163,7 @@ namespace Pickets
         }
 
         // With "changed within N days", items age out without any file event; re-check now and then.
-        private System.Windows.Threading.DispatcherTimer? _ageTimer;
+        internal System.Windows.Threading.DispatcherTimer? _ageTimer;
 
         private void EnsureAgeRefresh()
         {

@@ -178,12 +178,13 @@ namespace Pickets.UiTests
                 var portal = Open(model);
                 var title = (TextBlock)portal.FindName("TitleText");
                 Settle();
+                // PORTAL-020 a missing folder shows as unavailable
                 Assert.EndsWith("(unavailable)", title.Text);
 
                 Directory.CreateDirectory(folder);
                 File.WriteAllText(Path.Combine(folder, "Report.txt"), "x");
 
-                Assert.True(Ui.WaitUntil(() => !title.Text.EndsWith("(unavailable)") && portal.ItemsSource.Count == 1), title.Text);
+                Assert.True(Ui.WaitUntil(() => !title.Text.EndsWith("(unavailable)") && portal.ItemsSource.Count == 1), "PORTAL-021 it comes back by itself: " + title.Text);
             });
         }
 
