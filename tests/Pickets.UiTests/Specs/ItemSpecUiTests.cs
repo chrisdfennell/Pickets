@@ -1371,6 +1371,9 @@ namespace Pickets.UiTests.ItemFindSpecs
                 Assert.True(Current(f) == -1, "ITEM-118 with nothing selected no tile becomes current");
                 Assert.True(f.IsKeyboardFocusWithin, "ITEM-118 keyboard focus is in the fence");
                 Assert.True(f.SelectedCount == 0, "ITEM-118 nothing gets selected");
+                Spec.Press(f, Key.Space);
+                Assert.True(!Spec.Windows().OfType<QuickLookWindow>().Any(w => w.IsVisible),
+                            "ITEM-118 Space opens nothing when activating made no tile current");
                 Spec.Press(f, Key.Down);
                 Assert.True(Current(f) == 0, "ITEM-118 the first arrow goes to the first tile, not the second row");
 

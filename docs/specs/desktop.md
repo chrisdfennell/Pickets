@@ -142,8 +142,8 @@ and keeps fences in the desktop layer, sharp on every monitor.
   "Double-click the desktop to show desktop icons" (`DoubleClickDesktopToToggleIcons`, on by default).
 - **DESK-091** With the first on, a double-click on empty desktop hides or shows all fences, the same as
   Ctrl+Alt+H; with the second on and the desktop taken over (DESK-095), it toggles Windows' own desktop icons behind
-  the fences. With neither on, clicks
-  aren't watched; turning the first off while fences are hidden shows them again. [manual]
+  the fences. With neither on, clicks aren't watched; turning the first off while fences are hidden shows them
+  again. [manual]
 - **DESK-092** A double-click only counts on empty desktop: Explorer's desktop window, not a desktop icon (when
   those show), a folder window or any other window. [manual]
 - **DESK-093** Two left presses count as a double-click when the second comes within Windows' double-click time and
