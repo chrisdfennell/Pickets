@@ -82,7 +82,7 @@ namespace Pickets.Services
         /// <summary>Settings → how often monitors read.</summary>
         public static void SetInterval(int seconds)
         {
-            Interval = TimeSpan.FromSeconds(Math.Clamp(seconds, 1, 60));
+            Interval = TimeSpan.FromSeconds(Math.Clamp(seconds, 1, 10));
             if (_timer != null) _timer.Interval = Interval;
         }
 

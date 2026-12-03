@@ -192,7 +192,8 @@ is in STYLE; the right-drag gesture that can draw a monitor is in DESK.
 
 ## When monitors read
 - **MON-150** Settings' Update every offers 1, 2, 5 or 10 seconds, 2 by default (`MonitorIntervalSeconds`); a
-  value edited into config.json is kept within 1 to 60 seconds. A new interval applies to readings at once.
+  value edited into config.json is kept within 1 to 10 seconds, as README says. A new interval applies to readings
+  at once.
 - **MON-151** Settings' Graph length offers 1, 2, 5 or 10 minutes, 2 by default (`MonitorHistoryMinutes`).
 - **MON-152** Each reading reads only the kinds that some monitor's tiles show; the rest of the reading stays empty
   (0, no drives, no battery, no connection).

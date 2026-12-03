@@ -655,7 +655,9 @@ namespace Pickets.Tests.Specs
                 SystemMonitor.SetInterval(0);
                 Assert.Equal(TimeSpan.FromSeconds(1), SystemMonitor.Interval); // MON-150 at least 1 second
                 SystemMonitor.SetInterval(600);
-                Assert.Equal(TimeSpan.FromSeconds(60), SystemMonitor.Interval); // MON-150 at most 60
+                Assert.Equal(TimeSpan.FromSeconds(10), SystemMonitor.Interval); // MON-150 at most 10
+                SystemMonitor.SetInterval(30);
+                Assert.Equal(TimeSpan.FromSeconds(10), SystemMonitor.Interval); // MON-150 a hand-edited 30 is 10 too
                 SystemMonitor.SetInterval(5);
                 Assert.Equal(TimeSpan.FromSeconds(5), SystemMonitor.Interval); // MON-150
 
