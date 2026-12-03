@@ -770,8 +770,8 @@ namespace Pickets.UiTests.ItemFindSpecs
                 FenceWindow.RequestAssignItems = (_, __) => assigned = true;
                 Spec.Drop(f, Spec.Files(Spec.File(dir, "a.txt")), null);
                 var menu = Spec.Get<ContextMenu>(f, "_dropMenu");
-                Assert.True(Spec.Headers(menu).SequenceEqual(new[] { "Move \"a.txt\" to the desktop", "Create a shortcut on the desktop", "—", "Cancel" }),
-                            "ITEM-044 one file: Move \"name\" to the desktop, Create a shortcut, Cancel");
+                Assert.True(Spec.Headers(menu).SequenceEqual(new[] { "Move “a.txt” to the desktop", "Create a shortcut on the desktop", "—", "Cancel" }),
+                            "ITEM-044 one file: Move “name” to the desktop (curly quotes), Create a shortcut, Cancel");
                 Assert.True(!assigned, "ITEM-044 nothing happens before the user picks");
                 menu.IsOpen = false;
                 Spec.Drop(f, Spec.Files(Spec.File(dir, "b.txt"), Spec.File(dir, "c.txt")), null);

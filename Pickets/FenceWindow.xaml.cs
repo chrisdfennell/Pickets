@@ -2748,7 +2748,7 @@ namespace Pickets
         private void PromptOffDesktopDrop(List<string> sources)
         {
             string userDesktop = Pickets.Services.Sandbox.UserDesktop;
-            string what = sources.Count == 1 ? $"\"{Path.GetFileName(sources[0])}\"" : $"{sources.Count} items";
+            string what = sources.Count == 1 ? $"“{Path.GetFileName(sources[0])}”" : $"{sources.Count} items";
 
             var menu = _dropMenu = new ContextMenu
             {
