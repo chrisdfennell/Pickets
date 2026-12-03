@@ -18,5 +18,14 @@ namespace Pickets.Services
         /// <summary>Whether any fence holds desktop items (portals and system monitors don't).</summary>
         public static bool HoldsDesktopItems(IEnumerable<FenceModel> fences) =>
             fences.Any(f => f.HoldsDesktopItems && f.ItemPaths.Count > 0);
+
+        /// <summary>Whether a double-click on empty desktop toggles Windows' own icons: only once
+        /// Pickets has taken over, so a fresh install never hides them (DESK-095).</summary>
+        public static bool DoubleClickTogglesIcons(bool toggleIconsSetting, bool takenOver) =>
+            toggleIconsSetting && takenOver;
+
+        /// <summary>Whether desktop double-clicks need watching at all.</summary>
+        public static bool WatchDoubleClicks(bool peekFencesSetting, bool toggleIconsSetting, bool takenOver) =>
+            peekFencesSetting || DoubleClickTogglesIcons(toggleIconsSetting, takenOver);
     }
 }

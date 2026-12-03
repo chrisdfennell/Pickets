@@ -141,7 +141,8 @@ and keeps fences in the desktop layer, sharp on every monitor.
 - **DESK-090** Settings has "Double-click the desktop to hide fences" (`DoubleClickPeekFences`, off by default) and
   "Double-click the desktop to show desktop icons" (`DoubleClickDesktopToToggleIcons`, on by default).
 - **DESK-091** With the first on, a double-click on empty desktop hides or shows all fences, the same as
-  Ctrl+Alt+H; with the second on, it toggles Windows' own desktop icons behind the fences. With neither on, clicks
+  Ctrl+Alt+H; with the second on and the desktop taken over (DESK-095), it toggles Windows' own desktop icons behind
+  the fences. With neither on, clicks
   aren't watched; turning the first off while fences are hidden shows them again. [manual]
 - **DESK-092** A double-click only counts on empty desktop: Explorer's desktop window, not a desktop icon (when
   those show), a folder window or any other window. [manual]
@@ -149,6 +150,10 @@ and keeps fences in the desktop layer, sharp on every monitor.
   within its double-click distance (across and up and down) of the first; after one, further double-clicks are
   ignored for 0.9 seconds.
 - **DESK-094** A double-click on a Pickets window never counts as one on the desktop.
+- **DESK-095** Until Pickets has taken over the desktop (DESK-001), a double-click never hides or shows Windows' own
+  desktop icons, whatever `DoubleClickDesktopToToggleIcons` says; clicks are then only watched when
+  `DoubleClickPeekFences` is on. The icon toggle starts working the moment the desktop is taken over and stops again
+  after Delete all fences.
 
 ## Show desktop (Win+D)
 - **DESK-100** On Show desktop (Win+D, or the far corner of the taskbar) the fences stay visible above the shown

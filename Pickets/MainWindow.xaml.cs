@@ -823,6 +823,7 @@ namespace Pickets
             BuildCatchAll();
             SaveConfig(); // BuildCatchAll only saves when it placed something
             DesktopHelper.SetDesktopIconsVisible(false);
+            ApplyDoubleClickSetting(); // the icon toggle only works once taken over
         }
 
         // After fences were replaced or restored: anything they don't place goes to the Desktop
@@ -1296,6 +1297,7 @@ namespace Pickets
                 TakenOver = false;
                 DesktopHelper.SetDesktopIconsVisible(true);
                 SaveConfig();
+                ApplyDoubleClickSetting();
             });
         }
 
@@ -1430,7 +1432,8 @@ namespace Pickets
 
         private void ApplyDoubleClickSetting()
         {
-            if (!Sandbox.IsActive && (_config.Options.DoubleClickDesktopToToggleIcons || _config.Options.DoubleClickPeekFences))
+            if (!Sandbox.IsActive && DesktopTakeover.WatchDoubleClicks(
+                    _config.Options.DoubleClickPeekFences, _config.Options.DoubleClickDesktopToToggleIcons, TakenOver))
                 DesktopDoubleClickMonitor.Start(OnDesktopDoubleClick);
             else
                 DesktopDoubleClickMonitor.Stop();
@@ -1439,7 +1442,8 @@ namespace Pickets
         private void OnDesktopDoubleClick()
         {
             if (_config.Options.DoubleClickPeekFences) TogglePeek();
-            if (_config.Options.DoubleClickDesktopToToggleIcons) DesktopHelper.ToggleDesktopIconsRobust();
+            if (DesktopTakeover.DoubleClickTogglesIcons(_config.Options.DoubleClickDesktopToToggleIcons, TakenOver))
+                DesktopHelper.ToggleDesktopIconsRobust();
         }
 
         // Shared by the double-click peek, Ctrl+Alt+H and the Show/Hide All menu items, so

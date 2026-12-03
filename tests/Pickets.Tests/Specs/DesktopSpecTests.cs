@@ -71,6 +71,26 @@ namespace Pickets.Tests.Specs
             Assert.False(DesktopHelper.RestoreIconsOnExit, "DESK-011 nothing is restored on exit until MainWindow says it has taken over");
         }
 
+        [Fact]
+        public void Before_the_takeover_a_double_click_never_touches_the_desktop_icons()
+        {
+            Assert.False(DesktopTakeover.DoubleClickTogglesIcons(toggleIconsSetting: true, takenOver: false),
+                "DESK-095 before the takeover the icon toggle is off even with its switch on");
+            Assert.True(DesktopTakeover.DoubleClickTogglesIcons(toggleIconsSetting: true, takenOver: true),
+                "DESK-095 once taken over the switch toggles the icons");
+            Assert.False(DesktopTakeover.DoubleClickTogglesIcons(toggleIconsSetting: false, takenOver: true),
+                "DESK-091 with the switch off a double-click never toggles the icons");
+
+            Assert.False(DesktopTakeover.WatchDoubleClicks(peekFencesSetting: false, toggleIconsSetting: true, takenOver: false),
+                "DESK-095 before the takeover, with only the icon switch on, clicks aren't watched");
+            Assert.True(DesktopTakeover.WatchDoubleClicks(peekFencesSetting: true, toggleIconsSetting: true, takenOver: false),
+                "DESK-095 before the takeover the hide-fences switch still has clicks watched");
+            Assert.True(DesktopTakeover.WatchDoubleClicks(peekFencesSetting: false, toggleIconsSetting: true, takenOver: true),
+                "DESK-095 once taken over the icon switch has clicks watched");
+            Assert.False(DesktopTakeover.WatchDoubleClicks(peekFencesSetting: false, toggleIconsSetting: false, takenOver: true),
+                "DESK-091 with neither switch on, clicks aren't watched");
+        }
+
         // ----- Repairing a config -----
 
         [Fact]
