@@ -8,7 +8,7 @@ the switch exists, its default and that it is saved in `config.json`.
 - **APP-001** The Pickets window is titled `Pickets` and its sidebar has three pages, `Home`, `Settings` and
   `About`; with no saved page it opens on Home.
 - **APP-002** Its own title bar has three buttons, read as `Minimize to tray`, `Maximize` (`Restore` while
-  maximized) and `Quit Pickets`; the sidebar has a `Hide to tray` button.
+  maximized, also when it opened maximized) and `Quit Pickets`; the sidebar has a `Hide to tray` button.
 - **APP-003** Dragging the top 40 pixels moves the window and double-clicking them maximizes it, as with a
   Windows title bar; while maximized the content keeps a 7-pixel margin so nothing hangs off the screen. [manual]
 - **APP-004** The window opens 1080 × 720 when no size is saved and can't be made smaller than 860 × 560; a smaller

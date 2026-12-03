@@ -512,6 +512,7 @@ namespace Pickets.UiTests.Specs
                 var hwnd = new IntPtr(main.Current.NativeWindowHandle);
                 var state = (WindowPattern)main.GetCurrentPattern(WindowPattern.Pattern);
                 Assert.True(Eventually(() => state.Current.WindowVisualState == WindowVisualState.Maximized), "APP-011 it opens maximized as saved");
+                Assert.True(Eventually(() => TryFind(main, ControlType.Button, "Restore") != null), "APP-002 opened maximized, the maximize button already reads Restore");
                 state.SetWindowVisualState(WindowVisualState.Normal);
                 Assert.True(Eventually(() => TryFind(main, ControlType.Button, "Maximize") != null), "APP-002 Maximize while not maximized");
                 state.SetWindowVisualState(WindowVisualState.Maximized);
