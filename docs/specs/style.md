@@ -10,7 +10,8 @@ belong to APP and A11Y. "Saved" means Pickets writes the change to config.json (
 ## Color
 - **STYLE-010** The Color menu offers Default (no color) and the presets Blue `#3B82F6`, Teal `#14B8A6`, Green
   `#22C55E`, Amber `#F59E0B`, Red `#EF4444`, Pink `#EC4899` and Purple `#8B5CF6`, each with a swatch. The choice is
-  saved as `AccentColor` (Default saves none) and ticked in the menu.
+  saved as `AccentColor` (Default saves none) and ticked in the menu. Only that one entry is ticked: Custom… never
+  is, so a custom color leaves every entry unticked.
 - **STYLE-011** Custom… opens the Windows color picker at the fence's color and saves the picked color as `#RRGGBB`.
   [manual]
 - **STYLE-012** Without a color, the title bar is `#2B2B2B` and the body `#202020` in the dark theme, `#E3E6EB` and

@@ -2982,7 +2982,8 @@ namespace Pickets
             if (parent is null) return;
             foreach (var obj in parent.Items)
                 if (obj is MenuItem mi)
-                    mi.IsChecked = string.Equals(Convert.ToString(mi.Tag), activeTag, StringComparison.Ordinal);
+                    // An entry without a tag (Custom…) is an action, never a value: never ticked (STYLE-010).
+                    mi.IsChecked = mi.Tag != null && string.Equals(Convert.ToString(mi.Tag), activeTag, StringComparison.Ordinal);
         }
 
         // ✕ closes the fence but keeps it (and its items); it stays closed until reopened.

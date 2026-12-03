@@ -66,6 +66,32 @@ namespace Pickets.UiTests.Specs.Fences
         }
 
         [Fact]
+        public void The_color_menu_ticks_only_the_fences_color_never_custom()
+        {
+            Ui.Run(() =>
+            {
+                FenceWindow.Options = new AppOptions();
+                var model = Model();
+                var fence = Open(model);
+                Settle();
+                // Every entry, untagged ones (Custom…) included, by its header.
+                string[] Ticked() => fence.ColorMenu.Items.OfType<System.Windows.Controls.MenuItem>().Where(m => m.IsChecked)
+                                                       .Select(m => Convert.ToString(m.Header) ?? "").ToArray();
+
+                SpecUi.RefreshMenu(fence);
+                Assert.True(Ticked().SequenceEqual(new[] { "Default" }), "STYLE-010 no color: only Default is ticked, not Custom… (" + string.Join(", ", Ticked()) + ")");
+
+                SpecUi.Click(SpecUi.ByTag(fence.ColorMenu, "#14B8A6"));
+                SpecUi.RefreshMenu(fence);
+                Assert.True(Ticked().SequenceEqual(new[] { "Teal" }), "STYLE-010 a preset: only it is ticked (" + string.Join(", ", Ticked()) + ")");
+
+                model.AccentColor = "#123456";
+                SpecUi.RefreshMenu(fence);
+                Assert.True(Ticked().Length == 0, "STYLE-010 a custom color leaves every entry unticked (" + string.Join(", ", Ticked()) + ")");
+            });
+        }
+
+        [Fact]
         public void Default_colors_follow_the_theme_and_a_color_tints_them()
         {
             Ui.Run(() =>
