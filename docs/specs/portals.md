@@ -61,8 +61,9 @@ none), opening, renaming and recycling tiles are ITEM's, layouts that carry port
   one the user renamed keeps its name. A folder that doesn't exist changes nothing.
 - **PORTAL-043** Dropping a single folder on a portal opens a menu with "Show “<folder name>” in this portal",
   which points the portal at it, and Cancel.
-- **PORTAL-044** Dropping files on a portal copies them into the folder it shows; a file whose name is already
-  there is skipped, never overwritten, and folders dropped together with other items are skipped.
+- **PORTAL-044** Dropping files on a portal copies them into the folder it shows, never over a file: a name that is
+  already there gets the first free name, "b (2).txt", "b (3).txt" and so on (as desktop drops do, ITEM-047).
+  Folders dropped together with other items are skipped.
 
 ## Filter
 - **PORTAL-050** Filter patterns are split at semicolons, commas and spaces; `.pdf` means `*.pdf`, a word without

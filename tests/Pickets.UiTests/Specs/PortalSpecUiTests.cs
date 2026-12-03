@@ -348,7 +348,12 @@ namespace Pickets.UiTests.Specs
                 Assert.True(File.Exists(Path.Combine(target, "a.txt")) && File.Exists(a), "PORTAL-044 a file is copied in");
                 Assert.True(File.ReadAllText(Path.Combine(target, "b.txt")) == "old", "PORTAL-044 an existing file is never overwritten");
                 Assert.True(!Directory.Exists(Path.Combine(target, "Sub")), "PORTAL-044 a folder dropped with other items is skipped");
-                Assert.True(Names(w).SequenceEqual(new[] { "a.txt", "b.txt" }), "PORTAL-044 the portal shows the copy");
+                Assert.True(File.Exists(Path.Combine(target, "b (2).txt")) && File.ReadAllText(Path.Combine(target, "b (2).txt")) == File.ReadAllText(b),
+                            "PORTAL-044 a name that is taken gets the first free name");
+                Drop(w, b);
+                Assert.True(File.Exists(Path.Combine(target, "b (3).txt")), "PORTAL-044 and the next one after that");
+                Assert.True(File.ReadAllText(Path.Combine(target, "b.txt")) == "old" && File.Exists(b), "PORTAL-044 the existing file and the original stay as they were");
+                Assert.True(Names(w).SequenceEqual(new[] { "a.txt", "b (2).txt", "b (3).txt", "b.txt" }), "PORTAL-044 the portal shows the copies (" + string.Join(", ", Names(w)) + ")");
             });
         }
 

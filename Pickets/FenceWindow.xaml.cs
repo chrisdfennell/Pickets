@@ -2692,8 +2692,8 @@ namespace Pickets
                     try
                     {
                         if (Directory.Exists(p)) continue;
-                        var dest = Path.Combine(_currentFolder, Path.GetFileName(p));
-                        if (!File.Exists(dest)) File.Copy(p, dest);
+                        // Never over a file: a taken name gets the first free one, "b (2).txt" (PORTAL-044).
+                        File.Copy(p, UniqueDesktopPath(_currentFolder, Path.GetFileName(p)));
                     }
                     catch { /* ignore */ }
                 }
