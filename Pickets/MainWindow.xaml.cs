@@ -138,7 +138,7 @@ namespace Pickets
         // ========== Welcome tour ==========
         private void ShowWelcome()
         {
-            var dlg = new WelcomeDialog();
+            var dlg = new WelcomeDialog(_config.Options); // the user's own shortcuts (APP-081)
             if (IsVisible) { dlg.Owner = this; dlg.WindowStartupLocation = WindowStartupLocation.CenterOwner; }
             dlg.ShowDialog();
             if (dlg.OrganizeRequested) AutoImportDesktop_Click(null, null);

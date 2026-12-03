@@ -268,6 +268,27 @@ namespace Pickets.Tests.Specs
             });
         }
 
+        [Fact]
+        public void The_welcome_names_the_users_own_shortcuts()
+        {
+            Sta(() =>
+            {
+                string Tip(WelcomeDialog w) => System.Text.RegularExpressions.Regex.Replace(string.Join(" ", ShortcutSpecTests.LogicalTree(w).OfType<TextBlock>()
+                    .SelectMany(t => t.Inlines.OfType<System.Windows.Documents.Run>()).Select(r => r.Text)), @"\s+", " ");
+
+                var changed = new WelcomeDialog(new AppOptions { SearchHotkey = "Ctrl+Shift+Space", ToggleFencesHotkey = "Ctrl+Alt+Q" });
+                Assert.True(Tip(changed).Contains("Ctrl+Shift+Space searches every fence."), "APP-081 the user's search shortcut: " + Tip(changed));
+                Assert.True(Tip(changed).Contains("Ctrl+Alt+Q hides or shows all fences."), "APP-081 the user's hide-or-show shortcut");
+                Assert.False(Tip(changed).Contains("Ctrl+Alt+F"), "APP-081 not the default once changed");
+
+                var off = new WelcomeDialog(new AppOptions { GlobalHotkeys = false });
+                Assert.True(Tip(off).Contains("Search fences on the Home page searches every fence.") &&
+                            Tip(off).Contains("Hide all fences on the Home page hides or shows them."),
+                            "APP-081 with global shortcuts off, Home's buttons: " + Tip(off));
+                Assert.False(Tip(off).Contains("Ctrl+Alt"), "APP-081 and no keys that don't work");
+            });
+        }
+
         // ---------- helpers ----------
 
         private static List<Button> Buttons(MessageDialog d) => d.ButtonRow.Children.OfType<Button>().ToList();

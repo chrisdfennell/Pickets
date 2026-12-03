@@ -119,9 +119,11 @@ the switch exists, its default and that it is saved in `config.json`.
 - **APP-080** On a first start (no `config.json` and no backup of it), the `Welcome to Pickets` dialog opens once
   the fences are on screen; later starts don't show it.
 - **APP-081** It explains the basics in four tips (nothing changes until you say so; right-drag on empty desktop
-  draws a fence and left-drag selects across fences; double-click a title to roll it up; `Ctrl+Alt+F` searches
-  and `Ctrl+Alt+H` hides or shows all fences) and offers two buttons: `Organize my desktop for me` (the default,
-  Enter) and `I'll set it up myself` (Esc).
+  draws a fence and left-drag selects across fences; double-click a title to roll it up; the search shortcut
+  searches every fence and the hide-or-show shortcut hides or shows all fences, naming the user's own shortcuts,
+  `Ctrl+Alt+F` and `Ctrl+Alt+H` by default; with global shortcuts off that tip names Home's `Search fences` and
+  `Hide all fences` instead) and offers two buttons: `Organize my desktop for me` (the default, Enter) and `I'll
+  set it up myself` (Esc).
 - **APP-082** `Organize my desktop for me` runs Auto-import, the same as Home's `Auto-import desktop` (ORG);
   `I'll set it up myself` or closing the dialog leaves the desktop as it is.
 - **APP-083** About → `Welcome tour` opens the dialog again at any time.
