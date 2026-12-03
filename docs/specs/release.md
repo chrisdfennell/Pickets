@@ -43,3 +43,16 @@ Releasing by hand is described in `docs/RELEASING.md`.
   winget as `chrisdfennell.Pickets`; without the `WINGET_TOKEN` secret it is skipped.
 - **REL-042** Replacing the generated release notes with a written summary, submitting the first winget version by
   hand and adding the signing secrets are done by the maintainer (docs/RELEASING.md). [manual]
+
+## Spec-driven gates
+- **REL-050** In the x64 build, before anything is built, CI fetches `spec_coverage.py` and `american_english.py`
+  from DTM-Mods/.github and runs `spec_coverage.py --strict`: an untested requirement or any problem (including
+  British English) fails the build. `tools/spec-check.ps1` runs the same check locally.
+- **REL-051** Every feature folder `specs/NNN-name/` (three digits, a dash, a lowercase name) holds `spec.md`,
+  `plan.md` and `tasks.md`; its spec has a Living Spec Changes table naming at least one requirement, each defined
+  (or retired) in `docs/specs`; a spec whose Status starts with "Implemented" has no unticked task; a planned spec
+  has no `[NEEDS CLARIFICATION` marker outside a code span. The unit tests check every folder, so CI fails
+  otherwise.
+- **REL-052** On a pull request that changes a file under `Pickets/` or `Pickets.Installer/`, CI fails with "This
+  pull request changes the app but has no Spec Kit feature folder" unless the pull request also adds or changes a
+  file under `specs/NNN-name/`.

@@ -25,6 +25,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2   # a pull request's merge commit with its base as first parent (Spec Kit feature folder)
 
       - uses: actions/setup-dotnet@v6
         with:
@@ -51,6 +53,18 @@ jobs:
             curl -fsSL "https://raw.githubusercontent.com/DTM-Mods/.github/main/ci/$f" -o ".dtm-ci/$f"
           done
           python .dtm-ci/spec_coverage.py --strict --github --summary "$GITHUB_STEP_SUMMARY"
+
+      # Spec Kit: every change to the app comes with its feature folder specs/NNN-name/ (spec, plan, tasks).
+      # See .specify/memory/constitution.md, principle II.
+      - name: Spec Kit feature folder
+        if: github.event_name == 'pull_request' && matrix.arch == 'x64'
+        shell: bash
+        run: |
+          changed=$(git diff --name-only HEAD^1 HEAD)
+          if echo "$changed" | grep -qE '^(Pickets|Pickets\.Installer)/' && ! echo "$changed" | grep -qE '^specs/[0-9]{3}-[^/]+/'; then
+            echo "::error::This pull request changes the app but has no Spec Kit feature folder (specs/NNN-name/ with spec.md, plan.md and tasks.md). Every change goes through Spec Kit: see .specify/memory/constitution.md."
+            exit 1
+          fi
 
       - name: Restore
         run: dotnet restore Pickets/Pickets.csproj
