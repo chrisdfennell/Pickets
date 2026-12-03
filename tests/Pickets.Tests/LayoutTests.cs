@@ -108,6 +108,7 @@ namespace Pickets.Tests
         public void A_fence_on_screen_is_left_where_it_is()
         {
             var r = new Rect(2000, 100, 400, 300);
+            // LAYOUT-033
             Assert.Equal(r, ScreenLayout.FitOnScreen(r, TwoMonitors));
         }
 
@@ -115,6 +116,7 @@ namespace Pickets.Tests
         public void A_fence_on_a_disconnected_monitor_moves_onto_the_nearest_one()
         {
             var fit = ScreenLayout.FitOnScreen(new Rect(4200, 300, 400, 300), TwoMonitors);
+            // LAYOUT-034
             Assert.Equal(new Rect(3440, 300, 400, 300), fit); // pulled onto the right-hand monitor
         }
 
@@ -122,6 +124,7 @@ namespace Pickets.Tests
         public void A_fence_above_the_screen_comes_down_so_its_title_bar_is_reachable()
         {
             var fit = ScreenLayout.FitOnScreen(new Rect(100, -500, 400, 300), TwoMonitors);
+            // LAYOUT-035
             Assert.Equal(0, fit.Top);
         }
 
@@ -129,6 +132,7 @@ namespace Pickets.Tests
         public void A_fence_bigger_than_the_screen_is_shrunk_to_fit()
         {
             var fit = ScreenLayout.FitOnScreen(new Rect(-5000, 0, 3000, 2000), TwoMonitors);
+            // LAYOUT-036
             Assert.True(fit.Width <= 1920 && fit.Height <= 1040);
         }
     }

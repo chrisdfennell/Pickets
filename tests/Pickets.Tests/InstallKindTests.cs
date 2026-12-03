@@ -17,6 +17,7 @@ namespace Pickets.Tests
         [InlineData(@"C:\Users\me\AppData\Local\ProgramsOld\Pickets\", InstallKind.Portable)]
         public void The_install_kind_comes_from_where_Pickets_runs(string dir, InstallKind expected)
         {
+            // UPD-030
             Assert.Equal(expected, UpdateService.KindOf(dir, ProgramFiles, UserPrograms));
         }
 
@@ -58,6 +59,7 @@ namespace Pickets.Tests
         [Fact]
         public void Each_kind_updates_from_its_own_installer()
         {
+            // UPD-031
             Assert.Equal("Pickets-x64.msi", UpdateService.MsiAssetName(InstallKind.AllUsers, "x64"));
             Assert.Equal("Pickets-arm64-user.msi", UpdateService.MsiAssetName(InstallKind.JustMe, "arm64"));
         }

@@ -22,7 +22,8 @@ namespace Pickets.Tests
         [InlineData(" 17:45 ", 17, 45)]
         public void Times_parse(string text, int h, int m)
         {
-            Assert.True(ProfileSchedule.TryParseTime(text, out var t));
+            Assert.True(ProfileSchedule.TryParseTime(text, out var t), "PROF-043 " + text + " is a time");
+            // PROF-043
             Assert.Equal(new TimeSpan(h, m, 0), t);
         }
 
@@ -31,34 +32,36 @@ namespace Pickets.Tests
         [InlineData(null)]
         [InlineData("25:00")]
         [InlineData("9am")]
-        public void Bad_times_dont_parse(string? text) => Assert.False(ProfileSchedule.TryParseTime(text, out _));
+        public void Bad_times_dont_parse(string? text) => Assert.False(ProfileSchedule.TryParseTime(text, out _), "PROF-043 not a time: " + text);
 
         [Fact]
         public void A_time_passing_switches()
         {
+            // PROF-044 a time that passed since the previous check switches
             Assert.Same(Work, ProfileSchedule.Due(All, Fri.AddHours(8.99), Fri.AddHours(9)));
             Assert.Same(Home, ProfileSchedule.Due(All, Fri.AddHours(17.4), Fri.AddHours(17.6)));
         }
 
         [Fact]
         public void Nothing_is_due_between_switch_times() =>
-            Assert.Null(ProfileSchedule.Due(All, Fri.AddHours(10), Fri.AddHours(17)));
+            Assert.Null(ProfileSchedule.Due(All, Fri.AddHours(10), Fri.AddHours(17))); // PROF-044
 
         [Fact]
         public void Weekdays_only_skips_the_weekend() =>
-            Assert.Null(ProfileSchedule.Due(All, Sat.AddHours(8), Sat.AddHours(10)));
+            Assert.Null(ProfileSchedule.Due(All, Sat.AddHours(8), Sat.AddHours(10))); // PROF-046
 
         [Fact]
         public void After_sleeping_through_several_the_latest_wins() =>
-            Assert.Same(Home, ProfileSchedule.Due(All, Fri.AddHours(8), Fri.AddHours(20)));
+            Assert.Same(Home, ProfileSchedule.Due(All, Fri.AddHours(8), Fri.AddHours(20))); // PROF-047 the latest wins
 
         [Fact]
         public void Overnight_spans_midnight() =>
-            Assert.Same(Work, ProfileSchedule.Due(All, Fri.AddDays(-1).AddHours(20), Fri.AddHours(9.5)));
+            Assert.Same(Work, ProfileSchedule.Due(All, Fri.AddDays(-1).AddHours(20), Fri.AddHours(9.5))); // PROF-047 over midnight
 
         [Fact]
         public void Description_is_readable()
         {
+            // PROF-047 the description
             Assert.Equal("at 9:00 on weekdays", ProfileSchedule.Describe(Work));
             Assert.Equal("at 17:30", ProfileSchedule.Describe(Home));
             Assert.Equal("", ProfileSchedule.Describe(Manual));

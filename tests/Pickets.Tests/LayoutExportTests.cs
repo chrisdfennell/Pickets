@@ -25,6 +25,7 @@ namespace Pickets.Tests
             var fences = Fences();
             LayoutSnapshots.RemapPaths(fences, @"C:\Users\alice", @"C:\Users\bob\");
 
+            // LAYOUT-023 LAYOUT-024 items, tab items, backgrounds and portal folders move to the new user
             Assert.Equal(@"C:\Users\bob\Desktop\Budget.xlsx", fences[0].ItemPaths[0]);
             Assert.Equal(@"C:\Users\bob\Desktop\Budget.xlsx", fences[0].Tabs[0].ItemPaths[0]);
             Assert.Equal(@"C:\Users\bob\Pictures\bg.jpg", fences[0].BackgroundMedia);
@@ -37,6 +38,7 @@ namespace Pickets.Tests
             var fences = Fences();
             LayoutSnapshots.RemapPaths(fences, @"C:\Users\alice", @"C:\Users\bob");
 
+            // LAYOUT-024 special items and other paths are left alone
             Assert.Equal(@"shell:::{20D04FE0-3AEA-1069-A2D8-08002B30309D}", fences[0].ItemPaths[1]);
             Assert.Equal(@"D:\Shared\Plan.docx", fences[0].ItemPaths[2]);
         }
@@ -46,6 +48,7 @@ namespace Pickets.Tests
         {
             var fences = new List<FenceModel> { new() { ItemPaths = { @"C:\Users\alice2\Desktop\x.txt" } } };
             LayoutSnapshots.RemapPaths(fences, @"C:\Users\alice", @"C:\Users\bob");
+            // LAYOUT-024 only whole folders move
             Assert.Equal(@"C:\Users\alice2\Desktop\x.txt", fences[0].ItemPaths.Single());
         }
 
@@ -54,6 +57,7 @@ namespace Pickets.Tests
         {
             var fences = new List<FenceModel> { new() { ItemPaths = { @"C:\Users\alice\OneDrive\Desktop\a.txt" } } };
             LayoutSnapshots.RemapPaths(fences, @"C:\Users\alice\OneDrive\Desktop", @"C:\Users\bob\Desktop");
+            // LAYOUT-023 a redirected desktop maps onto the local one
             Assert.Equal(@"C:\Users\bob\Desktop\a.txt", fences[0].ItemPaths.Single());
         }
     }
