@@ -33,8 +33,8 @@ shortcuts themselves, registering them and changing them, are KEY; this file is 
   1200) and 78% high (at most 860), above other windows. [manual]
 - **FIND-022** Its header shows the item's name, icon and details: "<EXT> file · <size> · modified <date and time>
   · <folder>" ("File" without an extension), "Folder · modified <date and time> · <parent folder>" for folders,
-  and "Windows item" for special items. Sizes read "N bytes", whole "N KB", or "N.N MB" and "N.N GB"; the date reads
-  like "Mar 3, 2026 2:41 PM".
+  and "Windows item" for special items. Sizes read as in list view (ITEM-122); the date reads like "Mar 3, 2026 2:41
+  PM".
 - **FIND-023** Pictures (`.jpg .jpeg .png .gif .bmp .webp .tif .tiff .ico .heic .heif`) are shown large.
 - **FIND-024** Videos (`.mp4 .m4v .mov .wmv .avi .mkv .webm`) and audio (`.mp3 .wav .wma .m4a .aac .flac .ogg`)
   open in the media view, with a play/pause button; audio shows a music note instead of a picture.

@@ -155,10 +155,8 @@ namespace Pickets
         private static string TypeName(string ext) =>
             string.IsNullOrEmpty(ext) ? "File" : ext.TrimStart('.').ToUpperInvariant() + " file";
 
-        private static string Size(long bytes) =>
-            bytes >= 1L << 30 ? $"{bytes / (double)(1L << 30):0.0} GB" :
-            bytes >= 1L << 20 ? $"{bytes / (double)(1L << 20):0.0} MB" :
-            bytes >= 1L << 10 ? $"{bytes / 1024.0:0} KB" : $"{bytes} bytes";
+        // Sizes read the same as in list view and the tooltip (ITEM-122, FIND-022).
+        private static string Size(long bytes) => Pickets.Services.ItemDetails.Size(bytes);
 
         // ---------- Media ----------
         private void Player_MediaOpened(object sender, RoutedEventArgs e) { }

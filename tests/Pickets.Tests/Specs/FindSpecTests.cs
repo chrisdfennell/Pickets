@@ -2,6 +2,7 @@ using System;
 using System.Globalization;
 using System.IO;
 using System.Reflection;
+using Pickets.Services;
 using System.Threading;
 using Xunit;
 
@@ -26,8 +27,13 @@ namespace Pickets.Tests.ItemFindSpecs
             finally { Thread.CurrentThread.CurrentCulture = old; }
         }
 
-        private static string Size(long bytes) =>
-            (string)typeof(QuickLookWindow).GetMethod("Size", BindingFlags.NonPublic | BindingFlags.Static)!.Invoke(null, new object[] { bytes })!;
+        /// <summary>The size part of Quick Look's details for a file of <paramref name="bytes"/> bytes.</summary>
+        private string QuickLookSize(long bytes)
+        {
+            var file = Path.Combine(_dir, $"size-{bytes}.bin");
+            using (var fs = File.Create(file)) fs.SetLength(bytes);
+            return InUs(() => QuickLookWindow.Details(file)).Split(" · ")[1];
+        }
 
         [Fact]
         public void The_default_shortcuts_are_ctrl_alt_f_and_ctrl_alt_space()
@@ -52,7 +58,7 @@ namespace Pickets.Tests.ItemFindSpecs
             File.WriteAllText(bare, "x");
             File.SetLastWriteTime(bare, when);
             // FIND-022 no extension reads "File"
-            Assert.Equal($"File · 1 bytes · modified Mar 3, 2026 2:41 PM · {_dir}", InUs(() => QuickLookWindow.Details(bare)));
+            Assert.Equal($"File · 1 byte · modified Mar 3, 2026 2:41 PM · {_dir}", InUs(() => QuickLookWindow.Details(bare)));
 
             var folder = Directory.CreateDirectory(Path.Combine(_dir, "Sub")).FullName;
             Directory.SetLastWriteTime(folder, when);
@@ -63,14 +69,14 @@ namespace Pickets.Tests.ItemFindSpecs
             Assert.Equal("Windows item", QuickLookWindow.Details("shell:::{20D04FE0-3AEA-1069-A2D8-08002B30309D}"));
         }
 
-        [Fact]
-        public void Quick_look_sizes_are_bytes_whole_KB_or_one_decimal()
-        {
-            Assert.Equal("1023 bytes", InUs(() => Size(1023)));          // FIND-022 below 1 KB
-            Assert.Equal("2 KB", InUs(() => Size(2047)));                // FIND-022 whole KB
-            Assert.Equal("1.5 MB", InUs(() => Size(3L << 19)));          // FIND-022 MB, one decimal
-            Assert.Equal("1.0 MB", InUs(() => Size(1L << 20)));          // FIND-022 MB from exactly 1 MB
-            Assert.Equal("2.0 GB", InUs(() => Size(2L << 30)));          // FIND-022 GB
-        }
+        [Theory]
+        [InlineData(1L)]
+        [InlineData(1023L)]
+        [InlineData(2047L)]
+        [InlineData(3L << 19)]
+        [InlineData(1L << 20)]
+        public void Quick_look_and_tooltips_show_sizes_as_list_view_does(long bytes) =>
+            // FIND-022 Quick Look (and the tooltip, which shows the same details) read sizes as list view does
+            Assert.Equal(InUs(() => ItemDetails.Size(bytes)), QuickLookSize(bytes));
     }
 }

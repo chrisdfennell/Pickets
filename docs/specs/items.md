@@ -186,8 +186,9 @@ folder portal (PORTAL) or a system monitor (MON); the lasso across fences on the
   seconds.
 - **ITEM-121** In list view each row shows the size and date: "12 KB · 2:41 PM" for today, "3.4 MB · Mar 3" for
   this year, "Mar 3, 2024" before; folders show only the date; special and missing items show nothing.
-- **ITEM-122** List-view sizes are in B below 1 KB, whole KB (at least 1) below 1 MB, and MB or GB with at most one
-  decimal.
+- **ITEM-122** Sizes read the same in list view, the tooltip and Quick Look: "1 byte", "N bytes" below 1 KB (with
+  thousands separators, "1,023 bytes"), whole KB (at least 1) below 1 MB, and MB or GB with at most one decimal
+  ("3.4 MB", "2 GB").
 
 ## Icons and thumbnails
 - **ITEM-130** With Show thumbnails on (`ShowThumbnails`, on by default), pictures and videos (`.jpg .jpeg .png

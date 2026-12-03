@@ -19,14 +19,15 @@ namespace Pickets.Tests
         }
 
         [Theory]
-        [InlineData(0, "0 B")]
-        [InlineData(1023, "1023 B")]
+        [InlineData(0, "0 bytes")]
+        [InlineData(1, "1 byte")]
+        [InlineData(1023, "1,023 bytes")]
         [InlineData(1024, "1 KB")]
         [InlineData(500 * 1024, "500 KB")]
         [InlineData(3_565_158, "3.4 MB")]
         [InlineData(2L * 1024 * 1024 * 1024, "2 GB")]
         public void Sizes_are_short(long bytes, string expected) =>
-            // ITEM-122 B below 1 KB, whole KB, MB and GB with at most one decimal
+            // ITEM-122 bytes in words below 1 KB, whole KB, MB and GB with at most one decimal
             Assert.Equal(expected, InUs(() => ItemDetails.Size(bytes)));
 
         [Fact]
