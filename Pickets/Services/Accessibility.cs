@@ -65,6 +65,13 @@ namespace Pickets.Services
         }
 
         // The readable text inside a button's content, skipping glyphs.
+        /// <summary>Names a button by its current words again, after they changed (A11Y-036).</summary>
+        public static void NameFromWords(ButtonBase b)
+        {
+            var name = TextOf(b.Content) ?? b.ToolTip as string;
+            if (!string.IsNullOrWhiteSpace(name)) AutomationProperties.SetName(b, name);
+        }
+
         private static string? TextOf(object? content)
         {
             var parts = new List<string>();

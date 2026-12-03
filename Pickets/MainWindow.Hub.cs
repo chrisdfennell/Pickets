@@ -54,16 +54,10 @@ namespace Pickets
             VersionText.Text = version;
             AboutVersion.Text = version;
 
-            StateChanged += (_, __) =>
-            {
-                // Maximized borderless windows overhang the screen slightly; keep content inside.
-                if (Content is FrameworkElement root)
-                    root.Margin = WindowState == WindowState.Maximized ? new Thickness(7) : new Thickness(0);
-                MaxButton.Content = WindowState == WindowState.Maximized ? "" : "";
-                MaxButton.ToolTip = WindowState == WindowState.Maximized ? "Restore" : "Maximize";
-            };
+            StateChanged += (_, __) => ApplyWindowStateLook();
 
             RestoreWindowPlacement();
+            ApplyWindowStateLook(); // StateChanged doesn't run for the state it opens in (APP-002)
             Closing += (_, __) => RememberWindowPlacement();
 
             PreviewKeyDown += (_, e) =>
@@ -256,6 +250,7 @@ namespace Pickets
             SearchTileHint.Text = _config.Options.GlobalHotkeys
                 ? $"Find any item ({HotkeyText.NoBreak(_config.Options.SearchHotkey)})"
                 : "Find any item in any fence";
+            Pickets.Services.Accessibility.NameFromWords(SearchTile); // its name follows the hint (A11Y-036)
         }
 
         private void ToggleAllFences_Click(object sender, RoutedEventArgs e)
@@ -335,6 +330,17 @@ namespace Pickets
         }
 
         // Every switch on the Settings page: the binding has already updated the option.
+        /// <summary>The caption button and margin for the window's state: Restore while maximized,
+        /// with the content kept inside the screen (APP-002).</summary>
+        private void ApplyWindowStateLook()
+        {
+            // Maximized borderless windows overhang the screen slightly; keep content inside.
+            if (Content is FrameworkElement root)
+                root.Margin = WindowState == WindowState.Maximized ? new Thickness(7) : new Thickness(0);
+            MaxButton.Content = WindowState == WindowState.Maximized ? "" : "";
+            MaxButton.ToolTip = WindowState == WindowState.Maximized ? "Restore" : "Maximize";
+        }
+
         private void Setting_Changed(object sender, RoutedEventArgs e)
         {
             var o = _config.Options;

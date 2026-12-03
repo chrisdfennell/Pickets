@@ -365,7 +365,7 @@ namespace Pickets.UiTests.Specs
         }
 
         [Fact]
-        public void The_trays_show_all_reopens_closed_fences_and_hide_all_hides_every_fence()
+        public void The_trays_show_all_leaves_closed_fences_closed_and_hide_all_hides_every_fence()
         {
             Ui.Run(() =>
             {
@@ -383,7 +383,7 @@ namespace Pickets.UiTests.Specs
                 Assert.True(a.IsVisible && !b.IsVisible, "APP-025 showing them again leaves a closed fence closed");
                 Call(shell, "HideAll_Click", null, null);
                 Call(shell, "ShowAll_Click", null, null);
-                Assert.True(a.IsVisible && b.IsVisible && !closed.Closed, "APP-052 Show All Fences reopens closed fences too");
+                Assert.True(a.IsVisible && !b.IsVisible && closed.Closed, "APP-052 Show All Fences shows the open fences and leaves a closed one closed, as Home does");
             });
         }
 
@@ -512,6 +512,7 @@ namespace Pickets.UiTests.Specs
                 var hwnd = new IntPtr(main.Current.NativeWindowHandle);
                 var state = (WindowPattern)main.GetCurrentPattern(WindowPattern.Pattern);
                 Assert.True(Eventually(() => state.Current.WindowVisualState == WindowVisualState.Maximized), "APP-011 it opens maximized as saved");
+                Assert.True(Eventually(() => TryFind(main, ControlType.Button, "Restore") != null), "APP-002 opened maximized, the maximize button already reads Restore");
                 state.SetWindowVisualState(WindowVisualState.Normal);
                 Assert.True(Eventually(() => TryFind(main, ControlType.Button, "Maximize") != null), "APP-002 Maximize while not maximized");
                 state.SetWindowVisualState(WindowVisualState.Maximized);
@@ -732,6 +733,16 @@ namespace Pickets.UiTests.Specs
                     Assert.Equal(value, ((ValuePattern)box.GetCurrentPattern(ValuePattern.Pattern)).Current.Value);
                     Assert.False(box.Current.IsEnabled, "KEY-004 with global shortcuts off the boxes are disabled");
                 }
+
+                // The Search tile's name follows its hint when global shortcuts are turned on.
+                PressSpace(mainHwnd, Find(main, ControlType.CheckBox, "Use global shortcuts"));
+                Assert.True(ConfigBecomes(data, c => c.GetProperty("Options").GetProperty("GlobalHotkeys").GetBoolean()), "global shortcuts on");
+                Page(main, "Home");
+                Assert.True(Eventually(() => RawNames(main).Any(n => n.Type == ControlType.Button && n.Name.Contains("Find any item (Ctrl\u2060+\u2060Alt\u2060+\u2060F)"))),
+                            "A11Y-036 the Search tile is read with its current hint");
+                Page(main, "Settings");
+                PressSpace(mainHwnd, Find(main, ControlType.CheckBox, "Use global shortcuts"));
+                Assert.True(ConfigBecomes(data, c => !c.GetProperty("Options").GetProperty("GlobalHotkeys").GetBoolean()), "global shortcuts off again");
 
                 // Turning "double-click to hide" off while the fences are hidden shows them again.
                 Page(main, "Home");

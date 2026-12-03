@@ -167,6 +167,25 @@ namespace Pickets.Tests.Specs
         }
 
         [Fact]
+        public void Two_Pickets_shortcuts_with_the_same_keys_are_named_as_such()
+        {
+            var shortcuts = new[]
+            {
+                ("Hide or show all fences", "Ctrl+Alt+H"),
+                ("Search fences", "Ctrl+Alt+F"),
+                ("Bring fences in front of windows", "Ctrl+Nope"),
+                ("Next desktop profile", " ctrl + alt + f "),
+            };
+            // KEY-024 the later shortcut with the same keys (written differently) is a repeat of the earlier one
+            Assert.Equal(new string?[] { null, null, null, "Search fences" }, HotkeyText.RepeatedFrom(shortcuts));
+            // KEY-024 four different shortcuts: no repeats
+            Assert.Equal(new string?[] { null, null, null, null },
+                         HotkeyText.RepeatedFrom(new[] { ("A", "Ctrl+Alt+H"), ("B", "Ctrl+Alt+F"), ("C", "Ctrl+Alt+Space"), ("D", "Ctrl+Alt+P") }));
+            // KEY-024 the message names the box that has the keys
+            Assert.Equal("Ctrl+Alt+F is already used for “Search fences”.", HotkeyText.RepeatMessage("Ctrl+Alt+F", "Search fences"));
+        }
+
+        [Fact]
         public void A_shortcut_that_cant_be_registered_is_flagged_in_Settings()
         {
             Sta(() =>

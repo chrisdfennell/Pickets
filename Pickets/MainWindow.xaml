@@ -148,7 +148,7 @@
                                 <TextBlock Style="{StaticResource Hub.TileText}" Text="Sort into Apps, Documents and System"/>
                             </StackPanel>
                         </Button>
-                        <Button Style="{StaticResource Hub.ActionTile}" Click="Search_Click">
+                        <Button x:Name="SearchTile" Style="{StaticResource Hub.ActionTile}" Click="Search_Click">
                             <StackPanel>
                                 <TextBlock Style="{StaticResource Hub.TileGlyph}" Text="&#xE721;"/>
                                 <TextBlock Style="{StaticResource Hub.TileTitle}" Text="Search fences"/>

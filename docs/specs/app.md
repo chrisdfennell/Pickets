@@ -8,7 +8,7 @@ the switch exists, its default and that it is saved in `config.json`.
 - **APP-001** The Pickets window is titled `Pickets` and its sidebar has three pages, `Home`, `Settings` and
   `About`; with no saved page it opens on Home.
 - **APP-002** Its own title bar has three buttons, read as `Minimize to tray`, `Maximize` (`Restore` while
-  maximized) and `Quit Pickets`; the sidebar has a `Hide to tray` button.
+  maximized, also when it opened maximized) and `Quit Pickets`; the sidebar has a `Hide to tray` button.
 - **APP-003** Dragging the top 40 pixels moves the window and double-clicking them maximizes it, as with a
   Windows title bar; while maximized the content keeps a 7-pixel margin so nothing hangs off the screen. [manual]
 - **APP-004** The window opens 1080 × 720 when no size is saved and can't be made smaller than 860 × 560; a smaller
@@ -94,8 +94,9 @@ the switch exists, its default and that it is saved in `config.json`.
 - **APP-051** Its menu, in this order: `Restore Pickets`, `Undo` (UNDO-032), a separator, `New Fence`,
   `New Folder Portal…`, `New System Monitor`, `Search Fences…`, `Show All Fences`, `Hide All Fences`,
   `Toggle Desktop Icons`, `Delete All Fences…`, `Profiles` (PROF), a separator, `Check for Updates…` and `Exit`.
-- **APP-052** `Show All Fences` in the tray reopens fences closed with ✕ as well and then shows every fence;
-  `Hide All Fences` hides every fence (as in APP-025).
+- **APP-052** `Show All Fences` in the tray shows every fence not closed with ✕, the same as Home's `Show all
+  fences` (APP-025); a closed fence stays closed until it is opened from the Pickets window. `Hide All Fences` hides
+  every fence (as in APP-025).
 - **APP-053** Double-clicking the tray icon or choosing `Restore Pickets` brings the window back (APP-071). [manual]
 
 ## Start over
@@ -119,9 +120,11 @@ the switch exists, its default and that it is saved in `config.json`.
 - **APP-080** On a first start (no `config.json` and no backup of it), the `Welcome to Pickets` dialog opens once
   the fences are on screen; later starts don't show it.
 - **APP-081** It explains the basics in four tips (nothing changes until you say so; right-drag on empty desktop
-  draws a fence and left-drag selects across fences; double-click a title to roll it up; `Ctrl+Alt+F` searches
-  and `Ctrl+Alt+H` hides or shows all fences) and offers two buttons: `Organize my desktop for me` (the default,
-  Enter) and `I'll set it up myself` (Esc).
+  draws a fence and left-drag selects across fences; double-click a title to roll it up; the search shortcut
+  searches every fence and the hide-or-show shortcut hides or shows all fences, naming the user's own shortcuts,
+  `Ctrl+Alt+F` and `Ctrl+Alt+H` by default; with global shortcuts off that tip names Home's `Search fences` and
+  `Hide all fences` instead) and offers two buttons: `Organize my desktop for me` (the default, Enter) and `I'll
+  set it up myself` (Esc).
 - **APP-082** `Organize my desktop for me` runs Auto-import, the same as Home's `Auto-import desktop` (ORG);
   `I'll set it up myself` or closing the dialog leaves the desktop as it is.
 - **APP-083** About → `Welcome tour` opens the dialog again at any time.

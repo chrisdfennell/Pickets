@@ -61,6 +61,25 @@ namespace Pickets.Services
         }
 
         /// <summary>"Ctrl+Alt+F" that never wraps onto two lines (word joiners around each +).</summary>
+        /// <summary>For each of Pickets' shortcuts in order, the name of an earlier one with the same keys, or
+        /// null. A shortcut that isn't valid takes no keys (KEY-024).</summary>
+        internal static string?[] RepeatedFrom(IReadOnlyList<(string Name, string Text)> shortcuts)
+        {
+            var result = new string?[shortcuts.Count];
+            var taken = new Dictionary<(uint, uint), string>();
+            for (int i = 0; i < shortcuts.Count; i++)
+            {
+                var (name, text) = shortcuts[i];
+                if (!TryParse(text, out var mods, out var vk)) continue;
+                if (taken.TryGetValue((mods, vk), out var first)) result[i] = first;
+                else taken[(mods, vk)] = name;
+            }
+            return result;
+        }
+
+        /// <summary>"Ctrl+Alt+F is already used for “Search fences”." (KEY-024).</summary>
+        internal static string RepeatMessage(string text, string usedFor) => $"{text} is already used for “{usedFor}”.";
+
         public static string NoBreak(string shortcut) => shortcut.Replace("+", "⁠+⁠");
 
         private static string KeyName(Key key) => key switch

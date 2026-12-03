@@ -138,7 +138,7 @@ namespace Pickets
         // ========== Welcome tour ==========
         private void ShowWelcome()
         {
-            var dlg = new WelcomeDialog();
+            var dlg = new WelcomeDialog(_config.Options); // the user's own shortcuts (APP-081)
             if (IsVisible) { dlg.Owner = this; dlg.WindowStartupLocation = WindowStartupLocation.CenterOwner; }
             dlg.ShowDialog();
             if (dlg.OrganizeRequested) AutoImportDesktop_Click(null, null);
@@ -175,10 +175,21 @@ namespace Pickets
             {
                 _hotkeys = new GlobalHotkeys(new System.Windows.Interop.WindowInteropHelper(this).EnsureHandle());
                 _hotkeyProblems.Clear();
-                RegisterHotkey(_config.Options.ToggleFencesHotkey, TogglePeek);
-                RegisterHotkey(_config.Options.SearchHotkey, OpenSearch);
-                RegisterHotkey(_config.Options.FrontHotkey, ToggleFencesInFront);
-                RegisterHotkey(_config.Options.ProfileHotkey, NextProfile);
+                var o = _config.Options;
+                var shortcuts = new (string Name, string Text, Action Run)[]
+                {
+                    ("Hide or show all fences", o.ToggleFencesHotkey, TogglePeek),
+                    ("Search fences", o.SearchHotkey, OpenSearch),
+                    ("Bring fences in front of windows", o.FrontHotkey, ToggleFencesInFront),
+                    ("Next desktop profile", o.ProfileHotkey, NextProfile),
+                };
+                // Two of Pickets' own shortcuts on the same keys: the first keeps them (KEY-024).
+                var repeated = HotkeyText.RepeatedFrom(shortcuts.Select(s => (s.Name, s.Text)).ToList());
+                for (int i = 0; i < shortcuts.Length; i++)
+                {
+                    if (repeated[i] != null) _hotkeyProblems.Add(HotkeyText.RepeatMessage(shortcuts[i].Text, repeated[i]!));
+                    else RegisterHotkey(shortcuts[i].Text, shortcuts[i].Run);
+                }
             }
             catch (Exception ex)
             {
@@ -1214,12 +1225,9 @@ namespace Pickets
             DesktopHelper.ToggleDesktopIconsRobust();
         }
 
-        // Show All also reopens fences closed with ✕.
-        private void ShowAll_Click(object? sender, RoutedEventArgs? e)
-        {
-            foreach (var w in _openWindows.Where(w => w.IsClosedByUser).ToList()) w.Reopen();
-            SetFencesHidden(false);
-        }
+        // The tray's Show All does what Home's Show all fences does: fences closed with ✕ stay
+        // closed until opened from the Pickets window (APP-052).
+        private void ShowAll_Click(object? sender, RoutedEventArgs? e) => SetFencesHidden(false);
 
         private void HideAll_Click(object? sender, RoutedEventArgs? e) => SetFencesHidden(true);
 

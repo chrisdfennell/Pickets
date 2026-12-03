@@ -45,6 +45,9 @@ flagged when they can't be used; what each one does once pressed is in its own a
   `<shortcut> is already used by another app.` or
   `“<text>” isn't a valid shortcut.`, followed by `Pick a different shortcut.`; the other shortcuts still
   register. With no problems, or with global shortcuts off, nothing is shown there.
+- **KEY-024** Two Pickets shortcuts set to the same keys (compared as read back, KEY-013): the first in the order hide
+  or show, search, in front, next profile keeps them, and each later one is flagged `<shortcut> is already used for
+  “<box name>”.` (then `Pick a different shortcut.`, as in KEY-023) instead of being blamed on another app.
 
 ## Keyboard help (F1)
 - **KEY-030** F1 in the Pickets window or in any fence opens the `Keyboard shortcuts` window. [manual]

@@ -69,10 +69,10 @@
                 <DockPanel>
                     <TextBlock Style="{StaticResource TipGlyph}" Text="⌨"/>
                     <TextBlock Style="{StaticResource TipText}">
-                        <Run FontWeight="SemiBold" Foreground="{DynamicResource Dlg.Strong}" Text="Ctrl+Alt+F"/>
-                        <Run Text="searches every fence. "/>
-                        <Run FontWeight="SemiBold" Foreground="{DynamicResource Dlg.Strong}" Text="Ctrl+Alt+H"/>
-                        <Run Text="hides or shows all fences."/>
+                        <Run x:Name="SearchKeys" FontWeight="SemiBold" Foreground="{DynamicResource Dlg.Strong}" Text="Ctrl+Alt+F"/>
+                        <Run x:Name="SearchWhat" Text="searches every fence. "/>
+                        <Run x:Name="ToggleKeys" FontWeight="SemiBold" Foreground="{DynamicResource Dlg.Strong}" Text="Ctrl+Alt+H"/>
+                        <Run x:Name="ToggleWhat" Text="hides or shows all fences."/>
                     </TextBlock>
                 </DockPanel>
             </StackPanel>
