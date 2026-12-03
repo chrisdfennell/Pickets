@@ -219,5 +219,25 @@ namespace Pickets.Tests.Specs
             Assert.True(local.Contains("american_english.py") && local.Contains("git ls-files -- 'Pickets/*.cs' 'Pickets/*.xaml' 'Pickets.Installer/*.wxs' 'site/*.html' 'tests/*.cs'"),
                         "REL-053 tools/spec-check.ps1 runs the same scan");
         }
+
+        [Fact]
+        public void The_script_downloads_are_tried_again_before_the_check_fails()
+        {
+            var step = RelSpecWorkflow.Steps("build").First(s => s.Name == "Spec coverage").Text;
+            var curl = Regex.Match(step, @"^\s*curl [^\n]*$", RegexOptions.Multiline).Value;
+            Assert.True(curl.Contains("raw.githubusercontent.com"), "REL-054 the curl line that downloads the scripts: " + step);
+            Assert.True(Regex.IsMatch(curl, @"--retry 5\b") && Regex.IsMatch(curl, @"--retry-delay 5\b") && curl.Contains("--retry-all-errors"),
+                        "REL-054 CI's curl retries on any error, 5 times, 5 seconds apart: " + curl);
+            Assert.True(curl.Contains("--ssl-no-revoke"), "REL-054 CI's curl skips the Windows certificate revocation lookup: " + curl);
+
+            var local = CfgSpecKit.ReadRepoFile(@"tools\spec-check.ps1").Replace("\r\n", "\n");
+            var tries = Regex.Match(local, @"for \(\$attempt = 1; \$attempt -le 3\b");
+            Assert.True(tries.Success, "REL-054 tools/spec-check.ps1 tries each script 3 times");
+            int pause = local.IndexOf("Start-Sleep -Seconds 5", StringComparison.Ordinal);
+            int download = local.IndexOf("Invoke-WebRequest", StringComparison.Ordinal);
+            int cached = local.IndexOf("Offline: using the cached $f", StringComparison.Ordinal);
+            Assert.True(tries.Index < pause && pause < cached, "REL-054 the tries are 5 seconds apart");
+            Assert.True(tries.Index < download && download < cached, "REL-054 the cached copy only comes in after the tries");
+        }
     }
 }

@@ -3,7 +3,7 @@
 #   pwsh tools/spec-check.ps1            strict: exit 1 on anything untested or any problem
 #   pwsh tools/spec-check.ps1 -Report    list only, exit 0
 # The checker lives in DTM-Mods/.github (ci/spec_coverage.py); it's downloaded into .dtm-ci/ (git-ignored)
-# and the cached copy is used when offline.
+# and the cached copy is used when offline (after 3 tries, 5 seconds apart, so a blip doesn't count: REL-054).
 param([switch]$Report)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -11,11 +11,18 @@ $dir = Join-Path $root '.dtm-ci'
 New-Item -ItemType Directory -Force $dir | Out-Null
 foreach ($f in 'spec_coverage.py', 'american_english.py') {
     $dest = Join-Path $dir $f
-    try {
-        Invoke-WebRequest -UseBasicParsing -TimeoutSec 15 "https://raw.githubusercontent.com/DTM-Mods/.github/main/ci/$f" -OutFile "$dest.tmp"
-        Move-Item -Force "$dest.tmp" $dest
-    } catch {
-        if (-not (Test-Path $dest)) { throw "Can't download $f and there's no cached copy: $_" }
+    $downloaded = $false
+    $failure = $null
+    for ($attempt = 1; $attempt -le 3 -and -not $downloaded; $attempt++) {
+        if ($attempt -gt 1) { Start-Sleep -Seconds 5 }
+        try {
+            Invoke-WebRequest -UseBasicParsing -TimeoutSec 15 "https://raw.githubusercontent.com/DTM-Mods/.github/main/ci/$f" -OutFile "$dest.tmp"
+            Move-Item -Force "$dest.tmp" $dest
+            $downloaded = $true
+        } catch { $failure = $_ }
+    }
+    if (-not $downloaded) {
+        if (-not (Test-Path $dest)) { throw "Can't download $f and there's no cached copy: $failure" }
         Write-Warning "Offline: using the cached $f"
     }
 }

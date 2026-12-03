@@ -43,14 +43,15 @@ jobs:
 
       # Spec-driven: every requirement in docs/specs must be named by a test (or tagged [manual]/[todo]) and
       # everything people read must be in American English. Fails the build otherwise (tools/spec-check.ps1
-      # runs the same check locally).
+      # runs the same check locally). The download retries on any error and skips schannel's certificate
+      # revocation lookup, which once failed a release with CRYPT_E_REVOCATION_OFFLINE (REL-054).
       - name: Spec coverage
         if: matrix.arch == 'x64'
         shell: bash
         run: |
           mkdir -p .dtm-ci
           for f in spec_coverage.py american_english.py; do
-            curl -fsSL "https://raw.githubusercontent.com/DTM-Mods/.github/main/ci/$f" -o ".dtm-ci/$f"
+            curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors --ssl-no-revoke "https://raw.githubusercontent.com/DTM-Mods/.github/main/ci/$f" -o ".dtm-ci/$f"
           done
           python .dtm-ci/spec_coverage.py --strict --github --summary "$GITHUB_STEP_SUMMARY"
 

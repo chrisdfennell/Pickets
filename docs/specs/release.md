@@ -59,3 +59,7 @@ Releasing by hand is described in `docs/RELEASING.md`.
 - **REL-053** In the x64 build, CI runs `american_english.py` on every C# and XAML file of the app, the installer's
   `.wxs`, the website's HTML and the tests' C# (as git lists them): any British spelling fails the build.
   `tools/spec-check.ps1` runs the same scan.
+- **REL-054** A failed download of the checker scripts doesn't fail the check on the first try: CI's curl retries
+  each script on any error, 5 times, 5 seconds apart, and skips the Windows certificate revocation lookup
+  (`--ssl-no-revoke`); `tools/spec-check.ps1` tries each script 3 times, 5 seconds apart, before it falls back to
+  the cached copy.
