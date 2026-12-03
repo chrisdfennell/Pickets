@@ -226,23 +226,69 @@ namespace Pickets.Tests.Specs
         }
 
         [Fact]
-        public void Winget_gets_the_for_everyone_msis_only_with_a_token()
+        public void Winget_gets_the_tags_version_with_the_for_everyone_msis_only_with_a_token()
         {
             var winget = RelSpecWorkflow.Job("winget");
             Assert.Contains("    needs: release\n", winget); // REL-041 after the release
             Assert.Contains("    if: startsWith(github.ref, 'refs/tags/v')\n", winget); // REL-041
+            Assert.Contains("    runs-on: windows-latest\n", winget); // REL-041 on Windows
             Assert.Contains("WINGET_TOKEN: ${{ secrets.WINGET_TOKEN }}", winget); // REL-041
+
+            // REL-041 without the token only the skip message runs; every other step needs the token
+            var steps = RelSpecWorkflow.Steps("winget");
             var skip = RelSpecWorkflow.Step("winget", "Skip");
             Assert.Contains("if: env.WINGET_TOKEN == ''", skip.Text); // REL-041 skipped without the token
-            var send = RelSpecWorkflow.Step("winget", "vedantmgoyal9/winget-releaser").Text;
-            Assert.Contains("if: env.WINGET_TOKEN != ''", send); // REL-041
-            Assert.Contains("identifier: chrisdfennell.Pickets", send); // REL-041
+            foreach (var step in steps.Where((_, i) => i != skip.Index))
+                Assert.True(step.Text.Contains("if: env.WINGET_TOKEN != ''"), "REL-041 only runs with the token: " + step.Name);
 
-            var regex = new Regex(Regex.Match(send, "installers-regex: '([^']+)'").Groups[1].Value);
-            foreach (var name in new[] { "Pickets-x64.msi", "Pickets-arm64.msi" })
-                Assert.True(regex.IsMatch(name), "REL-041 winget gets " + name);
-            foreach (var name in new[] { "Pickets-x64-user.msi", "Pickets-arm64-user.msi", "Pickets-x64-portable.exe" })
-                Assert.False(regex.IsMatch(name), "REL-041 winget doesn't get " + name);
+            // REL-041 Microsoft's wingetcreate, not the winget-releaser action
+            Assert.DoesNotContain("winget-releaser", winget);
+            var submit = RelSpecWorkflow.Step("winget", "Submit to winget").Text;
+            Assert.Contains("shell: pwsh", submit); // REL-041
+
+            // REL-041 one pinned release of wingetcreate, its SHA-256 checked before it runs
+            var download = Regex.Match(submit, @"'https://github\.com/microsoft/winget-create/releases/download/v\d+(?:\.\d+)+/wingetcreate\.exe'");
+            Assert.True(download.Success, "REL-041 wingetcreate comes from one pinned release: " + submit);
+            var hash = Regex.Match(submit, @"if \(\$sha -ne '[0-9A-F]{64}'\) \{ throw");
+            Assert.True(hash.Success, "REL-041 the download's SHA-256 is checked: " + submit);
+            var run = Regex.Match(submit, @"& \$exe update (?<args>[^\n]*)");
+            Assert.True(run.Success && download.Index < hash.Index && hash.Index < run.Index, "REL-041 download, check, then run: " + submit);
+
+            // REL-041 the tag's version without the v, from the tag's release
+            Assert.Contains("$version = '${{ github.ref_name }}'.TrimStart('v')", submit);
+            Assert.Contains("$base = 'https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}'", submit); // REL-041
+            var args = run.Groups["args"].Value;
+            Assert.StartsWith("chrisdfennell.Pickets --version $version --urls ", args); // REL-041 the package and the version
+            Assert.EndsWith(" --submit", args); // REL-041 submitted
+
+            // REL-041 exactly the two for-everyone MSIs (the names the updater uses, REL-023), each with its architecture
+            var urls = Regex.Matches(args, "\"([^\"]*)\"").Select(m => m.Groups[1].Value).ToList();
+            var expected = new[] { "x64", "arm64" }.Select(a => $"$base/{UpdateService.MsiAssetName(InstallKind.AllUsers, a)}|{a}").ToList();
+            Assert.True(urls.SequenceEqual(expected), "REL-041 winget gets Pickets-x64.msi and Pickets-arm64.msi only: " + args);
+            Assert.True(run.Index < submit.IndexOf("if ($LASTEXITCODE -ne 0) { throw", StringComparison.Ordinal),
+                        "REL-041 a failed submission fails the job");
+
+            // REL-041 the token reaches wingetcreate only through the environment, never on the command line
+            Assert.Contains("WINGET_CREATE_GITHUB_TOKEN: ${{ secrets.WINGET_TOKEN }}", submit);
+            var script = submit.Substring(submit.IndexOf("run: |", StringComparison.Ordinal));
+            Assert.True(!script.Contains("TOKEN") && !Regex.IsMatch(args, @"(^|\s)(--token|-t)\s"), "REL-041 no token in the script or on the command line");
+            foreach (Match use in Regex.Matches(winget, @"^.*secrets\.WINGET_TOKEN.*$", RegexOptions.Multiline))
+                Assert.True(Regex.IsMatch(use.Value, @"^\s+[A-Z_]+: \$\{\{ secrets\.WINGET_TOKEN \}\}$"), "REL-041 the secret only goes into environment variables: " + use.Value);
+        }
+
+        [Fact]
+        public void Releasing_says_which_scopes_the_winget_token_needs()
+        {
+            var doc = CfgSpecKit.ReadRepoFile(@"docs\RELEASING.md").Replace("\r\n", "\n");
+            var at = doc.IndexOf("## winget", StringComparison.Ordinal);
+            Assert.True(at >= 0, "REL-043 docs/RELEASING.md has a winget section");
+            var winget = Regex.Replace(doc.Substring(at), @"\s+", " ");
+            // REL-043 a classic token with public_repo and workflow, as the WINGET_TOKEN secret
+            Assert.Contains("classic personal access token with the `public_repo` and `workflow` scopes", winget);
+            Assert.Contains("`WINGET_TOKEN`", winget); // REL-043
+            // REL-043 why: the fork sync is refused without workflow
+            Assert.Contains("without `workflow` scope", winget);
+            Assert.DoesNotContain("winget-releaser", winget); // REL-043 the doc describes the job as it is
         }
     }
 }
