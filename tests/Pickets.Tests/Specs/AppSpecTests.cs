@@ -239,6 +239,7 @@ namespace Pickets.Tests.Specs
                 // APP-095 Cancel and OK
                 Assert.Equal(new[] { "Cancel", "OK" }, buttons.Select(b => (string)b.Content));
                 Assert.True(buttons[1].IsDefault, "APP-095 Enter presses OK");
+                Assert.True(buttons[0].IsCancel, "APP-097 Esc presses Cancel");
                 // APP-095 no suggestion: empty
                 Assert.Equal("", new InputDialog("Add Tab", "Name:", null!).Value);
             });

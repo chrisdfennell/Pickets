@@ -143,6 +143,8 @@ the switch exists, its default and that it is saved in `config.json`.
   and Alt+Tab.
 - **APP-096** Borderless dialogs have a close button in the top right corner that closes the dialog without an
   answer, like Windows' X.
+- **APP-097** Esc in an input dialog does what its `Cancel` does: it closes the dialog without an answer and nothing
+  is changed.
 
 ## Light and dark
 - **APP-100** Settings → General → `Theme` offers `System`, `Light` and `Dark` (`Theme` in `config.json`, saved as
