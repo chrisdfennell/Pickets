@@ -320,994 +320,1040 @@ namespace Pickets.UiTests.Specs.Fences
         }
     }
 
-public class FenceSpecUiTests
-{
-    private static FenceWindow Open(FenceModel m) => SpecUi.Open(m);
-    private static FenceModel Fence(string n, double l, double t, double w, double h, bool collapsed = false) => SpecUi.Fence(n, l, t, w, h, collapsed);
-    private static Rect Px(Window w) => SpecUi.Px(w);
-    private static double Scale(Window w) => SpecUi.Scale(w);
-    private static void Settle() => SpecUi.Settle();
-
-    // ---------- Creating, name, menu ----------
-
-    [Fact]
-    public void An_empty_fence_says_to_drag_items_in()
+    public class FenceSpecUiTests
     {
-        Ui.Run(() =>
+        private static FenceWindow Open(FenceModel m) => SpecUi.Open(m);
+        private static FenceModel Fence(string n, double l, double t, double w, double h, bool collapsed = false) => SpecUi.Fence(n, l, t, w, h, collapsed);
+        private static Rect Px(Window w) => SpecUi.Px(w);
+        private static double Scale(Window w) => SpecUi.Scale(w);
+        private static void Settle() => SpecUi.Settle();
+
+        // ---------- Creating, name, menu ----------
+
+        [Fact]
+        public void An_empty_fence_says_to_drag_items_in()
         {
-            FenceWindow.Options = new AppOptions();
-            var fence = Open(Fence("Empty", 100, 100, 300, 200));
-            Settle();
-            // FENCE-005 the hint's text
-            Assert.Equal("Drag items here", fence.EmptyHint.Text);
-            Assert.True(fence.EmptyHint.IsVisible, "FENCE-005 an empty fence shows the hint");
-
-            fence.AddItems(SpecUi.Files(1));
-            Settle();
-            Assert.False(fence.EmptyHint.IsVisible, "FENCE-005 the hint goes once there are items");
-
-            var rolled = Open(Fence("Rolled", 500, 100, 300, 200, collapsed: true));
-            Settle();
-            Assert.False(rolled.EmptyHint.IsVisible, "FENCE-005 no hint while rolled up");
-        });
-    }
-
-    [Fact]
-    public void Rename_asks_for_a_trimmed_new_name_and_refuses_bad_ones()
-    {
-        Ui.Run(() =>
-        {
-            FenceWindow.Options = new AppOptions();
-            var model = Fence("Work", 100, 100, 300, 200);
-            var fence = Open(model);
-            int renamed = 0;
-            fence.FenceRenamed += (_, __) => renamed++;
-            Settle();
-            var rename = SpecUi.Item(fence.FenceMenu, "Rename…");
-
-            using (var a = new Answers(Answers.Type("  Projects  ")))
+            Ui.Run(() =>
             {
-                SpecUi.Click(rename);
-                // FENCE-010 the prompt is filled in with the current name
-                Assert.Equal(("Rename Fence", "Work"), a.Seen.Single());
-            }
-            // FENCE-011 the new name is trimmed
-            Assert.Equal("Projects", model.Name);
-            // FENCE-010 the title bar shows the new name
-            Assert.Equal("Projects", fence.TitleText.Text);
-            Assert.True(renamed == 1, "FENCE-010 the new name is saved");
+                FenceWindow.Options = new AppOptions();
+                var fence = Open(Fence("Empty", 100, 100, 300, 200));
+                Settle();
+                // FENCE-005 the hint's text
+                Assert.Equal("Drag items here", fence.EmptyHint.Text);
+                Assert.True(fence.EmptyHint.IsVisible, "FENCE-005 an empty fence shows the hint");
 
-            foreach (var answer in new[] { Answers.Type("PROJECTS"), Answers.Type("   "), Answers.Cancel })
+                fence.AddItems(SpecUi.Files(1));
+                Settle();
+                Assert.False(fence.EmptyHint.IsVisible, "FENCE-005 the hint goes once there are items");
+
+                var rolled = Open(Fence("Rolled", 500, 100, 300, 200, collapsed: true));
+                Settle();
+                Assert.False(rolled.EmptyHint.IsVisible, "FENCE-005 no hint while rolled up");
+            });
+        }
+
+        [Fact]
+        public void Rename_asks_for_a_trimmed_new_name_and_refuses_bad_ones()
+        {
+            Ui.Run(() =>
             {
-                using var a = new Answers(answer);
-                SpecUi.Click(rename);
-                Assert.Single(a.Seen);
-            }
-            // FENCE-011 the same name in another case, an empty name and Cancel change nothing
-            Assert.Equal("Projects", model.Name);
-            Assert.True(renamed == 1, "FENCE-011 nothing to save");
+                FenceWindow.Options = new AppOptions();
+                var model = Fence("Work", 100, 100, 300, 200);
+                var fence = Open(model);
+                int renamed = 0;
+                fence.FenceRenamed += (_, __) => renamed++;
+                Settle();
+                var rename = SpecUi.Item(fence.FenceMenu, "Rename…");
 
-            using (var a = new Answers(Answers.Type("A/B"), Answers.Press("OK")))
+                using (var a = new Answers(Answers.Type("  Projects  ")))
+                {
+                    SpecUi.Click(rename);
+                    // FENCE-010 the prompt is filled in with the current name
+                    Assert.Equal(("Rename Fence", "Work"), a.Seen.Single());
+                }
+                // FENCE-011 the new name is trimmed
+                Assert.Equal("Projects", model.Name);
+                // FENCE-010 the title bar shows the new name
+                Assert.Equal("Projects", fence.TitleText.Text);
+                Assert.True(renamed == 1, "FENCE-010 the new name is saved");
+
+                foreach (var answer in new[] { Answers.Type("PROJECTS"), Answers.Type("   "), Answers.Cancel })
+                {
+                    using var a = new Answers(answer);
+                    SpecUi.Click(rename);
+                    Assert.Single(a.Seen);
+                }
+                // FENCE-011 the same name in another case, an empty name and Cancel change nothing
+                Assert.Equal("Projects", model.Name);
+                Assert.True(renamed == 1, "FENCE-011 nothing to save");
+
+                using (var a = new Answers(Answers.Type("A/B"), Answers.Press("OK")))
+                {
+                    SpecUi.Click(rename);
+                    // FENCE-012 the refusal
+                    Assert.Equal(("Invalid Name", "That name contains invalid characters for a folder. Please choose a different name."), a.Seen[1]);
+                }
+                // FENCE-012 the old name stays
+                Assert.Equal("Projects", model.Name);
+                Assert.True(renamed == 1, "FENCE-012 nothing is saved");
+            });
+        }
+
+        [Fact]
+        public void F2_renames_the_fence_when_no_single_tile_is_selected()
+        {
+            Ui.Run(() =>
             {
-                SpecUi.Click(rename);
-                // FENCE-012 the refusal
-                Assert.Equal(("Invalid Name", "That name contains invalid characters for a folder. Please choose a different name."), a.Seen[1]);
-            }
-            // FENCE-012 the old name stays
-            Assert.Equal("Projects", model.Name);
-            Assert.True(renamed == 1, "FENCE-012 nothing is saved");
-        });
-    }
+                FenceWindow.Options = new AppOptions();
+                var fence = Open(Fence("Work", 100, 100, 300, 200));
+                fence.AddItems(SpecUi.Files(2));
+                Settle();
 
-    [Fact]
-    public void F2_renames_the_fence_when_no_single_tile_is_selected()
-    {
-        Ui.Run(() =>
+                using (var a = new Answers(Answers.Cancel))
+                {
+                    SpecUi.Key(fence, Key.F2);
+                    Assert.True(a.Seen.SingleOrDefault().Title == "Rename Fence", "FENCE-010 F2 with nothing selected renames the fence");
+                }
+                foreach (var i in fence.ItemsSource) i.IsSelected = true;
+                using (var a = new Answers(Answers.Cancel))
+                {
+                    SpecUi.Key(fence, Key.F2);
+                    Assert.True(a.Seen.SingleOrDefault().Title == "Rename Fence", "FENCE-010 F2 with several tiles selected renames the fence");
+                }
+            });
+        }
+
+        [Fact]
+        public void The_title_bar_holds_the_fence_menu()
         {
-            FenceWindow.Options = new AppOptions();
-            var fence = Open(Fence("Work", 100, 100, 300, 200));
-            fence.AddItems(SpecUi.Files(2));
-            Settle();
-
-            using (var a = new Answers(Answers.Cancel))
+            Ui.Run(() =>
             {
-                SpecUi.Key(fence, Key.F2);
-                Assert.True(a.Seen.SingleOrDefault().Title == "Rename Fence", "FENCE-010 F2 with nothing selected renames the fence");
-            }
-            foreach (var i in fence.ItemsSource) i.IsSelected = true;
-            using (var a = new Answers(Answers.Cancel))
+                FenceWindow.Options = new AppOptions();
+                var fence = Open(Fence("Work", 100, 100, 300, 200));
+                Settle();
+                Assert.True(fence.TitleBar.Child is Grid g && g.ContextMenu == fence.FenceMenu, "FENCE-020 the title bar's right-click menu is the fence menu");
+                Assert.True(SpecUi.FindVisual<Button>(fence.TitleBar).Count(b => b.Content as string == "✎") == 1, "FENCE-020 the title bar has a ✎ button");
+            });
+        }
+
+        // ---------- Moving and resizing ----------
+
+        [Fact]
+        public void Fences_have_resize_grips_and_stay_off_the_taskbar_and_alt_tab()
+        {
+            Ui.Run(() =>
             {
-                SpecUi.Key(fence, Key.F2);
-                Assert.True(a.Seen.SingleOrDefault().Title == "Rename Fence", "FENCE-010 F2 with several tiles selected renames the fence");
-            }
-        });
-    }
+                FenceWindow.Options = new AppOptions();
+                var fence = Open(Fence("Work", 100, 100, 300, 200));
+                Settle();
+                // FENCE-031 6 px grips on every side
+                Assert.Equal(new Thickness(6), System.Windows.Shell.WindowChrome.GetWindowChrome(fence).ResizeBorderThickness);
+                Assert.False(fence.ShowInTaskbar, "FENCE-035 no taskbar button");
+                Assert.True((SpecUi.ExStyle(fence) & 0x80 /*WS_EX_TOOLWINDOW*/) != 0, "FENCE-035 a tool window: not in Alt+Tab");
+                Assert.True((SpecUi.ExStyle(fence) & 0x40000 /*WS_EX_APPWINDOW*/) == 0, "FENCE-035 not an app window");
+            });
+        }
 
-    [Fact]
-    public void The_title_bar_holds_the_fence_menu()
-    {
-        Ui.Run(() =>
+        [Fact]
+        public void Position_and_size_are_saved_once_the_fence_settles()
         {
-            FenceWindow.Options = new AppOptions();
-            var fence = Open(Fence("Work", 100, 100, 300, 200));
-            Settle();
-            Assert.True(fence.TitleBar.Child is Grid g && g.ContextMenu == fence.FenceMenu, "FENCE-020 the title bar's right-click menu is the fence menu");
-            Assert.True(SpecUi.FindVisual<Button>(fence.TitleBar).Count(b => b.Content as string == "✎") == 1, "FENCE-020 the title bar has a ✎ button");
-        });
-    }
-
-    // ---------- Moving and resizing ----------
-
-    [Fact]
-    public void Fences_have_resize_grips_and_stay_off_the_taskbar_and_alt_tab()
-    {
-        Ui.Run(() =>
-        {
-            FenceWindow.Options = new AppOptions();
-            var fence = Open(Fence("Work", 100, 100, 300, 200));
-            Settle();
-            // FENCE-031 6 px grips on every side
-            Assert.Equal(new Thickness(6), System.Windows.Shell.WindowChrome.GetWindowChrome(fence).ResizeBorderThickness);
-            Assert.False(fence.ShowInTaskbar, "FENCE-035 no taskbar button");
-            Assert.True((SpecUi.ExStyle(fence) & 0x80 /*WS_EX_TOOLWINDOW*/) != 0, "FENCE-035 a tool window: not in Alt+Tab");
-            Assert.True((SpecUi.ExStyle(fence) & 0x40000 /*WS_EX_APPWINDOW*/) == 0, "FENCE-035 not an app window");
-        });
-    }
-
-    [Fact]
-    public void Position_and_size_are_saved_once_the_fence_settles()
-    {
-        Ui.Run(() =>
-        {
-            FenceWindow.Options = new AppOptions();
-            var model = Fence("Work", 100, 100, 300, 200);
-            var fence = Open(model);
-            Settle();
-            int saves = 0;
-            fence.Changed += (_, __) => saves++;
-
-            fence.Left = 140;
-            Ui.Pump(150);
-            fence.Left = 160;
-            fence.Width = 340;
-            Ui.Pump(400);
-            Assert.True(saves == 0, "FENCE-032 not saved while still moving (600 ms)");
-            Ui.Pump(600);
-            Assert.True(saves == 1, $"FENCE-032 saved once for the whole burst ({saves})");
-            // FENCE-032 the new left
-            Assert.Equal(160, model.Left);
-            // FENCE-032 the new width
-            Assert.Equal(340, model.Width);
-        });
-    }
-
-    [Fact]
-    public void A_rolled_up_fence_keeps_its_open_height_but_saves_a_new_width()
-    {
-        Ui.Run(() =>
-        {
-            FenceWindow.Options = new AppOptions();
-            var model = Fence("Work", 100, 100, 300, 200, collapsed: true);
-            var fence = Open(model);
-            Settle();
-            fence.Width = 360;
-            Ui.Pump(200);
-            // FENCE-033 the width is saved
-            Assert.Equal(360, model.Width);
-            // FENCE-033 the open height is kept
-            Assert.Equal(200, model.Height);
-        });
-    }
-
-    // ---------- Snapping ----------
-
-    [Fact]
-    public void Edges_snap_to_other_fences_with_an_8_px_gap_within_10_px()
-    {
-        Ui.Run(() =>
-        {
-            FenceWindow.Options = new AppOptions();
-            var a = Open(Fence("A", 100, 300, 300, 200));
-            var b = Open(Fence("B", 700, 300, 300, 200));
-            Settle();
-            double s = Scale(a);
-            int gap = (int)Math.Round(8 * s), reach = (int)Math.Round(10 * s);
-            var pa = Px(a);
-            var pb = Px(b);
-            int line = (int)pa.Right + gap;
-            int Left(int proposedLeft) => SpecUi.Drag(b, SpecUi.R(pb, proposedLeft - (int)pb.Left, (int)(pa.Top - pb.Top))).Left;
-
-            // FENCE-041 an edge 10 px off the gap line snaps onto it: the two fences end up 8 px apart
-            Assert.Equal(line, Left(line + reach));
-            // FENCE-040 11 px off, nothing snaps
-            Assert.Equal(line + reach + 1, Left(line + reach + 1));
-
-            var aligned = SpecUi.Drag(b, SpecUi.R(pb, 0, (int)(pa.Top - pb.Top) + 4));
-            // FENCE-040 the same edge as another fence: tops line up
-            Assert.Equal((int)pa.Top, aligned.Top);
-
-            a.Hide();
-            Ui.Pump(100);
-            // FENCE-040 a hidden fence is no snap line
-            Assert.Equal(line + 3, Left(line + 3));
-            a.Show();
-            Ui.Pump(100);
-
-            var area = System.Windows.Forms.Screen.FromHandle(SpecUi.Hwnd(b)).WorkingArea;
-            // FENCE-040 the work area's edges are snap lines too
-            Assert.Equal(area.Left, Left(area.Left + 5));
-
-            using (SpecUi.Hold(SpecUi.VK_MENU))
+            Ui.Run(() =>
             {
-                // FENCE-045 with Alt held nothing snaps
+                FenceWindow.Options = new AppOptions();
+                var model = Fence("Work", 100, 100, 300, 200);
+                var fence = Open(model);
+                Settle();
+                int saves = 0;
+                fence.Changed += (_, __) => saves++;
+
+                fence.Left = 140;
+                Ui.Pump(150);
+                fence.Left = 160;
+                fence.Width = 340;
+                Ui.Pump(400);
+                Assert.True(saves == 0, "FENCE-032 not saved while still moving (600 ms)");
+                Ui.Pump(600);
+                Assert.True(saves == 1, $"FENCE-032 saved once for the whole burst ({saves})");
+                // FENCE-032 the new left
+                Assert.Equal(160, model.Left);
+                // FENCE-032 the new width
+                Assert.Equal(340, model.Width);
+            });
+        }
+
+        [Fact]
+        public void A_rolled_up_fence_keeps_its_open_height_but_saves_a_new_width()
+        {
+            Ui.Run(() =>
+            {
+                FenceWindow.Options = new AppOptions();
+                var model = Fence("Work", 100, 100, 300, 200, collapsed: true);
+                var fence = Open(model);
+                Settle();
+                fence.Width = 360;
+                Ui.Pump(200);
+                // FENCE-033 the width is saved
+                Assert.Equal(360, model.Width);
+                // FENCE-033 the open height is kept
+                Assert.Equal(200, model.Height);
+            });
+        }
+
+        // ---------- Snapping ----------
+
+        [Fact]
+        public void Edges_snap_to_other_fences_with_an_8_px_gap_within_10_px()
+        {
+            Ui.Run(() =>
+            {
+                FenceWindow.Options = new AppOptions();
+                var a = Open(Fence("A", 100, 300, 300, 200));
+                var b = Open(Fence("B", 700, 300, 300, 200));
+                Settle();
+                double s = Scale(a);
+                int gap = (int)Math.Round(8 * s), reach = (int)Math.Round(10 * s);
+                var pa = Px(a);
+                var pb = Px(b);
+                int line = (int)pa.Right + gap;
+                int Left(int proposedLeft) => SpecUi.Drag(b, SpecUi.R(pb, proposedLeft - (int)pb.Left, (int)(pa.Top - pb.Top))).Left;
+
+                // FENCE-041 an edge 10 px off the gap line snaps onto it: the two fences end up 8 px apart
+                Assert.Equal(line, Left(line + reach));
+                // FENCE-040 11 px off, nothing snaps
+                Assert.Equal(line + reach + 1, Left(line + reach + 1));
+
+                var aligned = SpecUi.Drag(b, SpecUi.R(pb, 0, (int)(pa.Top - pb.Top) + 4));
+                // FENCE-040 the same edge as another fence: tops line up
+                Assert.Equal((int)pa.Top, aligned.Top);
+
+                a.Hide();
+                Ui.Pump(100);
+                // FENCE-040 a hidden fence is no snap line
                 Assert.Equal(line + 3, Left(line + 3));
-            }
+                a.Show();
+                Ui.Pump(100);
 
-            FenceWindow.Options = new AppOptions { SnapToEdges = false };
-            // FENCE-045 with both kinds of snapping off nothing snaps
-            Assert.Equal(line + 3, Left(line + 3));
-        });
-    }
+                var area = System.Windows.Forms.Screen.FromHandle(SpecUi.Hwnd(b)).WorkingArea;
+                // FENCE-040 the work area's edges are snap lines too
+                Assert.Equal(area.Left, Left(area.Left + 5));
 
-    [Fact]
-    public void Edges_snap_to_a_20_px_grid_when_it_is_on()
-    {
-        Ui.Run(() =>
+                using (SpecUi.Hold(SpecUi.VK_MENU))
+                {
+                    // FENCE-045 with Alt held nothing snaps
+                    Assert.Equal(line + 3, Left(line + 3));
+                }
+
+                FenceWindow.Options = new AppOptions { SnapToEdges = false };
+                // FENCE-045 with both kinds of snapping off nothing snaps
+                Assert.Equal(line + 3, Left(line + 3));
+            });
+        }
+
+        [Fact]
+        public void Edges_snap_to_a_20_px_grid_when_it_is_on()
         {
-            FenceWindow.Options = new AppOptions { SnapToEdges = false, SnapToGrid = true };
-            var fence = Open(Fence("Grid", 300, 300, 300, 200));
-            Settle();
-            int grid = (int)Math.Round(20 * Scale(fence));
-            var px = Px(fence);
-            int k = (int)(px.Left / grid) + 1;
-            const int WMSZ_LEFT = 1;
-            var r = SpecUi.R(px);
-            r.Left = k * grid + 3;
-            // FENCE-044 the dragged left edge snaps 3 px back onto the 20 px grid
-            Assert.Equal(k * grid, SpecUi.Drag(fence, r, WMSZ_LEFT).Left);
-            r.Left = k * grid + grid / 2 + 1;
-            // FENCE-044 or forward onto the nearest grid line
-            Assert.Equal((k + 1) * grid, SpecUi.Drag(fence, r, WMSZ_LEFT).Left);
-        });
-    }
-
-    [Fact]
-    public void Fences_moving_along_in_a_stack_are_not_snap_lines()
-    {
-        Ui.Run(() =>
-        {
-            FenceWindow.Options = new AppOptions();
-            var top = Open(Fence("Top", 100, 100, 300, 200));
-            var below = Open(Fence("Below", 100, 308, 300, 150));
-            Settle();
-            var start = Px(top);
-            // Moved 3 px down, the top fence's bottom is 3 px off the line 8 px above the fence below it.
-            var plain = SpecUi.Drag(top, SpecUi.R(start, 60, 3));
-            Assert.True(plain.Top == (int)start.Top, "FENCE-041 a plain drag snaps back to the fence below");
-
-            FenceWindow.Options = new AppOptions { DragStacksTogether = true };
-            var startBelow = Px(below);
-            start = Px(top);
-            var withStack = SpecUi.Drag(top, SpecUi.R(start, 60, 3));
-            Assert.True(withStack.Top == (int)start.Top + 3, "FENCE-046 the fence moving along isn't a snap line");
-            Assert.True(Px(below).Top == startBelow.Top + 3, "FENCE-092 it moved along");
-        });
-    }
-
-    // ---------- Lock ----------
-
-    [Fact]
-    public void Lock_takes_away_the_grips_and_shows_a_padlock()
-    {
-        Ui.Run(() =>
-        {
-            FenceWindow.Options = new AppOptions();
-            var model = Fence("Work", 100, 100, 300, 200);
-            var fence = Open(model);
-            int saves = 0;
-            fence.Changed += (_, __) => saves++;
-            Settle();
-            Assert.False(fence.LockGlyph.IsVisible, "FENCE-050 no padlock while unlocked");
-
-            SpecUi.Click(fence.MiLock);
-            Assert.True(model.Locked, "FENCE-050 locked");
-            Assert.True(saves >= 1, "FENCE-050 saved");
-            // FENCE-050 no resize grips
-            Assert.Equal(new Thickness(0), System.Windows.Shell.WindowChrome.GetWindowChrome(fence).ResizeBorderThickness);
-            Assert.True(fence.LockGlyph.IsVisible, "FENCE-050 the padlock shows");
-            // FENCE-050 the padlock's text and tooltip
-            Assert.Equal(("🔒", "Locked: can't be moved or resized"), (fence.LockGlyph.Text, fence.LockGlyph.ToolTip as string));
-            SpecUi.RefreshMenu(fence);
-            Assert.True(fence.MiLock.IsChecked, "FENCE-050 ticked while locked");
-
-            SpecUi.Click(fence.MiLock);
-            Assert.False(model.Locked, "FENCE-050 unlocked again");
-            // FENCE-050 the grips are back
-            Assert.Equal(new Thickness(6), System.Windows.Shell.WindowChrome.GetWindowChrome(fence).ResizeBorderThickness);
-            Assert.False(fence.LockGlyph.IsVisible, "FENCE-050 the padlock goes");
-        });
-    }
-
-    // ---------- Roll up and peek ----------
-
-    [Fact]
-    public void Rolling_up_leaves_the_title_bar_and_opening_restores_the_height()
-    {
-        Ui.Run(() =>
-        {
-            FenceWindow.Options = new AppOptions();
-            var model = Fence("Work", 100, 100, 300, 200);
-            var fence = Open(model);
-            int saves = 0;
-            fence.Changed += (_, __) => saves++;
-            Settle();
-
-            fence.ToggleCollapsed();
-            Settle();
-            Assert.True(model.Collapsed, "FENCE-060 saved as rolled up");
-            Assert.True(saves >= 1, "FENCE-060 the change is saved");
-            // FENCE-060 just the 44 px title bar
-            Assert.Equal(44, fence.ActualHeight, 0);
-            Assert.True(fence.Scroller.Visibility == Visibility.Collapsed, "FENCE-060 the body is hidden");
-            // FENCE-060 the open height stays saved
-            Assert.Equal(200, model.Height);
-
-            fence.ToggleCollapsed();
-            Settle();
-            Assert.False(model.Collapsed, "FENCE-060 open again");
-            // FENCE-060 back to its height
-            Assert.Equal(200, fence.ActualHeight, 0);
-
-            var dash = SpecUi.FindVisual<Button>(fence.TitleBar).Single(b => b.Content as string == "–");
-            dash.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent, dash));
-            Settle();
-            Assert.True(model.Collapsed, "FENCE-060 the – button rolls it up");
-
-            var low = Open(Fence("Low", 500, 100, 300, 80, collapsed: true));
-            Settle();
-            low.ToggleCollapsed();
-            Settle();
-            // FENCE-060 opens to at least 120 px
-            Assert.Equal(120, low.ActualHeight, 0);
-        });
-    }
-
-    [Fact]
-    public void A_rolled_up_fence_shows_its_item_count()
-    {
-        Ui.Run(() =>
-        {
-            FenceWindow.Options = new AppOptions();
-            double left = SpecUi.AwayFromPointerLeft();
-            var three = Open(Fence("Three", left, 100, 300, 200, collapsed: true));
-            three.AddItems(SpecUi.Files(3));
-            var one = Open(Fence("One", left, 400, 300, 200, collapsed: true));
-            one.AddItems(SpecUi.Files(1));
-            Settle();
-            // FENCE-062 several items
-            Assert.Equal("3 items", three.CountBadge.Text);
-            // FENCE-062 one item
-            Assert.Equal("1 item", one.CountBadge.Text);
-            Assert.True(three.CountBadge.IsVisible, "FENCE-062 the count shows while rolled up");
-
-            three.ToggleCollapsed();
-            Settle();
-            Assert.False(three.CountBadge.IsVisible, "FENCE-062 no count while open");
-
-            SpecUi.Call(one, "TempExpand", true);
-            Ui.Pump(50);
-            Assert.False(one.CountBadge.IsVisible, "FENCE-062 no count while peeking");
-        });
-    }
-
-    [Fact]
-    public void The_pointer_on_a_rolled_up_fence_starts_a_350_ms_wait_unless_hover_is_off()
-    {
-        Ui.Run(() =>
-        {
-            FenceWindow.Options = new AppOptions();
-            var fence = Open(Fence("Rolled", SpecUi.AwayFromPointerLeft(), 100, 300, 200, collapsed: true));
-            Settle();
-            SpecUi.Call(fence, "FenceWindow_MouseEnter", fence, new System.Windows.Input.MouseEventArgs(Mouse.PrimaryDevice, 0));
-            var timer = SpecUi.Field<DispatcherTimer>(fence, "_hoverTimer");
-            Assert.True(timer is { IsEnabled: true }, "FENCE-063 the pointer starts the wait");
-            // FENCE-063 a 350 ms wait
-            Assert.Equal(TimeSpan.FromMilliseconds(350), timer!.Interval);
-            Ui.Pump(500);
-            Assert.True(fence.IsCollapsed && fence.ActualHeight < 50, "FENCE-063 it only peeks if the pointer is still on it");
-
-            FenceWindow.Options = new AppOptions { ExpandCollapsedOnHover = false };
-            var off = Open(Fence("Off", SpecUi.AwayFromPointerLeft(), 400, 300, 200, collapsed: true));
-            Settle();
-            SpecUi.Call(off, "FenceWindow_MouseEnter", off, new System.Windows.Input.MouseEventArgs(Mouse.PrimaryDevice, 0));
-            Assert.True(SpecUi.Field<DispatcherTimer>(off, "_hoverTimer") == null, "FENCE-063 with hover off the pointer does nothing");
-        });
-    }
-
-    [Fact]
-    public void A_peeking_fence_opens_without_being_saved_and_rolls_back_up_once_the_pointer_is_off_it()
-    {
-        Ui.Run(() =>
-        {
-            FenceWindow.Options = new AppOptions();
-            var model = Fence("Peek", SpecUi.AwayFromPointerLeft(), 100, 300, 90, collapsed: true);
-            var fence = Open(model);
-            Settle();
-
-            SpecUi.Call(fence, "TempExpand", true);
-            Ui.Pump(300);
-            // FENCE-064 open to its height, at least 120 px
-            Assert.Equal(120, fence.ActualHeight, 0);
-            Assert.True(model.Collapsed, "FENCE-064 still saved as rolled up");
-            var roll = SpecUi.Field<DispatcherTimer>(fence, "_rollTimer")!;
-            // FENCE-064 checks every 400 ms
-            Assert.Equal(TimeSpan.FromMilliseconds(400), roll.Interval);
-            Ui.Pump(800);
-            Assert.True(fence.ActualHeight < 50, "FENCE-064 the pointer isn't on it: it rolls back up");
-
-            SpecUi.Call(fence, "TempExpand", true);
-            fence.FenceMenu.PlacementTarget = fence.TitleBar;
-            fence.FenceMenu.IsOpen = true;
-            Ui.Pump(1000);
-            // FENCE-064 not while the fence menu is open
-            Assert.Equal(120, fence.ActualHeight, 0);
-            fence.FenceMenu.IsOpen = false;
-            Ui.Pump(800);
-            Assert.True(fence.ActualHeight < 50, "FENCE-064 rolls up once the menu closes");
-
-            fence.HoldOpen(true);
-            Ui.Pump(1000);
-            // FENCE-064 not while search holds it open
-            Assert.Equal(120, fence.ActualHeight, 0);
-            fence.HoldOpen(false);
-            Ui.Pump(800);
-            Assert.True(fence.ActualHeight < 50, "FENCE-064 rolls up once released");
-        });
-    }
-
-    [Fact]
-    public void Rolling_up_a_peeking_fence_keeps_it_open_and_pushes_the_stack_down()
-    {
-        Ui.Run(() =>
-        {
-            FenceWindow.Options = new AppOptions();
-            var left = SpecUi.AwayFromPointerLeft();
-            var model = Fence("Top", left, 100, 300, 200, collapsed: true);
-            var top = Open(model);
-            var below = Open(Fence("Below", left, 152, 300, 120)); // under the title bar, with the gap
-            Settle();
-            var before = Px(below);
-
-            SpecUi.Call(top, "TempExpand", true);
-            Ui.Pump(300);
-            top.ToggleCollapsed();
-            Settle();
-
-            Assert.False(model.Collapsed, "FENCE-066 kept open and saved as open");
-
-            Assert.False(below.IsCollapsed, "FENCE-093 with One open fence per stack off, the fence below stays open");
-            // FENCE-066 still open
-            Assert.Equal(200, top.ActualHeight, 0);
-            double shift = (200 - 44) * Scale(top);
-            // FENCE-094 the fence below moved down by the open height
-            Assert.InRange(Px(below).Top - before.Top, shift - 2, shift + 2);
-        });
-    }
-
-    // ---------- Fit to contents ----------
-
-    [Fact]
-    public void Fit_to_contents_fits_the_height_to_the_tiles()
-    {
-        Ui.Run(() =>
-        {
-            FenceWindow.Options = new AppOptions();
-            var fence = Open(Fence("Fit", 100, 100, 320, 200));
-            fence.AddItems(SpecUi.Files(12));
-            Settle();
-            Assert.True(fence.Scroller.ScrollableHeight > 0, "the tiles don't fit yet");
-
-            SpecUi.Click(SpecUi.Item(fence.FenceMenu, "Fit to contents"));
-            Settle();
-            Assert.True(fence.ActualHeight > 200, "FENCE-070 the fence grew");
-            // FENCE-070 no scrollbar
-            Assert.Equal(0, fence.Scroller.ScrollableHeight, 0);
-            Assert.True(fence.Scroller.ViewportHeight - fence.Items.DesiredSize.Height < 8, "FENCE-070 just tall enough");
-
-            var empty = Open(Fence("Empty", 500, 100, 320, 400));
-            Settle();
-            SpecUi.Click(SpecUi.Item(empty.FenceMenu, "Fit to contents"));
-            Settle();
-            // FENCE-070 an empty fence keeps its size
-            Assert.Equal(400, empty.ActualHeight, 0);
-
-            var rolled = Open(Fence("Rolled", 900, 100, 320, 150, collapsed: true));
-            rolled.AddItems(SpecUi.Files(12, "Rolled"));
-            Settle();
-            SpecUi.Click(SpecUi.Item(rolled.FenceMenu, "Fit to contents"));
-            Settle();
-            Assert.False(rolled.IsCollapsed, "FENCE-070 a rolled-up fence opens first");
-            // FENCE-070 and is fitted
-            Assert.Equal(0, rolled.Scroller.ScrollableHeight, 0);
-        });
-    }
-
-    [Fact]
-    public void Fit_to_contents_stays_between_120_px_and_the_bottom_of_the_screen()
-    {
-        Ui.Run(() =>
-        {
-            FenceWindow.Options = new AppOptions();
-            var list = Fence("List", 100, 100, 320, 80);
-            list.View = FenceView.List;
-            var small = Open(list);
-            small.AddItems(SpecUi.Files(1));
-            Settle();
-            SpecUi.Click(SpecUi.Item(small.FenceMenu, "Fit to contents"));
-            Settle();
-            // FENCE-070 at least 120 px
-            Assert.Equal(120, small.ActualHeight, 0);
-
-            var area = ScreenLayout.WorkAreas().First(a => a.Contains(new Point(510, 110)));
-            double top = area.Bottom - 300;
-            var tall = Open(Fence("Tall", 500, top, 200, 250));
-            tall.AddItems(SpecUi.Files(60));
-            Settle();
-            SpecUi.Click(SpecUi.Item(tall.FenceMenu, "Fit to contents"));
-            Settle();
-            // FENCE-070 never past the bottom of the work area
-            Assert.Equal(area.Bottom - tall.Top, tall.ActualHeight, 0);
-        });
-    }
-
-    [Fact]
-    public void Fit_to_contents_narrows_a_fence_whose_tiles_fill_less_than_a_row()
-    {
-        Ui.Run(() =>
-        {
-            FenceWindow.Options = new AppOptions();
-            var two = Open(Fence("Two", 100, 100, 600, 300));
-            two.AddItems(SpecUi.Files(2));
-            Settle();
-            SpecUi.Click(SpecUi.Item(two.FenceMenu, "Fit to contents"));
-            Settle();
-            Assert.True(two.ActualWidth < 600 && two.ActualWidth >= 2 * two.TileWidth, $"FENCE-071 narrowed to its two tiles ({two.ActualWidth})");
-            // FENCE-071 both tiles on one row
-            Assert.Equal(0, two.Scroller.ScrollableHeight, 0);
-
-            var one = Open(Fence("One", 100, 500, 600, 300));
-            one.AddItems(SpecUi.Files(1));
-            Settle();
-            SpecUi.Click(SpecUi.Item(one.FenceMenu, "Fit to contents"));
-            Settle();
-            // FENCE-071 never under 200 px
-            Assert.Equal(200, one.ActualWidth, 0);
-
-            var listModel = Fence("List", 800, 100, 600, 300);
-            listModel.View = FenceView.List;
-            var list = Open(listModel);
-            list.AddItems(SpecUi.Files(1));
-            Settle();
-            SpecUi.Click(SpecUi.Item(list.FenceMenu, "Fit to contents"));
-            Settle();
-            // FENCE-071 a list keeps its width
-            Assert.Equal(600, list.ActualWidth, 0);
-        });
-    }
-
-    [Fact]
-    public void Keep_fitted_refits_on_width_and_icon_size_but_not_while_rolled_up()
-    {
-        Ui.Run(() =>
-        {
-            FenceWindow.Options = new AppOptions();
-            var model = Fence("Fitted", 100, 100, 640, 200);
-            model.AutoHeight = true;
-            var fence = Open(model);
-            var files = SpecUi.Files(12);
-            fence.AddItems(files);
-            Settle();
-            // FENCE-072 the items fit
-            Assert.Equal(0, fence.Scroller.ScrollableHeight, 0);
-            double wide = fence.ActualHeight;
-
-            fence.Width = 320;
-            Settle();
-            Assert.True(fence.ActualHeight > wide, "FENCE-072 narrower means more rows: the height follows");
-            // FENCE-072 still no scrollbar
-            Assert.Equal(0, fence.Scroller.ScrollableHeight, 0);
-            double narrow = fence.ActualHeight;
-
-            SpecUi.Click(SpecUi.ByTag(fence.IconSizeMenu, "Large"));
-            Settle();
-            Assert.True(fence.ActualHeight > narrow, "FENCE-072 bigger icons: the height follows");
-            // FENCE-072 no scrollbar after the icon size change
-            Assert.Equal(0, fence.Scroller.ScrollableHeight, 0);
-
-            foreach (var f in files) fence.RemoveItemPath(f);
-            Settle();
-            // FENCE-072 a fence without items becomes 120 px tall
-            Assert.Equal(120, fence.ActualHeight, 0);
-
-            fence.ToggleCollapsed();
-            Settle();
-            fence.AddItems(SpecUi.Files(12, "More"));
-            Settle();
-            // FENCE-072 not while rolled up
-            Assert.Equal(44, fence.ActualHeight, 0);
-        });
-    }
-
-    [Fact]
-    public void Choosing_a_height_by_hand_ends_keep_fitted()
-    {
-        Ui.Run(() =>
-        {
-            FenceWindow.Options = new AppOptions();
-            var model = Fence("Fitted", 100, 100, 320, 300);
-            model.AutoHeight = true;
-            var fence = Open(model);
-            fence.AddItems(SpecUi.Files(3));
-            Settle();
-            int saves = 0;
-            fence.Changed += (_, __) => saves++;
-
-            SpecUi.Resize(fence, 2 /*WMSZ_RIGHT*/, 40, 0);
-            Assert.True(model.AutoHeight, "FENCE-073 a side edge leaves Keep fitted on");
-            SpecUi.Resize(fence, 6 /*WMSZ_BOTTOM*/, 0, 60);
-            Assert.False(model.AutoHeight, "FENCE-073 the bottom edge turns it off");
-            Assert.True(saves >= 1, "FENCE-073 saved");
-
-            model.AutoHeight = true;
-            SpecUi.Resize(fence, 3 /*WMSZ_TOP*/, 0, 30);
-            Assert.False(model.AutoHeight, "FENCE-073 the top edge turns it off too");
-        });
-    }
-
-    [Fact]
-    public void Keep_fitted_opens_a_rolled_up_fence()
-    {
-        Ui.Run(() =>
-        {
-            FenceWindow.Options = new AppOptions();
-            var model = Fence("Rolled", 100, 100, 320, 300, collapsed: true);
-            var fence = Open(model);
-            Settle();
-            SpecUi.Click(fence.MiAutoHeight);
-            Settle();
-            Assert.True(model.AutoHeight, "FENCE-072 Keep fitted is on");
-            Assert.False(model.Collapsed, "FENCE-074 and the fence opened");
-            SpecUi.RefreshMenu(fence);
-            Assert.True(fence.MiAutoHeight.IsChecked, "FENCE-072 ticked while on");
-        });
-    }
-
-    // ---------- Close, reopen, locate ----------
-
-    [Fact]
-    public void Close_hides_the_fence_keeps_its_items_and_reopen_shows_it()
-    {
-        Ui.Run(() =>
-        {
-            FenceWindow.Options = new AppOptions();
-            var model = Fence("Work", 100, 100, 300, 200);
-            var fence = Open(model);
-            var files = SpecUi.Files(2);
-            fence.AddItems(files);
-            Settle();
-            foreach (var i in fence.ItemsSource) i.IsSelected = true;
-            int saves = 0;
-            fence.Changed += (_, __) => saves++;
-
-            SpecUi.Click(SpecUi.Item(fence.FenceMenu, "Close Fence"));
-            Ui.Pump(100);
-            Assert.True(model.Closed, "FENCE-080 saved as closed");
-            Assert.True(saves >= 1, "FENCE-080 the change is saved");
-            Assert.False(fence.IsVisible, "FENCE-080 hidden");
-            // FENCE-080 it keeps its items
-            Assert.Equal(files, model.ItemPaths);
-            // FENCE-080 its selection is cleared
-            Assert.Equal(0, fence.SelectedCount);
-
-            fence.Reopen();
-            Ui.Pump(100);
-            Assert.False(model.Closed, "FENCE-083 saved as not closed");
-            Assert.True(fence.IsVisible, "FENCE-083 shown again");
-        });
-    }
-
-    [Fact]
-    public void Locate_lifts_the_fence_and_pulses_its_border_for_two_seconds()
-    {
-        Ui.Run(() =>
-        {
-            FenceWindow.Options = new AppOptions();
-            var fence = Open(Fence("Work", 100, 100, 300, 200));
-            Settle();
-            var brush = fence.RootBorder.BorderBrush;
-            fence.Hide();
-            fence.Locate();
-            Ui.Pump(200);
-            Assert.True(fence.IsVisible, "FENCE-086 a hidden fence shows");
-            // FENCE-086 a 3 px border
-            Assert.Equal(new Thickness(3), fence.RootBorder.BorderThickness);
-            Assert.True(fence.RootBorder.BorderBrush is SolidColorBrush b && b.Color.B > b.Color.R, "FENCE-086 a blue border");
-            Assert.True((SpecUi.ExStyle(fence) & 0x8 /*WS_EX_TOPMOST*/) != 0, "FENCE-086 above all windows");
-
-            Ui.Pump(2300);
-            // FENCE-086 the border goes back after 2 seconds
-            Assert.Equal(new Thickness(1), fence.RootBorder.BorderThickness);
-            // FENCE-086 its own border again
-            Assert.Same(brush, fence.RootBorder.BorderBrush);
-            Assert.True((SpecUi.ExStyle(fence) & 0x8) == 0, "FENCE-086 back below the windows");
-        });
-    }
-
-    // ---------- Stacks ----------
-
-    [Fact]
-    public void Locked_and_hidden_fences_are_not_part_of_a_stack()
-    {
-        Ui.Run(() =>
-        {
-            FenceWindow.Options = new AppOptions();
-            var top = Open(Fence("Top", 100, 100, 300, 200));
-            var lockedModel = Fence("Locked", 100, 308, 300, 150);
-            lockedModel.Locked = true;
-            var locked = Open(lockedModel);
-            var bottom = Open(Fence("Bottom", 100, 466, 300, 120));
-            Settle();
-            var before = (Px(locked).Top, Px(bottom).Top);
-            top.ToggleCollapsed();
-            Settle();
-            Assert.True((Px(locked).Top, Px(bottom).Top) == before, "FENCE-090 a locked fence isn't pulled along, and splits the stack");
-            top.ToggleCollapsed();
-            Settle();
-
-            locked.Hide();
-            var top2 = Open(Fence("Top2", 500, 100, 300, 200));
-            var hidden = Open(Fence("Hidden", 500, 308, 300, 150));
-            var under = Open(Fence("Under", 500, 308, 300, 150));
-            Settle();
-            hidden.Hide();
-            var underBefore = Px(under).Top;
-            top2.ToggleCollapsed();
-            Settle();
-            Assert.True(Px(under).Top < underBefore - 10, "FENCE-090 a shown fence in the same spot is pulled up");
-            hidden.Show();
-            Ui.Pump(100);
-            // FENCE-090 the hidden one wasn't moved (it isn't part of the stack)
-            Assert.Equal(underBefore, Px(hidden).Top, 0);
-        });
-    }
-
-    [Fact]
-    public void With_keep_stacks_together_off_nothing_moves_along()
-    {
-        Ui.Run(() =>
-        {
-            FenceWindow.Options = new AppOptions { MoveStacksTogether = false };
-            var top = Open(Fence("Top", 100, 100, 300, 200));
-            var below = Open(Fence("Below", 100, 308, 300, 150));
-            Settle();
-            var before = Px(below);
-            top.ToggleCollapsed();
-            Settle();
-            // FENCE-091 the fence below stays
-            Assert.Equal(before, Px(below));
-
-            FenceWindow.Options = new AppOptions { MoveStacksTogether = false, DragStacksTogether = true };
-            top.ToggleCollapsed();
-            Settle();
-            SpecUi.Drag(top, SpecUi.R(Px(top), 60, 40));
-            // FENCE-092 with stacks off a drag takes nothing along
-            Assert.Equal(before, Px(below));
-        });
-    }
-
-    [Fact]
-    public void Dragging_the_bottom_edge_or_fitting_moves_the_stack_below()
-    {
-        Ui.Run(() =>
-        {
-            FenceWindow.Options = new AppOptions();
-            var top = Open(Fence("Top", 100, 100, 300, 200));
-            var below = Open(Fence("Below", 100, 308, 300, 150));
-            Settle();
-            double s = Scale(top);
-            var before = Px(below);
-            int grow = (int)Math.Round(50 * s);
-
-            SpecUi.Resize(top, 6 /*WMSZ_BOTTOM*/, 0, grow);
-            Settle();
-            // FENCE-091 pushed down as far as the bottom edge went
-            Assert.InRange(Px(below).Top - before.Top, grow - 2, grow + 2);
-
-            top.AddItems(SpecUi.Files(16));
-            Settle();
-            before = Px(below);
-            double height = top.ActualHeight;
-            SpecUi.Click(SpecUi.Item(top.FenceMenu, "Fit to contents"));
-            Settle();
-            double change = (top.ActualHeight - height) * s;
-            Assert.True(change > 10, "the fence grew");
-            // FENCE-091 fitting pushes the stack down
-            Assert.InRange(Px(below).Top - before.Top, change - 2, change + 2);
-        });
-    }
-
-    [Fact]
-    public void Alt_drag_moves_the_whole_stack_and_with_drag_the_whole_stack_just_the_fence()
-    {
-        Ui.Run(() =>
-        {
-            FenceWindow.Options = new AppOptions();
-            var above = Open(Fence("Above", 100, 100, 300, 150));
-            var middle = Open(Fence("Middle", 100, 258, 300, 150));
-            var below = Open(Fence("Below", 100, 416, 300, 150));
-            var apart = Open(Fence("Apart", 600, 100, 300, 150));
-            Settle();
-            var start = (Px(above), Px(below), Px(apart));
-
-            using (SpecUi.Hold(SpecUi.VK_MENU))
-                SpecUi.Drag(middle, SpecUi.R(Px(middle), 40, 30));
-            Assert.True(Px(above).Left == start.Item1.Left + 40 && Px(above).Top == start.Item1.Top + 30,
-                        "FENCE-092 Alt-drag takes the fence above along");
-            Assert.True(Px(below).Left == start.Item2.Left + 40 && Px(below).Top == start.Item2.Top + 30,
-                        "FENCE-092 Alt-drag takes the fence below along");
-            // FENCE-092 a fence outside the stack never moves
-            Assert.Equal(start.Item3, Px(apart));
-
-            FenceWindow.Options = new AppOptions { DragStacksTogether = true };
-            start = (Px(above), Px(below), Px(apart));
-            using (SpecUi.Hold(SpecUi.VK_MENU))
-                SpecUi.Drag(middle, SpecUi.R(Px(middle), 40, 30));
-            // FENCE-092 with Drag the whole stack on, Alt-drag moves just the fence
-            Assert.Equal(start.Item1, Px(above));
-            // FENCE-092 and not the one below
-            Assert.Equal(start.Item2, Px(below));
-        });
-    }
-
-    // ---------- The app itself (sandbox) ----------
-
-    [Fact]
-    public void New_fence_gets_the_first_free_number_and_is_saved_right_away()
-    {
-        var (sandbox, desktop, data) = Sandboxed.New();
-        var notes = Path.Combine(desktop, "Notes.txt");
-        var old = Path.Combine(desktop, "Old.txt");
-        File.WriteAllText(notes, "x");
-        File.WriteAllText(old, "x");
-        File.WriteAllText(Path.Combine(data, "config.json"), JsonSerializer.Serialize(new
-        {
-            Fences = new object[]
+            Ui.Run(() =>
             {
+                FenceWindow.Options = new AppOptions { SnapToEdges = false, SnapToGrid = true };
+                var fence = Open(Fence("Grid", 300, 300, 300, 200));
+                Settle();
+                int grid = (int)Math.Round(20 * Scale(fence));
+                var px = Px(fence);
+                int k = (int)(px.Left / grid) + 1;
+                const int WMSZ_LEFT = 1;
+                var r = SpecUi.R(px);
+                r.Left = k * grid + 3;
+                // FENCE-044 the dragged left edge snaps 3 px back onto the 20 px grid
+                Assert.Equal(k * grid, SpecUi.Drag(fence, r, WMSZ_LEFT).Left);
+                r.Left = k * grid + grid / 2 + 1;
+                // FENCE-044 or forward onto the nearest grid line
+                Assert.Equal((k + 1) * grid, SpecUi.Drag(fence, r, WMSZ_LEFT).Left);
+            });
+        }
+
+        [Fact]
+        public void Fences_moving_along_in_a_stack_are_not_snap_lines()
+        {
+            Ui.Run(() =>
+            {
+                FenceWindow.Options = new AppOptions();
+                var top = Open(Fence("Top", 100, 100, 300, 200));
+                var below = Open(Fence("Below", 100, 308, 300, 150));
+                Settle();
+                var start = Px(top);
+                // Moved 3 px down, the top fence's bottom is 3 px off the line 8 px above the fence below it.
+                var plain = SpecUi.Drag(top, SpecUi.R(start, 60, 3));
+                Assert.True(plain.Top == (int)start.Top, "FENCE-041 a plain drag snaps back to the fence below");
+
+                FenceWindow.Options = new AppOptions { DragStacksTogether = true };
+                var startBelow = Px(below);
+                start = Px(top);
+                var withStack = SpecUi.Drag(top, SpecUi.R(start, 60, 3));
+                Assert.True(withStack.Top == (int)start.Top + 3, "FENCE-046 the fence moving along isn't a snap line");
+                Assert.True(Px(below).Top == startBelow.Top + 3, "FENCE-092 it moved along");
+            });
+        }
+
+        // ---------- Lock ----------
+
+        [Fact]
+        public void Lock_takes_away_the_grips_and_shows_a_padlock()
+        {
+            Ui.Run(() =>
+            {
+                FenceWindow.Options = new AppOptions();
+                var model = Fence("Work", 100, 100, 300, 200);
+                var fence = Open(model);
+                int saves = 0;
+                fence.Changed += (_, __) => saves++;
+                Settle();
+                Assert.False(fence.LockGlyph.IsVisible, "FENCE-050 no padlock while unlocked");
+
+                SpecUi.Click(fence.MiLock);
+                Assert.True(model.Locked, "FENCE-050 locked");
+                Assert.True(saves >= 1, "FENCE-050 saved");
+                // FENCE-050 no resize grips
+                Assert.Equal(new Thickness(0), System.Windows.Shell.WindowChrome.GetWindowChrome(fence).ResizeBorderThickness);
+                Assert.True(fence.LockGlyph.IsVisible, "FENCE-050 the padlock shows");
+                // FENCE-050 the padlock's text and tooltip
+                Assert.Equal(("🔒", "Locked: can't be moved or resized"), (fence.LockGlyph.Text, fence.LockGlyph.ToolTip as string));
+                SpecUi.RefreshMenu(fence);
+                Assert.True(fence.MiLock.IsChecked, "FENCE-050 ticked while locked");
+
+                SpecUi.Click(fence.MiLock);
+                Assert.False(model.Locked, "FENCE-050 unlocked again");
+                // FENCE-050 the grips are back
+                Assert.Equal(new Thickness(6), System.Windows.Shell.WindowChrome.GetWindowChrome(fence).ResizeBorderThickness);
+                Assert.False(fence.LockGlyph.IsVisible, "FENCE-050 the padlock goes");
+            });
+        }
+
+        // ---------- Roll up and peek ----------
+
+        [Fact]
+        public void Rolling_up_leaves_the_title_bar_and_opening_restores_the_height()
+        {
+            Ui.Run(() =>
+            {
+                FenceWindow.Options = new AppOptions();
+                var model = Fence("Work", 100, 100, 300, 200);
+                var fence = Open(model);
+                int saves = 0;
+                fence.Changed += (_, __) => saves++;
+                Settle();
+
+                fence.ToggleCollapsed();
+                Settle();
+                Assert.True(model.Collapsed, "FENCE-060 saved as rolled up");
+                Assert.True(saves >= 1, "FENCE-060 the change is saved");
+                // FENCE-060 just the 44 px title bar
+                Assert.Equal(44, fence.ActualHeight, 0);
+                Assert.True(fence.Scroller.Visibility == Visibility.Collapsed, "FENCE-060 the body is hidden");
+                // FENCE-060 the open height stays saved
+                Assert.Equal(200, model.Height);
+
+                fence.ToggleCollapsed();
+                Settle();
+                Assert.False(model.Collapsed, "FENCE-060 open again");
+                // FENCE-060 back to its height
+                Assert.Equal(200, fence.ActualHeight, 0);
+
+                var dash = SpecUi.FindVisual<Button>(fence.TitleBar).Single(b => b.Content as string == "–");
+                dash.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent, dash));
+                Settle();
+                Assert.True(model.Collapsed, "FENCE-060 the – button rolls it up");
+
+                var low = Open(Fence("Low", 500, 100, 300, 80, collapsed: true));
+                Settle();
+                low.ToggleCollapsed();
+                Settle();
+                // FENCE-060 opens to at least 120 px
+                Assert.Equal(120, low.ActualHeight, 0);
+            });
+        }
+
+        [Fact]
+        public void A_rolled_up_fence_shows_its_item_count()
+        {
+            Ui.Run(() =>
+            {
+                FenceWindow.Options = new AppOptions();
+                double left = SpecUi.AwayFromPointerLeft();
+                var three = Open(Fence("Three", left, 100, 300, 200, collapsed: true));
+                three.AddItems(SpecUi.Files(3));
+                var one = Open(Fence("One", left, 400, 300, 200, collapsed: true));
+                one.AddItems(SpecUi.Files(1));
+                Settle();
+                // FENCE-062 several items
+                Assert.Equal("3 items", three.CountBadge.Text);
+                // FENCE-062 one item
+                Assert.Equal("1 item", one.CountBadge.Text);
+                Assert.True(three.CountBadge.IsVisible, "FENCE-062 the count shows while rolled up");
+
+                three.ToggleCollapsed();
+                Settle();
+                Assert.False(three.CountBadge.IsVisible, "FENCE-062 no count while open");
+
+                SpecUi.Call(one, "TempExpand", true);
+                Ui.Pump(50);
+                Assert.False(one.CountBadge.IsVisible, "FENCE-062 no count while peeking");
+            });
+        }
+
+        [Fact]
+        public void The_pointer_on_a_rolled_up_fence_starts_a_350_ms_wait_unless_hover_is_off()
+        {
+            Ui.Run(() =>
+            {
+                FenceWindow.Options = new AppOptions();
+                var fence = Open(Fence("Rolled", SpecUi.AwayFromPointerLeft(), 100, 300, 200, collapsed: true));
+                Settle();
+                SpecUi.Call(fence, "FenceWindow_MouseEnter", fence, new System.Windows.Input.MouseEventArgs(Mouse.PrimaryDevice, 0));
+                var timer = SpecUi.Field<DispatcherTimer>(fence, "_hoverTimer");
+                Assert.True(timer is { IsEnabled: true }, "FENCE-063 the pointer starts the wait");
+                // FENCE-063 a 350 ms wait
+                Assert.Equal(TimeSpan.FromMilliseconds(350), timer!.Interval);
+                Ui.Pump(500);
+                Assert.True(fence.IsCollapsed && fence.ActualHeight < 50, "FENCE-063 it only peeks if the pointer is still on it");
+
+                FenceWindow.Options = new AppOptions { ExpandCollapsedOnHover = false };
+                var off = Open(Fence("Off", SpecUi.AwayFromPointerLeft(), 400, 300, 200, collapsed: true));
+                Settle();
+                SpecUi.Call(off, "FenceWindow_MouseEnter", off, new System.Windows.Input.MouseEventArgs(Mouse.PrimaryDevice, 0));
+                Assert.True(SpecUi.Field<DispatcherTimer>(off, "_hoverTimer") == null, "FENCE-063 with hover off the pointer does nothing");
+            });
+        }
+
+        [Fact]
+        public void A_peeking_fence_opens_without_being_saved_and_rolls_back_up_once_the_pointer_is_off_it()
+        {
+            Ui.Run(() =>
+            {
+                FenceWindow.Options = new AppOptions();
+                var model = Fence("Peek", SpecUi.AwayFromPointerLeft(), 100, 300, 90, collapsed: true);
+                var fence = Open(model);
+                Settle();
+
+                SpecUi.Call(fence, "TempExpand", true);
+                Ui.Pump(300);
+                // FENCE-064 open to its height, at least 120 px
+                Assert.Equal(120, fence.ActualHeight, 0);
+                Assert.True(model.Collapsed, "FENCE-064 still saved as rolled up");
+                var roll = SpecUi.Field<DispatcherTimer>(fence, "_rollTimer")!;
+                // FENCE-064 checks every 400 ms
+                Assert.Equal(TimeSpan.FromMilliseconds(400), roll.Interval);
+                Ui.Pump(800);
+                Assert.True(fence.ActualHeight < 50, "FENCE-064 the pointer isn't on it: it rolls back up");
+
+                SpecUi.Call(fence, "TempExpand", true);
+                fence.FenceMenu.PlacementTarget = fence.TitleBar;
+                fence.FenceMenu.IsOpen = true;
+                Ui.Pump(1000);
+                // FENCE-064 not while the fence menu is open
+                Assert.Equal(120, fence.ActualHeight, 0);
+                fence.FenceMenu.IsOpen = false;
+                Ui.Pump(800);
+                Assert.True(fence.ActualHeight < 50, "FENCE-064 rolls up once the menu closes");
+
+                fence.HoldOpen(true);
+                Ui.Pump(1000);
+                // FENCE-064 not while search holds it open
+                Assert.Equal(120, fence.ActualHeight, 0);
+                fence.HoldOpen(false);
+                Ui.Pump(800);
+                Assert.True(fence.ActualHeight < 50, "FENCE-064 rolls up once released");
+            });
+        }
+
+        [Fact]
+        public void Rolling_up_a_peeking_fence_keeps_it_open_and_pushes_the_stack_down()
+        {
+            Ui.Run(() =>
+            {
+                FenceWindow.Options = new AppOptions();
+                var left = SpecUi.AwayFromPointerLeft();
+                var model = Fence("Top", left, 100, 300, 200, collapsed: true);
+                var top = Open(model);
+                var below = Open(Fence("Below", left, 152, 300, 120)); // under the title bar, with the gap
+                Settle();
+                var before = Px(below);
+
+                SpecUi.Call(top, "TempExpand", true);
+                Ui.Pump(300);
+                top.ToggleCollapsed();
+                Settle();
+
+                Assert.False(model.Collapsed, "FENCE-066 kept open and saved as open");
+
+                Assert.False(below.IsCollapsed, "FENCE-093 with One open fence per stack off, the fence below stays open");
+                // FENCE-066 still open
+                Assert.Equal(200, top.ActualHeight, 0);
+                double shift = (200 - 44) * Scale(top);
+                // FENCE-094 the fence below moved down by the open height
+                Assert.InRange(Px(below).Top - before.Top, shift - 2, shift + 2);
+            });
+        }
+
+        // ---------- Fit to contents ----------
+
+        [Fact]
+        public void Fit_to_contents_fits_the_height_to_the_tiles()
+        {
+            Ui.Run(() =>
+            {
+                FenceWindow.Options = new AppOptions();
+                var fence = Open(Fence("Fit", 100, 100, 320, 200));
+                fence.AddItems(SpecUi.Files(12));
+                Settle();
+                Assert.True(fence.Scroller.ScrollableHeight > 0, "the tiles don't fit yet");
+
+                SpecUi.Click(SpecUi.Item(fence.FenceMenu, "Fit to contents"));
+                Settle();
+                Assert.True(fence.ActualHeight > 200, "FENCE-070 the fence grew");
+                // FENCE-070 no scrollbar
+                Assert.Equal(0, fence.Scroller.ScrollableHeight, 0);
+                Assert.True(fence.Scroller.ViewportHeight - fence.Items.DesiredSize.Height < 8, "FENCE-070 just tall enough");
+
+                var empty = Open(Fence("Empty", 500, 100, 320, 400));
+                Settle();
+                SpecUi.Click(SpecUi.Item(empty.FenceMenu, "Fit to contents"));
+                Settle();
+                // FENCE-070 an empty fence keeps its size
+                Assert.Equal(400, empty.ActualHeight, 0);
+
+                var rolled = Open(Fence("Rolled", 900, 100, 320, 150, collapsed: true));
+                rolled.AddItems(SpecUi.Files(12, "Rolled"));
+                Settle();
+                SpecUi.Click(SpecUi.Item(rolled.FenceMenu, "Fit to contents"));
+                Settle();
+                Assert.False(rolled.IsCollapsed, "FENCE-070 a rolled-up fence opens first");
+                // FENCE-070 and is fitted
+                Assert.Equal(0, rolled.Scroller.ScrollableHeight, 0);
+            });
+        }
+
+        [Fact]
+        public void Fit_to_contents_shrinks_a_fence_with_room_to_spare_and_fitting_twice_changes_nothing()
+        {
+            Ui.Run(() =>
+            {
+                FenceWindow.Options = new AppOptions();
+                var fence = Open(Fence("Roomy", 100, 100, 640, 600));
+                fence.AddItems(SpecUi.Files(6));
+                Settle();
+
+                SpecUi.Click(SpecUi.Item(fence.FenceMenu, "Fit to contents"));
+                Settle();
+                Assert.True(fence.ActualHeight < 600, $"FENCE-070 a fence with room to spare gets shorter ({fence.ActualHeight})");
+                // FENCE-070 and still shows every tile without a scrollbar
+                Assert.Equal(0, fence.Scroller.ScrollableHeight, 0);
+                Assert.True(fence.Scroller.ViewportHeight - fence.Items.DesiredSize.Height < 8, "FENCE-070 just tall enough");
+                double fitted = fence.ActualHeight;
+
+                SpecUi.Click(SpecUi.Item(fence.FenceMenu, "Fit to contents"));
+                Settle();
+                // FENCE-070 fitting a fitted fence changes nothing
+                Assert.Equal(fitted, fence.ActualHeight, 0);
+            });
+        }
+
+        [Fact]
+        public void Keep_fitted_shrinks_when_the_tiles_need_less_room()
+        {
+            Ui.Run(() =>
+            {
+                FenceWindow.Options = new AppOptions();
+                var model = Fence("Shrinks", 100, 100, 320, 200);
+                model.AutoHeight = true;
+                var fence = Open(model);
+                fence.AddItems(SpecUi.Files(12));
+                Settle();
+                double narrow = fence.ActualHeight;
+
+                fence.Width = 640;
+                Settle();
+                Assert.True(fence.ActualHeight < narrow, $"FENCE-072 wider means fewer rows: the fence shrinks ({narrow} -> {fence.ActualHeight})");
+                // FENCE-072 still no scrollbar
+                Assert.Equal(0, fence.Scroller.ScrollableHeight, 0);
+            });
+        }
+
+        [Fact]
+        public void Fit_to_contents_stays_between_120_px_and_the_bottom_of_the_screen()
+        {
+            Ui.Run(() =>
+            {
+                FenceWindow.Options = new AppOptions();
+                var list = Fence("List", 100, 100, 320, 80);
+                list.View = FenceView.List;
+                var small = Open(list);
+                small.AddItems(SpecUi.Files(1));
+                Settle();
+                SpecUi.Click(SpecUi.Item(small.FenceMenu, "Fit to contents"));
+                Settle();
+                // FENCE-070 at least 120 px
+                Assert.Equal(120, small.ActualHeight, 0);
+
+                var area = ScreenLayout.WorkAreas().First(a => a.Contains(new Point(510, 110)));
+                double top = area.Bottom - 300;
+                var tall = Open(Fence("Tall", 500, top, 200, 250));
+                tall.AddItems(SpecUi.Files(60));
+                Settle();
+                SpecUi.Click(SpecUi.Item(tall.FenceMenu, "Fit to contents"));
+                Settle();
+                // FENCE-070 never past the bottom of the work area
+                Assert.Equal(area.Bottom - tall.Top, tall.ActualHeight, 0);
+            });
+        }
+
+        [Fact]
+        public void Fit_to_contents_narrows_a_fence_whose_tiles_fill_less_than_a_row()
+        {
+            Ui.Run(() =>
+            {
+                FenceWindow.Options = new AppOptions();
+                var two = Open(Fence("Two", 100, 100, 600, 300));
+                two.AddItems(SpecUi.Files(2));
+                Settle();
+                SpecUi.Click(SpecUi.Item(two.FenceMenu, "Fit to contents"));
+                Settle();
+                Assert.True(two.ActualWidth < 600 && two.ActualWidth >= 2 * two.TileWidth, $"FENCE-071 narrowed to its two tiles ({two.ActualWidth})");
+                // FENCE-071 both tiles on one row
+                Assert.Equal(0, two.Scroller.ScrollableHeight, 0);
+
+                var one = Open(Fence("One", 100, 500, 600, 300));
+                one.AddItems(SpecUi.Files(1));
+                Settle();
+                SpecUi.Click(SpecUi.Item(one.FenceMenu, "Fit to contents"));
+                Settle();
+                // FENCE-071 never under 200 px
+                Assert.Equal(200, one.ActualWidth, 0);
+
+                var listModel = Fence("List", 800, 100, 600, 300);
+                listModel.View = FenceView.List;
+                var list = Open(listModel);
+                list.AddItems(SpecUi.Files(1));
+                Settle();
+                SpecUi.Click(SpecUi.Item(list.FenceMenu, "Fit to contents"));
+                Settle();
+                // FENCE-071 a list keeps its width
+                Assert.Equal(600, list.ActualWidth, 0);
+            });
+        }
+
+        [Fact]
+        public void Keep_fitted_refits_on_width_and_icon_size_but_not_while_rolled_up()
+        {
+            Ui.Run(() =>
+            {
+                FenceWindow.Options = new AppOptions();
+                var model = Fence("Fitted", 100, 100, 640, 200);
+                model.AutoHeight = true;
+                var fence = Open(model);
+                var files = SpecUi.Files(12);
+                fence.AddItems(files);
+                Settle();
+                // FENCE-072 the items fit
+                Assert.Equal(0, fence.Scroller.ScrollableHeight, 0);
+                double wide = fence.ActualHeight;
+
+                fence.Width = 320;
+                Settle();
+                Assert.True(fence.ActualHeight > wide, "FENCE-072 narrower means more rows: the height follows");
+                // FENCE-072 still no scrollbar
+                Assert.Equal(0, fence.Scroller.ScrollableHeight, 0);
+                double narrow = fence.ActualHeight;
+
+                SpecUi.Click(SpecUi.ByTag(fence.IconSizeMenu, "Large"));
+                Settle();
+                Assert.True(fence.ActualHeight > narrow, "FENCE-072 bigger icons: the height follows");
+                // FENCE-072 no scrollbar after the icon size change
+                Assert.Equal(0, fence.Scroller.ScrollableHeight, 0);
+
+                foreach (var f in files) fence.RemoveItemPath(f);
+                Settle();
+                // FENCE-072 a fence without items becomes 120 px tall
+                Assert.Equal(120, fence.ActualHeight, 0);
+
+                fence.ToggleCollapsed();
+                Settle();
+                fence.AddItems(SpecUi.Files(12, "More"));
+                Settle();
+                // FENCE-072 not while rolled up
+                Assert.Equal(44, fence.ActualHeight, 0);
+            });
+        }
+
+        [Fact]
+        public void Choosing_a_height_by_hand_ends_keep_fitted()
+        {
+            Ui.Run(() =>
+            {
+                FenceWindow.Options = new AppOptions();
+                var model = Fence("Fitted", 100, 100, 320, 300);
+                model.AutoHeight = true;
+                var fence = Open(model);
+                fence.AddItems(SpecUi.Files(3));
+                Settle();
+                int saves = 0;
+                fence.Changed += (_, __) => saves++;
+
+                SpecUi.Resize(fence, 2 /*WMSZ_RIGHT*/, 40, 0);
+                Assert.True(model.AutoHeight, "FENCE-073 a side edge leaves Keep fitted on");
+                SpecUi.Resize(fence, 6 /*WMSZ_BOTTOM*/, 0, 60);
+                Assert.False(model.AutoHeight, "FENCE-073 the bottom edge turns it off");
+                Assert.True(saves >= 1, "FENCE-073 saved");
+
+                model.AutoHeight = true;
+                SpecUi.Resize(fence, 3 /*WMSZ_TOP*/, 0, 30);
+                Assert.False(model.AutoHeight, "FENCE-073 the top edge turns it off too");
+            });
+        }
+
+        [Fact]
+        public void Keep_fitted_opens_a_rolled_up_fence()
+        {
+            Ui.Run(() =>
+            {
+                FenceWindow.Options = new AppOptions();
+                var model = Fence("Rolled", 100, 100, 320, 300, collapsed: true);
+                var fence = Open(model);
+                Settle();
+                SpecUi.Click(fence.MiAutoHeight);
+                Settle();
+                Assert.True(model.AutoHeight, "FENCE-072 Keep fitted is on");
+                Assert.False(model.Collapsed, "FENCE-074 and the fence opened");
+                SpecUi.RefreshMenu(fence);
+                Assert.True(fence.MiAutoHeight.IsChecked, "FENCE-072 ticked while on");
+            });
+        }
+
+        // ---------- Close, reopen, locate ----------
+
+        [Fact]
+        public void Close_hides_the_fence_keeps_its_items_and_reopen_shows_it()
+        {
+            Ui.Run(() =>
+            {
+                FenceWindow.Options = new AppOptions();
+                var model = Fence("Work", 100, 100, 300, 200);
+                var fence = Open(model);
+                var files = SpecUi.Files(2);
+                fence.AddItems(files);
+                Settle();
+                foreach (var i in fence.ItemsSource) i.IsSelected = true;
+                int saves = 0;
+                fence.Changed += (_, __) => saves++;
+
+                SpecUi.Click(SpecUi.Item(fence.FenceMenu, "Close Fence"));
+                Ui.Pump(100);
+                Assert.True(model.Closed, "FENCE-080 saved as closed");
+                Assert.True(saves >= 1, "FENCE-080 the change is saved");
+                Assert.False(fence.IsVisible, "FENCE-080 hidden");
+                // FENCE-080 it keeps its items
+                Assert.Equal(files, model.ItemPaths);
+                // FENCE-080 its selection is cleared
+                Assert.Equal(0, fence.SelectedCount);
+
+                fence.Reopen();
+                Ui.Pump(100);
+                Assert.False(model.Closed, "FENCE-083 saved as not closed");
+                Assert.True(fence.IsVisible, "FENCE-083 shown again");
+            });
+        }
+
+        [Fact]
+        public void Locate_lifts_the_fence_and_pulses_its_border_for_two_seconds()
+        {
+            Ui.Run(() =>
+            {
+                FenceWindow.Options = new AppOptions();
+                var fence = Open(Fence("Work", 100, 100, 300, 200));
+                Settle();
+                var brush = fence.RootBorder.BorderBrush;
+                fence.Hide();
+                fence.Locate();
+                Ui.Pump(200);
+                Assert.True(fence.IsVisible, "FENCE-086 a hidden fence shows");
+                // FENCE-086 a 3 px border
+                Assert.Equal(new Thickness(3), fence.RootBorder.BorderThickness);
+                Assert.True(fence.RootBorder.BorderBrush is SolidColorBrush b && b.Color.B > b.Color.R, "FENCE-086 a blue border");
+                Assert.True((SpecUi.ExStyle(fence) & 0x8 /*WS_EX_TOPMOST*/) != 0, "FENCE-086 above all windows");
+
+                Ui.Pump(2300);
+                // FENCE-086 the border goes back after 2 seconds
+                Assert.Equal(new Thickness(1), fence.RootBorder.BorderThickness);
+                // FENCE-086 its own border again
+                Assert.Same(brush, fence.RootBorder.BorderBrush);
+                Assert.True((SpecUi.ExStyle(fence) & 0x8) == 0, "FENCE-086 back below the windows");
+            });
+        }
+
+        // ---------- Stacks ----------
+
+        [Fact]
+        public void Locked_and_hidden_fences_are_not_part_of_a_stack()
+        {
+            Ui.Run(() =>
+            {
+                FenceWindow.Options = new AppOptions();
+                var top = Open(Fence("Top", 100, 100, 300, 200));
+                var lockedModel = Fence("Locked", 100, 308, 300, 150);
+                lockedModel.Locked = true;
+                var locked = Open(lockedModel);
+                var bottom = Open(Fence("Bottom", 100, 466, 300, 120));
+                Settle();
+                var before = (Px(locked).Top, Px(bottom).Top);
+                top.ToggleCollapsed();
+                Settle();
+                Assert.True((Px(locked).Top, Px(bottom).Top) == before, "FENCE-090 a locked fence isn't pulled along, and splits the stack");
+                top.ToggleCollapsed();
+                Settle();
+
+                locked.Hide();
+                var top2 = Open(Fence("Top2", 500, 100, 300, 200));
+                var hidden = Open(Fence("Hidden", 500, 308, 300, 150));
+                var under = Open(Fence("Under", 500, 308, 300, 150));
+                Settle();
+                hidden.Hide();
+                var underBefore = Px(under).Top;
+                top2.ToggleCollapsed();
+                Settle();
+                Assert.True(Px(under).Top < underBefore - 10, "FENCE-090 a shown fence in the same spot is pulled up");
+                hidden.Show();
+                Ui.Pump(100);
+                // FENCE-090 the hidden one wasn't moved (it isn't part of the stack)
+                Assert.Equal(underBefore, Px(hidden).Top, 0);
+            });
+        }
+
+        [Fact]
+        public void With_keep_stacks_together_off_nothing_moves_along()
+        {
+            Ui.Run(() =>
+            {
+                FenceWindow.Options = new AppOptions { MoveStacksTogether = false };
+                var top = Open(Fence("Top", 100, 100, 300, 200));
+                var below = Open(Fence("Below", 100, 308, 300, 150));
+                Settle();
+                var before = Px(below);
+                top.ToggleCollapsed();
+                Settle();
+                // FENCE-091 the fence below stays
+                Assert.Equal(before, Px(below));
+
+                FenceWindow.Options = new AppOptions { MoveStacksTogether = false, DragStacksTogether = true };
+                top.ToggleCollapsed();
+                Settle();
+                SpecUi.Drag(top, SpecUi.R(Px(top), 60, 40));
+                // FENCE-092 with stacks off a drag takes nothing along
+                Assert.Equal(before, Px(below));
+            });
+        }
+
+        [Fact]
+        public void Dragging_the_bottom_edge_or_fitting_moves_the_stack_below()
+        {
+            Ui.Run(() =>
+            {
+                FenceWindow.Options = new AppOptions();
+                var top = Open(Fence("Top", 100, 100, 300, 200));
+                var below = Open(Fence("Below", 100, 308, 300, 150));
+                Settle();
+                double s = Scale(top);
+                var before = Px(below);
+                int grow = (int)Math.Round(50 * s);
+
+                SpecUi.Resize(top, 6 /*WMSZ_BOTTOM*/, 0, grow);
+                Settle();
+                // FENCE-091 pushed down as far as the bottom edge went
+                Assert.InRange(Px(below).Top - before.Top, grow - 2, grow + 2);
+
+                top.AddItems(SpecUi.Files(16));
+                Settle();
+                before = Px(below);
+                double height = top.ActualHeight;
+                SpecUi.Click(SpecUi.Item(top.FenceMenu, "Fit to contents"));
+                Settle();
+                double change = (top.ActualHeight - height) * s;
+                Assert.True(change > 10, "the fence grew");
+                // FENCE-091 fitting pushes the stack down
+                Assert.InRange(Px(below).Top - before.Top, change - 2, change + 2);
+            });
+        }
+
+        [Fact]
+        public void Alt_drag_moves_the_whole_stack_and_with_drag_the_whole_stack_just_the_fence()
+        {
+            Ui.Run(() =>
+            {
+                FenceWindow.Options = new AppOptions();
+                var above = Open(Fence("Above", 100, 100, 300, 150));
+                var middle = Open(Fence("Middle", 100, 258, 300, 150));
+                var below = Open(Fence("Below", 100, 416, 300, 150));
+                var apart = Open(Fence("Apart", 600, 100, 300, 150));
+                Settle();
+                var start = (Px(above), Px(below), Px(apart));
+
+                using (SpecUi.Hold(SpecUi.VK_MENU))
+                    SpecUi.Drag(middle, SpecUi.R(Px(middle), 40, 30));
+                Assert.True(Px(above).Left == start.Item1.Left + 40 && Px(above).Top == start.Item1.Top + 30,
+                            "FENCE-092 Alt-drag takes the fence above along");
+                Assert.True(Px(below).Left == start.Item2.Left + 40 && Px(below).Top == start.Item2.Top + 30,
+                            "FENCE-092 Alt-drag takes the fence below along");
+                // FENCE-092 a fence outside the stack never moves
+                Assert.Equal(start.Item3, Px(apart));
+
+                FenceWindow.Options = new AppOptions { DragStacksTogether = true };
+                start = (Px(above), Px(below), Px(apart));
+                using (SpecUi.Hold(SpecUi.VK_MENU))
+                    SpecUi.Drag(middle, SpecUi.R(Px(middle), 40, 30));
+                // FENCE-092 with Drag the whole stack on, Alt-drag moves just the fence
+                Assert.Equal(start.Item1, Px(above));
+                // FENCE-092 and not the one below
+                Assert.Equal(start.Item2, Px(below));
+            });
+        }
+
+        // ---------- The app itself (sandbox) ----------
+
+        [Fact]
+        public void New_fence_gets_the_first_free_number_and_is_saved_right_away()
+        {
+            var (sandbox, desktop, data) = Sandboxed.New();
+            var notes = Path.Combine(desktop, "Notes.txt");
+            var old = Path.Combine(desktop, "Old.txt");
+            File.WriteAllText(notes, "x");
+            File.WriteAllText(old, "x");
+            File.WriteAllText(Path.Combine(data, "config.json"), JsonSerializer.Serialize(new
+            {
+                Fences = new object[]
+                {
                     new { Name = "FENCE 1", ItemPaths = new[] { notes }, Left = 120, Top = 120, Width = 400, Height = 240 },
                     new { Name = "Fence 3", ItemPaths = Array.Empty<string>(), Left = 560, Top = 120, Width = 400, Height = 240 },
                     new { Name = "Old", ItemPaths = new[] { old }, Left = 120, Top = 420, Width = 400, Height = 240, Closed = true },
-            },
-            Options = new { CheckForUpdates = false, DesktopTakenOver = true },
-        }));
+                },
+                Options = new { CheckForUpdates = false, DesktopTakenOver = true },
+            }));
 
-        using var app = Sandboxed.Start(sandbox);
-        try
-        {
-            var main = Sandboxed.WaitForWindow(app.Id, "Pickets");
-            Sandboxed.WaitForWindow(app.Id, "FENCE 1 fence");
-            Assert.True(Sandboxed.FindWindow(app.Id, "Old fence") == null, "FENCE-082 a closed fence stays closed after a restart");
-
-            var newFence = Sandboxed.Retry(() => main.FindAll(TreeScope.Descendants,
-                    new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Button))
-                .Cast<AutomationElement>().FirstOrDefault(b => b.Current.Name.StartsWith("New fence", StringComparison.Ordinal)));
-            var pointer = System.Windows.Forms.Cursor.Position;
-            ((InvokePattern)newFence.GetCurrentPattern(InvokePattern.Pattern)).Invoke();
-
-            var made = Sandboxed.WaitForWindow(app.Id, "Fence 2 fence");
-            var saved = Sandboxed.Retry(() =>
+            using var app = Sandboxed.Start(sandbox);
+            try
             {
-                var text = File.ReadAllText(Path.Combine(data, "config.json"));
-                return text.Contains("\"Fence 2\"") ? text : null;
-            });
-            Assert.True(saved.Contains("\"Fence 2\""), "FENCE-002 saved right away, before Pickets quits");
+                var main = Sandboxed.WaitForWindow(app.Id, "Pickets");
+                Sandboxed.WaitForWindow(app.Id, "FENCE 1 fence");
+                Assert.True(Sandboxed.FindWindow(app.Id, "Old fence") == null, "FENCE-082 a closed fence stays closed after a restart");
 
-            var box = made.Current.BoundingRectangle;
-            double s = box.Width / 420;
-            var area = System.Windows.Forms.Screen.FromPoint(pointer).WorkingArea;
-            bool roomForIt = pointer.X - 40 * s >= area.Left && pointer.Y - 16 * s >= area.Top &&
-                             pointer.X - 40 * s + 420 * s <= area.Right && pointer.Y - 16 * s + 260 * s <= area.Bottom;
-            if (roomForIt && System.Windows.Forms.Cursor.Position == pointer)
-            {
-                // FENCE-003 40 px left of the pointer
-                Assert.InRange(box.Left, pointer.X - 40 * s - 2, pointer.X - 40 * s + 2);
-                // FENCE-003 16 px above it
-                Assert.InRange(box.Top, pointer.Y - 16 * s - 2, pointer.Y - 16 * s + 2);
+                var newFence = Sandboxed.Retry(() => main.FindAll(TreeScope.Descendants,
+                        new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Button))
+                    .Cast<AutomationElement>().FirstOrDefault(b => b.Current.Name.StartsWith("New fence", StringComparison.Ordinal)));
+                var pointer = System.Windows.Forms.Cursor.Position;
+                ((InvokePattern)newFence.GetCurrentPattern(InvokePattern.Pattern)).Invoke();
+
+                var made = Sandboxed.WaitForWindow(app.Id, "Fence 2 fence");
+                var saved = Sandboxed.Retry(() =>
+                {
+                    var text = File.ReadAllText(Path.Combine(data, "config.json"));
+                    return text.Contains("\"Fence 2\"") ? text : null;
+                });
+                Assert.True(saved.Contains("\"Fence 2\""), "FENCE-002 saved right away, before Pickets quits");
+
+                var box = made.Current.BoundingRectangle;
+                double s = box.Width / 420;
+                var area = System.Windows.Forms.Screen.FromPoint(pointer).WorkingArea;
+                bool roomForIt = pointer.X - 40 * s >= area.Left && pointer.Y - 16 * s >= area.Top &&
+                                 pointer.X - 40 * s + 420 * s <= area.Right && pointer.Y - 16 * s + 260 * s <= area.Bottom;
+                if (roomForIt && System.Windows.Forms.Cursor.Position == pointer)
+                {
+                    // FENCE-003 40 px left of the pointer
+                    Assert.InRange(box.Left, pointer.X - 40 * s - 2, pointer.X - 40 * s + 2);
+                    // FENCE-003 16 px above it
+                    Assert.InRange(box.Top, pointer.Y - 16 * s - 2, pointer.Y - 16 * s + 2);
+                }
+
+                ((WindowPattern)main.GetCurrentPattern(WindowPattern.Pattern)).Close();
+                Assert.True(app.WaitForExit(20000), "Pickets didn't quit.");
+
+                using var config = JsonDocument.Parse(File.ReadAllText(Path.Combine(data, "config.json")));
+                var fences = config.RootElement.GetProperty("Fences").EnumerateArray().ToList();
+                var fence2 = fences.Single(f => f.GetProperty("Name").GetString() == "Fence 2");
+                // FENCE-002 420 wide
+                Assert.Equal(420, fence2.GetProperty("Width").GetDouble());
+                // FENCE-002 260 high
+                Assert.Equal(260, fence2.GetProperty("Height").GetDouble());
+                Assert.False(fence2.GetProperty("Collapsed").GetBoolean(), "FENCE-002 open");
+                // FENCE-002 empty
+                Assert.Equal(0, fence2.GetProperty("ItemPaths").GetArrayLength());
+
+                var oldFence = fences.Single(f => f.GetProperty("Name").GetString() == "Old");
+                Assert.True(oldFence.GetProperty("Closed").GetBoolean(), "FENCE-082 still closed");
+                // FENCE-082 with its items
+                Assert.Equal(new[] { old }, oldFence.GetProperty("ItemPaths").EnumerateArray().Select(p => p.GetString()));
             }
-
-            ((WindowPattern)main.GetCurrentPattern(WindowPattern.Pattern)).Close();
-            Assert.True(app.WaitForExit(20000), "Pickets didn't quit.");
-
-            using var config = JsonDocument.Parse(File.ReadAllText(Path.Combine(data, "config.json")));
-            var fences = config.RootElement.GetProperty("Fences").EnumerateArray().ToList();
-            var fence2 = fences.Single(f => f.GetProperty("Name").GetString() == "Fence 2");
-            // FENCE-002 420 wide
-            Assert.Equal(420, fence2.GetProperty("Width").GetDouble());
-            // FENCE-002 260 high
-            Assert.Equal(260, fence2.GetProperty("Height").GetDouble());
-            Assert.False(fence2.GetProperty("Collapsed").GetBoolean(), "FENCE-002 open");
-            // FENCE-002 empty
-            Assert.Equal(0, fence2.GetProperty("ItemPaths").GetArrayLength());
-
-            var oldFence = fences.Single(f => f.GetProperty("Name").GetString() == "Old");
-            Assert.True(oldFence.GetProperty("Closed").GetBoolean(), "FENCE-082 still closed");
-            // FENCE-082 with its items
-            Assert.Equal(new[] { old }, oldFence.GetProperty("ItemPaths").EnumerateArray().Select(p => p.GetString()));
+            finally
+            {
+                if (!app.HasExited) app.Kill();
+                Ui.DeleteTempFolders();
+            }
         }
-        finally
+
+        [Fact]
+        public void Delete_fence_asks_first_and_gives_the_items_to_the_Desktop_fence()
         {
-            if (!app.HasExited) app.Kill();
-            Ui.DeleteTempFolders();
-        }
-    }
+            var (sandbox, desktop, data) = Sandboxed.New();
+            var notes = Path.Combine(desktop, "Notes.txt");
+            File.WriteAllText(notes, "x");
+            File.WriteAllText(Path.Combine(data, "config.json"), JsonSerializer.Serialize(new
+            {
+                Fences = new[] { new { Name = "Work", ItemPaths = new[] { notes }, Left = 120, Top = 120, Width = 400, Height = 240 } },
+                Options = new { CheckForUpdates = false, DesktopTakenOver = true },
+            }));
 
-    [Fact]
-    public void Delete_fence_asks_first_and_gives_the_items_to_the_Desktop_fence()
-    {
-        var (sandbox, desktop, data) = Sandboxed.New();
-        var notes = Path.Combine(desktop, "Notes.txt");
-        File.WriteAllText(notes, "x");
-        File.WriteAllText(Path.Combine(data, "config.json"), JsonSerializer.Serialize(new
-        {
-            Fences = new[] { new { Name = "Work", ItemPaths = new[] { notes }, Left = 120, Top = 120, Width = 400, Height = 240 } },
-            Options = new { CheckForUpdates = false, DesktopTakenOver = true },
-        }));
+            using var app = Sandboxed.Start(sandbox);
+            try
+            {
+                var main = Sandboxed.WaitForWindow(app.Id, "Pickets");
+                Sandboxed.WaitForWindow(app.Id, "Work fence");
 
-        using var app = Sandboxed.Start(sandbox);
-        try
-        {
-            var main = Sandboxed.WaitForWindow(app.Id, "Pickets");
-            Sandboxed.WaitForWindow(app.Id, "Work fence");
+                AutomationElement DeleteButton() => Sandboxed.Retry(() => main.FindAll(TreeScope.Descendants,
+                        new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Button))
+                    .Cast<AutomationElement>()
+                    .FirstOrDefault(b => b.Current.Name == "Delete fence…" || b.Current.HelpText == "Delete fence…"));
 
-            AutomationElement DeleteButton() => Sandboxed.Retry(() => main.FindAll(TreeScope.Descendants,
-                    new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Button))
-                .Cast<AutomationElement>()
-                .FirstOrDefault(b => b.Current.Name == "Delete fence…" || b.Current.HelpText == "Delete fence…"));
+                ((InvokePattern)DeleteButton().GetCurrentPattern(InvokePattern.Pattern)).Invoke();
+                var ask = Sandboxed.Retry(() => Sandboxed.FindWindow(app.Id, "Delete Fence"));
+                var said = string.Join("\n", ask.FindAll(TreeScope.Descendants,
+                        new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Text))
+                    .Cast<AutomationElement>().Select(t => t.Current.Name));
+                Assert.True(said.Contains("Delete fence “Work”?"), "FENCE-084 it asks first: " + said);
+                Assert.True(said.Contains("Nothing is deleted from your desktop") && said.Contains("move to the “Desktop” fence"),
+                            "FENCE-084 it says where the items go: " + said);
+                Sandboxed.Click(ask, "Cancel");
+                Thread.Sleep(800);
+                Assert.True(Sandboxed.FindWindow(app.Id, "Work fence") != null, "FENCE-084 Cancel keeps the fence");
 
-            ((InvokePattern)DeleteButton().GetCurrentPattern(InvokePattern.Pattern)).Invoke();
-            var ask = Sandboxed.Retry(() => Sandboxed.FindWindow(app.Id, "Delete Fence"));
-            var said = string.Join("\n", ask.FindAll(TreeScope.Descendants,
-                    new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Text))
-                .Cast<AutomationElement>().Select(t => t.Current.Name));
-            Assert.True(said.Contains("Delete fence “Work”?"), "FENCE-084 it asks first: " + said);
-            Assert.True(said.Contains("Nothing is deleted from your desktop") && said.Contains("move to the “Desktop” fence"),
-                        "FENCE-084 it says where the items go: " + said);
-            Sandboxed.Click(ask, "Cancel");
-            Thread.Sleep(800);
-            Assert.True(Sandboxed.FindWindow(app.Id, "Work fence") != null, "FENCE-084 Cancel keeps the fence");
+                ((InvokePattern)DeleteButton().GetCurrentPattern(InvokePattern.Pattern)).Invoke();
+                Sandboxed.Click(Sandboxed.Retry(() => Sandboxed.FindWindow(app.Id, "Delete Fence")), "OK");
+                var desktopFence = Sandboxed.WaitForWindow(app.Id, "Desktop fence");
+                // FENCE-085 the items went to the Desktop fence
+                Assert.Equal(new[] { "Notes.txt" }, Sandboxed.TileNames(desktopFence, "Desktop"));
+                Assert.True(Sandboxed.Retry(() => Sandboxed.FindWindow(app.Id, "Work fence") == null ? "gone" : null) == "gone",
+                            "FENCE-085 the fence is gone");
+                Assert.True(File.Exists(notes), "FENCE-085 nothing is deleted from disk");
 
-            ((InvokePattern)DeleteButton().GetCurrentPattern(InvokePattern.Pattern)).Invoke();
-            Sandboxed.Click(Sandboxed.Retry(() => Sandboxed.FindWindow(app.Id, "Delete Fence")), "OK");
-            var desktopFence = Sandboxed.WaitForWindow(app.Id, "Desktop fence");
-            // FENCE-085 the items went to the Desktop fence
-            Assert.Equal(new[] { "Notes.txt" }, Sandboxed.TileNames(desktopFence, "Desktop"));
-            Assert.True(Sandboxed.Retry(() => Sandboxed.FindWindow(app.Id, "Work fence") == null ? "gone" : null) == "gone",
-                        "FENCE-085 the fence is gone");
-            Assert.True(File.Exists(notes), "FENCE-085 nothing is deleted from disk");
-
-            ((WindowPattern)main.GetCurrentPattern(WindowPattern.Pattern)).Close();
-            Assert.True(app.WaitForExit(20000), "Pickets didn't quit.");
-            using var config = JsonDocument.Parse(File.ReadAllText(Path.Combine(data, "config.json")));
-            var fences = config.RootElement.GetProperty("Fences").EnumerateArray().ToList();
-            Assert.True(fences.All(f => f.GetProperty("Name").GetString() != "Work"), "FENCE-085 removed from config.json");
-            // FENCE-085 the Desktop fence holds the items
-            Assert.Equal(new[] { notes }, fences.Single(f => f.GetProperty("Name").GetString() == "Desktop")
-                                                 .GetProperty("ItemPaths").EnumerateArray().Select(p => p.GetString()));
-        }
-        finally
-        {
-            if (!app.HasExited) app.Kill();
-            Ui.DeleteTempFolders();
+                ((WindowPattern)main.GetCurrentPattern(WindowPattern.Pattern)).Close();
+                Assert.True(app.WaitForExit(20000), "Pickets didn't quit.");
+                using var config = JsonDocument.Parse(File.ReadAllText(Path.Combine(data, "config.json")));
+                var fences = config.RootElement.GetProperty("Fences").EnumerateArray().ToList();
+                Assert.True(fences.All(f => f.GetProperty("Name").GetString() != "Work"), "FENCE-085 removed from config.json");
+                // FENCE-085 the Desktop fence holds the items
+                Assert.Equal(new[] { notes }, fences.Single(f => f.GetProperty("Name").GetString() == "Desktop")
+                                                     .GetProperty("ItemPaths").EnumerateArray().Select(p => p.GetString()));
+            }
+            finally
+            {
+                if (!app.HasExited) app.Kill();
+                Ui.DeleteTempFolders();
+            }
         }
     }
-}
 }

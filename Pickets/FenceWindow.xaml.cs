@@ -2169,8 +2169,10 @@ namespace Pickets
         {
             UpdateLayout();
             double chrome = ActualHeight - Scroller.ViewportHeight;
-            double content = IsMonitor ? (MonitorTiles.Count > 0 ? MonitorItems.ActualHeight : 0)
-                                       : (ItemsSource.Count > 0 ? Items.ActualHeight : 0);
+            // The tiles' own height (measured without a height limit), not ActualHeight, which the
+            // scroll area stretches to fill the fence: with that, a fence could only ever grow.
+            double content = IsMonitor ? (MonitorTiles.Count > 0 ? MonitorItems.DesiredSize.Height : 0)
+                                       : (ItemsSource.Count > 0 ? Items.DesiredSize.Height : 0);
             double wanted = chrome + content + 4;
             double maxHeight = Pickets.Services.ScreenLayout.WorkAreas()
                 .Where(a => a.Contains(new Point(Left + 10, Top + 10)))
