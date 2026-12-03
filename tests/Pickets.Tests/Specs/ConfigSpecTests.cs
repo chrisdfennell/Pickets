@@ -224,6 +224,37 @@ namespace Pickets.Tests.Specs
             Assert.False(ok, "CFG-011 a damaged config.json counts as unreadable");
         }
 
+        [Fact]
+        public void A_damaged_copy_never_overwrites_an_earlier_one()
+        {
+            var now = new DateTime(2026, 12, 3, 14, 5, 9);
+            var first = MainWindow.FreeDamagedPath(_dir, now);
+            Assert.Equal(Path.Combine(_dir, "config.damaged-20261203-140509.json"), first); // CFG-011 the name
+            File.WriteAllText(first, "damaged once");
+            var second = MainWindow.FreeDamagedPath(_dir, now);
+            // CFG-011 a second damage in the same second gets -2
+            Assert.Equal(Path.Combine(_dir, "config.damaged-20261203-140509-2.json"), second);
+            File.WriteAllText(second, "damaged twice");
+            // CFG-011 and a third -3
+            Assert.Equal(Path.Combine(_dir, "config.damaged-20261203-140509-3.json"), MainWindow.FreeDamagedPath(_dir, now));
+        }
+
+        [Fact]
+        public void A_damaged_config_that_stayed_in_place_never_becomes_the_backup()
+        {
+            File.WriteAllText(ConfigPath, "damaged");
+            File.WriteAllText(BackupPath, "last good");
+            var w = CfgSpecKit.SettingsWindow(_dir);
+            CfgSpecKit.Set(w, "_skipBackupOnce", true); // what LoadConfig sets when the rename failed
+
+            CfgSpecKit.Call(w, "SaveConfig");
+            Assert.True(File.ReadAllText(BackupPath) == "last good", "CFG-014 the save leaves config.json.bak alone");
+            Assert.True(File.ReadAllText(ConfigPath).Contains("\"Fences\""), "CFG-014 config.json now holds the good config");
+
+            CfgSpecKit.Call(w, "SaveConfig");
+            Assert.True(File.ReadAllText(BackupPath).Contains("\"Fences\""), "CFG-014 later saves keep a backup again");
+        }
+
         // ----- What config.json holds -----
 
         [Fact]

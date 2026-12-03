@@ -504,6 +504,20 @@ namespace Pickets
         // SaveConfig keeps the previous good config here, so a damaged config.json can be recovered.
         private string BackupConfigPath => _configPath + ".bak";
 
+        // Set when a damaged config.json couldn't be set aside: the next save must not turn the
+        // damaged file into config.json.bak, or the last good backup is lost (CFG-014).
+        private bool _skipBackupOnce;
+
+        /// <summary>A name for setting a damaged config.json aside that no file has yet:
+        /// config.damaged-yyyyMMdd-HHmmss.json, then -2, -3… when that's taken (CFG-011).</summary>
+        internal static string FreeDamagedPath(string dir, DateTime now)
+        {
+            var stem = $"config.damaged-{now:yyyyMMdd-HHmmss}";
+            var path = Path.Combine(dir, stem + ".json");
+            for (int n = 2; File.Exists(path); n++) path = Path.Combine(dir, $"{stem}-{n}.json");
+            return path;
+        }
+
         private void LoadConfig()
         {
             bool mainExists = File.Exists(_configPath);
@@ -517,11 +531,10 @@ namespace Pickets
             {
                 try
                 {
-                    damagedCopy = Path.Combine(Path.GetDirectoryName(_configPath)!,
-                        $"config.damaged-{DateTime.Now:yyyyMMdd-HHmmss}.json");
+                    damagedCopy = FreeDamagedPath(Path.GetDirectoryName(_configPath)!, DateTime.Now);
                     File.Move(_configPath, damagedCopy);
                 }
-                catch { damagedCopy = null; }
+                catch { damagedCopy = null; _skipBackupOnce = true; }
             }
 
             if (TryReadConfig(BackupConfigPath, out var backup))
@@ -583,9 +596,11 @@ namespace Pickets
                 }
 
                 if (File.Exists(_configPath))
-                    File.Replace(tmp, _configPath, BackupConfigPath, ignoreMetadataErrors: true);
+                    // A damaged config.json that's still in place never becomes the backup.
+                    File.Replace(tmp, _configPath, _skipBackupOnce ? null : BackupConfigPath, ignoreMetadataErrors: true);
                 else
                     File.Move(tmp, _configPath);
+                _skipBackupOnce = false;
             }
             catch (Exception ex)
             {

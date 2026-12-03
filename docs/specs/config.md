@@ -18,14 +18,16 @@ over from OpenFences, the sandbox for trying a build next to the installed Picke
 ## A damaged settings file
 - **CFG-010** When config.json is missing but `config.json.bak` exists, Pickets starts from the backup without asking.
 - **CFG-011** When config.json can't be read, it is renamed to `config.damaged-yyyyMMdd-HHmmss.json` in the same
-  folder (never overwritten), the fences and settings come from config.json.bak, and Pickets says "Your Pickets
-  settings file was damaged, so your fences were restored from the last backup." followed by "The damaged file was
-  kept as:" and its path.
+  folder (never overwritten: when that name is taken, `-2`, `-3`… is added before `.json`), the fences and settings
+  come from config.json.bak, and Pickets says "Your Pickets settings file was damaged, so your fences were restored
+  from the last backup." followed by "The damaged file was kept as:" and its path.
 - **CFG-012** When config.json can't be read and there is no readable backup, Pickets starts with a fresh layout and
   says "Your Pickets settings file couldn't be read and no backup was available, so Pickets is starting with a fresh
   layout.", also naming the damaged copy.
 - **CFG-013** When neither config.json nor config.json.bak exists, it is a first start: Pickets starts with a new
   config (CFG-021).
+- **CFG-014** When a damaged config.json can't be renamed, the next save replaces it without making it the backup:
+  config.json.bak keeps the last good config.
 
 ## What config.json holds
 - **CFG-020** config.json has five top-level entries: `Fences` (the fences on screen), `Options` (the settings),
