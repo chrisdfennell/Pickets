@@ -295,10 +295,12 @@ namespace Pickets.UiTests
                 selectOnly.Invoke(a, new object?[] { a.ItemsSource[0] });   // a click in A
                 Assert.Equal(1, a.SelectedCount);
                 selectOnly.Invoke(b, new object?[] { b.ItemsSource[0] });   // then a click in B
+                // ITEM-030 a click in one fence clears the selection in the others
                 Assert.Equal(0, a.SelectedCount); // Delete in B now can't take A's item along
                 Assert.Equal(1, b.SelectedCount);
 
                 b.CloseFence();
+                // ITEM-035 closing a fence clears its selection
                 Assert.Equal(0, b.SelectedCount);
             });
         }

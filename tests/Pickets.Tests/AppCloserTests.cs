@@ -32,6 +32,7 @@ namespace Pickets.Tests
         [InlineData("shell:::{20D04FE0-3AEA-1069-A2D8-08002B30309D}", null)]
         public void Only_app_tiles_have_a_program(string tile, string? expected)
         {
+            // ITEM-104 only .exe tiles and shortcuts to .exe files are apps; documents, folders, special items and explorer.exe never
             Assert.Equal(expected, AppCloser.ExeForTile(tile, Target));
         }
 
@@ -56,8 +57,10 @@ namespace Pickets.Tests
 
             var apps = AppCloser.Match(tiles, Target, windows);
 
+            // ITEM-105 one entry per program, named after its first tile, in tile order; programs without a window left out
             Assert.Equal(new[] { "putty.exe", "Code" }, apps.Select(a => a.Name));
             Assert.Equal(new[] { H(3) }, apps[0].Windows);
+            // ITEM-105 matched by full program path ignoring case
             Assert.Equal(new[] { H(1), H(2) }, apps[1].Windows);
         }
 
@@ -67,6 +70,7 @@ namespace Pickets.Tests
             var apps = AppCloser.Match(new[] { @"C:\Apps\Pickets\Pickets.exe" }, Target,
                                        new[] { (H(1), @"C:\Apps\Pickets\Pickets.exe") },
                                        ownExe: @"C:\Apps\Pickets\Pickets.exe");
+            // ITEM-104 Pickets itself is never closed
             Assert.Empty(apps);
         }
     }

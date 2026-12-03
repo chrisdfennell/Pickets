@@ -23,13 +23,16 @@ namespace Pickets.Tests
         [Fact]
         public void A_dropped_item_gets_a_free_name_when_the_desktop_already_has_one()
         {
+            // ITEM-047 a free name is kept as it is
             Assert.Equal(Path.Combine(_dir, "Notes.lnk"), FenceWindow.UniqueDesktopPath(_dir, "Notes.lnk"));
 
             File.WriteAllText(Path.Combine(_dir, "Notes.lnk"), "x");
             File.WriteAllText(Path.Combine(_dir, "Notes (2).lnk"), "x");
+            // ITEM-047 Notes (2), Notes (3)… when taken
             Assert.Equal(Path.Combine(_dir, "Notes (3).lnk"), FenceWindow.UniqueDesktopPath(_dir, "Notes.lnk"));
 
             Directory.CreateDirectory(Path.Combine(_dir, "Report"));
+            // ITEM-047 folders too
             Assert.Equal(Path.Combine(_dir, "Report (2)"), FenceWindow.UniqueDesktopPath(_dir, "Report"));
         }
 
@@ -74,7 +77,7 @@ namespace Pickets.Tests
             });
             t.SetApartmentState(ApartmentState.STA);
             t.Start();
-            Assert.True(t.Join(TimeSpan.FromSeconds(30)), "Getting the icon didn't finish.");
+            Assert.True(t.Join(TimeSpan.FromSeconds(30)), "ITEM-134 Getting the icon didn't finish.");
             Assert.Null(failed);
             Assert.NotNull(result); // before the fix this recursed until the process died
         }

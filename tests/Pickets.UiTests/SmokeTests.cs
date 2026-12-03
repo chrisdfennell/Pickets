@@ -106,7 +106,9 @@ namespace Pickets.UiTests
                 File.Delete(oldCopy);
                 Thread.Sleep(3500); // past the 2-second settle
 
+                // ITEM-088 an Office-style save keeps the document in its fence
                 Assert.Equal(new[] { "Report.docx" }, TileNames(work, "Work"));
+                // ITEM-088 and it doesn't move to the Desktop fence
                 Assert.Null(FindWindow(app.Id, "Desktop fence")); // nothing else on this desktop to show
 
                 ((WindowPattern)WaitForWindow(app.Id, "Pickets").GetCurrentPattern(WindowPattern.Pattern)).Close();
