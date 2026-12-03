@@ -26,9 +26,13 @@ namespace Pickets.Tests
 
             var result = history.Undo(fences, Exists)!;
 
+            // UNDO-020 the latest step is undone
             Assert.Equal("Move 1 item to “Apps”", result.Description);
+            // UNDO-020 the items are back where they were
             Assert.Equal(new[] { "a", "b" }, desktop.ItemPaths);
+            // UNDO-020 in both fences
             Assert.Equal(new[] { "c" }, apps.ItemPaths);
+            // UNDO-020 the step is used up
             Assert.Null(history.Undo(fences, Exists));
         }
 
@@ -47,9 +51,13 @@ namespace Pickets.Tests
 
             var result = history.Undo(fences, Exists)!;
 
+            // UNDO-021 back in its place
             Assert.Equal(new[] { desktop, work, games }, fences);
+            // UNDO-021 reported as added
             Assert.Equal(new[] { work }, result.Added);
+            // UNDO-021 its items left the Desktop fence
             Assert.Equal(new[] { "a" }, desktop.ItemPaths);
+            // UNDO-021 with its items
             Assert.Equal(new[] { "b", "c" }, work.ItemPaths);
         }
 
@@ -71,8 +79,11 @@ namespace Pickets.Tests
 
             var result = history.Undo(fences, Exists)!;
 
+            // UNDO-022 the fence the action made goes away
             Assert.Equal(new[] { made }, result.Removed);
+            // UNDO-022 a new empty fence and a portal stay
             Assert.Equal(new[] { desktop, emptyLater, portal }, fences);
+            // UNDO-022 its items go back
             Assert.Equal(new[] { "a", "b" }, desktop.ItemPaths);
         }
 
@@ -92,10 +103,15 @@ namespace Pickets.Tests
 
             history.Undo(fences, p => p != "b");
 
+            // UNDO-010 UNDO-023 the order comes back, the missing file is skipped
             Assert.Equal(new[] { "a", "c" }, f.ItemPaths);
+            // UNDO-010 the tabs come back
             Assert.Equal(new[] { "Main", "Docs" }, f.Tabs.Select(t => t.Name));
+            // UNDO-010 with their items
             Assert.Equal(new[] { "c" }, f.Tabs[1].ItemPaths);
+            // UNDO-010 the showing tab
             Assert.Equal(1, f.ActiveTab);
+            // UNDO-010 the sort order
             Assert.Equal(FenceSort.Name, f.Sort);
         }
 
@@ -106,7 +122,9 @@ namespace Pickets.Tests
             var history = new UndoHistory();
             for (int i = 0; i < UndoHistory.Limit + 5; i++) history.Record($"Step {i}", fences);
 
+            // UNDO-011 only the latest steps are kept
             Assert.Equal(UndoHistory.Limit, history.Count);
+            // UNDO-011 the newest is next
             Assert.Equal($"Step {UndoHistory.Limit + 4}", history.NextDescription);
         }
     }

@@ -60,15 +60,19 @@ namespace Pickets.UiTests
                         new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.CheckBox)).Cast<AutomationElement>().ToList();
                     return found.Count > 5 ? found : null;
                 });
-                Assert.All(toggles, t => Assert.False(string.IsNullOrWhiteSpace(t.Current.Name), "A Settings switch has no name."));
+                Assert.All(toggles, t => Assert.False(string.IsNullOrWhiteSpace(t.Current.Name), "A11Y-031 A Settings switch has no name."));
+                // A11Y-031 named after its row
                 Assert.Contains(toggles, t => t.Current.Name == "Keep stacked fences together");
 
                 ((WindowPattern)main.GetCurrentPattern(WindowPattern.Pattern)).Close();
-                Assert.True(app.WaitForExit(20000), "Pickets didn't quit after its window was closed.");
+                Assert.True(app.WaitForExit(20000), "APP-043 Pickets didn't quit after its window was closed.");
+                // APP-110 a clean exit
                 Assert.Equal(0, app.ExitCode);
 
                 var saved = File.ReadAllText(Path.Combine(data, "config.json"));
+                // APP-110 quitting saved the fences
                 Assert.Contains("\"Work\"", saved);
+                // APP-110 including the item placed at startup
                 Assert.Contains("Budget.xlsx", saved);
             }
             finally

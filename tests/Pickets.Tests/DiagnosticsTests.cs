@@ -37,6 +37,7 @@ namespace Pickets.Tests
         [InlineData("Search.InputBg", ContrastRole.Window)]
         public void High_contrast_maps_each_palette_color_to_a_system_color(string key, ContrastRole expected)
         {
+            // A11Y-041 the system color each palette key takes
             Assert.Equal(expected, Theme.RoleFor(key));
         }
     }
