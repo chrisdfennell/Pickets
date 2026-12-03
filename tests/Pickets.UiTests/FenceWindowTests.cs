@@ -213,20 +213,25 @@ namespace Pickets.UiTests
                 var fence = Open(model);
                 Settle();
 
+                // A11Y-001 the fence's name for screen readers
                 Assert.Equal("Work fence", fence.Title);
                 var list = UIElementAutomationPeer.CreatePeerForElement((UIElement)fence.FindName("Items"));
+                // A11Y-002 the tiles are a list
                 Assert.Equal(AutomationControlType.List, list.GetAutomationControlType());
+                // A11Y-002 named after the fence
                 Assert.Equal("Work", list.GetName());
 
                 var tiles = list.GetChildren();
+                // A11Y-002 each tile named by its label
                 Assert.Equal(new[] { "Budget.xlsx", "Notes.txt" }, tiles.Select(t => t.GetName()));
+                // A11Y-002 as list items
                 Assert.All(tiles, t => Assert.Equal(AutomationControlType.ListItem, t.GetAutomationControlType()));
 
                 // Selecting through UI Automation selects the item.
                 var second = (ISelectionItemProvider)tiles[1].GetPattern(PatternInterface.SelectionItem);
                 second.Select();
-                Assert.True(fence.ItemsSource[1].IsSelected);
-                Assert.False(fence.ItemsSource[0].IsSelected);
+                Assert.True(fence.ItemsSource[1].IsSelected, "A11Y-004 selecting through UI Automation selects the tile");
+                Assert.False(fence.ItemsSource[0].IsSelected, "A11Y-004 and only that tile");
             });
         }
 
@@ -249,9 +254,13 @@ namespace Pickets.UiTests
 
                 Pickets.Services.Accessibility.NameControls(root, rowStyle);
 
+                // A11Y-031 a switch is read by its row's title
                 Assert.Equal("Snap to a grid", AutomationProperties.GetName(toggle));
+                // A11Y-031 with the row's description as help text
                 Assert.Equal("Line fences up on a 20-pixel grid.", AutomationProperties.GetHelpText(toggle));
+                // A11Y-030 a glyph button is read by its tooltip
                 Assert.Equal("Delete fence…", AutomationProperties.GetName(glyphButton));
+                // A11Y-030 words next to a glyph are read without it
                 Assert.Equal("Hide to tray", AutomationProperties.GetName(labeled));
             });
         }
