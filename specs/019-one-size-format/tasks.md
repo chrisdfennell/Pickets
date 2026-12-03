@@ -35,3 +35,4 @@ description: "Task list for one file size format everywhere"
 ## Converge
 
 - Converged on 2026-12-03. The code was written before the failing run, so the failing run was done afterwards against the old formatters (6 of 12 cases failed); one older FIND-022 test expected the "1 bytes" slip and was corrected.
+- Follow-up on 2026-12-03: the full UI run found one more test expecting the old "5 B" (List_rows_show_size_and_date, ITEM-121); corrected to "5 bytes". The first converge only searched the unit tests.

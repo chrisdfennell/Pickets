@@ -1534,7 +1534,7 @@ namespace Pickets.UiTests.ItemFindSpecs
                 var f = Spec.Open(m);
                 var item = f.ItemsSource.Single();
                 Assert.True(Ui.WaitUntil(() => item.Details.Length > 0), "the details arrive");
-                Assert.True(item.Details.StartsWith("5 B · "), "ITEM-121 a file's row shows its size and time: " + item.Details);
+                Assert.True(item.Details.StartsWith("5 bytes · "), "ITEM-121 a file's row shows its size and time: " + item.Details);
                 var container = (FrameworkElement)Spec.Get<FenceItemsControl>(f, "Items").ItemContainerGenerator.ContainerFromIndex(0);
                 Assert.True(Spec.Descendants(container).OfType<TextBlock>().Any(t => t.Text == item.Details), "ITEM-121 the row shows the details");
             });
