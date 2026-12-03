@@ -19,7 +19,8 @@ Taking over the desktop and the Desktop fence itself are DESK; the welcome dialo
   word anywhere in the name.
 - **ORG-006** "Not changed in (days)…" matches files and folders whose last change (last write time) is more than
   the rule's number of days ago; part days count (1.5 days), and an item changed exactly that long ago or later
-  doesn't match.
+  doesn't match. A number of days reaching back before the year 1 matches nothing (and never stops the other rules
+  from being checked), and an item that no longer exists or can't be read never matches.
 - **ORG-007** "Larger than (MB)…" matches files larger than the rule's number times 1,048,576 bytes (a file of
   exactly that size doesn't match; part megabytes count); a folder never matches.
 - **ORG-008** A "Not changed in" or "Larger than" rule whose number is 0 or less matches nothing.

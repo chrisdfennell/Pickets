@@ -100,6 +100,31 @@ namespace Pickets.Tests
             Assert.Null(DesktopRules.ResolveTargetFence(recent, rules));
         }
 
+        [Theory]
+        [InlineData(3_000_000.0)]                 // further back than the year 1
+        [InlineData(double.PositiveInfinity)]
+        [InlineData(double.MaxValue)]
+        public void A_huge_number_of_days_matches_nothing_and_the_next_rule_still_runs(double days)
+        {
+            var rules = new List<FenceRule>
+            {
+                new() { Kind = RuleKind.OlderThan, Amount = days, TargetFence = "Ancient" },
+                new() { Kind = RuleKind.Any, TargetFence = "Everything" },
+            };
+            var old = File("old.txt");
+            System.IO.File.SetLastWriteTime(old, DateTime.Now.AddDays(-45));
+            // ORG-006 a number reaching back before the year 1 matches nothing, without stopping the next rule
+            Assert.Equal("Everything", DesktopRules.ResolveTargetFence(old, rules));
+        }
+
+        [Fact]
+        public void An_item_that_is_gone_is_never_old()
+        {
+            var rules = new List<FenceRule> { new() { Kind = RuleKind.OlderThan, Amount = 30, TargetFence = "Archive" } };
+            // ORG-006 an item that no longer exists never matches (Windows reports 1601 for it)
+            Assert.Null(DesktopRules.ResolveTargetFence(Path.Combine(_dir, "vanished.txt"), rules));
+        }
+
         [Fact]
         public void Larger_than_counts_megabytes_and_skips_folders()
         {
