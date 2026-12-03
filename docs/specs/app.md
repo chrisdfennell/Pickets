@@ -94,8 +94,9 @@ the switch exists, its default and that it is saved in `config.json`.
 - **APP-051** Its menu, in this order: `Restore Pickets`, `Undo` (UNDO-032), a separator, `New Fence`,
   `New Folder Portal…`, `New System Monitor`, `Search Fences…`, `Show All Fences`, `Hide All Fences`,
   `Toggle Desktop Icons`, `Delete All Fences…`, `Profiles` (PROF), a separator, `Check for Updates…` and `Exit`.
-- **APP-052** `Show All Fences` in the tray reopens fences closed with ✕ as well and then shows every fence;
-  `Hide All Fences` hides every fence (as in APP-025).
+- **APP-052** `Show All Fences` in the tray shows every fence not closed with ✕, the same as Home's `Show all
+  fences` (APP-025); a closed fence stays closed until it is opened from the Pickets window. `Hide All Fences` hides
+  every fence (as in APP-025).
 - **APP-053** Double-clicking the tray icon or choosing `Restore Pickets` brings the window back (APP-071). [manual]
 
 ## Start over

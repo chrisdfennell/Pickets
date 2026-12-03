@@ -365,7 +365,7 @@ namespace Pickets.UiTests.Specs
         }
 
         [Fact]
-        public void The_trays_show_all_reopens_closed_fences_and_hide_all_hides_every_fence()
+        public void The_trays_show_all_leaves_closed_fences_closed_and_hide_all_hides_every_fence()
         {
             Ui.Run(() =>
             {
@@ -383,7 +383,7 @@ namespace Pickets.UiTests.Specs
                 Assert.True(a.IsVisible && !b.IsVisible, "APP-025 showing them again leaves a closed fence closed");
                 Call(shell, "HideAll_Click", null, null);
                 Call(shell, "ShowAll_Click", null, null);
-                Assert.True(a.IsVisible && b.IsVisible && !closed.Closed, "APP-052 Show All Fences reopens closed fences too");
+                Assert.True(a.IsVisible && !b.IsVisible && closed.Closed, "APP-052 Show All Fences shows the open fences and leaves a closed one closed, as Home does");
             });
         }
 

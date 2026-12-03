@@ -1225,12 +1225,9 @@ namespace Pickets
             DesktopHelper.ToggleDesktopIconsRobust();
         }
 
-        // Show All also reopens fences closed with ✕.
-        private void ShowAll_Click(object? sender, RoutedEventArgs? e)
-        {
-            foreach (var w in _openWindows.Where(w => w.IsClosedByUser).ToList()) w.Reopen();
-            SetFencesHidden(false);
-        }
+        // The tray's Show All does what Home's Show all fences does: fences closed with ✕ stay
+        // closed until opened from the Pickets window (APP-052).
+        private void ShowAll_Click(object? sender, RoutedEventArgs? e) => SetFencesHidden(false);
 
         private void HideAll_Click(object? sender, RoutedEventArgs? e) => SetFencesHidden(true);
 
