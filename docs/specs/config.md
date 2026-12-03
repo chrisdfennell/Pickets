@@ -61,6 +61,8 @@ over from OpenFences, the sandbox for trying a build next to the installed Picke
 - **CFG-040** Settings → "Start with Windows" (`RunAtStartup`) on writes the value `Pickets` under
   `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` with the quoted path of the running Pickets.exe; off deletes
   it. [manual]
-- **CFG-041** At start, when the setting is on or the entry exists, the entry is written again with the current
-  Pickets.exe path (so a moved or updated copy still starts), and the switch shows on whenever the entry exists.
-  [manual]
+- **CFG-041** At start, the startup entry is written again with the running Pickets.exe's path only when it belongs
+  to this copy: when it is missing while the setting is on, when it already points at this Pickets.exe, or when the
+  file it points at no longer exists (a moved or updated copy). An entry that points at another Pickets.exe that
+  still exists (the installed copy, when a portable one starts) is left alone. The switch shows on whenever the entry
+  exists.

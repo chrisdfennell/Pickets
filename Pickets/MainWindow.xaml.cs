@@ -63,8 +63,7 @@ namespace Pickets
             };
 
             // Apply settings effects at startup
-            if (_config.Options.RunAtStartup || StartupHelper.IsRunAtStartupEnabled())
-                StartupHelper.SetRunAtStartup(true);
+            StartupHelper.RefreshAtStart(_config.Options.RunAtStartup); // only this copy's own entry (CFG-041)
 
             TakenOver = DesktopTakeover.IsTakenOver(_config.Options.DesktopTakenOver, _fences);
             if (TakenOver && _config.Options.HideIconsOnStartup)

@@ -255,6 +255,27 @@ namespace Pickets.Tests.Specs
             Assert.True(File.ReadAllText(BackupPath).Contains("\"Fences\""), "CFG-014 later saves keep a backup again");
         }
 
+        [Fact]
+        public void At_start_a_copy_only_refreshes_its_own_startup_entry()
+        {
+            const string installed = @"C:\Program Files\Pickets\Pickets.exe";
+            const string portable = @"D:\Tools\Pickets-x64-portable.exe";
+            bool Exists(string p) => p == installed || p == portable;
+
+            Assert.False(StartupHelper.ShouldRefreshAtStart(true, $"\"{installed}\"", portable, Exists),
+                         "CFG-041 a portable copy leaves the installed copy's entry alone");
+            Assert.True(StartupHelper.ShouldRefreshAtStart(true, $"\"{installed}\"", installed, Exists),
+                        "CFG-041 an entry pointing at this copy is written again");
+            Assert.True(StartupHelper.ShouldRefreshAtStart(false, installed.ToUpperInvariant(), installed, Exists),
+                        "CFG-041 the path matches without quotes and in any case");
+            Assert.True(StartupHelper.ShouldRefreshAtStart(false, "\"C:\\Old\\Pickets.exe\"", installed, Exists),
+                        "CFG-041 an entry pointing at a file that is gone is taken over");
+            Assert.True(StartupHelper.ShouldRefreshAtStart(true, null, portable, Exists),
+                        "CFG-041 no entry while the setting is on: written for this copy");
+            Assert.False(StartupHelper.ShouldRefreshAtStart(false, null, portable, Exists),
+                         "CFG-041 no entry and the setting off: nothing is written");
+        }
+
         // ----- What config.json holds -----
 
         [Fact]
