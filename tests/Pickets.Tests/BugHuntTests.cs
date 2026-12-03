@@ -89,6 +89,7 @@ namespace Pickets.Tests
         [InlineData(@"C:\Users\a\Desktop\x.txt", false)]
         [InlineData(@"shell:::{20D04FE0-3AEA-1069-A2D8-08002B30309D}", false)]
         public void Network_paths_are_recognised(string path, bool network) =>
+            // LAYOUT-027
             Assert.Equal(network, LayoutSnapshots.IsNetworkPath(path));
 
         [Fact]
@@ -109,6 +110,7 @@ namespace Pickets.Tests
             var snap = LayoutSnapshots.Import(file);
 
             var docs = snap.Fences.Single(f => f.Name == "Docs");
+            // LAYOUT-025
             Assert.Equal(new[] { @"C:\Users\a\Desktop\ok.txt" }, docs.ItemPaths);
             Assert.Null(docs.BackgroundMedia);
             Assert.Equal(new[] { @"\\nas\photos" }, snap.NetworkFolders);
@@ -131,6 +133,7 @@ namespace Pickets.Tests
 
             var snap = LayoutSnapshots.Import(file);
 
+            // LAYOUT-028
             var a = Assert.Single(snap.Fences);
             Assert.Empty(a.ItemPaths);
             Assert.Empty(a.Tabs[0].ItemPaths);

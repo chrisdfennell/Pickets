@@ -10,6 +10,7 @@ namespace Pickets.Tests
         {
             var log = @"Failed to read C:\Users\Jamie.Lee\Desktop\a.txt on JAMIE-PC (user jamie.lee)";
             var redacted = Diagnostics.Redact(log, @"C:\Users\jamie.lee", "jamie.lee", "Jamie-PC");
+            // DIAG-008
             Assert.Equal(@"Failed to read %USERPROFILE%\Desktop\a.txt on <pc> (user <user>)", redacted);
         }
 
@@ -17,6 +18,7 @@ namespace Pickets.Tests
         public void A_short_user_name_only_matches_whole_words()
         {
             var redacted = Diagnostics.Redact("Snap and stack: al ok", null, "al", null);
+            // DIAG-009
             Assert.Equal("Snap and stack: <user> ok", redacted);
         }
 
