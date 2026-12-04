@@ -63,7 +63,10 @@ none), opening, renaming and recycling tiles are ITEM's, layouts that carry port
   which points the portal at it, and Cancel.
 - **PORTAL-044** Dropping files on a portal copies them into the folder it shows, never over a file: a name that is
   already there gets the first free name, "b (2).txt", "b (3).txt" and so on (as desktop drops do, ITEM-047).
-  Folders dropped together with other items are skipped.
+  Folders dropped together with other items are skipped, and so are files already in that folder (PORTAL-045).
+- **PORTAL-045** A drop that would only put a portal's files back where they are does nothing: tiles dragged inside
+  their own portal and released there (no copy, no menu), and files dropped from the folder the portal shows; over
+  the portal such a drag shows no copy cursor. In a drop that mixes them, only the files from elsewhere are copied.
 
 ## Filter
 - **PORTAL-050** Filter patterns are split at semicolons, commas and spaces; `.pdf` means `*.pdf`, a word without

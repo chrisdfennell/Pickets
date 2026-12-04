@@ -354,7 +354,33 @@ namespace Pickets.UiTests.Specs
                 Assert.True(File.Exists(Path.Combine(target, "b (3).txt")), "PORTAL-044 and the next one after that");
                 Assert.True(File.ReadAllText(Path.Combine(target, "b.txt")) == "old" && File.Exists(b), "PORTAL-044 the existing file and the original stay as they were");
                 Assert.True(Names(w).SequenceEqual(new[] { "a.txt", "b (2).txt", "b (3).txt", "b.txt" }), "PORTAL-044 the portal shows the copies (" + string.Join(", ", Names(w)) + ")");
+
+                // The portal's own files dropped back on it, and a drag that started in this portal.
+                var own = Path.Combine(target, "a.txt");
+                Assert.True(DragOverEffects(w, own) == DragDropEffects.None, "PORTAL-045 its own files show no copy cursor");
+                Drop(w, own);
+                Assert.True(Names(w).SequenceEqual(new[] { "a.txt", "b (2).txt", "b (3).txt", "b.txt" }), "PORTAL-045 its own file isn't copied onto its folder (" + string.Join(", ", Names(w)) + ")");
+                var dragSource = typeof(FenceWindow).GetField("_dragSource", BindingFlags.NonPublic | BindingFlags.Static)!;
+                dragSource.SetValue(null, w);
+                try
+                {
+                    Assert.True(DragOverEffects(w, a) == DragDropEffects.None, "PORTAL-045 a drag inside the same portal shows no copy cursor");
+                    Drop(w, a);
+                }
+                finally { dragSource.SetValue(null, null); }
+                Assert.True(!File.Exists(Path.Combine(target, "a (2).txt")), "PORTAL-045 a drag released in its own portal copies nothing");
+                Assert.True(DragOverEffects(w, a) == DragDropEffects.Copy, "PORTAL-045 files from elsewhere still show the copy cursor");
             });
+        }
+
+        private static DragDropEffects DragOverEffects(FenceWindow w, params string[] paths)
+        {
+            var data = new DataObject(DataFormats.FileDrop, paths);
+            var ctor = typeof(DragEventArgs).GetConstructors(BindingFlags.NonPublic | BindingFlags.Instance).Single(c => c.GetParameters().Length == 5);
+            var args = (DragEventArgs)ctor.Invoke(new object[] { data, DragDropKeyStates.None, DragDropEffects.Copy | DragDropEffects.Move, w, new Point(50, 80) });
+            args.RoutedEvent = DragDrop.DragOverEvent;
+            w.RaiseEvent(args);
+            return args.Effects;
         }
 
         private static void OpenFilter(FenceWindow w, Action<PortalFilterDialog> script)

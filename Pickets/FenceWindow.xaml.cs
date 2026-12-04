@@ -2652,7 +2652,11 @@ namespace Pickets
             if (e.Data.GetDataPresent(ItemPathsFormat) && IsRealIcon)
                 e.Effects = System.Windows.DragDropEffects.Move;
             else if (e.Data.GetDataPresent(System.Windows.DataFormats.FileDrop))
-                e.Effects = System.Windows.DragDropEffects.Copy;
+                // A portal's own files going back where they are copy nothing (PORTAL-045).
+                e.Effects = !IsRealIcon && e.Data.GetData(System.Windows.DataFormats.FileDrop) is string[] dropped &&
+                            PortalDropDoesNothing(dropped, _currentFolder, ReferenceEquals(_dragSource, this), Directory.Exists)
+                    ? System.Windows.DragDropEffects.None
+                    : System.Windows.DragDropEffects.Copy;
             else
                 e.Effects = System.Windows.DragDropEffects.None;
             e.Handled = true;
@@ -2678,6 +2682,13 @@ namespace Pickets
 
             if (!IsRealIcon)
             {
+                // Tiles nudged inside this portal, or its own files dropped back: nothing (PORTAL-045).
+                if (PortalDropDoesNothing(paths, _currentFolder, ReferenceEquals(_dragSource, this), Directory.Exists))
+                {
+                    e.Handled = true;
+                    return;
+                }
+
                 // A single folder dropped on a portal: offer to show that folder here.
                 if (paths.Length == 1 && Directory.Exists(paths[0]))
                 {
@@ -2686,12 +2697,11 @@ namespace Pickets
                 }
 
                 // Files: copy them into the folder being shown. Dropped folders are skipped
-                // for safety (no recursive copies by accident).
-                foreach (var p in paths)
+                // for safety (no recursive copies by accident), and so are files already there.
+                foreach (var p in PortalFilesToCopy(paths, _currentFolder, Directory.Exists))
                 {
                     try
                     {
-                        if (Directory.Exists(p)) continue;
                         // Never over a file: a taken name gets the first free one, "b (2).txt" (PORTAL-044).
                         File.Copy(p, UniqueDesktopPath(_currentFolder, Path.GetFileName(p)));
                     }
@@ -2775,6 +2785,33 @@ namespace Pickets
             menu.Items.Add(new Separator());
             menu.Items.Add(new MenuItem { Header = "Cancel" });
             menu.IsOpen = true;
+        }
+
+        /// <summary>True when a drop on a portal showing <paramref name="folder"/> would only put its
+        /// files back where they are (PORTAL-045): it came from this same portal, or every path is
+        /// already in that folder (a single folder still gets the PORTAL-043 menu). String checks plus
+        /// at most one folder check, so DragOver stays cheap.</summary>
+        internal static bool PortalDropDoesNothing(IReadOnlyList<string> paths, string folder, bool fromThisPortal, Func<string, bool> isDirectory)
+        {
+            if (fromThisPortal) return true;
+            if (paths.Count == 1 && isDirectory(paths[0])) return false;
+            return paths.Count > 0 && paths.All(p => IsDirectlyIn(p, folder));
+        }
+
+        /// <summary>The dropped files a portal showing <paramref name="folder"/> copies in: files only
+        /// (PORTAL-044), and never one already in that folder (PORTAL-045).</summary>
+        internal static List<string> PortalFilesToCopy(IEnumerable<string> paths, string folder, Func<string, bool> isDirectory)
+            => paths.Where(p => !isDirectory(p) && !IsDirectlyIn(p, folder)).ToList();
+
+        private static bool IsDirectlyIn(string path, string folder)
+        {
+            try
+            {
+                var parent = Path.GetDirectoryName(Path.GetFullPath(path).TrimEnd('\\'));
+                return parent != null && string.Equals(parent.TrimEnd('\\'), Path.GetFullPath(folder).TrimEnd('\\'),
+                                                       StringComparison.OrdinalIgnoreCase);
+            }
+            catch { return false; }
         }
 
         /// <summary>"Notes.lnk", or "Notes (2).lnk" and so on when that name is taken, so a drop
