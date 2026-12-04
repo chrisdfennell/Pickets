@@ -2390,24 +2390,53 @@ namespace Pickets
         }
 
         // Selects items whose on-screen bounds fall inside a physical-pixel rect
-        // (used by the cross-fence desktop lasso).
+        // (used by the cross-fence desktop lasso). Only what the fence shows counts: tiles
+        // scrolled out of view, or in a rolled-up fence, are never touched (DESK-082).
         public void SelectItemsInScreenRectPx(Rect lassoPx, bool additive)
         {
+            Rect? shownPx = ShownTilesAreaPx();
             for (int i = 0; i < ItemsSource.Count; i++)
             {
                 if (Items.ItemContainerGenerator.ContainerFromIndex(i) is not FrameworkElement c) continue;
-                Rect itemPx;
-                try
+                bool touched = false;
+                if (shownPx is Rect shown)
                 {
-                    var tl = c.PointToScreen(new Point(0, 0));
-                    var br = c.PointToScreen(new Point(c.ActualWidth, c.ActualHeight));
-                    itemPx = new Rect(tl, br);
+                    Rect itemPx;
+                    try
+                    {
+                        var tl = c.PointToScreen(new Point(0, 0));
+                        var br = c.PointToScreen(new Point(c.ActualWidth, c.ActualHeight));
+                        itemPx = new Rect(tl, br);
+                    }
+                    catch { continue; }
+                    touched = LassoTouchesTile(lassoPx, itemPx, shown);
                 }
-                catch { continue; }
 
-                if (lassoPx.IntersectsWith(itemPx)) ItemsSource[i].IsSelected = true;
+                if (touched) ItemsSource[i].IsSelected = true;
                 else if (!additive) ItemsSource[i].IsSelected = false;
             }
+        }
+
+        /// <summary>The part of the screen (physical pixels) where this fence shows its tiles: the scroll
+        /// area's viewport, within the window. Null while the body is hidden (rolled up).</summary>
+        private Rect? ShownTilesAreaPx()
+        {
+            if (!Scroller.IsVisible) return null;
+            try
+            {
+                var view = new Rect(Scroller.PointToScreen(new Point(0, 0)),
+                                    Scroller.PointToScreen(new Point(Scroller.ViewportWidth, Scroller.ViewportHeight)));
+                view.Intersect(DesktopHelper.WindowRectPx(Hwnd));
+                return view.IsEmpty ? null : view;
+            }
+            catch { return null; }
+        }
+
+        /// <summary>Does the lasso touch the part of a tile that can be seen (<paramref name="shownPx"/>)?</summary>
+        internal static bool LassoTouchesTile(Rect lassoPx, Rect tilePx, Rect shownPx)
+        {
+            var seen = Rect.Intersect(tilePx, shownPx);
+            return !seen.IsEmpty && seen.Width > 0 && seen.Height > 0 && lassoPx.IntersectsWith(seen);
         }
 
         // Fallback delete (single fence) used only if MainWindow hasn't wired the global one.
