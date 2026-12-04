@@ -24,10 +24,13 @@ namespace Pickets.Tests.Specs
         public readonly List<HttpRequestMessage> Requests = new();
         public Func<HttpRequestMessage, HttpResponseMessage> Respond = _ => new HttpResponseMessage(HttpStatusCode.NotFound);
 
+        /// <summary>When set, answers instead of <see cref="Respond"/>, and may take its time (or never answer).</summary>
+        public Func<HttpRequestMessage, CancellationToken, Task<HttpResponseMessage>>? RespondAsync;
+
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
         {
             lock (Requests) Requests.Add(request);
-            return Task.FromResult(Respond(request));
+            return RespondAsync != null ? RespondAsync(request, ct) : Task.FromResult(Respond(request));
         }
 
         public int Count { get { lock (Requests) return Requests.Count; } }
@@ -354,6 +357,122 @@ namespace Pickets.Tests.Specs
             var none = new UpdateInfo(version, "v", "", "", null, null);
             var e2 = Assert.Throws<InvalidOperationException>(() => UpdateService.DownloadAsync(none, null).GetAwaiter().GetResult());
             Assert.Equal("This release has no installer for this PC.", e2.Message); // UPD-021
+        }
+
+        [Fact]
+        public void A_download_that_gets_nothing_for_60_seconds_fails()
+        {
+            // UPD-025 the time limit
+            Assert.Equal(TimeSpan.FromSeconds(60), UpdateService.StallTimeout);
+            var info = new UpdateInfo(new Version(Newer.Major, 77, 3, 0), "v", "", "", "https://example.invalid/msi", null);
+            try
+            {
+                UpdateService.StallTimeout = TimeSpan.FromMilliseconds(200);
+
+                // The server never answers.
+                _github.RespondAsync = async (_, ct) => { await Task.Delay(Timeout.Infinite, ct); return null!; };
+                var silent = UpdateService.DownloadAsync(info, null);
+                Assert.True(WaitQuietly(silent), "UPD-025 a server that never answers fails the download");
+                Assert.Equal("Nothing arrived from the server for 60 seconds.", Assert.IsType<TimeoutException>(silent.Exception!.InnerException).Message); // UPD-025
+
+                // The file stops arriving after 100 of its 1000 bytes.
+                _github.RespondAsync = (_, _) =>
+                {
+                    var content = new StreamContent(new StallingStream(100));
+                    content.Headers.ContentLength = 1000;
+                    return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = content });
+                };
+                var stalled = UpdateService.DownloadAsync(info, null);
+                Assert.True(WaitQuietly(stalled), "UPD-025 a file that stops arriving fails the download");
+                Assert.Equal("Nothing arrived from the server for 60 seconds.", Assert.IsType<TimeoutException>(stalled.Exception!.InnerException).Message); // UPD-025
+
+                // A slow file that keeps arriving (a piece every 50 ms, 20 pieces: 1 second in all) is not cut off.
+                _github.RespondAsync = (_, _) => Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StreamContent(new SlowStream(20, 50)) });
+                var slow = UpdateService.DownloadAsync(info, null);
+                Assert.True(WaitQuietly(slow), "the slow download didn't end");
+                Assert.True(slow.IsCompletedSuccessfully, "UPD-025 a download that keeps arriving never times out: " + slow.Exception?.InnerException?.Message);
+                File.Delete(slow.Result);
+            }
+            finally
+            {
+                UpdateService.StallTimeout = TimeSpan.FromSeconds(60);
+                _github.RespondAsync = null;
+            }
+        }
+
+        [Fact]
+        public void Only_closing_the_window_ends_a_download_quietly()
+        {
+            var timedOut = new TaskCanceledException("The request was canceled due to the configured HttpClient.Timeout of 300 seconds elapsing.");
+            // UPD-026 a canceled request that isn't the window closing is a failed download
+            Assert.Equal("The update couldn't be downloaded: " + timedOut.Message, UpdateDialog.DownloadFailureText(timedOut, closedByUser: false));
+            // UPD-026 UPD-022 any other failure shows its reason
+            Assert.Equal("The update couldn't be downloaded: Nothing arrived from the server for 60 seconds.",
+                         UpdateDialog.DownloadFailureText(new TimeoutException("Nothing arrived from the server for 60 seconds."), closedByUser: false));
+            Assert.Null(UpdateDialog.DownloadFailureText(new OperationCanceledException(), closedByUser: true)); // UPD-026 the window closed: nothing to show
+        }
+
+        /// <summary>Waits up to 10 seconds for <paramref name="task"/>; true when it ended (well or not).</summary>
+        private static bool WaitQuietly(Task task)
+        {
+            try { return task.Wait(TimeSpan.FromSeconds(10)); }
+            catch (AggregateException) { return true; }
+        }
+
+        /// <summary>Gives <c>first</c> bytes, then waits until the reader gives up.</summary>
+        private sealed class StallingStream : Stream
+        {
+            private int _left;
+            public StallingStream(int first) => _left = first;
+            public override async ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken ct = default)
+            {
+                if (_left > 0)
+                {
+                    int n = Math.Min(_left, buffer.Length);
+                    _left -= n;
+                    return n;
+                }
+                await Task.Delay(Timeout.Infinite, ct);
+                return 0;
+            }
+            public override Task<int> ReadAsync(byte[] buffer, int offset, int count, CancellationToken ct) => ReadAsync(buffer.AsMemory(offset, count), ct).AsTask();
+            public override int Read(byte[] buffer, int offset, int count) => ReadAsync(buffer, offset, count, CancellationToken.None).GetAwaiter().GetResult();
+            public override bool CanRead => true;
+            public override bool CanSeek => false;
+            public override bool CanWrite => false;
+            public override long Length => throw new NotSupportedException();
+            public override long Position { get => throw new NotSupportedException(); set => throw new NotSupportedException(); }
+            public override void Flush() { }
+            public override long Seek(long offset, SeekOrigin origin) => throw new NotSupportedException();
+            public override void SetLength(long value) => throw new NotSupportedException();
+            public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
+        }
+
+        /// <summary>Gives one byte every <c>ms</c> milliseconds, <c>pieces</c> times, then ends.</summary>
+        private sealed class SlowStream : Stream
+        {
+            private int _left;
+            private readonly int _ms;
+            public SlowStream(int pieces, int ms) { _left = pieces; _ms = ms; }
+            public override async ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken ct = default)
+            {
+                if (_left == 0) return 0;
+                await Task.Delay(_ms, ct);
+                _left--;
+                buffer.Span[0] = 42;
+                return 1;
+            }
+            public override Task<int> ReadAsync(byte[] buffer, int offset, int count, CancellationToken ct) => ReadAsync(buffer.AsMemory(offset, count), ct).AsTask();
+            public override int Read(byte[] buffer, int offset, int count) => ReadAsync(buffer, offset, count, CancellationToken.None).GetAwaiter().GetResult();
+            public override bool CanRead => true;
+            public override bool CanSeek => false;
+            public override bool CanWrite => false;
+            public override long Length => throw new NotSupportedException();
+            public override long Position { get => throw new NotSupportedException(); set => throw new NotSupportedException(); }
+            public override void Flush() { }
+            public override long Seek(long offset, SeekOrigin origin) => throw new NotSupportedException();
+            public override void SetLength(long value) => throw new NotSupportedException();
+            public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
         }
 
         private sealed class SyncProgress : IProgress<double>

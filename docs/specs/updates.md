@@ -57,6 +57,11 @@ tells which kind of install it is, and the two installers built from `Pickets.In
 - **UPD-024** Pickets then closes normally (fences saved, desktop icons back) so the installer can replace it; an
   install for everyone shows one Windows permission prompt, a just-for-me install none. If the helper can't be
   started, Pickets says "The update couldn't be started:" with the reason and keeps running. [manual]
+- **UPD-025** A download fails when nothing arrives for 60 seconds, while waiting for the server's answer or partway
+  through the file, with the reason "Nothing arrived from the server for 60 seconds."; a download that keeps
+  arriving, however slowly, never times out.
+- **UPD-026** Only closing the window ends a download quietly; a download that fails any other way, a canceled or
+  timed-out request included, shows "The update couldn't be downloaded: <reason>" (UPD-022).
 
 ## Install kinds
 - **UPD-030** The kind of install comes from where Pickets runs, ignoring case: inside Program Files or Program Files
