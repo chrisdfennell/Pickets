@@ -72,3 +72,5 @@ over from OpenFences, the sandbox for trying a build next to the installed Picke
   file it points at no longer exists (a moved or updated copy). An entry that points at another Pickets.exe that
   still exists (the installed copy, when a portable one starts) is left alone. The switch shows on whenever the entry
   exists.
+- **CFG-042** Only turning "Start with Windows" itself on or off writes or deletes the startup entry; changing any
+  other setting leaves it as it is, also when it points at another copy (CFG-041).

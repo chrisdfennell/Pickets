@@ -47,6 +47,7 @@ namespace Pickets
         {
             // The switch shows the real state (the registry), even if config disagrees.
             _config.Options.RunAtStartup = _config.Options.RunAtStartup || StartupHelper.IsRunAtStartupEnabled();
+            _startupSwitchShown = _config.Options.RunAtStartup;
             SettingsPage.DataContext = _config.Options;
 
             var version = "Version " + UpdateService.CurrentVersion.ToString(3) + (Sandbox.IsActive ? " · sandbox" : "");
@@ -341,11 +342,17 @@ namespace Pickets
             MaxButton.ToolTip = WindowState == WindowState.Maximized ? "Restore" : "Maximize";
         }
 
+        // What the Start with Windows switch showed before the last Settings change (CFG-042).
+        private bool _startupSwitchShown;
+
         private void Setting_Changed(object sender, RoutedEventArgs e)
         {
             var o = _config.Options;
 
-            StartupHelper.SetRunAtStartup(o.RunAtStartup);
+            // Only the Start with Windows switch itself touches the entry (CFG-042).
+            if (StartupHelper.SwitchChangesEntry(_startupSwitchShown, o.RunAtStartup))
+                StartupHelper.SetRunAtStartup(o.RunAtStartup);
+            _startupSwitchShown = o.RunAtStartup;
             if (!o.DoubleClickPeekFences && _peeked) SetFencesHidden(false); // un-peek when turning it off
             ApplyDoubleClickSetting();
             ApplyHotkeySetting();

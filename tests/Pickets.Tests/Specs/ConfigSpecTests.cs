@@ -342,6 +342,19 @@ namespace Pickets.Tests.Specs
                          "CFG-041 no entry and the setting off: nothing is written");
         }
 
+        [Fact]
+        public void Only_the_Start_with_Windows_switch_changes_the_startup_entry()
+        {
+            Assert.False(StartupHelper.SwitchChangesEntry(shownBefore: true, now: true),
+                         "CFG-042 another switch flipped while Start with Windows shows on: the entry is left alone");
+            Assert.False(StartupHelper.SwitchChangesEntry(shownBefore: false, now: false),
+                         "CFG-042 another switch flipped while it shows off: nothing is deleted");
+            Assert.True(StartupHelper.SwitchChangesEntry(shownBefore: false, now: true),
+                        "CFG-042 turning it on writes the entry");
+            Assert.True(StartupHelper.SwitchChangesEntry(shownBefore: true, now: false),
+                        "CFG-042 turning it off deletes the entry");
+        }
+
         // ----- What config.json holds -----
 
         [Fact]
