@@ -289,6 +289,31 @@ namespace Pickets.Tests.Specs
             Assert.Null(DesktopItems.ResolvePath("No such item " + Guid.NewGuid().ToString("N"))); // DESK-036 nothing matches: dropped
         }
 
+        // ----- Renames outside Pickets -----
+
+        [Fact]
+        public void A_rename_that_only_changes_case_is_followed()
+        {
+            var lower = Path.Combine(_dir, "report.docx");
+            File.WriteAllText(lower, "x");
+            var upper = Path.Combine(_dir, "Report.docx");
+            File.Move(lower, upper); // as Explorer does it: the old spelling still "exists" on this file system
+            Assert.True(Directory.GetFiles(_dir).Contains(upper), "the rename happened on disk");
+            // DESK-062 a case-only rename is a rename, not a save in place
+            Assert.Equal(MainWindow.PendingRename.Renamed, MainWindow.SettleRename(lower, upper));
+
+            var doc = Path.Combine(_dir, "Notes.docx");
+            File.WriteAllText(doc, "saved");
+            // DESK-062 renamed away and the original's name back (a save by renaming): it stays as it was
+            Assert.Equal(MainWindow.PendingRename.SavedInPlace, MainWindow.SettleRename(doc, Path.Combine(_dir, "~WRL0001.tmp")));
+            // DESK-062 a plain rename is followed
+            Assert.Equal(MainWindow.PendingRename.Renamed, MainWindow.SettleRename(Path.Combine(_dir, "Old.txt"), doc));
+            // DESK-062 renamed and then gone: it leaves its fence
+            Assert.Equal(MainWindow.PendingRename.Gone, MainWindow.SettleRename(Path.Combine(_dir, "Old.txt"), Path.Combine(_dir, "Gone.txt")));
+            // DESK-062 a case-only rename whose file is gone by then is gone too
+            Assert.Equal(MainWindow.PendingRename.Gone, MainWindow.SettleRename(Path.Combine(_dir, "gone.txt"), Path.Combine(_dir, "Gone.txt")));
+        }
+
         // ----- Right-drag -----
 
         [Fact]

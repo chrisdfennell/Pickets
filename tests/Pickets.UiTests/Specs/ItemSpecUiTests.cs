@@ -1608,6 +1608,11 @@ namespace Pickets.UiTests.ItemFindSpecs
                 Thread.Sleep(3500); // past the 2-second settle
                 Assert.True(App.TileNames(work, "Work").SequenceEqual(new[] { "Ideas.txt" }), "ITEM-087 the renamed file stays in its fence under its new name");
                 Assert.True(App.FindWindow(app.Id, "Desktop fence") == null, "ITEM-087 it didn't go to the Desktop fence");
+
+                System.IO.File.Move(Path.Combine(desktop, "Ideas.txt"), Path.Combine(desktop, "IDEAS.txt")); // only the case changes
+                Thread.Sleep(3500);
+                Assert.True(App.TileNames(work, "Work").SequenceEqual(new[] { "IDEAS.txt" }),
+                            "DESK-062 a rename that only changes the case is followed too (" + string.Join(", ", App.TileNames(work, "Work")) + ")");
             }
             finally
             {

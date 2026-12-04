@@ -101,9 +101,9 @@ and keeps fences in the desktop layer, sharp on every monitor.
 - **DESK-061** A deleted desktop item leaves its fence 2 seconds after the last delete or rename on the desktop, if
   it's still gone then; one that's back by then (an app saving by deleting and renaming) stays in its fence.
 - **DESK-062** A renamed desktop item stays in its fence, in the same place, under its new name, once the
-  rename has settled (2 seconds after the last delete or rename on the desktop). Renamed back within that time (a
-  save by renaming), it stays as it was; renamed and then gone, it leaves its fence. An item renamed while in no
-  fence counts as a new item (DESK-060).
+  rename has settled (2 seconds after the last delete or rename on the desktop), also when only the case of its
+  name changed ("report.docx" to "Report.docx"). Renamed back within that time (a save by renaming), it stays as it
+  was; renamed and then gone, it leaves its fence. An item renamed while in no fence counts as a new item (DESK-060).
 - **DESK-063** When the desktop watcher misses changes (more at once than its 64 KB buffer holds, or a desktop folder
   goes away), Pickets writes that to the error log, watches again and checks the whole desktop: items whose files
   are gone leave their fences (special icons stay), and items in no fence are placed as at start. [manual]

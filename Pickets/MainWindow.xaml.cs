@@ -1015,16 +1015,31 @@ namespace Pickets
             bool changed = false;
             foreach (var (oldPath, newPath) in _pendingRenames.ToList())
             {
-                if (File.Exists(oldPath) || Directory.Exists(oldPath)) continue; // saved in place
-                if (File.Exists(newPath) || Directory.Exists(newPath))
+                switch (SettleRename(oldPath, newPath))
                 {
-                    foreach (var w in RealFences)
-                        if (w.ReplaceItemPath(oldPath, newPath)) { changed = true; break; }
+                    case PendingRename.SavedInPlace: break;
+                    case PendingRename.Renamed:
+                        foreach (var w in RealFences)
+                            if (w.ReplaceItemPath(oldPath, newPath)) { changed = true; break; }
+                        break;
+                    default: OnDesktopFileRemoved(oldPath); break;
                 }
-                else OnDesktopFileRemoved(oldPath);
             }
             _pendingRenames.Clear();
             if (changed) SaveConfig();
+        }
+
+        internal enum PendingRename { SavedInPlace, Renamed, Gone }
+
+        /// <summary>How a rename outside Pickets ends once it has settled (DESK-062).</summary>
+        internal static PendingRename SettleRename(string oldPath, string newPath)
+        {
+            // Names are case-insensitive: after "report.docx" → "Report.docx" the old spelling still
+            // "exists", but that's the renamed file itself, not a save in place.
+            bool caseOnly = string.Equals(oldPath, newPath, StringComparison.OrdinalIgnoreCase);
+            if (!caseOnly && (File.Exists(oldPath) || Directory.Exists(oldPath))) return PendingRename.SavedInPlace;
+            if (File.Exists(newPath) || Directory.Exists(newPath)) return PendingRename.Renamed;
+            return PendingRename.Gone;
         }
 
         // Deletions are confirmed after a short delay. Apps like Office save by deleting the
