@@ -1092,6 +1092,32 @@ namespace Pickets.UiTests.Specs.Fences
             });
         }
 
+        [Fact]
+        public void Locating_twice_gives_back_the_fences_own_border_which_follows_the_theme()
+        {
+            Ui.Run(() =>
+            {
+                FenceWindow.Options = new AppOptions();
+                var fence = Open(Fence("Work", 100, 100, 300, 200));
+                Settle();
+                var own = fence.RootBorder.BorderBrush;
+                fence.Locate();
+                Ui.Pump(500);
+                var pulse = fence.RootBorder.BorderBrush;
+                fence.Locate(); // again while it pulses
+                Assert.True(ReferenceEquals(pulse, fence.RootBorder.BorderBrush), "FENCE-086 Locate again while it pulses doesn't start another pulse");
+                Ui.Pump(2300);
+                // FENCE-086 its own 1 px border after the pulse
+                Assert.Equal(new Thickness(1), fence.RootBorder.BorderThickness);
+                Assert.True(ReferenceEquals(own, fence.RootBorder.BorderBrush),
+                            "FENCE-086 Locate again while it pulses leaves the fence's own border, not the blue one");
+
+                var edge = new SolidColorBrush(Colors.OrangeRed);
+                fence.Resources["Fence.Edge"] = edge; // what a theme change does (ApplyTextColors, ApplyContrastColors)
+                Assert.True(ReferenceEquals(edge, fence.RootBorder.BorderBrush), "FENCE-086 the border follows the theme again");
+            });
+        }
+
         // ---------- Stacks ----------
 
         [Fact]

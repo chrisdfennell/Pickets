@@ -3069,14 +3069,17 @@ namespace Pickets
         /// <summary>Same as Delete Fence… in the fence menu (MainWindow confirms).</summary>
         public void RequestDelete() => DeleteRequested?.Invoke(this, EventArgs.Empty);
 
+        private bool _locating;
+
         /// <summary>Help the user find this fence: lift it above all windows for a moment and
         /// pulse its border.</summary>
         public void Locate()
         {
             if (!IsVisible) Show();
+            if (_locating) return; // one pulse at a time: a second would take the first's blue for the border
+            _locating = true;
             SetRaised(true);
 
-            var original = RootBorder.BorderBrush;
             var pulse = new SolidColorBrush(MediaColor.FromRgb(0x3B, 0x82, 0xF6));
             RootBorder.BorderBrush = pulse;
             RootBorder.BorderThickness = new Thickness(3);
@@ -3093,9 +3096,11 @@ namespace Pickets
             done.Tick += (_, __) =>
             {
                 done.Stop();
-                RootBorder.BorderBrush = original;
+                // Back to the XAML's theme brush, so the border follows light, dark and high contrast again.
+                RootBorder.SetResourceReference(Border.BorderBrushProperty, "Fence.Edge");
                 RootBorder.BorderThickness = new Thickness(1);
                 SetRaised(false);
+                _locating = false;
             };
             done.Start();
         }

@@ -107,7 +107,8 @@ Pickets writes it to config.json (see CFG); pixel sizes are at 100 % scaling and
 - **FENCE-085** OK removes the fence from config.json and gives its items to the `Desktop` fence (made if there is
   none); no file is deleted from disk.
 - **FENCE-086** Locate (Pickets window) shows a hidden fence, lifts it above all windows and gives it a 3 px blue
-  pulsing border for 2 seconds, then puts its border and place back.
+  pulsing border for 2 seconds, then puts its border and place back: its own 1 px border, which follows the theme
+  again (light, dark, high contrast). Locate again while it pulses doesn't start another pulse.
 
 ## Stacks
 - **FENCE-090** Two fences are stacked when the top of one is at the bottom of the other, from 2 px of overlap to the
