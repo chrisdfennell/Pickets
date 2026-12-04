@@ -39,6 +39,10 @@ none), opening, renaming and recycling tiles are ITEM's, layouts that carry port
   the portal unavailable.
 - **PORTAL-023** Portals of USB drives and network shares go unavailable when the drive or share goes away and
   come back with it. [manual]
+- **PORTAL-024** On an unavailable portal, Add System Shortcuts in the fence menu is grayed out; run anyway (the
+  folder went away while the menu was open) it creates nothing, the folder included, and says "This folder can't be
+  reached, so no shortcuts were added." When the shortcuts can't be written (no access, a read-only drive) it says
+  "The system shortcuts couldn't be added." and the reason.
 
 ## Browsing subfolders
 - **PORTAL-030** Opening a folder tile (double-click or Enter) shows that folder inside the portal; the folder

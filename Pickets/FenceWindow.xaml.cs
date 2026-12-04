@@ -2929,18 +2929,26 @@ namespace Pickets
                 return;
             }
 
-            try
+            // Into the folder being shown; an unavailable portal's folder is never created (PORTAL-024).
+            bool added = false;
+            string message = SystemShortcuts.CantReachMessage;
+            if (!IsPortalUnavailable)
             {
-                SetWatcherEnabled(false);
-                int count = SystemShortcuts.AddToFolder(_model.FolderPath);
-                ReloadItems();
-                MessageBox.Show($"Added {count} system shortcut(s).",
-                    "Pickets", MessageBoxButton.OK, MessageBoxImage.Information);
+                try
+                {
+                    SetWatcherEnabled(false);
+                    added = SystemShortcuts.TryAddToFolder(_currentFolder, out message);
+                    if (added) ReloadItems();
+                }
+                finally
+                {
+                    SetWatcherEnabled(true);
+                }
             }
-            finally
-            {
-                SetWatcherEnabled(true);
-            }
+            // Only a write that failed is a warning; an unreachable folder is just reported.
+            bool failed = !added && message != SystemShortcuts.CantReachMessage;
+            MessageBox.Show(message, "Pickets", MessageBoxButton.OK,
+                            failed ? MessageBoxImage.Warning : MessageBoxImage.Information);
         }
 
         private void Transparency_Click(object sender, RoutedEventArgs e)
@@ -2972,6 +2980,7 @@ namespace Pickets
             MiMonitorAdd.Visibility = MiMonitorEdit.Visibility = IsMonitor ? Visibility.Visible : Visibility.Collapsed;
             if (IsMonitor) FillAddTileMenu(MiMonitorAdd);
             MiOpenFolder.Visibility = SortMenu.Visibility = MiSystemShortcuts.Visibility = itemsOnly;
+            MiSystemShortcuts.IsEnabled = !(_model.IsPortal && IsPortalUnavailable); // PORTAL-024
             IconSizeMenu.Header = IsMonitor ? "Tile size" : "Icon size";
             // A portal can hold a whole folder's worth of files, so "Open all" is for fences only.
             MiOpenAll.Visibility = IsRealIcon && ItemsSource.Count > 0 ? Visibility.Visible : Visibility.Collapsed;

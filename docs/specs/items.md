@@ -207,8 +207,9 @@ folder portal (PORTAL) or a system monitor (MON); the lasso across fences on the
 - **ITEM-140** Add System Shortcuts in an ordinary fence adds This PC, Control Panel, Network and Recycle Bin as
   tiles, the way a drop does (ITEM-042), and says so.
 - **ITEM-141** In a folder portal, Add System Shortcuts creates "This PC.lnk", "Control Panel.lnk", "Network.lnk",
-  "Recycle Bin.lnk" and a shortcut to the user's home folder named after it in the portal's folder, skipping any
-  that already exist, and says how many it added.
+  "Recycle Bin.lnk" and a shortcut to the user's home folder named after it in the folder the portal is showing (a
+  subfolder while browsing, PORTAL-030), skipping any that already exist, and says how many it added; a folder that
+  doesn't exist is never created (PORTAL-024).
 - **ITEM-142** A shortcut Pickets creates to a file or folder stores its target; one to a shell name (`shell:` or
   `::{CLSID}`) stores the shell item itself, and reading the target of such a shortcut gives none.
 - **ITEM-143** Add System Shortcuts says "Added system items to this fence." in a fence and "Added N system

@@ -1564,6 +1564,22 @@ namespace Pickets.UiTests.ItemFindSpecs
                 var portal = Spec.Open(new FenceModel { Name = "Folder", IsPortal = true, FolderPath = dir, Left = 100, Top = 100, Width = 300, Height = 200 });
                 Assert.True(TriesToAsk(() => Spec.Call(portal, "AddSystemShortcuts_Click", portal, new RoutedEventArgs())), "ITEM-141 it says how many it added");
                 Assert.True(System.IO.File.Exists(Path.Combine(dir, "This PC.lnk")), "ITEM-141 the shortcuts are files in the portal's folder");
+
+                // Browsing a subfolder: they go to the folder the portal is showing.
+                var sub = Directory.CreateDirectory(Path.Combine(dir, "Sub")).FullName;
+                Spec.Call(portal, "NavigatePortal", sub);
+                Assert.True(TriesToAsk(() => Spec.Call(portal, "AddSystemShortcuts_Click", portal, new RoutedEventArgs())), "ITEM-141 it says how many it added");
+                Assert.True(System.IO.File.Exists(Path.Combine(sub, "This PC.lnk")), "ITEM-141 in a subfolder the shortcuts go to the folder shown");
+
+                // An unavailable portal: grayed out, and nothing is created when it runs anyway.
+                var gone = Path.Combine(Ui.TempFolder(), "Unplugged");
+                var lost = Spec.Open(new FenceModel { Name = "Lost", IsPortal = true, FolderPath = gone, Left = 450, Top = 100, Width = 300, Height = 200 });
+                lost.RefreshMenuChecks();
+                Assert.False(lost.MiSystemShortcuts.IsEnabled, "PORTAL-024 Add System Shortcuts is grayed out on an unavailable portal");
+                portal.RefreshMenuChecks();
+                Assert.True(portal.MiSystemShortcuts.IsEnabled, "PORTAL-024 ... and only there");
+                Assert.True(TriesToAsk(() => Spec.Call(lost, "AddSystemShortcuts_Click", lost, new RoutedEventArgs())), "PORTAL-024 run anyway, it says so");
+                Assert.False(Directory.Exists(gone), "PORTAL-024 the missing folder is never created");
             });
         }
 

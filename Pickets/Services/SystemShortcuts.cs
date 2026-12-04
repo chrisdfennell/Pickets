@@ -5,11 +5,36 @@ namespace Pickets
 {
     internal static class SystemShortcuts
     {
+        public const string CantReachMessage = "This folder can't be reached, so no shortcuts were added.";
+
+        /// <summary>Add the shortcuts to a portal's folder and say what happened, for the user: a
+        /// folder that can't be reached is never created, and a write that fails (no access, a
+        /// read-only drive) gives the reason instead of an error box (PORTAL-024).</summary>
+        public static bool TryAddToFolder(string folder, out string message)
+        {
+            if (!Directory.Exists(folder))
+            {
+                message = CantReachMessage;
+                return false;
+            }
+            try
+            {
+                int count = AddToFolder(folder);
+                message = $"Added {count} system shortcut(s).";
+                return true;
+            }
+            catch (Exception ex)
+            {
+                message = "The system shortcuts couldn't be added.\n\n" + ex.Message;
+                return false;
+            }
+        }
+
         // Adds This PC, Control Panel, Network, Recycle Bin, and the user's home folder.
-        // Returns number of links created.
+        // Returns number of links created. The folder must exist: it's never created (PORTAL-024).
         public static int AddToFolder(string folder)
         {
-            Directory.CreateDirectory(folder);
+            if (!Directory.Exists(folder)) throw new DirectoryNotFoundException($"Could not find the folder '{folder}'.");
             int count = 0;
 
             count += CreateIfMissing(folder, "This PC.lnk", @"::{20D04FE0-3AEA-1069-A2D8-08002B30309D}");

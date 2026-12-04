@@ -278,7 +278,7 @@ namespace Pickets.Tests.ItemFindSpecs
         [Fact]
         public void System_shortcuts_are_added_to_a_folder_once()
         {
-            var folder = Path.Combine(_dir, "Portal");
+            var folder = Directory.CreateDirectory(Path.Combine(_dir, "Portal")).FullName;
             var user = Path.GetFileName(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile));
             int first = Sta(() => SystemShortcuts.AddToFolder(folder));
             Assert.True(first == 5, "ITEM-141 five shortcuts are added");
@@ -289,6 +289,48 @@ namespace Pickets.Tests.ItemFindSpecs
                         "ITEM-141 the user's shortcut points at the home folder");
             File.Delete(Path.Combine(folder, "Network.lnk"));
             Assert.True(Sta(() => SystemShortcuts.AddToFolder(folder)) == 1, "ITEM-141 shortcuts that already exist are skipped");
+            Assert.True(Sta(() => SystemShortcuts.TryAddToFolder(folder, out var said) && said == "Added 0 system shortcut(s)."),
+                        "ITEM-141 it says how many it added");
+        }
+
+        [Fact]
+        public void System_shortcuts_never_create_a_missing_folder()
+        {
+            var gone = Path.Combine(_dir, "Unplugged", "Portal");
+            string said = "";
+            bool ok = Sta(() => SystemShortcuts.TryAddToFolder(gone, out said));
+            Assert.False(Directory.Exists(gone) || Directory.Exists(Path.Combine(_dir, "Unplugged")), "PORTAL-024 the missing folder is never created");
+            Assert.False(ok, "PORTAL-024 nothing is added");
+            // PORTAL-024 what it says
+            Assert.Equal("This folder can't be reached, so no shortcuts were added.", said);
+            Assert.ThrowsAny<IOException>(() => SystemShortcuts.AddToFolder(gone)); // PORTAL-024 the folder isn't made on the way either
+            Assert.False(Directory.Exists(gone), "PORTAL-024 the missing folder is still missing");
+        }
+
+        [Fact]
+        public void System_shortcuts_that_cannot_be_written_say_why()
+        {
+            var locked = Directory.CreateDirectory(Path.Combine(_dir, "Locked"));
+            var me = System.Security.Principal.WindowsIdentity.GetCurrent().User!;
+            var deny = new System.Security.AccessControl.FileSystemAccessRule(me,
+                System.Security.AccessControl.FileSystemRights.CreateFiles | System.Security.AccessControl.FileSystemRights.WriteData,
+                System.Security.AccessControl.AccessControlType.Deny);
+            var acl = locked.GetAccessControl();
+            acl.AddAccessRule(deny);
+            locked.SetAccessControl(acl);
+            try
+            {
+                string said = "";
+                bool ok = Sta(() => SystemShortcuts.TryAddToFolder(locked.FullName, out said));
+                Assert.False(ok, "PORTAL-024 shortcuts that can't be written are not added");
+                Assert.True(said.StartsWith("The system shortcuts couldn't be added.\n\n", StringComparison.Ordinal) && said.Length > 45,
+                            "PORTAL-024 it says they couldn't be added, and the reason: " + said);
+            }
+            finally
+            {
+                acl.RemoveAccessRule(deny);
+                locked.SetAccessControl(acl);
+            }
         }
 
         // ----- Recycle Bin -----
