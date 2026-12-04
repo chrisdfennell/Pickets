@@ -392,10 +392,13 @@ namespace Pickets
         private void HotkeyBox_GotFocus(object sender, KeyboardFocusChangedEventArgs e)
         {
             if (sender is TextBox box) box.Text = "Press a shortcut…";
+            // Windows would hand Pickets' own shortcuts to Pickets instead of the box (KEY-025).
+            _hotkeys?.Suspend();
         }
 
         private void HotkeyBox_LostFocus(object sender, KeyboardFocusChangedEventArgs e)
         {
+            _hotkeys?.Resume(); // KEY-025
             if (sender is not TextBox box) return;
             box.Text = HotkeyFor(box);
         }
@@ -403,9 +406,10 @@ namespace Pickets
         private void HotkeyBox_PreviewKeyDown(object sender, KeyEventArgs e)
         {
             if (sender is not TextBox box) return;
+            var key = e.Key == Key.System ? e.SystemKey : e.Key;
+            if (HotkeyText.MovesFocus(Keyboard.Modifiers, key)) return; // Tab, Shift+Tab: no keyboard trap (KEY-026)
             e.Handled = true;
 
-            var key = e.Key == Key.System ? e.SystemKey : e.Key;
             if (key == Key.Escape) { Keyboard.ClearFocus(); return; }
 
             var text = HotkeyText.Format(Keyboard.Modifiers, key);

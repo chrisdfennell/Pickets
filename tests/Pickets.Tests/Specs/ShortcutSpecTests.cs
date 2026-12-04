@@ -299,6 +299,64 @@ namespace Pickets.Tests.Specs
         }
 
         [Fact]
+        public void Tab_and_Shift_Tab_leave_a_shortcut_box()
+        {
+            Sta(() =>
+            {
+                var w = Shell();
+                using var source = MessageWindow();
+                var tab = new KeyEventArgs(Keyboard.PrimaryDevice, source, 0, Key.Tab) { RoutedEvent = Keyboard.PreviewKeyDownEvent };
+                Call(w, "HotkeyBox_PreviewKeyDown", new TextBox { Tag = "Search" }, tab);
+                Assert.False(tab.Handled, "KEY-026 Tab isn't taken by the box, so focus moves on");
+                // KEY-026 nothing is recorded
+                Assert.Equal("Ctrl+Alt+F", Get<AppConfig>(w, "_config").Options.SearchHotkey);
+
+                Assert.True(HotkeyText.MovesFocus(ModifierKeys.None, Key.Tab), "KEY-026 Tab moves on");
+                Assert.True(HotkeyText.MovesFocus(ModifierKeys.Shift, Key.Tab), "KEY-026 Shift+Tab moves back");
+                Assert.False(HotkeyText.MovesFocus(ModifierKeys.Control | ModifierKeys.Alt, Key.Tab), "KEY-026 Ctrl+Alt+Tab is recorded");
+                Assert.False(HotkeyText.MovesFocus(ModifierKeys.Windows | ModifierKeys.Shift, Key.Tab), "KEY-026 Win+Shift+Tab is recorded");
+                Assert.False(HotkeyText.MovesFocus(ModifierKeys.None, Key.A), "KEY-026 only Tab");
+            });
+        }
+
+        [Fact]
+        public void Pickets_lets_go_of_its_shortcuts_while_a_box_has_focus()
+        {
+            const string rare = "Ctrl+Alt+Shift+F21"; // nobody else's, and not used by the other tests here
+            Sta(() =>
+            {
+                using var mine = MessageWindow();
+                using var probe = MessageWindow();
+                var hotkeys = new GlobalHotkeys(mine.Handle);
+                try
+                {
+                    var w = Shell();
+                    Set(w, "_hotkeys", hotkeys);
+                    int ran = 0;
+                    Call(w, "RegisterHotkey", rare, (Action)(() => ran++));
+                    Assert.True(HotkeyText.TryParse(rare, out var m, out var k));
+                    bool OthersCanTake()
+                    {
+                        var other = new GlobalHotkeys(probe.Handle);
+                        try { return other.Register(m, k, () => { }); }
+                        finally { other.Dispose(); }
+                    }
+                    Assert.False(OthersCanTake(), "Pickets holds its shortcut to begin with");
+
+                    var box = new TextBox { Tag = "Search" };
+                    Call(w, "HotkeyBox_GotFocus", box, null);
+                    Assert.True(OthersCanTake(), "KEY-025 while a box has focus, Pickets' shortcuts are released");
+
+                    Call(w, "HotkeyBox_LostFocus", box, null);
+                    Assert.False(OthersCanTake(), "KEY-025 leaving the box registers them again");
+                    SendMessage(mine.Handle, 0x0312 /*WM_HOTKEY*/, new IntPtr(0xB000), IntPtr.Zero);
+                    Assert.True(ran == 1, "KEY-025 and they run their action again");
+                }
+                finally { hotkeys.Dispose(); }
+            });
+        }
+
+        [Fact]
         public void F1_help_lists_the_global_shortcuts_as_set()
         {
             Sta(() =>
