@@ -71,3 +71,9 @@ belong to APP and A11Y. "Saved" means Pickets writes the change to config.json (
 
 ## Look
 - **STYLE-070** A fence is a card with 10 px rounded corners, a thin edge and a soft drop shadow. [manual]
+
+## Background under high contrast
+- **STYLE-080** Under a Windows high-contrast theme a fence shows no background picture or video, yet choosing one
+  still works: a file that can be shown is saved as `BackgroundMedia` without a message and shows once contrast is
+  off; only a file that can't be shown (a picture that doesn't decode, a file that is gone) is refused, as in
+  STYLE-050.

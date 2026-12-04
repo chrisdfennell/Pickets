@@ -133,5 +133,30 @@ namespace Pickets.Tests.Specs.Fences
             Assert.True((bool)isVideo.Invoke(null, new object[] { path })! == video,
                         $"STYLE-051 {path} is {(video ? "" : "not ")}a video");
         }
+
+        [Fact]
+        public void A_background_file_is_judged_by_the_file_not_by_what_shows_now()
+        {
+            var dir = Path.Combine(Path.GetTempPath(), "Pickets.StyleSpec." + System.Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(dir);
+            try
+            {
+                var picture = Path.Combine(dir, "picture.png");
+                var bmp = System.Windows.Media.Imaging.BitmapSource.Create(4, 4, 96, 96, System.Windows.Media.PixelFormats.Bgr32, null, new byte[4 * 4 * 4], 16);
+                var enc = new System.Windows.Media.Imaging.PngBitmapEncoder();
+                enc.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(bmp));
+                using (var s = File.Create(picture)) enc.Save(s);
+                var broken = Path.Combine(dir, "broken.png");
+                File.WriteAllText(broken, "not a picture");
+                var video = Path.Combine(dir, "clip.mp4");
+                File.WriteAllText(video, "x");
+
+                Assert.True(FenceWindow.CanShowAsBackground(picture), "STYLE-080 a picture that decodes can be shown");
+                Assert.True(FenceWindow.CanShowAsBackground(video), "STYLE-080 a video is taken as it is");
+                Assert.False(FenceWindow.CanShowAsBackground(broken), "STYLE-080 a picture that doesn't decode can't be shown");
+                Assert.False(FenceWindow.CanShowAsBackground(Path.Combine(dir, "gone.jpg")), "STYLE-080 a file that is gone can't be shown");
+            }
+            finally { try { Directory.Delete(dir, recursive: true); } catch { /* the OS cleans temp */ } }
+        }
     }
 }

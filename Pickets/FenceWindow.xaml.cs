@@ -399,18 +399,44 @@ namespace Pickets
                          "|Videos|*.mp4;*.m4v;*.mov;*.wmv;*.avi;*.mkv;*.webm"
             };
             if (dlg.ShowDialog(this) != true) return;
+            UseBackground(dlg.FileName);
+        }
 
-            _model.BackgroundMedia = dlg.FileName;
+        /// <summary>Make <paramref name="path"/> the fence's background (saved), or refuse a file that can't be
+        /// shown. Returns whether it was taken.</summary>
+        internal bool UseBackground(string path)
+        {
+            _model.BackgroundMedia = path;
             ApplyBackground();
-            if (_mediaBrush == null)
+            // Under high contrast no picture shows (ApplyContrastColors), so judge the file itself: it shows once
+            // contrast is off (STYLE-080).
+            bool usable = Pickets.Services.Theme.IsHighContrast ? CanShowAsBackground(path) : _mediaBrush != null;
+            if (!usable)
             {
                 _model.BackgroundMedia = null;
                 MessageBox.Show("That file couldn't be used as a background.", "Pickets",
                                 MessageBoxButton.OK, MessageBoxImage.Warning);
                 ApplyBackground();
-                return;
+                return false;
             }
             Changed?.Invoke(this, EventArgs.Empty);
+            return true;
+        }
+
+        /// <summary>Can this file be shown as a background? It must be there; a video is taken as it is (it is
+        /// played once it shows), a picture must decode.</summary>
+        internal static bool CanShowAsBackground(string path)
+        {
+            if (string.IsNullOrWhiteSpace(path) || !File.Exists(path)) return false;
+            if (IsVideo(path)) return true;
+            try
+            {
+                using var stream = File.OpenRead(path);
+                var decoder = System.Windows.Media.Imaging.BitmapDecoder.Create(stream,
+                    System.Windows.Media.Imaging.BitmapCreateOptions.None, System.Windows.Media.Imaging.BitmapCacheOption.OnLoad);
+                return decoder.Frames.Count > 0;
+            }
+            catch { return false; }
         }
 
         // Per-fence: turn a background video's sound on or off.
