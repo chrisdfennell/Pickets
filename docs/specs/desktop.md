@@ -132,8 +132,10 @@ and keeps fences in the desktop layer, sharp on every monitor.
 - **DESK-081** The lasso starts once the mouse has moved more than 4 px (across or up and down) from where the
   button went down, and its box spans from there to the mouse; a click is no lasso. The left button always reaches
   Explorer and other apps as usual.
-- **DESK-082** While dragging, every tile in a shown fence whose bounds touch the box is selected and the others are
-  deselected; with Ctrl held when the drag starts, tiles outside the box keep their selection.
+- **DESK-082** While dragging, every tile in a shown fence whose visible part touches the box is selected and the
+  others are deselected; with Ctrl held when the drag starts, tiles outside the box keep their selection. Only what
+  the fence shows counts: tiles scrolled out of view and the tiles of a rolled-up fence are never selected by the
+  lasso.
 - **DESK-083** Releasing ends the lasso and removes the box; the selection stays for Delete, Enter or the right-click
   menu.
 

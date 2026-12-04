@@ -581,6 +581,48 @@ namespace Pickets.UiTests.Specs
             });
         }
 
+        [Fact]
+        public void The_lasso_never_selects_tiles_out_of_view_or_in_a_rolled_up_fence()
+        {
+            Ui.Run(() =>
+            {
+                FenceWindow.Options = new AppOptions();
+                var dir = Ui.TempFolder();
+                var paths = Enumerable.Range(1, 24).Select(i => Write(dir, $"f{i:00}.txt")).ToList();
+                var fence = new FenceWindow(new FenceModel { Name = "Scrolls", Left = 200, Top = 150, Width = 320, Height = 220, ItemPaths = paths.ToList() });
+                fence.Show();
+                Ui.Pump(700);
+                Assert.True(fence.Scroller.ScrollableHeight > 0, "the tiles don't all fit: the fence scrolls");
+                Rect Tile(int i)
+                {
+                    var c = (FrameworkElement)fence.Items.ItemContainerGenerator.ContainerFromIndex(i);
+                    return new Rect(c.PointToScreen(new Point(0, 0)), c.PointToScreen(new Point(c.ActualWidth, c.ActualHeight)));
+                }
+                var win = DesktopHelper.WindowRectPx(new WindowInteropHelper(fence).Handle);
+                int last = fence.ItemsSource.Count - 1;
+                Assert.True(Tile(last).Top > win.Bottom, "the last tile lies below the fence's bottom edge");
+
+                // A lasso on the desktop just under the fence, over where the hidden tiles lie.
+                var underPx = new Rect(win.Left - 20, win.Bottom + 2, win.Width + 40, Tile(last).Bottom - win.Bottom + 20);
+                Assert.True(underPx.IntersectsWith(Tile(last)), "the box covers a hidden tile");
+                fence.SelectItemsInScreenRectPx(underPx, additive: true);
+                Assert.True(fence.SelectedCount == 0, "DESK-082 tiles scrolled out of view are never selected by the lasso");
+
+                fence.ItemsSource[last].IsSelected = true;
+                fence.SelectItemsInScreenRectPx(underPx, additive: false);
+                Assert.False(fence.ItemsSource[last].IsSelected, "DESK-082 without Ctrl a hidden tile is untouched, so deselected");
+
+                // Rolled up: the tiles keep their old places under the title bar, but can't be seen.
+                fence.ToggleCollapsed();
+                Ui.Pump(700);
+                Assert.True(fence.IsCollapsed && fence.Scroller.Visibility != Visibility.Visible, "rolled up");
+                var bodyPx = new Rect(win.Left, win.Top + 60, win.Width, win.Height * 3);
+                Assert.True(bodyPx.IntersectsWith(Tile(0)), "the box covers where the first tile was");
+                fence.SelectItemsInScreenRectPx(bodyPx, additive: true);
+                Assert.True(fence.SelectedCount == 0, "DESK-082 a rolled-up fence's tiles are never selected by the lasso");
+            });
+        }
+
         [DllImport("user32.dll")] private static extern int GetDoubleClickTime();
         [DllImport("user32.dll")] private static extern int GetSystemMetrics(int index);
 

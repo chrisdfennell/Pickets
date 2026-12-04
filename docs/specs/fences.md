@@ -83,16 +83,18 @@ Pickets writes it to config.json (see CFG); pixel sizes are at 100 % scaling and
 - **FENCE-070** Fit to contents (fence menu) makes a fence just tall enough to show all its tiles without a
   scrollbar: taller when they don't fit, shorter when it has room to spare, and unchanged when it is fitted already
   (fitting twice changes nothing). At least 120 px and never past the bottom of its monitor's work area. A rolled-up
-  fence opens first; an empty fence keeps its size.
+  fence first opens the way its title bar opens it (FENCE-060, with its stack: FENCE-091, FENCE-093), then fits; an
+  empty fence keeps its size.
 - **FENCE-071** In Icons view, Fit to contents also narrows a fence whose tiles don't fill one row to the width of
   those tiles, but not under 200 px. In List view the width stays.
 - **FENCE-072** Keep fitted to contents (fence menu, ticked while on, saved as `AutoHeight`) refits the height
-  whenever items come or go, the icon size, view, tabs or width change, or a move or resize ends: the fence grows
-  and shrinks to fit its tiles (FENCE-070), and a fence without items becomes 120 px tall. Never while the fence is
-  rolled up or being moved or resized.
+  whenever items come or go, the icon size, view, tabs or width change, a move or resize ends, or the fence opens
+  (from rolled up, or for good from a peek): the fence grows and shrinks to fit its tiles (FENCE-070), and a fence
+  without items becomes 120 px tall. Never while the fence is rolled up or being moved or resized.
 - **FENCE-073** Dragging the top or bottom edge of a fence to a new height turns Keep fitted to contents off (saved);
   dragging a side edge leaves it on.
-- **FENCE-074** Turning Keep fitted to contents on for a rolled-up fence opens it.
+- **FENCE-074** Turning Keep fitted to contents on for a rolled-up fence opens it the way its title bar does (with
+  its stack: FENCE-091, FENCE-093) and fits it once it is open.
 
 ## Close and delete
 - **FENCE-080** ✕ in the title bar, or Close Fence in the fence menu, hides the fence and saves it as closed
@@ -107,7 +109,8 @@ Pickets writes it to config.json (see CFG); pixel sizes are at 100 % scaling and
 - **FENCE-085** OK removes the fence from config.json and gives its items to the `Desktop` fence (made if there is
   none); no file is deleted from disk.
 - **FENCE-086** Locate (Pickets window) shows a hidden fence, lifts it above all windows and gives it a 3 px blue
-  pulsing border for 2 seconds, then puts its border and place back.
+  pulsing border for 2 seconds, then puts its border and place back: its own 1 px border, which follows the theme
+  again (light, dark, high contrast). Locate again while it pulses doesn't start another pulse.
 
 ## Stacks
 - **FENCE-090** Two fences are stacked when the top of one is at the bottom of the other, from 2 px of overlap to the

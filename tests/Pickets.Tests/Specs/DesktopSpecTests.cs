@@ -324,5 +324,24 @@ namespace Pickets.Tests.Specs
             var csproj = File.ReadAllText(Path.Combine(RepoRoot(), "Pickets", "Pickets.csproj"));
             Assert.True(csproj.Contains("<ApplicationManifest>app.manifest</ApplicationManifest>"), "DESK-120 the manifest is the app's");
         }
+
+        // ----- Lasso -----
+
+        [Fact]
+        public void The_lasso_counts_only_the_part_of_a_tile_the_fence_shows()
+        {
+            var shown = new System.Windows.Rect(100, 100, 300, 200);        // the fence's scroll area on screen
+            var inView = new System.Windows.Rect(110, 110, 90, 90);
+            var below = new System.Windows.Rect(110, 320, 90, 90);          // scrolled out of view, under the fence
+            var cut = new System.Windows.Rect(210, 250, 90, 90);            // half shown: 250-300 seen, 300-340 not
+            Assert.True(FenceWindow.LassoTouchesTile(new System.Windows.Rect(150, 150, 10, 10), inView, shown),
+                "DESK-082 a tile in view that the box touches is selected");
+            Assert.False(FenceWindow.LassoTouchesTile(new System.Windows.Rect(100, 310, 300, 200), below, shown),
+                "DESK-082 a tile scrolled out of view is never selected by the lasso");
+            Assert.False(FenceWindow.LassoTouchesTile(new System.Windows.Rect(200, 310, 200, 100), cut, shown),
+                "DESK-082 the hidden part of a tile cut by the edge doesn't count");
+            Assert.True(FenceWindow.LassoTouchesTile(new System.Windows.Rect(220, 280, 10, 10), cut, shown),
+                "DESK-082 the visible part of a tile cut by the edge counts");
+        }
     }
 }
