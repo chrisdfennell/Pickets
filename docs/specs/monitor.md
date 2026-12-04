@@ -204,10 +204,14 @@ is in STYLE; the right-drag gesture that can draw a monitor is in DESK.
   values.
 - **MON-155** Readings stop while no monitor reads anything and while the PC is locked, and start again (with a
   reading straight away) when one does and the PC is unlocked.
-- **MON-156** A kind of tile that a monitor starts showing while readings run gets its first reading straight away,
-  not at the next interval.
+- **MON-156** A kind of tile that a monitor starts showing while readings run (a tile added, a monitor that appears,
+  or a rolled-up one that opens or peeks open) gets its first reading straight away, not at the next interval; when a
+  reading is still running then, the new one follows as soon as it ends.
 - **MON-157** Nothing is read while a fullscreen app or game is in front or Windows is in presentation mode; that
   reading is skipped. [manual]
+- **MON-158** A reading changes only the tiles of the kinds it was taken for: a tile whose kind it didn't read keeps
+  what it showed ("…" before its first reading), its graph gets no point and a Disk space tile keeps its volume name;
+  the Clock tile needs no reading, and made-up readings (MON-190) count as every kind.
 
 ## Public IP
 - **MON-160** Show public IP (`MonitorPublicIp`) is off by default. With it off, nothing is asked and Network info

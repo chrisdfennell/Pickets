@@ -120,8 +120,8 @@ namespace Pickets
             }
         }
 
-        // Rolled up, a reading may leave out what the other tiles show (network info, battery…),
-        // so only the graphs take it; the rest would otherwise flash "Offline" or 0 on opening.
+        // Rolled up, only the graphs take a reading (MON-154); open, every tile whose kind it read.
+        // A reading leaves out what no monitor asked for, which would otherwise show as "Offline" or 0.
         internal void OnSampled(SystemSnapshot snap) => SyncMonitorTiles(snap, MonitorOpen ? null : GraphedKinds());
 
         // A kind of tile can't be read after all (no GPU counters, or they stopped answering): drop those tiles.
@@ -166,12 +166,23 @@ namespace Pickets
                 else if (at != i) MonitorTiles.Move(at, i);
 
                 var tile = MonitorTiles[i];
-                var volume = snap?.Drives.FirstOrDefault(d => d.Name == config.Drive)?.Label;
-                tile.Label = MonitorLayout.Label(config, volume);
                 tile.Capacity = capacity;
                 tile.RefreshVisual();
-                if (snap != null && (onlyKinds == null || onlyKinds.Contains(config.Kind))) UpdateTile(tile, snap, o);
+                ApplyReading(tile, snap, onlyKinds, o);
             }
+        }
+
+        /// <summary>Name <paramref name="tile"/> and fill it from <paramref name="snap"/>, only if the
+        /// reading was taken for its kind (and that kind is in <paramref name="onlyKinds"/>, if given):
+        /// the rest of a reading is empty, not a value (MON-158).</summary>
+        internal static void ApplyReading(MonitorTile tile, SystemSnapshot? snap, IReadOnlyCollection<string>? onlyKinds, AppOptions o)
+        {
+            var config = tile.Config;
+            if (snap != null && snap.Has(MonitorMetrics.Disk))
+                tile.Volume = snap.Drives.FirstOrDefault(d => d.Name == config.Drive)?.Label;
+            tile.Label = MonitorLayout.Label(config, tile.Volume);
+            if (snap != null && snap.Has(config.Kind) && (onlyKinds == null || onlyKinds.Contains(config.Kind)))
+                UpdateTile(tile, snap, o);
         }
 
         internal static void UpdateTile(MonitorTile tile, SystemSnapshot s, AppOptions o)

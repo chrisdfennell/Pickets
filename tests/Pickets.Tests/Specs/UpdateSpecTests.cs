@@ -24,10 +24,13 @@ namespace Pickets.Tests.Specs
         public readonly List<HttpRequestMessage> Requests = new();
         public Func<HttpRequestMessage, HttpResponseMessage> Respond = _ => new HttpResponseMessage(HttpStatusCode.NotFound);
 
+        /// <summary>When set, answers instead of <see cref="Respond"/>, and may take its time (or never answer).</summary>
+        public Func<HttpRequestMessage, CancellationToken, Task<HttpResponseMessage>>? RespondAsync;
+
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
         {
             lock (Requests) Requests.Add(request);
-            return Task.FromResult(Respond(request));
+            return RespondAsync != null ? RespondAsync(request, ct) : Task.FromResult(Respond(request));
         }
 
         public int Count { get { lock (Requests) return Requests.Count; } }
@@ -356,6 +359,122 @@ namespace Pickets.Tests.Specs
             Assert.Equal("This release has no installer for this PC.", e2.Message); // UPD-021
         }
 
+        [Fact]
+        public void A_download_that_gets_nothing_for_60_seconds_fails()
+        {
+            // UPD-025 the time limit
+            Assert.Equal(TimeSpan.FromSeconds(60), UpdateService.StallTimeout);
+            var info = new UpdateInfo(new Version(Newer.Major, 77, 3, 0), "v", "", "", "https://example.invalid/msi", null);
+            try
+            {
+                UpdateService.StallTimeout = TimeSpan.FromMilliseconds(200);
+
+                // The server never answers.
+                _github.RespondAsync = async (_, ct) => { await Task.Delay(Timeout.Infinite, ct); return null!; };
+                var silent = UpdateService.DownloadAsync(info, null);
+                Assert.True(WaitQuietly(silent), "UPD-025 a server that never answers fails the download");
+                Assert.Equal("Nothing arrived from the server for 60 seconds.", Assert.IsType<TimeoutException>(silent.Exception!.InnerException).Message); // UPD-025
+
+                // The file stops arriving after 100 of its 1000 bytes.
+                _github.RespondAsync = (_, _) =>
+                {
+                    var content = new StreamContent(new StallingStream(100));
+                    content.Headers.ContentLength = 1000;
+                    return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = content });
+                };
+                var stalled = UpdateService.DownloadAsync(info, null);
+                Assert.True(WaitQuietly(stalled), "UPD-025 a file that stops arriving fails the download");
+                Assert.Equal("Nothing arrived from the server for 60 seconds.", Assert.IsType<TimeoutException>(stalled.Exception!.InnerException).Message); // UPD-025
+
+                // A slow file that keeps arriving (a piece every 50 ms, 20 pieces: 1 second in all) is not cut off.
+                _github.RespondAsync = (_, _) => Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StreamContent(new SlowStream(20, 50)) });
+                var slow = UpdateService.DownloadAsync(info, null);
+                Assert.True(WaitQuietly(slow), "the slow download didn't end");
+                Assert.True(slow.IsCompletedSuccessfully, "UPD-025 a download that keeps arriving never times out: " + slow.Exception?.InnerException?.Message);
+                File.Delete(slow.Result);
+            }
+            finally
+            {
+                UpdateService.StallTimeout = TimeSpan.FromSeconds(60);
+                _github.RespondAsync = null;
+            }
+        }
+
+        [Fact]
+        public void Only_closing_the_window_ends_a_download_quietly()
+        {
+            var timedOut = new TaskCanceledException("The request was canceled due to the configured HttpClient.Timeout of 300 seconds elapsing.");
+            // UPD-026 a canceled request that isn't the window closing is a failed download
+            Assert.Equal("The update couldn't be downloaded: " + timedOut.Message, UpdateDialog.DownloadFailureText(timedOut, closedByUser: false));
+            // UPD-026 UPD-022 any other failure shows its reason
+            Assert.Equal("The update couldn't be downloaded: Nothing arrived from the server for 60 seconds.",
+                         UpdateDialog.DownloadFailureText(new TimeoutException("Nothing arrived from the server for 60 seconds."), closedByUser: false));
+            Assert.Null(UpdateDialog.DownloadFailureText(new OperationCanceledException(), closedByUser: true)); // UPD-026 the window closed: nothing to show
+        }
+
+        /// <summary>Waits up to 10 seconds for <paramref name="task"/>; true when it ended (well or not).</summary>
+        private static bool WaitQuietly(Task task)
+        {
+            try { return task.Wait(TimeSpan.FromSeconds(10)); }
+            catch (AggregateException) { return true; }
+        }
+
+        /// <summary>Gives <c>first</c> bytes, then waits until the reader gives up.</summary>
+        private sealed class StallingStream : Stream
+        {
+            private int _left;
+            public StallingStream(int first) => _left = first;
+            public override async ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken ct = default)
+            {
+                if (_left > 0)
+                {
+                    int n = Math.Min(_left, buffer.Length);
+                    _left -= n;
+                    return n;
+                }
+                await Task.Delay(Timeout.Infinite, ct);
+                return 0;
+            }
+            public override Task<int> ReadAsync(byte[] buffer, int offset, int count, CancellationToken ct) => ReadAsync(buffer.AsMemory(offset, count), ct).AsTask();
+            public override int Read(byte[] buffer, int offset, int count) => ReadAsync(buffer, offset, count, CancellationToken.None).GetAwaiter().GetResult();
+            public override bool CanRead => true;
+            public override bool CanSeek => false;
+            public override bool CanWrite => false;
+            public override long Length => throw new NotSupportedException();
+            public override long Position { get => throw new NotSupportedException(); set => throw new NotSupportedException(); }
+            public override void Flush() { }
+            public override long Seek(long offset, SeekOrigin origin) => throw new NotSupportedException();
+            public override void SetLength(long value) => throw new NotSupportedException();
+            public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
+        }
+
+        /// <summary>Gives one byte every <c>ms</c> milliseconds, <c>pieces</c> times, then ends.</summary>
+        private sealed class SlowStream : Stream
+        {
+            private int _left;
+            private readonly int _ms;
+            public SlowStream(int pieces, int ms) { _left = pieces; _ms = ms; }
+            public override async ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken ct = default)
+            {
+                if (_left == 0) return 0;
+                await Task.Delay(_ms, ct);
+                _left--;
+                buffer.Span[0] = 42;
+                return 1;
+            }
+            public override Task<int> ReadAsync(byte[] buffer, int offset, int count, CancellationToken ct) => ReadAsync(buffer.AsMemory(offset, count), ct).AsTask();
+            public override int Read(byte[] buffer, int offset, int count) => ReadAsync(buffer, offset, count, CancellationToken.None).GetAwaiter().GetResult();
+            public override bool CanRead => true;
+            public override bool CanSeek => false;
+            public override bool CanWrite => false;
+            public override long Length => throw new NotSupportedException();
+            public override long Position { get => throw new NotSupportedException(); set => throw new NotSupportedException(); }
+            public override void Flush() { }
+            public override long Seek(long offset, SeekOrigin origin) => throw new NotSupportedException();
+            public override void SetLength(long value) => throw new NotSupportedException();
+            public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
+        }
+
         private sealed class SyncProgress : IProgress<double>
         {
             private readonly Action<double> _report;
@@ -483,7 +602,10 @@ namespace Pickets.Tests.Specs
         {
             var doc = Wxs();
             var prop = doc.Descendants(Wix + "Property").Single(p => (string?)p.Attribute("Id") == "DESKTOPSHORTCUT");
-            Assert.Equal("1", (string?)prop.Attribute("Value")); // UPD-044 on by default
+            // UPD-044 a first install makes the shortcut without being asked to
+            Assert.Equal("1", DesktopShortcut(doc, upgrade: false, shortcutOnDesktop: false, given: null));
+            // UPD-044 DESKTOPSHORTCUT=0 on a silent install makes none
+            Assert.Equal("0", DesktopShortcut(doc, upgrade: false, shortcutOnDesktop: false, given: "0"));
             Assert.Equal("yes", (string?)prop.Attribute("Secure")); // UPD-044 the choice reaches the install
             var component = doc.Descendants(Wix + "Component").Single(c => (string?)c.Attribute("Id") == "DesktopShortcut");
             Assert.Equal("DESKTOPSHORTCUT = \"1\"", (string?)component.Attribute("Condition")); // UPD-044 DESKTOPSHORTCUT=0 makes none
@@ -491,6 +613,52 @@ namespace Pickets.Tests.Specs
             var box = doc.Descendants(Wix + "Control").Single(c => (string?)c.Attribute("Id") == "DesktopShortcutCheckBox");
             Assert.Equal("DESKTOPSHORTCUT", (string?)box.Attribute("Property")); // UPD-044 the Options page's checkbox
             Assert.Equal("Create a &desktop shortcut", (string?)box.Attribute("Text")); // UPD-044
+            // UPD-044 unticked in the wizard stays unticked: no Property-table default for the install to fall back to
+            Assert.Null(prop.Attribute("Value"));
+        }
+
+        [Fact]
+        public void An_upgrade_makes_the_desktop_shortcut_only_when_it_is_on_the_desktop_now()
+        {
+            var doc = Wxs();
+            // UPD-048 unticked or deleted before: the upgrade makes none
+            Assert.Null(DesktopShortcut(doc, upgrade: true, shortcutOnDesktop: false, given: null));
+            // UPD-048 still on the desktop: the upgrade keeps it
+            Assert.Equal("1", DesktopShortcut(doc, upgrade: true, shortcutOnDesktop: true, given: null));
+            // UPD-048 DESKTOPSHORTCUT given to the upgrade decides
+            Assert.Equal("1", DesktopShortcut(doc, upgrade: true, shortcutOnDesktop: false, given: "1"));
+            Assert.Equal("0", DesktopShortcut(doc, upgrade: true, shortcutOnDesktop: true, given: "0")); // UPD-048
+
+            // UPD-048 it looks for the shortcut's own file, on the desktop it is put on (Public for everyone, the user's for just me)
+            var search = doc.Descendants(Wix + "Property").Single(p => (string?)p.Attribute("Id") == "PICKETSDESKTOPLNK")
+                            .Element(Wix + "DirectorySearch")!;
+            Assert.Equal("[DesktopFolder]", (string?)search.Attribute("Path")); // UPD-048
+            Assert.Equal("0", (string?)search.Attribute("Depth")); // UPD-048 only the desktop itself
+            var shortcut = doc.Descendants(Wix + "Component").Single(c => (string?)c.Attribute("Id") == "DesktopShortcut").Element(Wix + "Shortcut")!;
+            // UPD-048 the file the old version's shortcut is
+            Assert.Equal((string?)shortcut.Attribute("Name") + ".lnk", (string?)search.Element(Wix + "FileSearch")!.Attribute("Name"));
+            Assert.Equal("DesktopFolder", (string?)shortcut.Parent!.Parent!.Attribute("Id")); // UPD-048 the shortcut is on that desktop
+        }
+
+        /// <summary>DESKTOPSHORTCUT as the install sees it: the Property-table default (or the value given on the
+        /// command line), then every SetProperty for it that runs after AppSearch, in order. <paramref name="upgrade"/>
+        /// sets WIX_UPGRADE_DETECTED (MajorUpgrade), <paramref name="shortcutOnDesktop"/> the AppSearch result.</summary>
+        private static string? DesktopShortcut(XDocument doc, bool upgrade, bool shortcutOnDesktop, string? given)
+        {
+            var props = new Dictionary<string, string>();
+            var table = (string?)doc.Descendants(Wix + "Property").Single(p => (string?)p.Attribute("Id") == "DESKTOPSHORTCUT").Attribute("Value");
+            if (given != null) props["DESKTOPSHORTCUT"] = given;
+            else if (table != null) props["DESKTOPSHORTCUT"] = table;
+            if (upgrade) props["WIX_UPGRADE_DETECTED"] = "{OLD-PRODUCT-CODE}";
+            if (shortcutOnDesktop) props["PICKETSDESKTOPLNK"] = @"C:\Users\Public\Desktop\Pickets.lnk";
+            foreach (var set in doc.Descendants(Wix + "SetProperty").Where(p => (string?)p.Attribute("Id") == "DESKTOPSHORTCUT"))
+            {
+                Assert.Equal("AppSearch", (string?)set.Attribute("After")); // decided once the search has run
+                Assert.Equal("first", (string?)set.Attribute("Sequence")); // once: the wizard's choice isn't overwritten
+                if (MsiCondition.Evaluate((string?)set.Attribute("Condition") ?? "", props))
+                    props["DESKTOPSHORTCUT"] = (string)set.Attribute("Value")!;
+            }
+            return props.TryGetValue("DESKTOPSHORTCUT", out var v) ? v : null;
         }
 
         [Fact]
@@ -515,6 +683,40 @@ namespace Pickets.Tests.Specs
             Assert.Equal(@"obj\$(Platform)\$(Configuration)\user\", Prop("IntermediateOutputPath", "'true'")); // UPD-046 its own intermediate files
             Assert.Contains("PerUser=$(PerUser)", Prop("DefineConstants", "")); // UPD-046 PerUser reaches Package.wxs
             Assert.Contains("ProductVersion=$(ProductVersion)", Prop("DefineConstants", "")); // UPD-046
+        }
+    }
+
+    /// <summary>Enough of Windows Installer's condition syntax to read Package.wxs: property names (true when set),
+    /// "quoted" strings, =, &lt;&gt;, NOT, AND, OR and parentheses.</summary>
+    internal static class MsiCondition
+    {
+        public static bool Evaluate(string condition, IReadOnlyDictionary<string, string> props)
+        {
+            var tokens = System.Text.RegularExpressions.Regex.Matches(condition, "\"[^\"]*\"|<>|=|[()]|[A-Za-z_][A-Za-z0-9_.]*")
+                .Select(m => m.Value).ToList();
+            int at = 0;
+            bool result = Or();
+            Assert.True(at == tokens.Count, "couldn't read the condition " + condition);
+            return result;
+
+            string? Peek() => at < tokens.Count ? tokens[at] : null;
+            bool Is(string word) => string.Equals(Peek(), word, StringComparison.OrdinalIgnoreCase);
+            bool Or() { bool v = And(); while (Is("OR")) { at++; v = And() | v; } return v; }
+            bool And() { bool v = Not(); while (Is("AND")) { at++; v = Not() & v; } return v; }
+            bool Not()
+            {
+                if (Is("NOT")) { at++; return !Not(); }
+                if (Is("(")) { at++; bool v = Or(); Assert.Equal(")", tokens[at++]); return v; }
+                string? left = Value(tokens[at++]);
+                if (Is("=") || Is("<>"))
+                {
+                    bool equal = tokens[at++] == "=";
+                    string? right = Value(tokens[at++]);
+                    return (left ?? "") == (right ?? "") ? equal : !equal;
+                }
+                return !string.IsNullOrEmpty(left);
+            }
+            string? Value(string token) => token.StartsWith('"') ? token.Trim('"') : props.TryGetValue(token, out var v) ? v : null;
         }
     }
 }
