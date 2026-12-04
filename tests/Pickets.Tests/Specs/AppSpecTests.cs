@@ -290,6 +290,19 @@ namespace Pickets.Tests.Specs
         }
 
         [Fact]
+        public void The_window_counts_as_it_was_shown_while_it_is_in_the_tray()
+        {
+            // APP-010 hidden in the tray (minimized), a window maximized before counts as maximized
+            Assert.Equal(WindowState.Maximized, MainWindow.ShownState(WindowState.Minimized, WindowState.Maximized));
+            // APP-010 and a normal one as normal
+            Assert.Equal(WindowState.Normal, MainWindow.ShownState(WindowState.Minimized, WindowState.Normal));
+            // APP-071 an open, maximized window is brought back maximized
+            Assert.Equal(WindowState.Maximized, MainWindow.ShownState(WindowState.Maximized, WindowState.Normal));
+            // APP-071 an open, normal window stays normal
+            Assert.Equal(WindowState.Normal, MainWindow.ShownState(WindowState.Normal, WindowState.Maximized));
+        }
+
+        [Fact]
         public void A_start_that_fails_logs_says_so_gives_the_icons_back_and_quits()
         {
             var steps = new List<string>();

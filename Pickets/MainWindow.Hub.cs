@@ -55,9 +55,14 @@ namespace Pickets
             VersionText.Text = version;
             AboutVersion.Text = version;
 
-            StateChanged += (_, __) => ApplyWindowStateLook();
+            StateChanged += (_, __) =>
+            {
+                _lastShownState = ShownState(WindowState, _lastShownState); // APP-010, APP-071
+                ApplyWindowStateLook();
+            };
 
             RestoreWindowPlacement();
+            _lastShownState = ShownState(WindowState, WindowState.Normal);
             ApplyWindowStateLook(); // StateChanged doesn't run for the state it opens in (APP-002)
             Closing += (_, __) => RememberWindowPlacement();
 
@@ -101,12 +106,21 @@ namespace Pickets
             }
         }
 
+        // The window's state the last time it wasn't minimized: hidden in the tray it is minimized,
+        // but it still counts as maximized or not (APP-010, APP-071).
+        private WindowState _lastShownState = WindowState.Normal;
+
+        /// <summary>The state the window counts as being in: while minimized (hidden in the tray) the
+        /// one it had before, otherwise the one it has (APP-010, APP-071).</summary>
+        internal static WindowState ShownState(WindowState now, WindowState lastShown) =>
+            now == WindowState.Minimized ? lastShown : now;
+
         private void RememberWindowPlacement()
         {
             var o = _config.Options;
             var r = RestoreBounds.IsEmpty ? new Rect(Left, Top, Width, Height) : RestoreBounds;
             o.MainLeft = r.Left; o.MainTop = r.Top; o.MainWidth = r.Width; o.MainHeight = r.Height;
-            o.MainMaximized = WindowState == WindowState.Maximized;
+            o.MainMaximized = ShownState(WindowState, _lastShownState) == WindowState.Maximized; // also from the tray (APP-010)
             o.MainPage = NavSettings.IsChecked == true ? "Settings" : NavAbout.IsChecked == true ? "About" : "Home";
         }
 
