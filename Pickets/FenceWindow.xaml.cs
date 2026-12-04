@@ -2835,7 +2835,7 @@ namespace Pickets
                     if (asShortcut)
                     {
                         // Reference the item in place with a .lnk on the real desktop.
-                        var linkPath = UniqueDesktopPath(userDesktop, $"{Path.GetFileNameWithoutExtension(src)}.lnk");
+                        var linkPath = UniqueDesktopPath(userDesktop, ShortcutNameFor(src));
                         ShellLink.CreateShortcut(linkPath, src);
                         assigned.Add(linkPath);
                     }
@@ -2853,6 +2853,11 @@ namespace Pickets
 
             if (assigned.Count > 0) AssignToThisFence(assigned);
         }
+
+        /// <summary>The name of a shortcut to a dropped item (ITEM-046): a file without its
+        /// extension, a folder by its whole name ("Project.Alpha" has no extension to drop).</summary>
+        internal static string ShortcutNameFor(string src) =>
+            (Directory.Exists(src) ? Path.GetFileName(src) : Path.GetFileNameWithoutExtension(src)) + ".lnk";
 
         // ---------- Context menu actions ----------
 

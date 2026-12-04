@@ -66,8 +66,9 @@ folder portal (PORTAL) or a system monitor (MON); the lasso across fences on the
   the desktop" and "Cancel".
 - **ITEM-045** Move to the desktop moves each dropped file into the user's desktop folder and adds it to the
   fence; dropped folders are not moved.
-- **ITEM-046** Create a shortcut puts a shortcut named after the item (`<name>.lnk`) on the user's desktop,
-  pointing at the item where it is (folders too), and adds it to the fence.
+- **ITEM-046** Create a shortcut puts a shortcut named after the item on the user's desktop, pointing at the item
+  where it is (folders too), and adds it to the fence: a file's name without its extension plus `.lnk` ("Report.pdf"
+  gives "Report.lnk"), a folder's whole name, dots included ("Project.Alpha.lnk", "v1.2.lnk").
 - **ITEM-047** A dropped item never overwrites or takes over something already on the desktop: it gets the first
   free name, "Notes.lnk", "Notes (2).lnk", "Notes (3).lnk" and so on (folders "Report (2)").
 - **ITEM-048** An item that can't be moved or linked is skipped; the other dropped items still go.

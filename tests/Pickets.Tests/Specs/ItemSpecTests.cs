@@ -276,6 +276,20 @@ namespace Pickets.Tests.ItemFindSpecs
         }
 
         [Fact]
+        public void A_dropped_folder_gets_a_shortcut_with_its_whole_name()
+        {
+            string Folder(string name) => Directory.CreateDirectory(Path.Combine(_dir, name)).FullName;
+            // ITEM-046 a folder's whole name, dots included
+            Assert.Equal("Project.Alpha.lnk", FenceWindow.ShortcutNameFor(Folder("Project.Alpha")));
+            // ITEM-046 a version-like folder name
+            Assert.Equal("v1.2.lnk", FenceWindow.ShortcutNameFor(Folder("v1.2")));
+            // ITEM-046 a dot in the middle of a folder name
+            Assert.Equal("Node.js apps.lnk", FenceWindow.ShortcutNameFor(Folder("Node.js apps")));
+            // ITEM-046 a file loses its extension, as before
+            Assert.Equal("Report.lnk", FenceWindow.ShortcutNameFor(Write("Report.pdf")));
+        }
+
+        [Fact]
         public void System_shortcuts_are_added_to_a_folder_once()
         {
             var folder = Directory.CreateDirectory(Path.Combine(_dir, "Portal")).FullName;
