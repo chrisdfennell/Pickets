@@ -30,6 +30,10 @@ over from OpenFences, the sandbox for trying a build next to the installed Picke
   config (CFG-021).
 - **CFG-014** When a damaged config.json can't be renamed, the next save replaces it without making it the backup:
   config.json.bak keeps the last good config.
+- **CFG-015** A config.json (or config.json.bak) that holds `null` for `Options`, `Fences`, `Profiles` or `Rules` is
+  read as if that entry were missing (CFG-005) and isn't treated as damaged; `null` entries in those lists are
+  dropped, and a fence, tab, profile or rule whose list or name is `null` gets an empty list or its default name
+  ("Fence", "Tab", "Profile"; a rule's fence "Documents").
 
 ## What config.json holds
 - **CFG-020** config.json has five top-level entries: `Fences` (the fences on screen), `Options` (the settings),

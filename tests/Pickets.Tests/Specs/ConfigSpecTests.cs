@@ -243,6 +243,54 @@ namespace Pickets.Tests.Specs
         }
 
         [Fact]
+        public void Null_sections_take_their_defaults_and_the_file_is_kept()
+        {
+            File.WriteAllText(ConfigPath, """{ "Fences": null, "Options": null, "Profiles": null, "ActiveProfile": "Work", "Rules": null }""");
+            var w = CfgSpecKit.SettingsWindow(_dir);
+            CfgSpecKit.Call(w, "LoadConfig");
+            var cfg = CfgSpecKit.ConfigOf(w);
+            Assert.True(cfg.Options != null && cfg.Options.CheckForUpdates, "CFG-015 null Options are the default settings");
+            Assert.True(cfg.Fences != null && cfg.Fences.Count == 0, "CFG-015 null Fences are no fences");
+            Assert.True(cfg.Profiles != null && cfg.Profiles.Count == 0, "CFG-015 null Profiles are no profiles");
+            // CFG-015 null Rules are the default rules
+            Assert.Equal(new[] { "Apps", "Documents" }, cfg.Rules?.Select(r => r.TargetFence));
+            Assert.True(cfg.ActiveProfile == "Work", "CFG-015 the rest of the file is kept");
+            Assert.True(File.Exists(ConfigPath) && Directory.GetFiles(_dir, "config.damaged-*").Length == 0,
+                        "CFG-015 the file isn't set aside as damaged");
+        }
+
+        [Fact]
+        public void Null_entries_lists_and_names_inside_the_lists_are_filled()
+        {
+            File.WriteAllText(ConfigPath, """
+                {
+                  "Fences": [ null, { "Name": null, "FolderPath": null, "IconNames": null, "ItemPaths": null, "Tabs": [ null, { "Name": null, "ItemPaths": null } ] } ],
+                  "Profiles": [ null, { "Name": null, "Fences": [ null, { "Name": "Away", "ItemPaths": [ "C:\\a.txt", null ] } ] } ],
+                  "Rules": [ null, { "Kind": "Any", "TargetFence": null, "Extensions": null, "Pattern": null } ]
+                }
+                """);
+            var args = new object?[] { ConfigPath, null };
+            var ok = (bool)typeof(MainWindow).GetMethod("TryReadConfig", BindingFlags.NonPublic | BindingFlags.Static)!.Invoke(null, args)!;
+            var cfg = (AppConfig)args[1]!;
+            Assert.True(ok, "CFG-015 null entries don't make the file unreadable");
+
+            var fence = Assert.Single(cfg.Fences);
+            Assert.True(fence.Name == "Fence" && fence.FolderPath == "" && fence.IconNames.Count == 0 && fence.ItemPaths.Count == 0,
+                        "CFG-015 a fence's null name and lists get their defaults");
+            var tab = Assert.Single(fence.Tabs);
+            Assert.True(tab.Name == "Tab" && tab.ItemPaths.Count == 0, "CFG-015 a tab's null name and items get their defaults");
+
+            var profile = Assert.Single(cfg.Profiles);
+            Assert.True(profile.Name == "Profile", "CFG-015 a profile's null name is Profile");
+            // CFG-015 a profile's fences are filled the same way: null entries and null items dropped
+            Assert.Equal(new[] { "C:\\a.txt" }, Assert.Single(profile.Fences).ItemPaths);
+
+            var rule = Assert.Single(cfg.Rules);
+            Assert.True(rule.TargetFence == "Documents" && rule.Extensions.Count == 0 && rule.Pattern == "",
+                        "CFG-015 a rule's null fence goes to Documents, its null lists are empty");
+        }
+
+        [Fact]
         public void A_damaged_copy_never_overwrites_an_earlier_one()
         {
             var now = new DateTime(2026, 12, 3, 14, 5, 9);

@@ -168,3 +168,7 @@ the switch exists, its default and that it is saved in `config.json`.
 - **APP-110** Quitting (`Exit` in the close dialog, Alt+F4 on the window, the tray's `Exit`) saves `config.json`
   and ends Pickets with exit code 0; the desktop icons come back (DESK).
 - **APP-111** Quitting also removes the tray icon and releases the global shortcuts. [manual]
+- **APP-112** When the Pickets window can't be built at start, Pickets logs the error ("Startup"), brings the desktop
+  icons back (if it hid them), says "Pickets couldn't start: <reason>" with "The details are in the error log:" and
+  the log's path, and quits with exit code 1 instead of running on without a window; a window that never read
+  config.json doesn't save over it.

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Pickets
 {
@@ -128,6 +129,47 @@ namespace Pickets
             new FenceRule { Kind = RuleKind.Executable, TargetFence = "Apps" },
             new FenceRule { Kind = RuleKind.Any,        TargetFence = "Documents" },
         };
+
+        /// <summary>A hand-edited config.json can say null where a section or list belongs: read
+        /// that as missing (its default), drop null entries, and give null lists and names their
+        /// defaults, so the rest of the file is kept and nothing fails later (CFG-015).</summary>
+        internal void FillGaps()
+        {
+            Options ??= new AppOptions();
+            Fences = FillFences(Fences);
+            Profiles = (Profiles ?? new()).Where(p => p != null).ToList();
+            foreach (var p in Profiles)
+            {
+                p.Name ??= "Profile";
+                p.Fences = FillFences(p.Fences);
+            }
+            Rules = Rules == null ? new AppConfig().Rules : Rules.Where(r => r != null).ToList();
+            foreach (var r in Rules)
+            {
+                r.Extensions ??= new();
+                r.Pattern ??= "";
+                r.TargetFence ??= "Documents";
+            }
+        }
+
+        private static List<FenceModel> FillFences(List<FenceModel>? fences)
+        {
+            var list = (fences ?? new()).Where(f => f != null).ToList();
+            foreach (var f in list)
+            {
+                f.Name ??= "Fence";
+                f.FolderPath ??= "";
+                f.IconNames = (f.IconNames ?? new()).Where(n => n != null).ToList();
+                f.ItemPaths = (f.ItemPaths ?? new()).Where(p => p != null).ToList();
+                f.Tabs = (f.Tabs ?? new()).Where(t => t != null).ToList();
+                foreach (var t in f.Tabs)
+                {
+                    t.Name ??= "Tab";
+                    t.ItemPaths = (t.ItemPaths ?? new()).Where(p => p != null).ToList();
+                }
+            }
+            return list;
+        }
     }
 
     /// <summary>config.json's numbers: infinity and NaN, which JSON can't hold, are written as 0, so
