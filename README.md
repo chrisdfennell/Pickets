@@ -123,7 +123,7 @@ After that, Pickets checks GitHub for new versions and installs them when you sa
 
 ## 🚀 Using Pickets
 
-- **Create a fence:** right-drag a rectangle on empty desktop, or **New fence** on the Pickets window's Home page. The right-drag menu can also put a **folder portal** or a **system monitor** in that box.
+- **Create a fence:** right-drag a rectangle on empty desktop (while Windows' own desktop icons are hidden; with them showing, right-drags stay Explorer's), or **New fence** on the Pickets window's Home page. The right-drag menu can also put a **folder portal** or a **system monitor** in that box.
 - **Watch your PC:** **System monitor** on the Home page. Right-click a tile to rename, move or remove it, or use **Add tile** in the fence menu; **Settings → System monitor** has the full tile editor, how often it updates, graph length, speeds in bits and warning colors.
 - **Fill it:** drag tiles in from other fences, drop files from Explorer, or use **Auto-import desktop** on the Home page.
 - **Fence options:** right-click a fence's title bar (or click ✎) to rename it, sort, change icon size, add a tab, set a color, background, transparency or title size, lock it, or delete it.

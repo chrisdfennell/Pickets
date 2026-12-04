@@ -289,6 +289,40 @@ namespace Pickets.Tests.Specs
             Assert.Null(DesktopItems.ResolvePath("No such item " + Guid.NewGuid().ToString("N"))); // DESK-036 nothing matches: dropped
         }
 
+        // ----- Right-drag -----
+
+        [Fact]
+        public void Right_presses_stay_with_Explorer_while_its_icons_show()
+        {
+            var iconsVisible = DesktopRightDragFenceSelector.IconsVisible;
+            var underCursor = DesktopRightDragFenceSelector.DesktopUnderCursor;
+            var data = System.Runtime.InteropServices.Marshal.AllocHGlobal(64);
+            try
+            {
+                System.Runtime.InteropServices.Marshal.Copy(new byte[64], 0, data, 64); // at (0, 0), not one of Pickets' own clicks
+                const int WM_RBUTTONDOWN = 0x204;
+                bool visible = true;
+                DesktopRightDragFenceSelector.IconsVisible = () => visible;
+                DesktopRightDragFenceSelector.DesktopUnderCursor = () => true; // an icon on the desktop window, or empty desktop
+
+                var s = new DesktopRightDragFenceSelector(_ => { }, _ => { }, _ => { });
+                var passed = s.MouseHookProc(0, new IntPtr(WM_RBUTTONDOWN), data);
+                Assert.True(passed != new IntPtr(1) && !s._rightDownOnDesktop,
+                            "DESK-077 with Windows' icons showing, a right press on the desktop goes on to Explorer");
+
+                visible = false;
+                var taken = s.MouseHookProc(0, new IntPtr(WM_RBUTTONDOWN), data);
+                Assert.True(taken == new IntPtr(1) && s._rightDownOnDesktop,
+                            "DESK-077 with them hidden, Pickets takes the press for its box (DESK-070)");
+            }
+            finally
+            {
+                System.Runtime.InteropServices.Marshal.FreeHGlobal(data);
+                DesktopRightDragFenceSelector.IconsVisible = iconsVisible;
+                DesktopRightDragFenceSelector.DesktopUnderCursor = underCursor;
+            }
+        }
+
         // ----- Restoring the icons, DPI: the files that ship -----
 
         private static string RepoRoot()
