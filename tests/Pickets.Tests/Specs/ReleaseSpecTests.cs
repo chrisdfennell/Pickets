@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text.RegularExpressions;
@@ -332,8 +334,8 @@ namespace Pickets.Tests.Specs
             var paths = Regex.Match(on, @"paths: \[(?<list>[^\]]*)\]");
             Assert.True(paths.Success, "REL-060 only pushes that change the site's sources");
             var list = Regex.Matches(paths.Groups["list"].Value, "'([^']*)'").Select(m => m.Groups[1].Value).ToList();
-            var expected = new[] { "site/**", "Pickets/Docs/**", "Pickets/Assets/open-fence.png", ".github/workflows/pages.yml" };
-            Assert.True(expected.All(list.Contains), "REL-060 site/, Pickets/Docs/, the icon and the workflow: " + string.Join(", ", list));
+            var expected = new[] { "site/**", "Pickets/Docs/**", "Pickets/Assets/open-fence.png", "tools/download-stats.ps1", ".github/workflows/pages.yml" };
+            Assert.True(expected.All(list.Contains), "REL-060 site/, Pickets/Docs/, the icon, the counting script and the workflow: " + string.Join(", ", list));
             Assert.Contains("workflow_dispatch", on); // REL-060 and by hand
             Assert.Contains("uses: actions/upload-pages-artifact", pages); // REL-060 to GitHub Pages
             Assert.Contains("path: site\n", pages); // REL-060 the site/ folder
@@ -387,6 +389,143 @@ namespace Pickets.Tests.Specs
                                                  ("fences in front", defaults.FrontHotkey), ("next profile", defaults.ProfileHotkey) })
                 Assert.True(site.Contains(keys), $"REL-063 the website names the {name} shortcut {keys}");
             Assert.True(site.Contains($"up to {UndoHistory.Limit} steps"), $"REL-063 the website says undo keeps up to {UndoHistory.Limit} steps");
+        }
+
+        // ---- Download counts (tools/download-stats.ps1, run by pages.yml) ----
+
+        private const string StatsPage =
+            "<html><body>\n<section id=\"download\">\n<h2>Download</h2>\n<!-- downloads:start -->\n<p>old</p>\n<!-- downloads:end -->\n<p>after</p>\n</section>\n</body></html>\n";
+
+        private static string Release(string tag, string? published, bool draft = false, params int[] counts) =>
+            "{\"tag_name\":\"" + tag + "\",\"draft\":" + (draft ? "true" : "false") + ",\"published_at\":" +
+            (published == null ? "null" : "\"" + published + "\"") + ",\"assets\":[" +
+            string.Join(",", counts.Select((c, i) => "{\"name\":\"f" + i + "\",\"download_count\":" + c + "}")) + "]}";
+
+        /// <summary>Runs the real script on a releases file and a page in a temp folder (offline: files only).</summary>
+        private static (int Exit, string Page, string Output) RunDownloadStats(string releasesJson, string page = StatsPage,
+                                                                               string now = "2026-12-04T10:00:00Z")
+        {
+            var dir = CfgSpecKit.TempDir();
+            try
+            {
+                var json = Path.Combine(dir, "releases.json");
+                var html = Path.Combine(dir, "index.html");
+                File.WriteAllText(json, releasesJson);
+                File.WriteAllText(html, page);
+                var psi = new ProcessStartInfo("pwsh")
+                {
+                    RedirectStandardOutput = true,
+                    RedirectStandardError = true,
+                    UseShellExecute = false,
+                    CreateNoWindow = true,
+                };
+                foreach (var arg in new[] { "-NoProfile", "-NonInteractive", "-File", Path.Combine(CfgSpecKit.RepoRoot(), "tools", "download-stats.ps1"),
+                                            "-Releases", json, "-Html", html, "-Now", now })
+                    psi.ArgumentList.Add(arg);
+                using var p = Process.Start(psi)!;
+                var output = p.StandardOutput.ReadToEndAsync();
+                var errors = p.StandardError.ReadToEndAsync();
+                Assert.True(p.WaitForExit(60_000), "download-stats.ps1 finishes");
+                return (p.ExitCode, File.ReadAllText(html), output.Result + errors.Result);
+            }
+            finally { CfgSpecKit.Delete(dir); }
+        }
+
+        private static string Block(string page)
+        {
+            var m = Regex.Match(page, "<!-- downloads:start -->(.*?)<!-- downloads:end -->", RegexOptions.Singleline);
+            Assert.True(m.Success, "REL-064 the counts sit between the markers");
+            return m.Groups[1].Value;
+        }
+
+        // Two --slurp pages: a draft, two releases on Dec 3 and an old one without files.
+        private static readonly string StatsReleases =
+            "[[" + Release("v1.18.1", "2026-12-03T23:08:04Z", false, 50, 37) + "," + Release("v9.9.9", null, true, 999) + "," +
+            Release("v1.18.0", "2026-12-03T21:31:23Z", false, 29) + "],[" + Release("v1.0.0", "2026-08-01T12:00:00Z", false, 1000, 539) + "," +
+            Release("v0.9", "2026-07-01T00:00:00Z") + "]]";
+
+        [Fact]
+        public void Publishing_writes_the_total_downloads_into_the_page()
+        {
+            var run = RunDownloadStats(StatsReleases);
+            Assert.True(run.Exit == 0, "REL-064 the script succeeds: " + run.Output);
+            var block = Visible(Block(run.Page));
+            // REL-064 every non-draft release's files: 87 + 29 + 1,539 + 0 (the draft's 999 left out)
+            Assert.Contains("1,655 downloads in total", block);
+            Assert.DoesNotContain("v9.9.9", block); // REL-064 drafts aren't counted or listed
+            Assert.Contains("<p>after</p>", run.Page); // REL-064 only the block changes
+            Assert.DoesNotContain("<p>old</p>", run.Page); // REL-064 the block is replaced
+
+            var one = RunDownloadStats("[" + Release("v1.0", "2026-07-01T00:00:00Z", false, 1) + "]");
+            Assert.True(Visible(Block(one.Page)).Contains("1 download in total"), "REL-064 one download in the singular: " + one.Page);
+        }
+
+        [Fact]
+        public void Publishing_writes_downloads_per_version_newest_first()
+        {
+            var run = RunDownloadStats(StatsReleases);
+            Assert.True(run.Exit == 0, "REL-065 the script succeeds: " + run.Output);
+            var block = Block(run.Page);
+            var details = Regex.Match(block, "<details>(.*?)</details>", RegexOptions.Singleline);
+            Assert.True(details.Success && !Regex.IsMatch(block, @"<details[^>]*\bopen\b"), "REL-065 the table is collapsed until clicked");
+            Assert.Contains("Downloads per version", Visible(Regex.Match(details.Value, "<summary>(.*?)</summary>", RegexOptions.Singleline).Value)); // REL-065
+
+            var rows = Regex.Matches(details.Value, "<tr>(.*?)</tr>", RegexOptions.Singleline)
+                .Select(m => Regex.Matches(m.Groups[1].Value, "<t[dh][^>]*>(.*?)</t[dh]>", RegexOptions.Singleline).Select(c => Visible(c.Groups[1].Value)).ToArray())
+                .Where(cells => cells.Length == 3 && cells[0] != "Version").Select(cells => string.Join(" | ", cells)).ToList();
+            var expected = new[] { "v1.18.1 | Dec 3, 2026 | 87", "v1.18.0 | Dec 3, 2026 | 29", "v1.0.0 | Aug 1, 2026 | 1,539", "v0.9 | Jul 1, 2026 | 0" };
+            Assert.True(rows.SequenceEqual(expected), "REL-065 tag, day, downloads, newest first, 0 without files: " + string.Join("; ", rows));
+
+            // REL-065 a plain array (one page) reads the same, and tags are HTML-encoded
+            var plain = RunDownloadStats("[" + Release("v<b>2", "2026-12-01T00:00:00Z", false, 3) + "]");
+            Assert.True(plain.Exit == 0, "REL-065 a plain array is read: " + plain.Output);
+            Assert.True(Block(plain.Page).Contains("v&lt;b&gt;2") && !Block(plain.Page).Contains("v<b>2"), "REL-065 tags are HTML-encoded: " + plain.Page);
+        }
+
+        [Fact]
+        public void The_counts_say_when_and_what_and_load_nothing()
+        {
+            var run = RunDownloadStats(StatsReleases, now: "2026-12-04T23:30:00Z");
+            Assert.True(run.Exit == 0, "REL-066 the script succeeds: " + run.Output);
+            var raw = Block(run.Page);
+            var block = Visible(raw);
+            Assert.Contains("Counted on Dec 4, 2026 at 23:30 UTC", block); // REL-066 when: day and time, in UTC
+            // REL-066 what the counts are and include
+            Assert.Contains("GitHub's counts of release downloads, which include updates Pickets installs itself and installs through winget", block);
+            Assert.True(!Regex.IsMatch(raw, @"<script|\ssrc=|https?://|<link|<img", RegexOptions.IgnoreCase), "REL-066 the block loads nothing: " + raw);
+        }
+
+        [Fact]
+        public void The_counts_refresh_hourly_and_a_failure_publishes_nothing()
+        {
+            var pages = CfgSpecKit.ReadRepoFile(@".github\workflows\pages.yml").Replace("\r\n", "\n");
+            var on = pages.Substring(0, pages.IndexOf("\npermissions:", StringComparison.Ordinal));
+            Assert.Contains("schedule:\n    - cron: '17 * * * *'", on); // REL-067 every hour, at 17 minutes past
+
+            // REL-067 the counting step reads the releases with the workflow's own token, after the site is assembled
+            // and before it is uploaded
+            int assemble = pages.IndexOf("- name: Assemble site", StringComparison.Ordinal);
+            int count = pages.IndexOf("- name: Download counts", StringComparison.Ordinal);
+            int upload = pages.IndexOf("uses: actions/upload-pages-artifact", StringComparison.Ordinal);
+            Assert.True(assemble >= 0 && assemble < count && count < upload, "REL-067 assemble, count, then upload");
+            var step = pages.Substring(count, upload - count);
+            Assert.Contains("GH_TOKEN: ${{ github.token }}", step); // REL-064 the workflow's own token
+            Assert.Contains("gh api --paginate --slurp \"repos/${{ github.repository }}/releases?per_page=100\"", step); // REL-064 every release
+            Assert.Contains("pwsh tools/download-stats.ps1 -Releases ", step); // REL-064
+            Assert.Contains(" -Html site/index.html", step); // REL-064
+            Assert.DoesNotContain("continue-on-error", step); // REL-067 a failure stops publishing
+
+            // REL-067 unreadable releases or a page without markers fail and leave the page as it was
+            var bad = RunDownloadStats("{\"message\":\"Bad credentials\"}");
+            Assert.True(bad.Exit != 0 && bad.Page == StatsPage, "REL-067 a release list that can't be read fails: " + bad.Output);
+            var broken = RunDownloadStats("not json");
+            Assert.True(broken.Exit != 0 && broken.Page == StatsPage, "REL-067 broken JSON fails: " + broken.Output);
+            var unmarked = "<html><body><p>no markers</p></body></html>";
+            var none = RunDownloadStats(StatsReleases, page: unmarked);
+            Assert.True(none.Exit != 0 && none.Page == unmarked, "REL-067 a page without markers fails: " + none.Output);
+
+            // REL-067 the checked-in page (never published) shows the placeholder
+            Assert.Equal("Download counts are added when the site is published.", Visible(Block(SiteDownload())));
         }
     }
 }

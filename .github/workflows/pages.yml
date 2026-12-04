@@ -2,10 +2,13 @@ name: pages
 
 # Publishes the project website (site/) to GitHub Pages:
 # https://chrisdfennell.github.io/Pickets/
+# It also runs every hour (17 minutes past) so the download counts on the page stay at most about an hour old (REL-067).
 on:
   push:
     branches: [ master ]
-    paths: [ 'site/**', 'Pickets/Docs/**', 'Pickets/Assets/open-fence.png', '.github/workflows/pages.yml' ]
+    paths: [ 'site/**', 'Pickets/Docs/**', 'Pickets/Assets/open-fence.png', 'tools/download-stats.ps1', '.github/workflows/pages.yml' ]
+  schedule:
+    - cron: '17 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -32,6 +35,15 @@ jobs:
           mkdir -p site/assets
           cp Pickets/Docs/screenshot-*.png Pickets/Docs/backgrounds-demo.mp4 Pickets/Docs/pickets-tour.mp4 site/assets/
           cp Pickets/Assets/open-fence.png site/assets/
+
+      # GitHub's download count of every release, written into the page as text, so visitors' browsers load nothing
+      # for it (REL-064..REL-066). If the list can't be read the step fails and nothing is published (REL-067).
+      - name: Download counts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate --slurp "repos/${{ github.repository }}/releases?per_page=100" > "$RUNNER_TEMP/releases.json"
+          pwsh tools/download-stats.ps1 -Releases "$RUNNER_TEMP/releases.json" -Html site/index.html
 
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5

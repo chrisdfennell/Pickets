@@ -73,7 +73,8 @@ Releasing by hand is described in `docs/RELEASING.md`.
 ## Website
 - **REL-060** The website in `site/` is published to GitHub Pages (`https://chrisdfennell.github.io/Pickets/`) by
   `.github/workflows/pages.yml`, on every push to `master` that changes `site/`, `Pickets/Docs/` (the screenshots and
-  videos it copies in), `Pickets/Assets/open-fence.png` or the workflow, and when started by hand.
+  videos it copies in), `Pickets/Assets/open-fence.png`,
+  `tools/download-stats.ps1` (REL-064) or the workflow, and when started by hand.
 - **REL-061** The website's Download section and README's Install section name all six files a release ships
   (REL-022): `Pickets-x64-user.msi`, `Pickets-arm64-user.msi`, `Pickets-x64.msi`, `Pickets-arm64.msi`,
   `Pickets-x64-portable.exe` and `Pickets-arm64-portable.exe`.
@@ -83,3 +84,18 @@ Releasing by hand is described in `docs/RELEASING.md`.
 - **REL-063** The shortcuts the website names are the app's defaults: `Ctrl+Alt+F` search (FIND-001), `Ctrl+Alt+H`
   hide or show all, `Ctrl+Alt+Space` fences in front (FIND-040) and `Ctrl+Alt+P` next profile (PROF-024) (see
   KEY-001); it says undo keeps up to 30 steps (UNDO-011).
+- **REL-064** When the website is published, `.github/workflows/pages.yml` reads every release of the repository from
+  GitHub's API with the workflow's own token, and `tools/download-stats.ps1` writes the counts into the Download
+  section of `site/index.html`, between `<!-- downloads:start -->` and `<!-- downloads:end -->`. First comes the
+  total of every file's download count over all releases that aren't drafts: "1,655 downloads in total" (thousands
+  separated by commas; "1 download in total" for one).
+- **REL-065** Below the total, "Downloads per version", collapsed until clicked, is a table of every release that
+  isn't a draft, newest first: its tag, the day it was published ("Dec 3, 2026", UTC) and the sum of its files'
+  download counts, written like the total (0 for a release without files). Tags are HTML-encoded.
+- **REL-066** The block says when the counts were taken ("Counted on Dec 4, 2026 at 14:17 UTC") and that they are GitHub's
+  counts of release downloads, which include updates Pickets installs itself and installs through winget. The
+  numbers are part of the page: visitors' browsers load nothing for them.
+- **REL-067** pages.yml also runs every hour, at 17 minutes past, so the counts are at most about an hour old. When the release list
+  can't be read or the page has no markers, the counting step fails and nothing is published (the previous site
+  stays up). A copy of `site/` that was never published shows "Download counts are added when the site is
+  published." in their place.
