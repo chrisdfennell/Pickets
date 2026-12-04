@@ -367,7 +367,7 @@ namespace Pickets.Tests.Specs
             var info = new UpdateInfo(new Version(Newer.Major, 77, 3, 0), "v", "", "", "https://example.invalid/msi", null);
             try
             {
-                UpdateService.StallTimeout = TimeSpan.FromMilliseconds(200);
+                UpdateService.StallTimeout = TimeSpan.FromSeconds(1); // 20 times the slow file's 50 ms gaps: room for a busy CI runner
 
                 // The server never answers.
                 _github.RespondAsync = async (_, ct) => { await Task.Delay(Timeout.Infinite, ct); return null!; };

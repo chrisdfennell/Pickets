@@ -34,6 +34,8 @@ description: "Task list for a stalled update download"
 - [x] T008 `dotnet test tests/Pickets.Tests -c Release` passes
 - [x] T009 Mutation check: the failing run in T004
 - [x] T010 Converge: spec, plan, tasks and code agree
+- [x] T011 CI (Round 3 PR): the slow-file case timed out on a busy x64 runner with the test's 200 ms limit; the test now
+  uses 1 s (20 times the 50 ms gaps between pieces). UPD-025's 60 s is unchanged.
 
 ## Converge
 
