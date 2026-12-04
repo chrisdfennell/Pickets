@@ -2593,6 +2593,8 @@ namespace Pickets
         {
             // Clicks that land on an item are handled by the item itself. Monitors have nothing to select.
             if (IsMonitor || FindItem(e.OriginalSource as DependencyObject) != null) return;
+            // The scrollbar only scrolls: the selection stays and no rubber band starts (ITEM-037).
+            if (OnScrollBar(e.OriginalSource as DependencyObject)) return;
 
             Scroller.Focus();
             _marqueeAdditive = (Keyboard.Modifiers & ModifierKeys.Control) == ModifierKeys.Control;
@@ -2666,6 +2668,17 @@ namespace Pickets
                 start = VisualTreeHelper.GetParent(start);
             }
             return null;
+        }
+
+        /// <summary>Is <paramref name="start"/> part of the scroll area's scrollbar (arrows, track, thumb)?</summary>
+        private bool OnScrollBar(DependencyObject? start)
+        {
+            while ((start is Visual or System.Windows.Media.Media3D.Visual3D) && start != Scroller)
+            {
+                if (start is System.Windows.Controls.Primitives.ScrollBar) return true;
+                start = VisualTreeHelper.GetParent(start);
+            }
+            return false;
         }
 
         // WPF DragEventArgs explicitly (avoid WinForms ambiguity)

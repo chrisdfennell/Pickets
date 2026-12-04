@@ -643,6 +643,50 @@ namespace Pickets.UiTests.ItemFindSpecs
         }
 
         [Fact]
+        public void Pressing_a_fences_scrollbar_keeps_the_selection_and_starts_no_rubber_band()
+        {
+            Spec.Run(() =>
+            {
+                var dir = Ui.TempFolder();
+                var m = Spec.Model("Long", height: 200);
+                for (int i = 1; i <= 24; i++) m.ItemPaths.Add(Spec.File(dir, $"Long-{i:00}.txt"));
+                var f = Spec.Open(m);
+                var g = Abc(dir, "Home", 600);
+                var scroller = Spec.Get<ScrollViewer>(f, "Scroller");
+                Assert.True(scroller.ScrollableHeight > 0, "the fence scrolls");
+                f.ItemsSource[0].IsSelected = true;
+                g.ItemsSource[1].IsSelected = true;
+
+                var bar = FindVisual<System.Windows.Controls.Primitives.ScrollBar>(scroller)
+                    .First(b => b.Orientation == Orientation.Vertical && b.IsVisible);
+                var thumb = FindVisual<System.Windows.Controls.Primitives.Thumb>(bar).First();
+                // A rubber band takes the mouse for the scroll area as it starts.
+                bool banding = false;
+                scroller.AddHandler(Mouse.GotMouseCaptureEvent, new MouseEventHandler((_, e) => banding |= e.OriginalSource == scroller), true);
+                // A real press tunnels as PreviewMouseDown; each element on the way raises its own
+                // PreviewMouseLeftButtonDown, the scroll area's included.
+                thumb.RaiseEvent(Spec.Mouse(UIElement.PreviewMouseDownEvent));
+                try
+                {
+                    Assert.True(f.ItemsSource[0].IsSelected && g.ItemsSource[1].IsSelected,
+                                "ITEM-037 pressing the scrollbar keeps the selection in every fence");
+                    Assert.False(banding, "ITEM-037 pressing the scrollbar starts no rubber band");
+                }
+                finally { thumb.RaiseEvent(Spec.Mouse(UIElement.PreviewMouseUpEvent)); }
+            });
+        }
+
+        private static IEnumerable<T> FindVisual<T>(DependencyObject root) where T : DependencyObject
+        {
+            for (int i = 0; i < System.Windows.Media.VisualTreeHelper.GetChildrenCount(root); i++)
+            {
+                var child = System.Windows.Media.VisualTreeHelper.GetChild(root, i);
+                if (child is T t) yield return t;
+                foreach (var d in FindVisual<T>(child)) yield return d;
+            }
+        }
+
+        [Fact]
         public void Right_clicking_an_unselected_tile_selects_only_it()
         {
             Spec.Run(() =>

@@ -50,6 +50,8 @@ folder portal (PORTAL) or a system monitor (MON); the lasso across fences on the
   Enter in another fence.
 - **ITEM-036** Selecting a tile through UI Automation (a screen reader) selects only that tile in its fence;
   adding or removing it changes only that tile (names and positions: see A11Y).
+- **ITEM-037** Pressing or dragging a fence's scrollbar (its arrows, track or thumb) only scrolls: the selection in
+  every fence stays as it was and no rubber band starts.
 
 ## Drag and drop
 - **ITEM-040** Dragging a tile past the system's drag distance drags the whole selection (a tile that wasn't
