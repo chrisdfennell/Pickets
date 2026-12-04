@@ -1538,6 +1538,10 @@ namespace Pickets
             }
         }
 
+        // The height animation running now (null when none), and whether a Keep fitted refit waits for its end.
+        private DoubleAnimation? _heightAnim;
+        private bool _autoFitAfterAnimation;
+
         private void AnimateHeight(double to, Action? onCompleted)
         {
             double from = ActualHeight > 0 ? ActualHeight : Height;
@@ -1553,8 +1557,12 @@ namespace Pickets
                 BeginAnimation(HeightProperty, null);
                 Height = to;                 // commit final value as a local value
                 _suppressGeometrySave = false;
+                bool latest = ReferenceEquals(_heightAnim, anim);
+                if (latest) _heightAnim = null;
                 onCompleted?.Invoke();
+                if (latest && _autoFitAfterAnimation) { _autoFitAfterAnimation = false; QueueAutoFit(); }
             };
+            _heightAnim = anim;
             BeginAnimation(HeightProperty, anim);
         }
 
@@ -1642,8 +1650,8 @@ namespace Pickets
         // User-driven collapse/expand. Bring this fence to the front of the other fences (still
         // in the desktop layer) first, so expanding never leaves its body hidden behind a
         // neighboring fence. Activated only re-stacks when the fence wasn't already active,
-        // so re-stack explicitly too.
-        internal void ToggleCollapsed()
+        // so re-stack explicitly too. `then` runs once the fence is open (Fit to contents).
+        internal void ToggleCollapsed(Action? then = null)
         {
             Activate();
             Focus();
@@ -1667,11 +1675,17 @@ namespace Pickets
                 EndPushFollowers();
                 ScheduleSave();
                 Announce("Opened");
+                then?.Invoke();
                 return;
             }
 
             BeginPushFollowers();
-            SetCollapsed(!_model.Collapsed, animate: true, done: () => { EndPushFollowers(); QueueAutoFit(); });
+            SetCollapsed(!_model.Collapsed, animate: true, done: () =>
+            {
+                EndPushFollowers();
+                QueueAutoFit();
+                if (!_model.Collapsed) then?.Invoke();
+            });
             ScheduleSave();
             Announce(_model.Collapsed ? $"Rolled up, {CountBadge.Text}" : "Opened");
         }
@@ -2151,11 +2165,18 @@ namespace Pickets
             Pickets.Services.AppCloser.Close(apps);
         }
 
-        // Fit to contents: narrow the fence if it has room to spare, then make it exactly as tall
-        // as its tiles (no scrollbar), within the screen.
+        // A rolled-up fence opens first, the way its title bar opens it (the stack below moves down, One open
+        // fence per stack applies), and is fitted once it is open.
         private void FitToContents_Click(object sender, RoutedEventArgs e)
         {
-            if (_model.Collapsed) SetCollapsed(false, animate: false);
+            if (_model.Collapsed) ToggleCollapsed(then: FitToContents);
+            else FitToContents();
+        }
+
+        // Fit to contents: narrow the fence if it has room to spare, then make it exactly as tall
+        // as its tiles (no scrollbar), within the screen.
+        private void FitToContents()
+        {
             int n = IsMonitor ? MonitorTiles.Count : ItemsSource.Count;
             if (n == 0) return;
 
@@ -2198,6 +2219,9 @@ namespace Pickets
             Dispatcher.BeginInvoke(() =>
             {
                 _autoFitQueued = false;
+                // Not while the height animates (opening, rolling up): the animation is moving the stack below,
+                // and fitting now would leave that stack behind. The animation's end fits again.
+                if (_heightAnim != null) { _autoFitAfterAnimation = true; return; }
                 if (!_model.AutoHeight || !IsLoaded || _model.Collapsed || _inSizeMove ||
                     Scroller.Visibility != Visibility.Visible) return;
                 double h = FittedHeight();
