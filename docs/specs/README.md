@@ -28,7 +28,7 @@ again.
 | [config.md](config.md) | The settings file, its backup, moving over from OpenFences, the sandbox, starting with Windows | `CFG-` |
 | [updates.md](updates.md) | Update checks, install kinds, the installers | `UPD-` |
 | [support.md](support.md) | Diagnostics and the error log | `DIAG-` |
-| [release.md](release.md) | The CI build, release assets and versioning | `REL-` |
+| [release.md](release.md) | The CI build, release assets, versioning and the website | `REL-` |
 
 Tags at the end of a requirement: `[manual]` only checkable with the app running on a real desktop (no test
 needed), `[todo]` planned, not built.

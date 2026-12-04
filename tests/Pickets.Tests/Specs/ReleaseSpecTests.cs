@@ -290,5 +290,103 @@ namespace Pickets.Tests.Specs
             Assert.Contains("without `workflow` scope", winget);
             Assert.DoesNotContain("winget-releaser", winget); // REL-043 the doc describes the job as it is
         }
+
+        // ---- The website (site/index.html) and README's Install section ----
+
+        private static string SiteHtml => CfgSpecKit.ReadRepoFile(@"site\index.html").Replace("\r\n", "\n");
+
+        /// <summary>What a reader sees: tags removed, entities decoded, whitespace collapsed.</summary>
+        private static string Visible(string html) =>
+            Regex.Replace(System.Net.WebUtility.HtmlDecode(Regex.Replace(html, "<[^>]+>", "")), @"\s+", " ").Trim();
+
+        private static string SiteDownload()
+        {
+            var html = SiteHtml;
+            int at = html.IndexOf("<section id=\"download\">", StringComparison.Ordinal);
+            Assert.True(at >= 0, "REL-061 the website has a Download section");
+            return html.Substring(at, html.IndexOf("</section>", at, StringComparison.Ordinal) - at);
+        }
+
+        private static string ReadmeInstall()
+        {
+            var readme = CfgSpecKit.ReadRepoFile("README.md").Replace("\r\n", "\n");
+            int at = readme.IndexOf("## 📦 Install", StringComparison.Ordinal);
+            Assert.True(at >= 0, "REL-061 README has an Install section");
+            int end = readme.IndexOf("\n---", at, StringComparison.Ordinal);
+            return readme.Substring(at, (end < 0 ? readme.Length : end) - at);
+        }
+
+        private static string WingetId()
+        {
+            var run = Regex.Match(RelSpecWorkflow.Step("winget", "Submit to winget").Text, @"& \$exe update (\S+) ");
+            Assert.True(run.Success, "REL-062 the winget job names its package");
+            return run.Groups[1].Value;
+        }
+
+        [Fact]
+        public void The_website_is_published_to_github_pages_when_its_sources_change()
+        {
+            var pages = CfgSpecKit.ReadRepoFile(@".github\workflows\pages.yml").Replace("\r\n", "\n");
+            var on = pages.Substring(0, pages.IndexOf("\npermissions:", StringComparison.Ordinal));
+            Assert.Contains("branches: [ master ]", on); // REL-060 pushes to master
+            var paths = Regex.Match(on, @"paths: \[(?<list>[^\]]*)\]");
+            Assert.True(paths.Success, "REL-060 only pushes that change the site's sources");
+            var list = Regex.Matches(paths.Groups["list"].Value, "'([^']*)'").Select(m => m.Groups[1].Value).ToList();
+            var expected = new[] { "site/**", "Pickets/Docs/**", "Pickets/Assets/open-fence.png", ".github/workflows/pages.yml" };
+            Assert.True(expected.All(list.Contains), "REL-060 site/, Pickets/Docs/, the icon and the workflow: " + string.Join(", ", list));
+            Assert.Contains("workflow_dispatch", on); // REL-060 and by hand
+            Assert.Contains("uses: actions/upload-pages-artifact", pages); // REL-060 to GitHub Pages
+            Assert.Contains("path: site\n", pages); // REL-060 the site/ folder
+            Assert.Contains("uses: actions/deploy-pages", pages); // REL-060
+            Assert.Contains("https://chrisdfennell.github.io/Pickets/", pages); // REL-060 the address
+        }
+
+        [Fact]
+        public void The_website_and_readme_name_every_file_a_release_ships()
+        {
+            var files = new[] { "x64", "arm64" }
+                .SelectMany(a => new[] { UpdateService.MsiAssetName(InstallKind.JustMe, a), UpdateService.MsiAssetName(InstallKind.AllUsers, a), $"Pickets-{a}-portable.exe" })
+                .ToList();
+            Assert.Equal(6, files.Count);
+            var site = Visible(SiteDownload());
+            var readme = ReadmeInstall();
+            foreach (var file in files)
+            {
+                Assert.True(site.Contains(file), "REL-061 the website's Download section names " + file);
+                Assert.True(readme.Contains(file), "REL-061 README's Install section names " + file);
+            }
+        }
+
+        [Fact]
+        public void The_website_and_readme_offer_winget_as_it_is()
+        {
+            var id = WingetId();
+            Assert.Equal("chrisdfennell.Pickets", id); // REL-062 the package the winget job submits
+
+            // The site: the Download step that holds the command; README: its winget item.
+            var download = SiteDownload();
+            var steps = Regex.Matches(download, "<div class=\"step\">(.*?)</div>", RegexOptions.Singleline).Select(m => Visible(m.Groups[1].Value));
+            var site = steps.FirstOrDefault(s => s.Contains("winget install")) ?? "";
+            var readme = ReadmeInstall().Split('\n').FirstOrDefault(l => l.Contains("winget install")) ?? "";
+
+            foreach (var (where, text) in new[] { ("website", site), ("README", readme) })
+            {
+                Assert.True(text.Contains($"winget install {id}"), $"REL-062 the {where} gives winget install {id}: {text}");
+                Assert.True(text.Contains($"winget upgrade {id}"), $"REL-062 the {where} says winget upgrade {id} updates it: {text}");
+                Assert.True(text.Contains("everyone") && text.Contains("admin"), $"REL-062 the {where} says it installs for everyone, with an admin prompt: {text}");
+                Assert.True(!Regex.IsMatch(text, @"approv|submitted", RegexOptions.IgnoreCase), $"REL-062 the {where} doesn't say it waits for approval: {text}");
+            }
+        }
+
+        [Fact]
+        public void The_website_names_the_apps_default_shortcuts_and_undo_limit()
+        {
+            var site = Visible(SiteHtml);
+            var defaults = new Pickets.AppOptions();
+            foreach (var (name, keys) in new[] { ("search", defaults.SearchHotkey), ("hide or show all", defaults.ToggleFencesHotkey),
+                                                 ("fences in front", defaults.FrontHotkey), ("next profile", defaults.ProfileHotkey) })
+                Assert.True(site.Contains(keys), $"REL-063 the website names the {name} shortcut {keys}");
+            Assert.True(site.Contains($"up to {UndoHistory.Limit} steps"), $"REL-063 the website says undo keeps up to {UndoHistory.Limit} steps");
+        }
     }
 }

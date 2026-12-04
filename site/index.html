@@ -33,6 +33,7 @@
         <a class="btn btn-primary" href="https://github.com/chrisdfennell/Pickets/releases/latest">Download for Windows</a>
         <a class="btn btn-ghost" href="https://github.com/chrisdfennell/Pickets">View the source</a>
       </div>
+      <p class="install">Or from a terminal: <code>winget install chrisdfennell.Pickets</code></p>
       <p class="meta">Formerly OpenFences · Free and open source (MIT) · x64 and ARM64 · Updates itself</p>
       <img class="hero-shot" src="assets/screenshot-desktop.png"
            alt="Fences on a Windows desktop: Apps, Documents and System fences, a Projects folder portal, a rolled-up Archive fence, a Recent files list and a PC system monitor">
@@ -69,7 +70,7 @@
           <p>Live CPU, GPU, memory, disk, network and battery readings with graphs, in a fence you arrange tile by tile.</p></div>
         <div class="feature"><span class="glyph" aria-hidden="true">⌕</span>
           <h3>Search everything</h3>
-          <p>Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd> to find any item in any fence. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>H</kbd> hides or shows them all. Both shortcuts can be changed.</p></div>
+          <p>Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd> to find any item in any fence. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>H</kbd> hides or shows them all. Every shortcut can be changed in Settings.</p></div>
         <div class="feature"><span class="glyph" aria-hidden="true">▤</span>
           <h3>Tabs inside fences</h3>
           <p>Split a busy fence into tabs. Drag tiles onto a tab to move them; <kbd>Ctrl</kbd>+<kbd>Tab</kbd> switches.</p></div>
@@ -79,15 +80,39 @@
         <div class="feature"><span class="glyph" aria-hidden="true">⇕</span>
           <h3>Roll up and peek</h3>
           <p>Double-click a title to roll a fence up; rest the mouse on it to peek inside.</p></div>
+        <div class="feature"><span class="glyph" aria-hidden="true">☷</span>
+          <h3>Stacks</h3>
+          <p>Fences snapped one under another stay together: roll one up and the ones below move up with it. Drag a title bar to move one fence, <kbd>Alt</kbd>-drag to move the whole stack, or keep just one fence open per stack.</p></div>
         <div class="feature"><span class="glyph" aria-hidden="true">◧</span>
           <h3>Snap, style, lock</h3>
           <p>Fences snap to screen edges and each other. Pick colors, frosted glass and title sizes, or lock a fence in place.</p></div>
+        <div class="feature"><span class="glyph" aria-hidden="true">⤒</span>
+          <h3>Fences in front</h3>
+          <p><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> brings every fence above your open apps, so you can use them without minimizing anything. Press it again, or switch to another app, and they go back.</p></div>
+        <div class="feature"><span class="glyph" aria-hidden="true">▭</span>
+          <h3>Still there on Show desktop</h3>
+          <p>Press <kbd>Win</kbd>+<kbd>D</kbd> (or click the far corner of the taskbar) and your fences stay on the desktop instead of disappearing with your windows.</p></div>
+        <div class="feature"><span class="glyph" aria-hidden="true">▶</span>
+          <h3>Open all, Close all</h3>
+          <p>Open everything in a fence at once, like a Work fence that starts your work apps. Close all closes those apps the way their own close button does, so they still ask to save your work.</p></div>
+        <div class="feature"><span class="glyph" aria-hidden="true">⇄</span>
+          <h3>Desktop profiles</h3>
+          <p>Keep separate arrangements, such as Work and Home, and switch from the tray, with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd>, or automatically at a time of day.</p></div>
+        <div class="feature"><span class="glyph" aria-hidden="true">↶</span>
+          <h3>Undo</h3>
+          <p><kbd>Ctrl</kbd>+<kbd>Z</kbd> in a fence undoes moving tiles, removing them, tab changes, a deleted fence or Auto-Import: up to 30 steps.</p></div>
+        <div class="feature"><span class="glyph" aria-hidden="true">↺</span>
+          <h3>Saved layouts</h3>
+          <p>Save and restore whole layouts, or export them to another PC. One is saved automatically before big changes.</p></div>
         <div class="feature"><span class="glyph" aria-hidden="true">▣</span>
           <h3>Multi-monitor aware</h3>
           <p>Each fence remembers where it goes for every monitor setup, and is never left off-screen when you undock.</p></div>
-        <div class="feature"><span class="glyph" aria-hidden="true">↺</span>
-          <h3>Layouts you can undo</h3>
-          <p>Save and restore whole layouts. A snapshot is taken automatically before big changes.</p></div>
+        <div class="feature"><span class="glyph" aria-hidden="true">◐</span>
+          <h3>Light or dark</h3>
+          <p>Follows Windows' light or dark mode, or pick one in Settings. Windows, menus and fences all switch; fences keep the colors you gave them.</p></div>
+        <div class="feature"><span class="glyph" aria-hidden="true">◎</span>
+          <h3>Accessible</h3>
+          <p>Narrator reads every fence and tile, <kbd>F6</kbd> moves between fences, <kbd>F1</kbd> lists every shortcut, and Windows high-contrast themes are used throughout.</p></div>
         <div class="feature"><span class="glyph" aria-hidden="true">☰</span>
           <h3>Feels like Windows</h3>
           <p>Windows' own right-click menu, picture and video thumbnails, rename in place and full keyboard support.</p></div>
@@ -161,7 +186,7 @@
   <section id="download">
     <div class="wrap">
       <h2>Download</h2>
-      <p class="section-lead">Get the latest version from the <a href="https://github.com/chrisdfennell/Pickets/releases/latest">releases page</a>. After that, Pickets checks for new versions itself and installs them on request.</p>
+      <p class="section-lead">Get the latest version from the <a href="https://github.com/chrisdfennell/Pickets/releases/latest">releases page</a> or with winget. After that, Pickets checks for new versions itself and installs them on request.</p>
       <div class="steps">
         <div class="step">
           <h3>Installer (recommended)</h3>
@@ -171,12 +196,13 @@
           Windows asks for admin permission when installing and updating.</p>
         </div>
         <div class="step">
-          <h3>Portable</h3>
-          <p><code>Pickets-x64-portable.exe</code> or <code>Pickets-arm64-portable.exe</code>: one file, nothing to unzip. Put it anywhere and run it.</p>
+          <h3>winget</h3>
+          <p><code>winget install chrisdfennell.Pickets</code> installs Pickets for everyone on this PC, so Windows asks for admin permission
+          (x64 or ARM64, picked for you). <code>winget upgrade chrisdfennell.Pickets</code> updates it, and so does Pickets itself.</p>
         </div>
         <div class="step">
-          <h3>winget</h3>
-          <p><code>winget install chrisdfennell.Pickets</code>: submitted to the Windows Package Manager and available once Microsoft approves it.</p>
+          <h3>Portable</h3>
+          <p><code>Pickets-x64-portable.exe</code> or <code>Pickets-arm64-portable.exe</code>: one file, nothing to unzip. Put it anywhere and run it.</p>
         </div>
         <div class="step">
           <h3>Build it yourself</h3>
@@ -198,6 +224,7 @@
       <p class="section-lead">Pickets is developed in the open on GitHub under the MIT license. Every release is built from a tagged commit in that repository by GitHub Actions, after the automated tests pass.</p>
       <div class="steps">
         <div class="step"><h3>Source code</h3><p><a href="https://github.com/chrisdfennell/Pickets">github.com/chrisdfennell/Pickets</a></p></div>
+        <div class="step"><h3>Spec-driven</h3><p>What Pickets does is written down as <a href="https://github.com/chrisdfennell/Pickets/blob/master/docs/specs/README.md">numbered requirements</a>. Every change starts with a requirement and a test that names it (with <a href="https://github.com/github/spec-kit">GitHub Spec Kit</a>), and CI checks that the two agree.</p></div>
         <div class="step"><h3>Report a problem</h3><p><a href="https://github.com/chrisdfennell/Pickets/issues">Open an issue</a> on GitHub.</p></div>
         <div class="step"><h3>License</h3><p><a href="https://github.com/chrisdfennell/Pickets/blob/master/LICENSE">MIT</a>: free to use, change and share.</p></div>
       </div>
@@ -215,7 +242,7 @@
         <div class="step"><h3>Approvers</h3><p><a href="https://github.com/chrisdfennell">Christopher Fennell</a> approves each release before it is signed.</p></div>
         <div class="step"><h3>What gets signed</h3><p><code>Pickets.exe</code>, <code>Pickets.dll</code> and the <code>.msi</code> installers in each release.</p></div>
       </div>
-      <p>See the <a href="privacy.html">privacy policy</a> for exactly what Pickets sends over the network (in short: only update checks to GitHub, which you can turn off).</p>
+      <p>See the <a href="privacy.html">privacy policy</a> for exactly what Pickets sends over the network (in short: update checks to GitHub, which you can turn off, and a public IP lookup for the system monitor, only if you turn it on).</p>
     </div>
   </section>
 </main>

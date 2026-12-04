@@ -69,3 +69,17 @@ Releasing by hand is described in `docs/RELEASING.md`.
   each script on any error, 5 times, 5 seconds apart, and skips the Windows certificate revocation lookup
   (`--ssl-no-revoke`); `tools/spec-check.ps1` tries each script 3 times, 5 seconds apart, before it falls back to
   the cached copy.
+
+## Website
+- **REL-060** The website in `site/` is published to GitHub Pages (`https://chrisdfennell.github.io/Pickets/`) by
+  `.github/workflows/pages.yml`, on every push to `master` that changes `site/`, `Pickets/Docs/` (the screenshots and
+  videos it copies in), `Pickets/Assets/open-fence.png` or the workflow, and when started by hand.
+- **REL-061** The website's Download section and README's Install section name all six files a release ships
+  (REL-022): `Pickets-x64-user.msi`, `Pickets-arm64-user.msi`, `Pickets-x64.msi`, `Pickets-arm64.msi`,
+  `Pickets-x64-portable.exe` and `Pickets-arm64-portable.exe`.
+- **REL-062** Both give `winget install chrisdfennell.Pickets`, the package the winget job submits (REL-041), say it
+  installs the for-everyone installer, so Windows asks for admin permission, and that
+  `winget upgrade chrisdfennell.Pickets` updates it; neither says the package is waiting for Microsoft's approval.
+- **REL-063** The shortcuts the website names are the app's defaults: `Ctrl+Alt+F` search (FIND-001), `Ctrl+Alt+H`
+  hide or show all, `Ctrl+Alt+Space` fences in front (FIND-040) and `Ctrl+Alt+P` next profile (PROF-024) (see
+  KEY-001); it says undo keeps up to 30 steps (UNDO-011).
