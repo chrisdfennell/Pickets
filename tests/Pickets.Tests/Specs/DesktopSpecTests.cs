@@ -289,6 +289,65 @@ namespace Pickets.Tests.Specs
             Assert.Null(DesktopItems.ResolvePath("No such item " + Guid.NewGuid().ToString("N"))); // DESK-036 nothing matches: dropped
         }
 
+        // ----- Renames outside Pickets -----
+
+        [Fact]
+        public void A_rename_that_only_changes_case_is_followed()
+        {
+            var lower = Path.Combine(_dir, "report.docx");
+            File.WriteAllText(lower, "x");
+            var upper = Path.Combine(_dir, "Report.docx");
+            File.Move(lower, upper); // as Explorer does it: the old spelling still "exists" on this file system
+            Assert.True(Directory.GetFiles(_dir).Contains(upper), "the rename happened on disk");
+            // DESK-062 a case-only rename is a rename, not a save in place
+            Assert.Equal(MainWindow.PendingRename.Renamed, MainWindow.SettleRename(lower, upper));
+
+            var doc = Path.Combine(_dir, "Notes.docx");
+            File.WriteAllText(doc, "saved");
+            // DESK-062 renamed away and the original's name back (a save by renaming): it stays as it was
+            Assert.Equal(MainWindow.PendingRename.SavedInPlace, MainWindow.SettleRename(doc, Path.Combine(_dir, "~WRL0001.tmp")));
+            // DESK-062 a plain rename is followed
+            Assert.Equal(MainWindow.PendingRename.Renamed, MainWindow.SettleRename(Path.Combine(_dir, "Old.txt"), doc));
+            // DESK-062 renamed and then gone: it leaves its fence
+            Assert.Equal(MainWindow.PendingRename.Gone, MainWindow.SettleRename(Path.Combine(_dir, "Old.txt"), Path.Combine(_dir, "Gone.txt")));
+            // DESK-062 a case-only rename whose file is gone by then is gone too
+            Assert.Equal(MainWindow.PendingRename.Gone, MainWindow.SettleRename(Path.Combine(_dir, "gone.txt"), Path.Combine(_dir, "Gone.txt")));
+        }
+
+        // ----- Right-drag -----
+
+        [Fact]
+        public void Right_presses_stay_with_Explorer_while_its_icons_show()
+        {
+            var iconsVisible = DesktopRightDragFenceSelector.IconsVisible;
+            var underCursor = DesktopRightDragFenceSelector.DesktopUnderCursor;
+            var data = System.Runtime.InteropServices.Marshal.AllocHGlobal(64);
+            try
+            {
+                System.Runtime.InteropServices.Marshal.Copy(new byte[64], 0, data, 64); // at (0, 0), not one of Pickets' own clicks
+                const int WM_RBUTTONDOWN = 0x204;
+                bool visible = true;
+                DesktopRightDragFenceSelector.IconsVisible = () => visible;
+                DesktopRightDragFenceSelector.DesktopUnderCursor = () => true; // an icon on the desktop window, or empty desktop
+
+                var s = new DesktopRightDragFenceSelector(_ => { }, _ => { }, _ => { });
+                var passed = s.MouseHookProc(0, new IntPtr(WM_RBUTTONDOWN), data);
+                Assert.True(passed != new IntPtr(1) && !s._rightDownOnDesktop,
+                            "DESK-077 with Windows' icons showing, a right press on the desktop goes on to Explorer");
+
+                visible = false;
+                var taken = s.MouseHookProc(0, new IntPtr(WM_RBUTTONDOWN), data);
+                Assert.True(taken == new IntPtr(1) && s._rightDownOnDesktop,
+                            "DESK-077 with them hidden, Pickets takes the press for its box (DESK-070)");
+            }
+            finally
+            {
+                System.Runtime.InteropServices.Marshal.FreeHGlobal(data);
+                DesktopRightDragFenceSelector.IconsVisible = iconsVisible;
+                DesktopRightDragFenceSelector.DesktopUnderCursor = underCursor;
+            }
+        }
+
         // ----- Restoring the icons, DPI: the files that ship -----
 
         private static string RepoRoot()

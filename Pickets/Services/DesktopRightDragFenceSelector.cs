@@ -52,6 +52,10 @@ namespace Pickets.Services
 
         private const int DragThresholdPx = 6;
 
+        // What the hook asks about the desktop; tests swap them so no real desktop is involved.
+        internal static Func<bool> IconsVisible = DesktopHelper.AreIconsVisible;
+        internal static Func<bool> DesktopUnderCursor = DesktopHelper.IsLikelyDesktopUnderCursor;
+
         // Tag for right-clicks we synthesize ourselves, so the hook lets them through.
         private const long InjectedMarker = 0x0F0E;
 
@@ -104,8 +108,10 @@ namespace Pickets.Services
                 {
                     case MouseMessage.WM_RBUTTONDOWN:
                         // Cheap classification only — IsLikelyDesktopUnderCursor avoids the
-                        // blocking LVM_HITTEST that must never run on a hook thread.
-                        if (DesktopHelper.IsLikelyDesktopUnderCursor())
+                        // blocking LVM_HITTEST that must never run on a hook thread. It can't tell
+                        // an icon from empty space, so while Windows' icons show every right press
+                        // stays Explorer's (right-dragging an icon, DESK-077), as with the lasso.
+                        if (!IconsVisible() && DesktopUnderCursor())
                         {
                             // Take over this entire right-press. We must swallow BOTH the down
                             // and the up; swallowing only the up leaves the button "stuck down".

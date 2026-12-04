@@ -95,6 +95,64 @@ namespace Pickets.Tests.Specs
         }
 
         [Fact]
+        public void A_watcher_that_missed_changes_reloads_the_portal()
+        {
+            var dir = System.IO.Directory.CreateDirectory(System.IO.Path.Combine(System.IO.Path.GetTempPath(), "PicketsPortalWatch-" + Guid.NewGuid().ToString("N"))).FullName;
+            try
+            {
+                using var watcher = FenceWindow.NewPortalWatcher(dir);
+                // PORTAL-015 a 64 KB buffer, as the desktop watcher's
+                Assert.Equal(64 * 1024, watcher.InternalBufferSize);
+                Assert.False(watcher.IncludeSubdirectories, "PORTAL-015 only the folder itself is watched (PORTAL-010)");
+            }
+            finally { try { System.IO.Directory.Delete(dir, true); } catch { /* temp */ } }
+
+            // PORTAL-015 missed changes with the folder still there: watch again and reload
+            Assert.Equal(FenceWindow.PortalWatcherError.Reload, FenceWindow.AfterWatcherError(isPortal: true, unavailable: false, folderExists: true));
+            // PORTAL-015 the folder is gone: unavailable (PORTAL-022)
+            Assert.Equal(FenceWindow.PortalWatcherError.Unavailable, FenceWindow.AfterWatcherError(isPortal: true, unavailable: false, folderExists: false));
+            // PORTAL-015 an unavailable portal leaves it to the reconnect check (PORTAL-021)
+            Assert.Equal(FenceWindow.PortalWatcherError.Nothing, FenceWindow.AfterWatcherError(isPortal: true, unavailable: true, folderExists: true));
+            // PORTAL-015 only portals watch a folder
+            Assert.Equal(FenceWindow.PortalWatcherError.Nothing, FenceWindow.AfterWatcherError(isPortal: false, unavailable: false, folderExists: true));
+        }
+
+        [Fact]
+        public void A_drop_that_would_put_files_back_where_they_are_does_nothing()
+        {
+            var shown = System.IO.Directory.CreateDirectory(System.IO.Path.Combine(System.IO.Path.GetTempPath(), "PicketsPortalDrop-" + Guid.NewGuid().ToString("N"))).FullName;
+            var elsewhere = System.IO.Directory.CreateDirectory(shown + "-elsewhere").FullName;
+            try
+            {
+                string Make(string folder, string name) { var p = System.IO.Path.Combine(folder, name); System.IO.File.WriteAllText(p, name); return p; }
+                var own = Make(shown, "Video.mp4");
+                var own2 = Make(shown, "Notes.txt");
+                var other = Make(elsewhere, "Other.txt");
+                var sub = System.IO.Directory.CreateDirectory(System.IO.Path.Combine(shown, "Sub")).FullName;
+                bool IsDir(string p) => System.IO.Directory.Exists(p);
+
+                Assert.True(FenceWindow.PortalDropDoesNothing(new[] { own, own2 }, shown, fromThisPortal: true, IsDir),
+                            "PORTAL-045 tiles dragged inside their own portal and released there do nothing");
+                Assert.True(FenceWindow.PortalDropDoesNothing(new[] { other }, shown, fromThisPortal: true, IsDir),
+                            "PORTAL-045 a drag from the same portal does nothing, whatever it holds");
+                Assert.True(FenceWindow.PortalDropDoesNothing(new[] { own, own2 }, shown + "\\", fromThisPortal: false, IsDir),
+                            "PORTAL-045 files dropped from the folder the portal shows do nothing (no copy cursor)");
+                Assert.False(FenceWindow.PortalDropDoesNothing(new[] { sub }, shown, fromThisPortal: false, IsDir),
+                             "PORTAL-045 a single folder from the folder shown still opens the PORTAL-043 menu");
+                Assert.False(FenceWindow.PortalDropDoesNothing(new[] { own, other }, shown, fromThisPortal: false, IsDir),
+                             "PORTAL-045 a mixed drop is taken");
+
+                Assert.Empty(FenceWindow.PortalFilesToCopy(new[] { own, own2 }, shown, IsDir)); // PORTAL-045 a file already in the folder is never copied onto it
+                // PORTAL-045 in a mixed drop only the files from elsewhere are copied (folders are skipped, PORTAL-044)
+                Assert.Equal(new[] { other }, FenceWindow.PortalFilesToCopy(new[] { own, other, sub }, shown.ToUpperInvariant(), IsDir));
+            }
+            finally
+            {
+                try { System.IO.Directory.Delete(shown, true); System.IO.Directory.Delete(elsewhere, true); } catch { /* temp */ }
+            }
+        }
+
+        [Fact]
         public void A_portal_never_has_tabs()
         {
             var portal = new FenceModel { IsPortal = true, Tabs = { new FenceTab { Name = "A" }, new FenceTab { Name = "B" } }, ActiveTab = 1 };

@@ -1038,11 +1038,8 @@ namespace Pickets
 
                 ReloadItems();
 
-                _watcher = new FileSystemWatcher(folder)
-                {
-                    IncludeSubdirectories = false,
-                    EnableRaisingEvents = true
-                };
+                _watcher = NewPortalWatcher(folder);
+                _watcher.EnableRaisingEvents = true;
                 _watcher.Created += (_, __) => Dispatcher.BeginInvoke(ScheduleReload);
                 _watcher.Deleted += (_, __) => Dispatcher.BeginInvoke(ScheduleReload);
                 _watcher.Renamed += (_, __) => Dispatcher.BeginInvoke(ScheduleReload);
@@ -1051,8 +1048,9 @@ namespace Pickets
                 {
                     if (_model.Sort == FenceSort.DateModified) Dispatcher.BeginInvoke(ScheduleReload);
                 };
-                // Raised when the drive goes away (unplugged, network share dropped).
-                _watcher.Error += (_, __) => Dispatcher.BeginInvoke(CheckPortalFolderStillThere);
+                // Raised when the drive goes away (unplugged, network share dropped), or when the
+                // buffer overflowed and changes were missed (PORTAL-015).
+                _watcher.Error += (_, __) => Dispatcher.BeginInvoke(OnPortalWatcherError);
             }
             catch
             {
@@ -1082,6 +1080,39 @@ namespace Pickets
         {
             if (_model.IsPortal && !IsPortalUnavailable && !Directory.Exists(_currentFolder))
                 ShowPortalUnavailable(_currentFolder);
+        }
+
+        /// <summary>The portal's watcher: the folder itself, with a 64 KB buffer (the default 8 KB
+        /// overflows when many files land at once, an unzip or a sync), as the desktop's (PORTAL-015).</summary>
+        internal static FileSystemWatcher NewPortalWatcher(string folder) =>
+            new(folder) { IncludeSubdirectories = false, InternalBufferSize = 64 * 1024 };
+
+        internal enum PortalWatcherError { Nothing, Unavailable, Reload }
+
+        /// <summary>What a portal does when its watcher reports an error (PORTAL-015).</summary>
+        internal static PortalWatcherError AfterWatcherError(bool isPortal, bool unavailable, bool folderExists) =>
+            !isPortal || unavailable ? PortalWatcherError.Nothing
+            : folderExists ? PortalWatcherError.Reload
+            : PortalWatcherError.Unavailable;
+
+        // The watcher missed changes (more at once than its buffer holds) or lost the folder.
+        private void OnPortalWatcherError()
+        {
+            switch (AfterWatcherError(_model.IsPortal, IsPortalUnavailable, Directory.Exists(_currentFolder)))
+            {
+                case PortalWatcherError.Unavailable:
+                    ShowPortalUnavailable(_currentFolder);
+                    break;
+                case PortalWatcherError.Reload:
+                    // Watch again (an error can stop the watcher), then reload what was missed.
+                    try
+                    {
+                        if (_watcher != null) { _watcher.EnableRaisingEvents = false; _watcher.EnableRaisingEvents = true; }
+                    }
+                    catch { CheckPortalFolderStillThere(); return; }
+                    ScheduleReload();
+                    break;
+            }
         }
 
         // An unavailable portal checks back every few seconds. Off the UI thread: a network share
@@ -2745,7 +2776,11 @@ namespace Pickets
             if (e.Data.GetDataPresent(ItemPathsFormat) && IsRealIcon)
                 e.Effects = System.Windows.DragDropEffects.Move;
             else if (e.Data.GetDataPresent(System.Windows.DataFormats.FileDrop))
-                e.Effects = System.Windows.DragDropEffects.Copy;
+                // A portal's own files going back where they are copy nothing (PORTAL-045).
+                e.Effects = !IsRealIcon && e.Data.GetData(System.Windows.DataFormats.FileDrop) is string[] dropped &&
+                            PortalDropDoesNothing(dropped, _currentFolder, ReferenceEquals(_dragSource, this), Directory.Exists)
+                    ? System.Windows.DragDropEffects.None
+                    : System.Windows.DragDropEffects.Copy;
             else
                 e.Effects = System.Windows.DragDropEffects.None;
             e.Handled = true;
@@ -2771,6 +2806,13 @@ namespace Pickets
 
             if (!IsRealIcon)
             {
+                // Tiles nudged inside this portal, or its own files dropped back: nothing (PORTAL-045).
+                if (PortalDropDoesNothing(paths, _currentFolder, ReferenceEquals(_dragSource, this), Directory.Exists))
+                {
+                    e.Handled = true;
+                    return;
+                }
+
                 // A single folder dropped on a portal: offer to show that folder here.
                 if (paths.Length == 1 && Directory.Exists(paths[0]))
                 {
@@ -2779,12 +2821,11 @@ namespace Pickets
                 }
 
                 // Files: copy them into the folder being shown. Dropped folders are skipped
-                // for safety (no recursive copies by accident).
-                foreach (var p in paths)
+                // for safety (no recursive copies by accident), and so are files already there.
+                foreach (var p in PortalFilesToCopy(paths, _currentFolder, Directory.Exists))
                 {
                     try
                     {
-                        if (Directory.Exists(p)) continue;
                         // Never over a file: a taken name gets the first free one, "b (2).txt" (PORTAL-044).
                         File.Copy(p, UniqueDesktopPath(_currentFolder, Path.GetFileName(p)));
                     }
@@ -2870,6 +2911,33 @@ namespace Pickets
             menu.IsOpen = true;
         }
 
+        /// <summary>True when a drop on a portal showing <paramref name="folder"/> would only put its
+        /// files back where they are (PORTAL-045): it came from this same portal, or every path is
+        /// already in that folder (a single folder still gets the PORTAL-043 menu). String checks plus
+        /// at most one folder check, so DragOver stays cheap.</summary>
+        internal static bool PortalDropDoesNothing(IReadOnlyList<string> paths, string folder, bool fromThisPortal, Func<string, bool> isDirectory)
+        {
+            if (fromThisPortal) return true;
+            if (paths.Count == 1 && isDirectory(paths[0])) return false;
+            return paths.Count > 0 && paths.All(p => IsDirectlyIn(p, folder));
+        }
+
+        /// <summary>The dropped files a portal showing <paramref name="folder"/> copies in: files only
+        /// (PORTAL-044), and never one already in that folder (PORTAL-045).</summary>
+        internal static List<string> PortalFilesToCopy(IEnumerable<string> paths, string folder, Func<string, bool> isDirectory)
+            => paths.Where(p => !isDirectory(p) && !IsDirectlyIn(p, folder)).ToList();
+
+        private static bool IsDirectlyIn(string path, string folder)
+        {
+            try
+            {
+                var parent = Path.GetDirectoryName(Path.GetFullPath(path).TrimEnd('\\'));
+                return parent != null && string.Equals(parent.TrimEnd('\\'), Path.GetFullPath(folder).TrimEnd('\\'),
+                                                       StringComparison.OrdinalIgnoreCase);
+            }
+            catch { return false; }
+        }
+
         /// <summary>"Notes.lnk", or "Notes (2).lnk" and so on when that name is taken, so a drop
         /// never overwrites (or takes over) something already on the desktop.</summary>
         internal static string UniqueDesktopPath(string folder, string fileName)
@@ -2891,7 +2959,7 @@ namespace Pickets
                     if (asShortcut)
                     {
                         // Reference the item in place with a .lnk on the real desktop.
-                        var linkPath = UniqueDesktopPath(userDesktop, $"{Path.GetFileNameWithoutExtension(src)}.lnk");
+                        var linkPath = UniqueDesktopPath(userDesktop, ShortcutNameFor(src));
                         ShellLink.CreateShortcut(linkPath, src);
                         assigned.Add(linkPath);
                     }
@@ -2909,6 +2977,11 @@ namespace Pickets
 
             if (assigned.Count > 0) AssignToThisFence(assigned);
         }
+
+        /// <summary>The name of a shortcut to a dropped item (ITEM-046): a file without its
+        /// extension, a folder by its whole name ("Project.Alpha" has no extension to drop).</summary>
+        internal static string ShortcutNameFor(string src) =>
+            (Directory.Exists(src) ? Path.GetFileName(src) : Path.GetFileNameWithoutExtension(src)) + ".lnk";
 
         // ---------- Context menu actions ----------
 
@@ -2985,18 +3058,26 @@ namespace Pickets
                 return;
             }
 
-            try
+            // Into the folder being shown; an unavailable portal's folder is never created (PORTAL-024).
+            bool added = false;
+            string message = SystemShortcuts.CantReachMessage;
+            if (!IsPortalUnavailable)
             {
-                SetWatcherEnabled(false);
-                int count = SystemShortcuts.AddToFolder(_model.FolderPath);
-                ReloadItems();
-                MessageBox.Show($"Added {count} system shortcut(s).",
-                    "Pickets", MessageBoxButton.OK, MessageBoxImage.Information);
+                try
+                {
+                    SetWatcherEnabled(false);
+                    added = SystemShortcuts.TryAddToFolder(_currentFolder, out message);
+                    if (added) ReloadItems();
+                }
+                finally
+                {
+                    SetWatcherEnabled(true);
+                }
             }
-            finally
-            {
-                SetWatcherEnabled(true);
-            }
+            // Only a write that failed is a warning; an unreachable folder is just reported.
+            bool failed = !added && message != SystemShortcuts.CantReachMessage;
+            MessageBox.Show(message, "Pickets", MessageBoxButton.OK,
+                            failed ? MessageBoxImage.Warning : MessageBoxImage.Information);
         }
 
         private void Transparency_Click(object sender, RoutedEventArgs e)
@@ -3028,6 +3109,7 @@ namespace Pickets
             MiMonitorAdd.Visibility = MiMonitorEdit.Visibility = IsMonitor ? Visibility.Visible : Visibility.Collapsed;
             if (IsMonitor) FillAddTileMenu(MiMonitorAdd);
             MiOpenFolder.Visibility = SortMenu.Visibility = MiSystemShortcuts.Visibility = itemsOnly;
+            MiSystemShortcuts.IsEnabled = !(_model.IsPortal && IsPortalUnavailable); // PORTAL-024
             IconSizeMenu.Header = IsMonitor ? "Tile size" : "Icon size";
             // A portal can hold a whole folder's worth of files, so "Open all" is for fences only.
             MiOpenAll.Visibility = IsRealIcon && ItemsSource.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
