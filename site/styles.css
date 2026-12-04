@@ -136,6 +136,15 @@ code, kbd {
   border-radius: 10px; padding: 16px 20px; margin: 20px 0;
 }
 
+/* ---------- Download counts (written by tools/download-stats.ps1 when the site is published) ---------- */
+.downloads { color: var(--muted); }
+.downloads strong { color: var(--text); }
+.downloads summary { cursor: pointer; color: var(--accent); width: fit-content; }
+.downloads table { border-collapse: collapse; margin: 10px 0 0; font-size: 15px; min-width: min(100%, 420px); }
+.downloads th, .downloads td { text-align: left; border-bottom: 1px solid var(--border); padding: 6px 16px 6px 0; }
+.downloads th { color: var(--text); font-weight: 600; }
+.downloads td:last-child, .downloads th:last-child { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; }
+
 /* ---------- Long-form pages (privacy) ---------- */
 .doc { max-width: 760px; padding: 48px 16px 64px; margin: 0 auto; }
 .doc h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.15; margin: 0 0 6px; letter-spacing: -0.02em; }
