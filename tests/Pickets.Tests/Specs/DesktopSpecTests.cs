@@ -317,34 +317,64 @@ namespace Pickets.Tests.Specs
         // ----- Right-drag -----
 
         [Fact]
-        public void Right_presses_stay_with_Explorer_while_its_icons_show()
+        public void Right_presses_on_Windows_icons_go_back_to_Explorer()
         {
-            var iconsVisible = DesktopRightDragFenceSelector.IconsVisible;
-            var underCursor = DesktopRightDragFenceSelector.DesktopUnderCursor;
+            var (iconsVisible, underCursor, emptyAt, post, handBack) = (DesktopRightDragFenceSelector.IconsVisible,
+                DesktopRightDragFenceSelector.DesktopUnderCursor, DesktopRightDragFenceSelector.EmptyDesktopAt,
+                DesktopRightDragFenceSelector.Post, DesktopRightDragFenceSelector.HandBack);
             var data = System.Runtime.InteropServices.Marshal.AllocHGlobal(64);
             try
             {
                 System.Runtime.InteropServices.Marshal.Copy(new byte[64], 0, data, 64); // at (0, 0), not one of Pickets' own clicks
-                const int WM_RBUTTONDOWN = 0x204;
-                bool visible = true;
+                const int WM_MOUSEMOVE = 0x200, WM_RBUTTONDOWN = 0x204, WM_RBUTTONUP = 0x205;
+                bool visible = true, onEmpty = false;
+                int handBacks = 0;
+                var posted = new List<Action>();
                 DesktopRightDragFenceSelector.IconsVisible = () => visible;
-                DesktopRightDragFenceSelector.DesktopUnderCursor = () => true; // an icon on the desktop window, or empty desktop
+                DesktopRightDragFenceSelector.DesktopUnderCursor = () => true;
+                DesktopRightDragFenceSelector.EmptyDesktopAt = (_, _) => onEmpty;
+                DesktopRightDragFenceSelector.Post = posted.Add; // run by hand: no dispatcher, no real input
+                DesktopRightDragFenceSelector.HandBack = () => handBacks++;
 
+                // Icons showing, press on an icon: taken in the hook, then given back once the check has run.
                 var s = new DesktopRightDragFenceSelector(_ => { }, _ => { }, _ => { });
-                var passed = s.MouseHookProc(0, new IntPtr(WM_RBUTTONDOWN), data);
-                Assert.True(passed != new IntPtr(1) && !s._rightDownOnDesktop,
-                            "DESK-077 with Windows' icons showing, a right press on the desktop goes on to Explorer");
+                Assert.Equal(new IntPtr(1), s.MouseHookProc(0, new IntPtr(WM_RBUTTONDOWN), data));
+                Assert.True(posted.Count == 1, "DESK-077 with Windows' icons showing, an icon check follows the press");
+                posted[0]();
+                Assert.True(handBacks == 1 && !s._rightDownOnDesktop, "DESK-077 a press on an icon goes back to Explorer");
+                Assert.True(s.MouseHookProc(0, new IntPtr(WM_MOUSEMOVE), data) != new IntPtr(1) &&
+                            s.MouseHookProc(0, new IntPtr(WM_RBUTTONUP), data) != new IntPtr(1),
+                            "DESK-077 and so does the rest of that drag");
 
-                visible = false;
-                var taken = s.MouseHookProc(0, new IntPtr(WM_RBUTTONDOWN), data);
-                Assert.True(taken == new IntPtr(1) && s._rightDownOnDesktop,
-                            "DESK-077 with them hidden, Pickets takes the press for its box (DESK-070)");
+                // Icons showing, press on empty desktop: Pickets keeps it for its box.
+                posted.Clear(); onEmpty = true;
+                var t = new DesktopRightDragFenceSelector(_ => { }, _ => { }, _ => { });
+                Assert.Equal(new IntPtr(1), t.MouseHookProc(0, new IntPtr(WM_RBUTTONDOWN), data));
+                posted.ForEach(a => a());
+                Assert.True(handBacks == 1 && t._rightDownOnDesktop, "DESK-077 on empty desktop the box works as with the icons hidden");
+
+                // Icons hidden: taken, nothing to check (DESK-070).
+                posted.Clear(); visible = false;
+                var u = new DesktopRightDragFenceSelector(_ => { }, _ => { }, _ => { });
+                Assert.True(u.MouseHookProc(0, new IntPtr(WM_RBUTTONDOWN), data) == new IntPtr(1) && u._rightDownOnDesktop && posted.Count == 0,
+                            "DESK-070 with the icons hidden Pickets takes the press");
+
+                // A box released before the check ran opens its menu only if it started on empty desktop.
+                Assert.False(DesktopRightDragFenceSelector.ShowsMenu(bigEnough: true, checkStart: true, startedOnEmpty: () => false),
+                             "DESK-077 a box that started on an icon opens no menu");
+                Assert.True(DesktopRightDragFenceSelector.ShowsMenu(true, true, () => true) &&
+                            DesktopRightDragFenceSelector.ShowsMenu(true, false, () => false) &&
+                            !DesktopRightDragFenceSelector.ShowsMenu(false, false, () => true),
+                            "DESK-077 otherwise the menu follows DESK-074");
             }
             finally
             {
                 System.Runtime.InteropServices.Marshal.FreeHGlobal(data);
                 DesktopRightDragFenceSelector.IconsVisible = iconsVisible;
                 DesktopRightDragFenceSelector.DesktopUnderCursor = underCursor;
+                DesktopRightDragFenceSelector.EmptyDesktopAt = emptyAt;
+                DesktopRightDragFenceSelector.Post = post;
+                DesktopRightDragFenceSelector.HandBack = handBack;
             }
         }
 

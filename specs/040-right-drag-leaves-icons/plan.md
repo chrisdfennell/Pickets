@@ -71,3 +71,14 @@ tests/Pickets.Tests/Specs/DesktopSpecTests.cs       # DESK-077
 ## Complexity Tracking
 
 None.
+
+## Revision: option A (2026-12-04)
+
+The maintainer chose to keep right-drag on empty desktop working while Windows' icons show. The hook still decides
+cheaply (desktop window under the cursor) and takes the press; when the icons show it queues `ResolvePress` on the
+UI thread (the hook runs on that thread, so this is just the next queued work item), which asks
+`DesktopHelper.IsEmptyDesktopAt` (LVM_HITTEST into Explorer, the same check the double-click toggle uses). On an
+icon, or when Explorer can't be asked, it replays a marked right press (`HandBack`) so Explorer gets the press and the
+rest of the drag; on empty desktop nothing changes. A box released before the check ran asks the same question in
+the menu step (`ShowsMenu`). Seams for tests: `IconsVisible`, `DesktopUnderCursor`, `EmptyDesktopAt`, `Post`,
+`HandBack`; the tests never send real input.

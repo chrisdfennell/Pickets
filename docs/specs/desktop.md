@@ -109,9 +109,9 @@ and keeps fences in the desktop layer, sharp on every monitor.
   are gone leave their fences (special icons stay), and items in no fence are placed as at start. [manual]
 
 ## Right-drag: a new fence, portal or monitor in a box
-- **DESK-070** While Windows' own desktop icons are hidden (DESK-010), a right press on empty desktop (Explorer's
-  desktop window, not a folder window or a Pickets window) is taken by Pickets, press and release, so Explorer
-  doesn't see it. [manual]
+- **DESK-070** A right press on the desktop (Explorer's desktop window, not a folder window or a Pickets window) is
+  taken by Pickets, press and release, so Explorer doesn't see it, unless it lands on one of Windows' own desktop
+  icons (DESK-077). [manual]
 - **DESK-071** Moving the mouse 6 px or more (across or up and down) from where the button went down draws the
   box; less than that is a plain right-click.
 - **DESK-072** A plain right-click on the desktop is passed on to Explorer, which shows its own desktop menu as
@@ -127,8 +127,10 @@ and keeps fences in the desktop layer, sharp on every monitor.
 - **DESK-076** A fence made this way is empty, named "Fence N" with the lowest free N, and at least 160 × 120.
   [manual]
 - **DESK-077** While Windows' own desktop icons show (before the takeover, DESK-001, or after showing them, DESK-013
-  and DESK-091), Pickets leaves every right press on the desktop to Explorer and draws no box: right-dragging an icon
-  gives Explorer's own menu (Copy here, Move here…), as without Pickets.
+  and DESK-091), Pickets checks right after a right press whether it landed on an icon. On an icon (or when Explorer
+  can't be asked) the press goes back to Explorer and so does the rest of that drag: no box, and right-dragging an
+  icon gives Explorer's own menu (Copy here, Move here…). On empty desktop the box works as with the icons hidden. A
+  box released before the check ran opens its menu only if it started on empty desktop.
 
 ## Lasso
 - **DESK-080** While Windows' own desktop icons are hidden, a left drag that starts on the desktop draws a light blue

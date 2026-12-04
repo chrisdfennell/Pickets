@@ -55,6 +55,33 @@ namespace Pickets.Services
         // What the hook asks about the desktop; tests swap them so no real desktop is involved.
         internal static Func<bool> IconsVisible = DesktopHelper.AreIconsVisible;
         internal static Func<bool> DesktopUnderCursor = DesktopHelper.IsLikelyDesktopUnderCursor;
+        // The icon check (asks Explorer, so never in the hook), how it's queued on the UI thread, and the
+        // replayed press that gives a press on an icon back to Explorer (DESK-077).
+        internal static Func<int, int, bool> EmptyDesktopAt = DesktopHelper.IsEmptyDesktopAt;
+        internal static Action<Action> Post = a => System.Windows.Application.Current?.Dispatcher.BeginInvoke(a);
+        internal static Action HandBack = ReplayRightDown;
+
+        /// <summary>Whether a released box opens the menu (DESK-074, DESK-077).</summary>
+        internal static bool ShowsMenu(bool bigEnough, bool checkStart, Func<bool> startedOnEmpty) =>
+            bigEnough && (!checkStart || startedOnEmpty());
+
+        // The current press still waits for its icon check (Windows' icons showing).
+        private bool _iconCheckPending;
+
+        /// <summary>
+        /// Runs on the UI thread just after a press taken while Windows' icons show: on an icon (or when Explorer
+        /// can't be asked) the press is replayed to Explorer and the rest of the drag passes through (DESK-077).
+        /// </summary>
+        internal void ResolvePress()
+        {
+            if (!_iconCheckPending || !_rightDownOnDesktop) return;
+            _iconCheckPending = false;
+            if (EmptyDesktopAt(_ptStartPx.X, _ptStartPx.Y)) return; // empty desktop: Pickets' box
+            _rightDownOnDesktop = false;
+            _dragging = false;
+            if (_overlay is not null) { try { _overlay.Close(); } catch { } _overlay = null; }
+            HandBack();
+        }
 
         // Tag for right-clicks we synthesize ourselves, so the hook lets them through.
         private const long InjectedMarker = 0x0F0E;
@@ -108,10 +135,10 @@ namespace Pickets.Services
                 {
                     case MouseMessage.WM_RBUTTONDOWN:
                         // Cheap classification only — IsLikelyDesktopUnderCursor avoids the
-                        // blocking LVM_HITTEST that must never run on a hook thread. It can't tell
-                        // an icon from empty space, so while Windows' icons show every right press
-                        // stays Explorer's (right-dragging an icon, DESK-077), as with the lasso.
-                        if (!IconsVisible() && DesktopUnderCursor())
+                        // blocking LVM_HITTEST that must never run on a hook thread. While Windows'
+                        // icons show, whether the press is on an icon is checked just after, on the
+                        // UI thread; a press on an icon then goes back to Explorer (DESK-077).
+                        if (DesktopUnderCursor())
                         {
                             // Take over this entire right-press. We must swallow BOTH the down
                             // and the up; swallowing only the up leaves the button "stuck down".
@@ -119,9 +146,12 @@ namespace Pickets.Services
                             _dragging = false;
                             _ptStartPx = data.pt;
                             _ptLastPx = data.pt;
+                            _iconCheckPending = IconsVisible();
+                            if (_iconCheckPending) Post(ResolvePress);
                             return (IntPtr)1;
                         }
                         _rightDownOnDesktop = false;
+                        _iconCheckPending = false;
                         break;
 
                     case MouseMessage.WM_MOUSEMOVE:
@@ -143,13 +173,16 @@ namespace Pickets.Services
                         if (_rightDownOnDesktop)
                         {
                             _rightDownOnDesktop = false;
+                            bool checkStart = _iconCheckPending; // released before the icon check ran
+                            _iconCheckPending = false;
 
                             if (_dragging)
                             {
                                 _dragging = false;
                                 var rectDip = ScreenToDipRect(RectFromPointsPx(_ptStartPx, data.pt));
                                 bool valid = rectDip.Width >= 16 && rectDip.Height >= 16;
-                                FinishSelectionAndAsk(rectDip, valid);
+                                var start = _ptStartPx;
+                                FinishSelectionAndAsk(rectDip, () => ShowsMenu(valid, checkStart, () => EmptyDesktopAt(start.X, start.Y)));
                             }
                             else
                             {
@@ -190,6 +223,9 @@ namespace Pickets.Services
             });
         }
 
+        private static void ReplayRightDown() =>
+            mouse_event(MOUSEEVENTF_RIGHTDOWN, 0, 0, 0, (UIntPtr)InjectedMarker);
+
         private static void SynthesizeRightClick()
         {
             // Cursor is already at the release point; tag these so our hook passes them through.
@@ -198,7 +234,7 @@ namespace Pickets.Services
         }
 
         // ---------- Selection complete / menu ----------
-        private void FinishSelectionAndAsk(Rect rectDip, bool showMenu)
+        private void FinishSelectionAndAsk(Rect rectDip, Func<bool> showMenu)
         {
             System.Windows.Application.Current!.Dispatcher.BeginInvoke(
                 new Action(() =>
@@ -212,7 +248,7 @@ namespace Pickets.Services
                         _overlay = null;
                     }
 
-                    if (!showMenu) return;
+                    if (!showMenu()) return; // on the UI thread: may ask Explorer (DESK-077)
 
                     // A tiny, activated owner window so the menu reliably receives the click —
                     // Explorer (not us) was the foreground app during the drag, and a bare
