@@ -794,6 +794,31 @@ namespace Pickets.UiTests.Specs.Fences
             });
         }
 
+        [Fact]
+        public void Opening_a_kept_fitted_fence_for_good_from_a_peek_fits_its_tiles()
+        {
+            Ui.Run(() =>
+            {
+                FenceWindow.Options = new AppOptions();
+                var model = Fence("Rolled", SpecUi.AwayFromPointerLeft(), 100, 320, 150, collapsed: true);
+                model.AutoHeight = true;
+                var fence = Open(model);
+                Settle();
+                fence.AddItems(SpecUi.Files(12)); // they arrive while it is rolled up: no refit yet
+                Settle();
+
+                SpecUi.Call(fence, "TempExpand", true);
+                Ui.Pump(300);
+                Assert.True(fence.Scroller.ScrollableHeight > 0, "peeking at its old height, the tiles don't fit");
+                fence.ToggleCollapsed();
+                Settle();
+                Assert.False(model.Collapsed, "FENCE-066 opened for good");
+                Assert.True(fence.ActualHeight > 150, $"FENCE-072 opening for good from a peek refits the fence ({fence.ActualHeight})");
+                // FENCE-072 no scrollbar once it opened
+                Assert.Equal(0, fence.Scroller.ScrollableHeight, 0);
+            });
+        }
+
         // ---------- Fit to contents ----------
 
         [Fact]

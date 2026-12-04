@@ -1675,6 +1675,7 @@ namespace Pickets
                 EndPushFollowers();
                 ScheduleSave();
                 Announce("Opened");
+                QueueAutoFit(); // items that came while it was rolled up weren't fitted (FENCE-072)
                 then?.Invoke();
                 return;
             }

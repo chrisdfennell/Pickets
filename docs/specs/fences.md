@@ -88,9 +88,9 @@ Pickets writes it to config.json (see CFG); pixel sizes are at 100 % scaling and
 - **FENCE-071** In Icons view, Fit to contents also narrows a fence whose tiles don't fill one row to the width of
   those tiles, but not under 200 px. In List view the width stays.
 - **FENCE-072** Keep fitted to contents (fence menu, ticked while on, saved as `AutoHeight`) refits the height
-  whenever items come or go, the icon size, view, tabs or width change, or a move or resize ends: the fence grows
-  and shrinks to fit its tiles (FENCE-070), and a fence without items becomes 120 px tall. Never while the fence is
-  rolled up or being moved or resized.
+  whenever items come or go, the icon size, view, tabs or width change, a move or resize ends, or the fence opens
+  (from rolled up, or for good from a peek): the fence grows and shrinks to fit its tiles (FENCE-070), and a fence
+  without items becomes 120 px tall. Never while the fence is rolled up or being moved or resized.
 - **FENCE-073** Dragging the top or bottom edge of a fence to a new height turns Keep fitted to contents off (saved);
   dragging a side edge leaves it on.
 - **FENCE-074** Turning Keep fitted to contents on for a rolled-up fence opens it the way its title bar does (with
