@@ -30,13 +30,40 @@ namespace Pickets.Services
             int id = _nextId++;
             if (!RegisterHotKey(_source.Handle, id, modifiers | MOD_NOREPEAT, virtualKey)) return false;
             _actions[id] = action;
+            _keys[id] = (modifiers, virtualKey);
             return true;
         }
 
         public void UnregisterAll()
         {
-            foreach (var id in _actions.Keys) UnregisterHotKey(_source.Handle, id);
+            if (!_suspended)
+                foreach (var id in _actions.Keys) UnregisterHotKey(_source.Handle, id);
             _actions.Clear();
+            _keys.Clear();
+            _suspended = false;
+        }
+
+        private readonly Dictionary<int, (uint Modifiers, uint VirtualKey)> _keys = new();
+        private bool _suspended;
+
+        /// <summary>Lets go of every shortcut with Windows but keeps them, so a shortcut box can
+        /// receive their keys (KEY-025).</summary>
+        public void Suspend()
+        {
+            if (_suspended) return;
+            foreach (var id in _actions.Keys) UnregisterHotKey(_source.Handle, id);
+            _suspended = true;
+        }
+
+        /// <summary>Registers the suspended shortcuts again under their own ids (KEY-025). One that
+        /// another app took in the meantime stays off.</summary>
+        public void Resume()
+        {
+            if (!_suspended) return;
+            _suspended = false;
+            foreach (var (id, k) in _keys)
+                if (!RegisterHotKey(_source.Handle, id, k.Modifiers | MOD_NOREPEAT, k.VirtualKey))
+                    _actions.Remove(id);
         }
 
         private IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)

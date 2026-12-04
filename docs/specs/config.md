@@ -14,6 +14,8 @@ over from OpenFences, the sandbox for trying a build next to the installed Picke
   keeps running; config.json stays as it was.
 - **CFG-005** Settings files from older versions that hold only a list of fences are read as those fences with
   default settings. Settings missing from config.json take their defaults.
+- **CFG-006** A number that JSON can't hold (infinity or NaN) is saved in config.json as 0, so it never stops the
+  settings from being saved; for a rule's number, 0 matches nothing (ORG-008), as infinity did.
 
 ## A damaged settings file
 - **CFG-010** When config.json is missing but `config.json.bak` exists, Pickets starts from the backup without asking.
@@ -28,6 +30,10 @@ over from OpenFences, the sandbox for trying a build next to the installed Picke
   config (CFG-021).
 - **CFG-014** When a damaged config.json can't be renamed, the next save replaces it without making it the backup:
   config.json.bak keeps the last good config.
+- **CFG-015** A config.json (or config.json.bak) that holds `null` for `Options`, `Fences`, `Profiles` or `Rules` is
+  read as if that entry were missing (CFG-005) and isn't treated as damaged; `null` entries in those lists are
+  dropped, and a fence, tab, profile or rule whose list or name is `null` gets an empty list or its default name
+  ("Fence", "Tab", "Profile"; a rule's fence "Documents").
 
 ## What config.json holds
 - **CFG-020** config.json has five top-level entries: `Fences` (the fences on screen), `Options` (the settings),
@@ -66,3 +72,5 @@ over from OpenFences, the sandbox for trying a build next to the installed Picke
   file it points at no longer exists (a moved or updated copy). An entry that points at another Pickets.exe that
   still exists (the installed copy, when a portable one starts) is left alone. The switch shows on whenever the entry
   exists.
+- **CFG-042** Only turning "Start with Windows" itself on or off writes or deletes the startup entry; changing any
+  other setting leaves it as it is, also when it points at another copy (CFG-041).

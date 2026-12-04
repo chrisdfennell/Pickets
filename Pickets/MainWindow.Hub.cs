@@ -47,6 +47,7 @@ namespace Pickets
         {
             // The switch shows the real state (the registry), even if config disagrees.
             _config.Options.RunAtStartup = _config.Options.RunAtStartup || StartupHelper.IsRunAtStartupEnabled();
+            _startupSwitchShown = _config.Options.RunAtStartup;
             SettingsPage.DataContext = _config.Options;
 
             var version = "Version " + UpdateService.CurrentVersion.ToString(3) + (Sandbox.IsActive ? " · sandbox" : "");
@@ -54,9 +55,14 @@ namespace Pickets
             VersionText.Text = version;
             AboutVersion.Text = version;
 
-            StateChanged += (_, __) => ApplyWindowStateLook();
+            StateChanged += (_, __) =>
+            {
+                _lastShownState = ShownState(WindowState, _lastShownState); // APP-010, APP-071
+                ApplyWindowStateLook();
+            };
 
             RestoreWindowPlacement();
+            _lastShownState = ShownState(WindowState, WindowState.Normal);
             ApplyWindowStateLook(); // StateChanged doesn't run for the state it opens in (APP-002)
             Closing += (_, __) => RememberWindowPlacement();
 
@@ -100,12 +106,21 @@ namespace Pickets
             }
         }
 
+        // The window's state the last time it wasn't minimized: hidden in the tray it is minimized,
+        // but it still counts as maximized or not (APP-010, APP-071).
+        private WindowState _lastShownState = WindowState.Normal;
+
+        /// <summary>The state the window counts as being in: while minimized (hidden in the tray) the
+        /// one it had before, otherwise the one it has (APP-010, APP-071).</summary>
+        internal static WindowState ShownState(WindowState now, WindowState lastShown) =>
+            now == WindowState.Minimized ? lastShown : now;
+
         private void RememberWindowPlacement()
         {
             var o = _config.Options;
             var r = RestoreBounds.IsEmpty ? new Rect(Left, Top, Width, Height) : RestoreBounds;
             o.MainLeft = r.Left; o.MainTop = r.Top; o.MainWidth = r.Width; o.MainHeight = r.Height;
-            o.MainMaximized = WindowState == WindowState.Maximized;
+            o.MainMaximized = ShownState(WindowState, _lastShownState) == WindowState.Maximized; // also from the tray (APP-010)
             o.MainPage = NavSettings.IsChecked == true ? "Settings" : NavAbout.IsChecked == true ? "About" : "Home";
         }
 
@@ -341,11 +356,17 @@ namespace Pickets
             MaxButton.ToolTip = WindowState == WindowState.Maximized ? "Restore" : "Maximize";
         }
 
+        // What the Start with Windows switch showed before the last Settings change (CFG-042).
+        private bool _startupSwitchShown;
+
         private void Setting_Changed(object sender, RoutedEventArgs e)
         {
             var o = _config.Options;
 
-            StartupHelper.SetRunAtStartup(o.RunAtStartup);
+            // Only the Start with Windows switch itself touches the entry (CFG-042).
+            if (StartupHelper.SwitchChangesEntry(_startupSwitchShown, o.RunAtStartup))
+                StartupHelper.SetRunAtStartup(o.RunAtStartup);
+            _startupSwitchShown = o.RunAtStartup;
             if (!o.DoubleClickPeekFences && _peeked) SetFencesHidden(false); // un-peek when turning it off
             ApplyDoubleClickSetting();
             ApplyHotkeySetting();
@@ -385,10 +406,13 @@ namespace Pickets
         private void HotkeyBox_GotFocus(object sender, KeyboardFocusChangedEventArgs e)
         {
             if (sender is TextBox box) box.Text = "Press a shortcut…";
+            // Windows would hand Pickets' own shortcuts to Pickets instead of the box (KEY-025).
+            _hotkeys?.Suspend();
         }
 
         private void HotkeyBox_LostFocus(object sender, KeyboardFocusChangedEventArgs e)
         {
+            _hotkeys?.Resume(); // KEY-025
             if (sender is not TextBox box) return;
             box.Text = HotkeyFor(box);
         }
@@ -396,9 +420,10 @@ namespace Pickets
         private void HotkeyBox_PreviewKeyDown(object sender, KeyEventArgs e)
         {
             if (sender is not TextBox box) return;
+            var key = e.Key == Key.System ? e.SystemKey : e.Key;
+            if (HotkeyText.MovesFocus(Keyboard.Modifiers, key)) return; // Tab, Shift+Tab: no keyboard trap (KEY-026)
             e.Handled = true;
 
-            var key = e.Key == Key.System ? e.SystemKey : e.Key;
             if (key == Key.Escape) { Keyboard.ClearFocus(); return; }
 
             var text = HotkeyText.Format(Keyboard.Modifiers, key);

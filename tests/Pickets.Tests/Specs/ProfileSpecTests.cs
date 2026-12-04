@@ -51,6 +51,19 @@ namespace Pickets.Tests.Specs
         }
 
         [Fact]
+        public void A_profile_can_be_renamed_to_its_own_name_in_another_case()
+        {
+            var work = new DeskProfile { Name = "work" };
+            var profiles = new List<DeskProfile> { work, new DeskProfile { Name = "Home" } };
+            Assert.False(MainWindow.ProfileNameTaken(profiles, "Work", renaming: work),
+                         "PROF-014 the profile being renamed doesn't count: work can become Work");
+            Assert.True(MainWindow.ProfileNameTaken(profiles, "HOME", renaming: work),
+                        "PROF-014 another profile's name, ignoring case, is taken");
+            Assert.True(MainWindow.ProfileNameTaken(profiles, "WORK", renaming: null),
+                        "PROF-014 a new profile can't take an existing name in another case");
+        }
+
+        [Fact]
         public void The_profile_shortcut_is_ctrl_alt_p_by_default() =>
             Assert.Equal("Ctrl+Alt+P", new AppOptions().ProfileHotkey); // PROF-024
 

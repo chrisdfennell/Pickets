@@ -13,6 +13,12 @@ namespace Pickets.Services
     {
         private const uint MOD_ALT = 0x1, MOD_CONTROL = 0x2, MOD_SHIFT = 0x4, MOD_WIN = 0x8;
 
+        /// <summary>Whether a press in a shortcut box moves the keyboard focus on instead of being
+        /// recorded (KEY-026): Tab and Shift+Tab, so the box is no keyboard trap. With Ctrl, Alt or
+        /// Win held, Tab is part of a shortcut.</summary>
+        public static bool MovesFocus(ModifierKeys mods, Key key) =>
+            key == Key.Tab && (mods & ~ModifierKeys.Shift) == ModifierKeys.None;
+
         /// <summary>Text for a key press, or null if it isn't a usable shortcut (a modifier is
         /// required, and the key itself can't be a modifier).</summary>
         public static string? Format(ModifierKeys mods, Key key)

@@ -24,8 +24,9 @@ the switch exists, its default and that it is saved in `config.json`.
 
 ## Reopening where it was
 - **APP-010** When the window closes (quitting), its position and size (as before maximizing, in device-independent
-  pixels), whether it was maximized and the page it showed are saved in `config.json` as `MainLeft`, `MainTop`,
-  `MainWidth`, `MainHeight`, `MainMaximized` and `MainPage` (`Home`, `Settings` or `About`).
+  pixels), whether it was maximized (while it is hidden in the tray: whether it was maximized before it was hidden)
+  and the page it showed are saved in `config.json` as `MainLeft`, `MainTop`, `MainWidth`, `MainHeight`,
+  `MainMaximized` and `MainPage` (`Home`, `Settings` or `About`).
 - **APP-011** On start the window opens at the saved position and size, maximized if it was, on the saved page.
   With no saved position it opens centered on the screen.
 - **APP-012** A saved position whose title bar is no longer on any screen (a monitor was unplugged) is moved onto
@@ -110,8 +111,9 @@ the switch exists, its default and that it is saved in `config.json`.
 ## One copy at a time
 - **APP-070** Only one Pickets runs per Windows session; a sandbox (CFG) counts on its own, one per sandbox folder.
 - **APP-071** Starting Pickets again while it runs brings the running copy's window back as it was before it was
-  hidden (maximized again if it was): shown, no longer minimized, in the taskbar and activated. The new copy quits at
-  once without changing anything.
+  hidden (maximized again if it was): shown, no longer minimized, in the taskbar and activated; a window that is
+  already open keeps its state (a maximized one stays maximized). The new copy quits at once without changing
+  anything.
 - **APP-072** If the running copy doesn't answer within 5 seconds (it hangs), the new copy says
   `Another copy of Pickets is stuck and isn't responding.` (with what to do), brings the desktop icons back and
   quits. [manual]
@@ -168,3 +170,7 @@ the switch exists, its default and that it is saved in `config.json`.
 - **APP-110** Quitting (`Exit` in the close dialog, Alt+F4 on the window, the tray's `Exit`) saves `config.json`
   and ends Pickets with exit code 0; the desktop icons come back (DESK).
 - **APP-111** Quitting also removes the tray icon and releases the global shortcuts. [manual]
+- **APP-112** When the Pickets window can't be built at start, Pickets logs the error ("Startup"), brings the desktop
+  icons back (if it hid them), says "Pickets couldn't start: <reason>" with "The details are in the error log:" and
+  the log's path, and quits with exit code 1 instead of running on without a window; a window that never read
+  config.json doesn't save over it.

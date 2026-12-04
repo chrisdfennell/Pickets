@@ -26,7 +26,8 @@ Ctrl+Alt+P or on a schedule. Each profile keeps its own fences; only the active 
 - **PROF-013** Canceling the second question after naming the first profile still keeps (and saves) the first
   profile.
 - **PROF-014** Names are trimmed; an empty name is ignored. A name another profile already has (ignoring case)
-  shows "There's already a profile called “<name>”." and adds or renames nothing.
+  shows "There's already a profile called “<name>”." and adds or renames nothing; the profile being renamed doesn't
+  count, so it can take its own name in another letter case ("work" to "Work").
 
 ## Switching
 - **PROF-020** The profile menu lists every profile by name, the active one checked. Clicking one switches to it.

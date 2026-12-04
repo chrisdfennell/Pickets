@@ -39,14 +39,19 @@ namespace Pickets
             SwitchProfile(_config.Profiles[(i + 1) % _config.Profiles.Count]);
         }
 
-        private string? AskProfileName(string title, string suggestion)
+        /// <summary>Whether another profile already has <paramref name="name"/>, ignoring case; the one
+        /// being renamed doesn't count, so "work" can become "Work" (PROF-014).</summary>
+        internal static bool ProfileNameTaken(System.Collections.Generic.IEnumerable<DeskProfile> profiles, string name, DeskProfile? renaming) =>
+            profiles.Any(p => p != renaming && p.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
+
+        private string? AskProfileName(string title, string suggestion, DeskProfile? renaming = null)
         {
             var prompt = new InputDialog(title, "Name:", suggestion);
             if (IsVisible) prompt.Owner = this;
             if (prompt.ShowDialog() != true) return null;
             var name = prompt.Value.Trim();
             if (name.Length == 0) return null;
-            if (_config.Profiles.Any(p => p.Name.Equals(name, StringComparison.OrdinalIgnoreCase)))
+            if (ProfileNameTaken(_config.Profiles, name, renaming))
             {
                 MessageBox.Show($"There's already a profile called “{name}”.", "Profiles",
                                 MessageBoxButton.OK, MessageBoxImage.Information);
@@ -79,7 +84,7 @@ namespace Pickets
 
         private void RenameProfile(DeskProfile p)
         {
-            var name = AskProfileName("Rename profile", p.Name);
+            var name = AskProfileName("Rename profile", p.Name, renaming: p);
             if (name == null) return;
             if (p == ActiveProfile) _config.ActiveProfile = name;
             p.Name = name;
