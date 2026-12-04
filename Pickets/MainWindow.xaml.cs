@@ -505,7 +505,7 @@ namespace Pickets
         private static readonly JsonSerializerOptions JsonOpts = new()
         {
             WriteIndented = true,
-            Converters = { new JsonStringEnumConverter() }
+            Converters = { new JsonStringEnumConverter(), new FiniteNumberConverter() } // CFG-006
         };
 
         // SaveConfig keeps the previous good config here, so a damaged config.json can be recovered.

@@ -14,6 +14,8 @@ over from OpenFences, the sandbox for trying a build next to the installed Picke
   keeps running; config.json stays as it was.
 - **CFG-005** Settings files from older versions that hold only a list of fences are read as those fences with
   default settings. Settings missing from config.json take their defaults.
+- **CFG-006** A number that JSON can't hold (infinity or NaN) is saved in config.json as 0, so it never stops the
+  settings from being saved; for a rule's number, 0 matches nothing (ORG-008), as infinity did.
 
 ## A damaged settings file
 - **CFG-010** When config.json is missing but `config.json.bak` exists, Pickets starts from the backup without asking.

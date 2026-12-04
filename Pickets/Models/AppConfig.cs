@@ -129,4 +129,16 @@ namespace Pickets
             new FenceRule { Kind = RuleKind.Any,        TargetFence = "Documents" },
         };
     }
+
+    /// <summary>config.json's numbers: infinity and NaN, which JSON can't hold, are written as 0, so
+    /// one such number never stops the settings from being saved (CFG-006). Reading is unchanged.</summary>
+    internal sealed class FiniteNumberConverter : System.Text.Json.Serialization.JsonConverter<double>
+    {
+        public override double Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert,
+                                    System.Text.Json.JsonSerializerOptions options) => reader.GetDouble();
+
+        public override void Write(System.Text.Json.Utf8JsonWriter writer, double value,
+                                   System.Text.Json.JsonSerializerOptions options) =>
+            writer.WriteNumberValue(double.IsFinite(value) ? value : 0);
+    }
 }

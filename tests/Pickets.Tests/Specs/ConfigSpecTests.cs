@@ -167,6 +167,24 @@ namespace Pickets.Tests.Specs
         }
 
         [Fact]
+        public void A_number_JSON_cant_hold_is_saved_as_0()
+        {
+            var cfg = new AppConfig { Fences = { new FenceModel { Name = "Kept" } } };
+            cfg.Rules.Insert(0, new FenceRule { Kind = RuleKind.OlderThan, Amount = double.PositiveInfinity, TargetFence = "Archive" });
+            cfg.Options.MainLeft = double.NaN;
+            var w = CfgSpecKit.SettingsWindow(_dir, cfg);
+            CfgSpecKit.Call(w, "SaveConfig");
+
+            Assert.True(File.Exists(ConfigPath), "CFG-006 infinity or NaN doesn't stop config.json from being saved");
+            using var doc = JsonDocument.Parse(File.ReadAllText(ConfigPath));
+            // CFG-006 the rule's infinity is saved as 0
+            Assert.Equal(0, doc.RootElement.GetProperty("Rules")[0].GetProperty("Amount").GetDouble());
+            // CFG-006 a NaN window position is saved as 0
+            Assert.Equal(0, doc.RootElement.GetProperty("Options").GetProperty("MainLeft").GetDouble());
+            Assert.Equal("Kept", doc.RootElement.GetProperty("Fences")[0].GetProperty("Name").GetString()); // CFG-006 the rest is saved as usual
+        }
+
+        [Fact]
         public void A_config_from_an_older_version_that_is_only_a_list_of_fences_is_read()
         {
             File.WriteAllText(ConfigPath, """[ { "Name": "Old", "ItemPaths": [ "C:\\x.txt" ] } ]""");

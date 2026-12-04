@@ -207,12 +207,8 @@ namespace Pickets
                         break;
                     case RuleKind.OlderThan:
                     case RuleKind.LargerThan:
-                        if (double.TryParse(row.ValueText.Trim(), System.Globalization.NumberStyles.Float,
-                                            System.Globalization.CultureInfo.CurrentCulture, out var amount) && amount > 0)
-                            rule.Amount = amount;
-                        else
-                            problem = row.Kind == RuleKind.OlderThan ? "needs a number of days, like 30"
-                                                                     : "needs a size in MB, like 100";
+                        problem = AmountProblem(row.Kind, row.ValueText, System.Globalization.CultureInfo.CurrentCulture, out var amount);
+                        if (problem == null) rule.Amount = amount;
                         break;
                 }
                 if (problem != null)
@@ -228,6 +224,22 @@ namespace Pickets
             ApplyNow = applyNow;
             DialogResult = true;
         }
+
+        /// <summary>The number of a "Not changed in" or "Larger than" rule as the region writes it: the
+        /// problem to show after "Rule N ", or null when it's a usable number (ORG-033, ORG-037).
+        /// .NET reads 1e400 and ∞ as infinity, which config.json can't hold.</summary>
+        internal static string? AmountProblem(RuleKind kind, string text, System.Globalization.CultureInfo culture, out double amount)
+        {
+            bool days = kind == RuleKind.OlderThan;
+            if (!double.TryParse(text.Trim(), System.Globalization.NumberStyles.Float, culture, out amount) || !(amount > 0))
+                return days ? "needs a number of days, like 30" : "needs a size in MB, like 100";
+            if (amount > MaxAmount) // infinity too
+                return days ? $"needs a number of days up to {MaxAmount}" : $"needs a size in MB up to {MaxAmount}";
+            return null;
+        }
+
+        // The same limit an imported layout gets (LAYOUT-028), so a rule survives an export and import.
+        internal const int MaxAmount = 36500;
 
         /// <summary>"png, .JPG;gif" → [".png", ".jpg", ".gif"]</summary>
         internal static List<string> ParseExtensions(string text) =>
