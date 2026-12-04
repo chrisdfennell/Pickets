@@ -64,3 +64,13 @@ US1 and US2 come from one script run and ship together; US3 only wires it into p
 - Converged on 2026-12-04: REL-060 (changed) and REL-064–067 are in docs/specs/release.md and tested by running the
   real script on fixtures (seen failing before the script existed, and again with the sort, the per-file sum and the
   trigger path broken). The real release list gives 1,655 downloads over 37 releases; the block renders in Chrome.
+
+## Phase 7: Hourly instead of daily (maintainer's choice, 2026-12-04)
+
+- [x] T014 [US3] Change REL-066 (the time in "Counted on") and REL-067 (hourly) in docs/specs/release.md
+- [x] T015 [US3] Change the tests for REL-066 and REL-067 in tests/Pickets.Tests/Specs/ReleaseSpecTests.cs and see
+  them fail
+- [x] T016 [US3] Hourly cron in .github/workflows/pages.yml and the time in tools/download-stats.ps1
+- [x] T017 Tests, spec check and converge pass again
+- Converged again on 2026-12-04 after the hourly change: REL-066 and REL-067 changed text, their tests failed on the
+  daily cron and the date-only line, and pass with the hourly cron and the time.

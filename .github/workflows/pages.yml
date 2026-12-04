@@ -2,13 +2,13 @@ name: pages
 
 # Publishes the project website (site/) to GitHub Pages:
 # https://chrisdfennell.github.io/Pickets/
-# It also runs every day so the download counts on the page stay at most a day old (REL-067).
+# It also runs every hour (17 minutes past) so the download counts on the page stay at most about an hour old (REL-067).
 on:
   push:
     branches: [ master ]
     paths: [ 'site/**', 'Pickets/Docs/**', 'Pickets/Assets/open-fence.png', 'tools/download-stats.ps1', '.github/workflows/pages.yml' ]
   schedule:
-    - cron: '17 6 * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
 
 permissions:

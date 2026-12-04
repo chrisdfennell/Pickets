@@ -92,10 +92,10 @@ Releasing by hand is described in `docs/RELEASING.md`.
 - **REL-065** Below the total, "Downloads per version", collapsed until clicked, is a table of every release that
   isn't a draft, newest first: its tag, the day it was published ("Dec 3, 2026", UTC) and the sum of its files'
   download counts, written like the total (0 for a release without files). Tags are HTML-encoded.
-- **REL-066** The block says when the counts were taken ("Counted on Dec 4, 2026", UTC) and that they are GitHub's
+- **REL-066** The block says when the counts were taken ("Counted on Dec 4, 2026 at 14:17 UTC") and that they are GitHub's
   counts of release downloads, which include updates Pickets installs itself and installs through winget. The
   numbers are part of the page: visitors' browsers load nothing for them.
-- **REL-067** pages.yml also runs every day at 06:17 UTC, so the counts are at most a day old. When the release list
+- **REL-067** pages.yml also runs every hour, at 17 minutes past, so the counts are at most about an hour old. When the release list
   can't be read or the page has no markers, the counting step fails and nothing is published (the previous site
   stays up). A copy of `site/` that was never published shows "Download counts are added when the site is
   published." in their place.

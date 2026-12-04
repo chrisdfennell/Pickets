@@ -30,6 +30,7 @@ $endMarker = '<!-- downloads:end -->'
 
 function Format-Count([long]$n) { $n.ToString('N0', $inv) }
 function Format-Day([DateTimeOffset]$d) { $d.UtcDateTime.ToString('MMM d, yyyy', $inv) }
+function Format-Time([DateTimeOffset]$d) { $d.UtcDateTime.ToString("MMM d, yyyy 'at' HH:mm 'UTC'", $inv) }
 function Encode([string]$s) { [System.Net.WebUtility]::HtmlEncode($s) }
 function Add-Up($values) { [long]$sum = 0; foreach ($v in $values) { $sum += [long]$v }; $sum }
 
@@ -67,7 +68,7 @@ $totalText = if ($total -eq 1) { '1 download in total' } else { "$(Format-Count 
 
 $lines = [System.Collections.Generic.List[string]]::new()
 $lines.Add('<div class="downloads">')
-$lines.Add("  <p><strong>$totalText</strong>. Counted on $(Format-Day $Now) from GitHub's counts of release downloads, which include updates Pickets installs itself and installs through winget.</p>")
+$lines.Add("  <p><strong>$totalText</strong>. Counted on $(Format-Time $Now) from GitHub's counts of release downloads, which include updates Pickets installs itself and installs through winget.</p>")
 $lines.Add('  <details>')
 $lines.Add('    <summary>Downloads per version</summary>')
 $lines.Add('    <table>')

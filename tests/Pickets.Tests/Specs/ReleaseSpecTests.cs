@@ -489,18 +489,18 @@ namespace Pickets.Tests.Specs
             Assert.True(run.Exit == 0, "REL-066 the script succeeds: " + run.Output);
             var raw = Block(run.Page);
             var block = Visible(raw);
-            Assert.Contains("Counted on Dec 4, 2026", block); // REL-066 when, in UTC
+            Assert.Contains("Counted on Dec 4, 2026 at 23:30 UTC", block); // REL-066 when: day and time, in UTC
             // REL-066 what the counts are and include
             Assert.Contains("GitHub's counts of release downloads, which include updates Pickets installs itself and installs through winget", block);
             Assert.True(!Regex.IsMatch(raw, @"<script|\ssrc=|https?://|<link|<img", RegexOptions.IgnoreCase), "REL-066 the block loads nothing: " + raw);
         }
 
         [Fact]
-        public void The_counts_refresh_daily_and_a_failure_publishes_nothing()
+        public void The_counts_refresh_hourly_and_a_failure_publishes_nothing()
         {
             var pages = CfgSpecKit.ReadRepoFile(@".github\workflows\pages.yml").Replace("\r\n", "\n");
             var on = pages.Substring(0, pages.IndexOf("\npermissions:", StringComparison.Ordinal));
-            Assert.Contains("schedule:\n    - cron: '17 6 * * *'", on); // REL-067 every day at 06:17 UTC
+            Assert.Contains("schedule:\n    - cron: '17 * * * *'", on); // REL-067 every hour, at 17 minutes past
 
             // REL-067 the counting step reads the releases with the workflow's own token, after the site is assembled
             // and before it is uploaded

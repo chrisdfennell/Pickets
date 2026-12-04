@@ -9,7 +9,7 @@
 A PowerShell script, `tools/download-stats.ps1`, takes GitHub's release list (as a JSON file) and the site's
 `index.html`, and replaces the marked block in the Download section with the total and a collapsed per-version
 table. `pages.yml` fetches the list with `gh api` and the workflow token, runs the script before uploading, and gets a
-daily schedule. The checked-in page keeps a placeholder between the markers.
+hourly schedule. The checked-in page keeps a placeholder between the markers.
 
 ## Technical Context
 
@@ -61,7 +61,8 @@ parameter); American English; dates in `MMM d, yyyy` with the invariant culture.
 - **Failure**: `$ErrorActionPreference = 'Stop'`; markers must occur exactly once (start before end), otherwise
   the script throws and leaves the page as it was; the workflow step (bash, `-e -o pipefail`) then fails, and the
   deploy never runs.
-- **Freshness**: `schedule: cron: '17 6 * * *'` (off the hour, as GitHub recommends).
+- **Freshness**: `schedule: cron: '17 * * * *'`, every hour at 17 minutes past (off the hour, as GitHub
+  recommends); the block shows the time it was counted, `MMM d, yyyy 'at' HH:mm 'UTC'`.
 
 ## Project Structure
 
@@ -81,7 +82,7 @@ specs/031-download-counts/
 docs/specs/release.md                              # REL-064..067
 tests/Pickets.Tests/Specs/ReleaseSpecTests.cs      # tests naming REL-064..067
 tools/download-stats.ps1                           # new: writes the counts into the page
-.github/workflows/pages.yml                        # fetch, run the script, daily schedule
+.github/workflows/pages.yml                        # fetch, run the script, hourly schedule
 site/index.html                                    # markers with the placeholder
 site/styles.css                                    # the block's table
 ```
