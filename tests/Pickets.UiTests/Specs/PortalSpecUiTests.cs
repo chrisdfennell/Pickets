@@ -130,6 +130,30 @@ namespace Pickets.UiTests.Specs
         }
 
         [Fact]
+        public void A_watcher_that_missed_changes_catches_up()
+        {
+            Ui.Run(() =>
+            {
+                var folder = Ui.TempFolder();
+                Touch(folder, "old.txt");
+                var w = Open(Portal(folder));
+                var watcher = (FileSystemWatcher)typeof(FenceWindow).GetField("_watcher", BindingFlags.NonPublic | BindingFlags.Instance)!.GetValue(w)!;
+                Assert.True(watcher.InternalBufferSize == 64 * 1024, "PORTAL-015 the portal's watcher has a 64 KB buffer");
+
+                // Changes the watcher never saw, then its report that it overflowed.
+                watcher.EnableRaisingEvents = false;
+                Touch(folder, "missed.txt");
+                Ui.Pump(300);
+                typeof(FileSystemWatcher).GetMethod("OnError", BindingFlags.NonPublic | BindingFlags.Instance)!
+                    .Invoke(watcher, new object[] { new ErrorEventArgs(new InternalBufferOverflowException()) });
+                Assert.True(Ui.WaitUntil(() => Names(w).Contains("missed.txt")), "PORTAL-015 the portal reloads and shows what it missed");
+                Assert.True(!Title(w).EndsWith("(unavailable)"), "PORTAL-015 the folder is still there: not unavailable");
+                Touch(folder, "after.txt");
+                Assert.True(Ui.WaitUntil(() => Names(w).Contains("after.txt")), "PORTAL-015 it watches again: later changes show");
+            });
+        }
+
+        [Fact]
         public void An_empty_portal_says_why()
         {
             Ui.Run(() =>

@@ -95,6 +95,29 @@ namespace Pickets.Tests.Specs
         }
 
         [Fact]
+        public void A_watcher_that_missed_changes_reloads_the_portal()
+        {
+            var dir = System.IO.Directory.CreateDirectory(System.IO.Path.Combine(System.IO.Path.GetTempPath(), "PicketsPortalWatch-" + Guid.NewGuid().ToString("N"))).FullName;
+            try
+            {
+                using var watcher = FenceWindow.NewPortalWatcher(dir);
+                // PORTAL-015 a 64 KB buffer, as the desktop watcher's
+                Assert.Equal(64 * 1024, watcher.InternalBufferSize);
+                Assert.False(watcher.IncludeSubdirectories, "PORTAL-015 only the folder itself is watched (PORTAL-010)");
+            }
+            finally { try { System.IO.Directory.Delete(dir, true); } catch { /* temp */ } }
+
+            // PORTAL-015 missed changes with the folder still there: watch again and reload
+            Assert.Equal(FenceWindow.PortalWatcherError.Reload, FenceWindow.AfterWatcherError(isPortal: true, unavailable: false, folderExists: true));
+            // PORTAL-015 the folder is gone: unavailable (PORTAL-022)
+            Assert.Equal(FenceWindow.PortalWatcherError.Unavailable, FenceWindow.AfterWatcherError(isPortal: true, unavailable: false, folderExists: false));
+            // PORTAL-015 an unavailable portal leaves it to the reconnect check (PORTAL-021)
+            Assert.Equal(FenceWindow.PortalWatcherError.Nothing, FenceWindow.AfterWatcherError(isPortal: true, unavailable: true, folderExists: true));
+            // PORTAL-015 only portals watch a folder
+            Assert.Equal(FenceWindow.PortalWatcherError.Nothing, FenceWindow.AfterWatcherError(isPortal: false, unavailable: false, folderExists: true));
+        }
+
+        [Fact]
         public void A_drop_that_would_put_files_back_where_they_are_does_nothing()
         {
             var shown = System.IO.Directory.CreateDirectory(System.IO.Path.Combine(System.IO.Path.GetTempPath(), "PicketsPortalDrop-" + Guid.NewGuid().ToString("N"))).FullName;

@@ -1012,11 +1012,8 @@ namespace Pickets
 
                 ReloadItems();
 
-                _watcher = new FileSystemWatcher(folder)
-                {
-                    IncludeSubdirectories = false,
-                    EnableRaisingEvents = true
-                };
+                _watcher = NewPortalWatcher(folder);
+                _watcher.EnableRaisingEvents = true;
                 _watcher.Created += (_, __) => Dispatcher.BeginInvoke(ScheduleReload);
                 _watcher.Deleted += (_, __) => Dispatcher.BeginInvoke(ScheduleReload);
                 _watcher.Renamed += (_, __) => Dispatcher.BeginInvoke(ScheduleReload);
@@ -1025,8 +1022,9 @@ namespace Pickets
                 {
                     if (_model.Sort == FenceSort.DateModified) Dispatcher.BeginInvoke(ScheduleReload);
                 };
-                // Raised when the drive goes away (unplugged, network share dropped).
-                _watcher.Error += (_, __) => Dispatcher.BeginInvoke(CheckPortalFolderStillThere);
+                // Raised when the drive goes away (unplugged, network share dropped), or when the
+                // buffer overflowed and changes were missed (PORTAL-015).
+                _watcher.Error += (_, __) => Dispatcher.BeginInvoke(OnPortalWatcherError);
             }
             catch
             {
@@ -1056,6 +1054,39 @@ namespace Pickets
         {
             if (_model.IsPortal && !IsPortalUnavailable && !Directory.Exists(_currentFolder))
                 ShowPortalUnavailable(_currentFolder);
+        }
+
+        /// <summary>The portal's watcher: the folder itself, with a 64 KB buffer (the default 8 KB
+        /// overflows when many files land at once, an unzip or a sync), as the desktop's (PORTAL-015).</summary>
+        internal static FileSystemWatcher NewPortalWatcher(string folder) =>
+            new(folder) { IncludeSubdirectories = false, InternalBufferSize = 64 * 1024 };
+
+        internal enum PortalWatcherError { Nothing, Unavailable, Reload }
+
+        /// <summary>What a portal does when its watcher reports an error (PORTAL-015).</summary>
+        internal static PortalWatcherError AfterWatcherError(bool isPortal, bool unavailable, bool folderExists) =>
+            !isPortal || unavailable ? PortalWatcherError.Nothing
+            : folderExists ? PortalWatcherError.Reload
+            : PortalWatcherError.Unavailable;
+
+        // The watcher missed changes (more at once than its buffer holds) or lost the folder.
+        private void OnPortalWatcherError()
+        {
+            switch (AfterWatcherError(_model.IsPortal, IsPortalUnavailable, Directory.Exists(_currentFolder)))
+            {
+                case PortalWatcherError.Unavailable:
+                    ShowPortalUnavailable(_currentFolder);
+                    break;
+                case PortalWatcherError.Reload:
+                    // Watch again (an error can stop the watcher), then reload what was missed.
+                    try
+                    {
+                        if (_watcher != null) { _watcher.EnableRaisingEvents = false; _watcher.EnableRaisingEvents = true; }
+                    }
+                    catch { CheckPortalFolderStillThere(); return; }
+                    ScheduleReload();
+                    break;
+            }
         }
 
         // An unavailable portal checks back every few seconds. Off the UI thread: a network share

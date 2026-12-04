@@ -27,6 +27,10 @@ none), opening, renaming and recycling tiles are ITEM's, layouts that carry port
   sorting.
 - **PORTAL-014** The Pickets window's Home list describes a portal as "Folder portal · N items · <folder>" ("1
   item" for one), counting the tiles it shows.
+- **PORTAL-015** A portal watches its folder with a 64 KB buffer (as the desktop does, DESK-063); when the watcher
+  still misses changes (more at once than the buffer holds, as when unzipping or syncing many files) and the folder
+  is still there, the portal watches again and reloads the folder it shows 300 ms later, so its list is never left
+  stale. A folder that is gone by then turns it unavailable (PORTAL-022).
 
 ## Unreachable folders
 - **PORTAL-020** When the folder doesn't exist or can't be read, the portal shows no tiles, its title ends in
