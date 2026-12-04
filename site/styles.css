@@ -90,6 +90,8 @@ a:hover { text-decoration-thickness: 2px; }
 .btn-primary:hover { background: #e8eeff; }
 .btn-ghost { color: #fff; border-color: rgba(255,255,255,.45); }
 .btn-ghost:hover { background: rgba(255,255,255,.1); }
+.hero .install { margin: 16px 0 0; font-size: 15px; color: #dbe3ff; }
+.hero code { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.3); color: #fff; user-select: all; }
 .hero .meta { margin: 14px 0 0; font-size: 14px; color: #c7d2fe; }
 .hero-shot {
   display: block; width: 100%; max-width: 980px; margin: 44px auto 0;

@@ -30,7 +30,7 @@ Requires Windows 10 or 11. No .NET installation is needed.
   - **For everyone on this PC:** `Pickets-x64.msi` or `Pickets-arm64.msi`. Windows asks for admin permission when installing and updating. Installs to `C:\Program Files\Pickets`.
   - To switch kinds, uninstall the one you have, then install the other: your fences and settings stay.
 - **Portable:** `Pickets-x64-portable.exe` or `Pickets-arm64-portable.exe`, a single file: put it anywhere and run it.
-- **winget:** `winget install chrisdfennell.Pickets` (submitted to the Windows Package Manager; works once Microsoft approves it).
+- **winget:** `winget install chrisdfennell.Pickets` installs Pickets for everyone on this PC (the for-everyone installer, so Windows asks for admin permission); `winget upgrade chrisdfennell.Pickets` updates it, as does Pickets itself.
 
 After that, Pickets checks GitHub for new versions and installs them when you say so.
 
@@ -89,6 +89,7 @@ After that, Pickets checks GitHub for new versions and installs them when you sa
 ### Stays out of your way
 
 - **One home for everything.** The Pickets window lists every fence with its state (shown, rolled up, closed) and buttons to open, close, locate or delete it, plus quick actions, a **Settings** page with simple switches, and About. It hides to the system tray and reopens where you left it.
+- **Still there on Show desktop.** Press **Win+D** (or click the far corner of the taskbar) and your fences stay on the desktop instead of disappearing with your windows.
 - **Global shortcuts.** **Ctrl+Alt+H** hides or shows all fences from anywhere; all four shortcuts (hide or show, search, fences in front, next profile) can be changed in Settings.
 - **Multi-monitor aware.** Each fence remembers where you put it for every monitor setup (docked, undocked, projector) and is never left off-screen.
 - **Desktop profiles.** Keep several fence arrangements, such as Work and Home, and switch from the Home page, the tray, **Ctrl+Alt+P**, or automatically at a time of day.
