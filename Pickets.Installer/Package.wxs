@@ -52,8 +52,21 @@
 
     <!-- Desktop shortcut: on unless unticked in setup, or DESKTOPSHORTCUT=0 on a silent install
          (msiexec /i Pickets-x64.msi /qn DESKTOPSHORTCUT=0). Secure so the choice reaches the
-         elevated install. -->
-    <Property Id="DESKTOPSHORTCUT" Value="1" Secure="yes" />
+         elevated install. No default here: a Property-table default would come back in the install
+         after the box was unticked; it is set once, below. -->
+    <Property Id="DESKTOPSHORTCUT" Secure="yes" />
+
+    <!-- An upgrade (in-app update, winget, a newer MSI) runs without the wizard: it keeps the shortcut
+         only if the old version's one is still on the desktop it goes on (Public for everyone, the
+         user's own for just me), so one that was unticked or deleted stays gone (UPD-048). AppSearch
+         runs before the old version is removed. -->
+    <Property Id="PICKETSDESKTOPLNK">
+      <DirectorySearch Id="DesktopLnkSearch" Path="[DesktopFolder]" Depth="0">
+        <FileSearch Id="DesktopLnkFile" Name="Pickets.lnk" />
+      </DirectorySearch>
+    </Property>
+    <SetProperty Id="DESKTOPSHORTCUT" Value="1" After="AppSearch" Sequence="first"
+                 Condition="NOT DESKTOPSHORTCUT AND NOT (WIX_UPGRADE_DETECTED AND NOT PICKETSDESKTOPLNK)" />
 
     <!-- Harvest the entire published app folder (self-contained build). -->
     <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">

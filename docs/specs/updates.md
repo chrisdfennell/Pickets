@@ -78,11 +78,15 @@ tells which kind of install it is, and the two installers built from `Pickets.In
   already installed."
 - **UPD-043** The Start menu gets "Pickets" and "Pickets - Restore desktop icons" (Pickets.exe with
   `--restore-icons`, "Show your desktop icons again if Pickets stopped unexpectedly").
-- **UPD-044** A "Pickets" desktop shortcut is made unless "Create a desktop shortcut" is unticked on the setup's
-  Options page, or `DESKTOPSHORTCUT=0` is given to a silent install.
+- **UPD-044** A first install makes a "Pickets" desktop shortcut unless "Create a desktop shortcut" is unticked on
+  the setup's Options page, or `DESKTOPSHORTCUT=0` is given to a silent install.
 - **UPD-045** The setup wizard goes Welcome → Options → ready to install → install → finish; Modify isn't offered in
   Add/Remove Programs.
 - **UPD-046** Without a version from the build, the installers are version 1.0.0.0; the installer project builds the
   for-everyone kind unless `PerUser` is `true`, and each kind keeps its own intermediate files.
 - **UPD-047** To switch kinds, the user uninstalls one and installs the other; fences and settings stay because they
   live in `%AppData%\Pickets`, not in the install folder. [manual]
+- **UPD-048** An upgrade over an installed Pickets (the in-app update, `winget upgrade` or a newer installer) makes
+  the desktop shortcut only when a "Pickets" shortcut is on that desktop now (the Public desktop for the installer
+  for everyone, the user's own for just me), so one that was unticked or deleted stays gone; `DESKTOPSHORTCUT=1` or
+  `0` given to the upgrade decides instead.

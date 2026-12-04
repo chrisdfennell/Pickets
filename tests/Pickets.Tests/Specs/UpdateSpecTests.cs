@@ -483,7 +483,10 @@ namespace Pickets.Tests.Specs
         {
             var doc = Wxs();
             var prop = doc.Descendants(Wix + "Property").Single(p => (string?)p.Attribute("Id") == "DESKTOPSHORTCUT");
-            Assert.Equal("1", (string?)prop.Attribute("Value")); // UPD-044 on by default
+            // UPD-044 a first install makes the shortcut without being asked to
+            Assert.Equal("1", DesktopShortcut(doc, upgrade: false, shortcutOnDesktop: false, given: null));
+            // UPD-044 DESKTOPSHORTCUT=0 on a silent install makes none
+            Assert.Equal("0", DesktopShortcut(doc, upgrade: false, shortcutOnDesktop: false, given: "0"));
             Assert.Equal("yes", (string?)prop.Attribute("Secure")); // UPD-044 the choice reaches the install
             var component = doc.Descendants(Wix + "Component").Single(c => (string?)c.Attribute("Id") == "DesktopShortcut");
             Assert.Equal("DESKTOPSHORTCUT = \"1\"", (string?)component.Attribute("Condition")); // UPD-044 DESKTOPSHORTCUT=0 makes none
@@ -491,6 +494,52 @@ namespace Pickets.Tests.Specs
             var box = doc.Descendants(Wix + "Control").Single(c => (string?)c.Attribute("Id") == "DesktopShortcutCheckBox");
             Assert.Equal("DESKTOPSHORTCUT", (string?)box.Attribute("Property")); // UPD-044 the Options page's checkbox
             Assert.Equal("Create a &desktop shortcut", (string?)box.Attribute("Text")); // UPD-044
+            // UPD-044 unticked in the wizard stays unticked: no Property-table default for the install to fall back to
+            Assert.Null(prop.Attribute("Value"));
+        }
+
+        [Fact]
+        public void An_upgrade_makes_the_desktop_shortcut_only_when_it_is_on_the_desktop_now()
+        {
+            var doc = Wxs();
+            // UPD-048 unticked or deleted before: the upgrade makes none
+            Assert.Null(DesktopShortcut(doc, upgrade: true, shortcutOnDesktop: false, given: null));
+            // UPD-048 still on the desktop: the upgrade keeps it
+            Assert.Equal("1", DesktopShortcut(doc, upgrade: true, shortcutOnDesktop: true, given: null));
+            // UPD-048 DESKTOPSHORTCUT given to the upgrade decides
+            Assert.Equal("1", DesktopShortcut(doc, upgrade: true, shortcutOnDesktop: false, given: "1"));
+            Assert.Equal("0", DesktopShortcut(doc, upgrade: true, shortcutOnDesktop: true, given: "0")); // UPD-048
+
+            // UPD-048 it looks for the shortcut's own file, on the desktop it is put on (Public for everyone, the user's for just me)
+            var search = doc.Descendants(Wix + "Property").Single(p => (string?)p.Attribute("Id") == "PICKETSDESKTOPLNK")
+                            .Element(Wix + "DirectorySearch")!;
+            Assert.Equal("[DesktopFolder]", (string?)search.Attribute("Path")); // UPD-048
+            Assert.Equal("0", (string?)search.Attribute("Depth")); // UPD-048 only the desktop itself
+            var shortcut = doc.Descendants(Wix + "Component").Single(c => (string?)c.Attribute("Id") == "DesktopShortcut").Element(Wix + "Shortcut")!;
+            // UPD-048 the file the old version's shortcut is
+            Assert.Equal((string?)shortcut.Attribute("Name") + ".lnk", (string?)search.Element(Wix + "FileSearch")!.Attribute("Name"));
+            Assert.Equal("DesktopFolder", (string?)shortcut.Parent!.Parent!.Attribute("Id")); // UPD-048 the shortcut is on that desktop
+        }
+
+        /// <summary>DESKTOPSHORTCUT as the install sees it: the Property-table default (or the value given on the
+        /// command line), then every SetProperty for it that runs after AppSearch, in order. <paramref name="upgrade"/>
+        /// sets WIX_UPGRADE_DETECTED (MajorUpgrade), <paramref name="shortcutOnDesktop"/> the AppSearch result.</summary>
+        private static string? DesktopShortcut(XDocument doc, bool upgrade, bool shortcutOnDesktop, string? given)
+        {
+            var props = new Dictionary<string, string>();
+            var table = (string?)doc.Descendants(Wix + "Property").Single(p => (string?)p.Attribute("Id") == "DESKTOPSHORTCUT").Attribute("Value");
+            if (given != null) props["DESKTOPSHORTCUT"] = given;
+            else if (table != null) props["DESKTOPSHORTCUT"] = table;
+            if (upgrade) props["WIX_UPGRADE_DETECTED"] = "{OLD-PRODUCT-CODE}";
+            if (shortcutOnDesktop) props["PICKETSDESKTOPLNK"] = @"C:\Users\Public\Desktop\Pickets.lnk";
+            foreach (var set in doc.Descendants(Wix + "SetProperty").Where(p => (string?)p.Attribute("Id") == "DESKTOPSHORTCUT"))
+            {
+                Assert.Equal("AppSearch", (string?)set.Attribute("After")); // decided once the search has run
+                Assert.Equal("first", (string?)set.Attribute("Sequence")); // once: the wizard's choice isn't overwritten
+                if (MsiCondition.Evaluate((string?)set.Attribute("Condition") ?? "", props))
+                    props["DESKTOPSHORTCUT"] = (string)set.Attribute("Value")!;
+            }
+            return props.TryGetValue("DESKTOPSHORTCUT", out var v) ? v : null;
         }
 
         [Fact]
@@ -515,6 +564,40 @@ namespace Pickets.Tests.Specs
             Assert.Equal(@"obj\$(Platform)\$(Configuration)\user\", Prop("IntermediateOutputPath", "'true'")); // UPD-046 its own intermediate files
             Assert.Contains("PerUser=$(PerUser)", Prop("DefineConstants", "")); // UPD-046 PerUser reaches Package.wxs
             Assert.Contains("ProductVersion=$(ProductVersion)", Prop("DefineConstants", "")); // UPD-046
+        }
+    }
+
+    /// <summary>Enough of Windows Installer's condition syntax to read Package.wxs: property names (true when set),
+    /// "quoted" strings, =, &lt;&gt;, NOT, AND, OR and parentheses.</summary>
+    internal static class MsiCondition
+    {
+        public static bool Evaluate(string condition, IReadOnlyDictionary<string, string> props)
+        {
+            var tokens = System.Text.RegularExpressions.Regex.Matches(condition, "\"[^\"]*\"|<>|=|[()]|[A-Za-z_][A-Za-z0-9_.]*")
+                .Select(m => m.Value).ToList();
+            int at = 0;
+            bool result = Or();
+            Assert.True(at == tokens.Count, "couldn't read the condition " + condition);
+            return result;
+
+            string? Peek() => at < tokens.Count ? tokens[at] : null;
+            bool Is(string word) => string.Equals(Peek(), word, StringComparison.OrdinalIgnoreCase);
+            bool Or() { bool v = And(); while (Is("OR")) { at++; v = And() | v; } return v; }
+            bool And() { bool v = Not(); while (Is("AND")) { at++; v = Not() & v; } return v; }
+            bool Not()
+            {
+                if (Is("NOT")) { at++; return !Not(); }
+                if (Is("(")) { at++; bool v = Or(); Assert.Equal(")", tokens[at++]); return v; }
+                string? left = Value(tokens[at++]);
+                if (Is("=") || Is("<>"))
+                {
+                    bool equal = tokens[at++] == "=";
+                    string? right = Value(tokens[at++]);
+                    return (left ?? "") == (right ?? "") ? equal : !equal;
+                }
+                return !string.IsNullOrEmpty(left);
+            }
+            string? Value(string token) => token.StartsWith('"') ? token.Trim('"') : props.TryGetValue(token, out var v) ? v : null;
         }
     }
 }
