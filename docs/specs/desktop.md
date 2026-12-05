@@ -130,7 +130,9 @@ and keeps fences in the desktop layer, sharp on every monitor.
   and DESK-091), Pickets checks right after a right press whether it landed on an icon. On an icon (or when Explorer
   can't be asked) the press goes back to Explorer and so does the rest of that drag: no box, and right-dragging an
   icon gives Explorer's own menu (Copy here, Move here…). On empty desktop the box works as with the icons hidden. A
-  box released before the check ran opens its menu only if it started on empty desktop.
+  box released before the check ran opens its menu only if it started on empty desktop; one that started on an icon
+  is given to Explorer as a right-drag from where it started to where it was released, so Explorer shows its own menu
+  there.
 
 ## Lasso
 - **DESK-080** While Windows' own desktop icons are hidden, a left drag that starts on the desktop draws a light blue

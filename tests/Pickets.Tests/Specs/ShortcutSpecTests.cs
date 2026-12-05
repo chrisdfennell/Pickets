@@ -357,6 +357,49 @@ namespace Pickets.Tests.Specs
         }
 
         [Fact]
+        public void A_shortcut_another_app_took_meanwhile_is_let_go_for_good()
+        {
+            const string rare = "Ctrl+Alt+Shift+F20"; // nobody else's, and not used by the other tests here
+            Assert.True(HotkeyText.TryParse(rare, out var m, out var k));
+            Sta(() =>
+            {
+                using var mine = MessageWindow();
+                using var other = MessageWindow();
+                using var probe = MessageWindow();
+                var hotkeys = new GlobalHotkeys(mine.Handle);
+                var thief = new GlobalHotkeys(other.Handle);
+                GlobalHotkeys? again = null;
+                bool ProbeCanTake()
+                {
+                    var p = new GlobalHotkeys(probe.Handle);
+                    try { return p.Register(m, k, () => { }); }
+                    finally { p.Dispose(); }
+                }
+                try
+                {
+                    Assert.True(hotkeys.Register(m, k, () => { }), "Pickets holds the shortcut to begin with");
+                    hotkeys.Suspend();                                  // a shortcut box got focus (KEY-025)
+                    Assert.True(thief.Register(m, k, () => { }), "another app takes it meanwhile");
+                    hotkeys.Resume();                                   // the box lost focus: can't take it back
+                    thief.Dispose();                                    // that app lets it go
+                    Assert.True(ProbeCanTake(), "the shortcut stays off");
+
+                    hotkeys.Suspend();
+                    hotkeys.Resume();                                   // the next focus change
+                    Assert.True(ProbeCanTake(), "KEY-027 later focus changes don't take the keys back");
+                    hotkeys.Suspend();
+                    hotkeys.Resume();
+                    hotkeys.Dispose();                                  // registered again from Settings (KEY-022)
+                    Assert.True(ProbeCanTake(), "KEY-027 nor is it held once Pickets' shortcuts are closed");
+
+                    again = new GlobalHotkeys(mine.Handle);
+                    Assert.True(again.Register(m, k, () => { }), "KEY-027 the next registration takes it as usual");
+                }
+                finally { hotkeys.Dispose(); thief.Dispose(); again?.Dispose(); }
+            });
+        }
+
+        [Fact]
         public void F1_help_lists_the_global_shortcuts_as_set()
         {
             Sta(() =>

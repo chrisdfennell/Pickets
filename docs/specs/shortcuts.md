@@ -53,6 +53,10 @@ flagged when they can't be used; what each one does once pressed is in its own a
   KEY-024); when the box loses focus they are registered again.
 - **KEY-026** Tab and Shift+Tab in a shortcut box move the keyboard focus on, as anywhere else (leaving the box as in
   KEY-021); with Ctrl, Alt or Win held, Tab is recorded like any other key.
+- **KEY-027** A shortcut another app took while Pickets had let go of its shortcuts (KEY-025) stays off when the box
+  loses focus, and Pickets doesn't hold its keys again by itself: later focus changes don't take them back, even once
+  that app has let them go, so other apps can use them. It comes back when the shortcuts are next registered
+  (KEY-022) or Pickets starts.
 
 ## Keyboard help (F1)
 - **KEY-030** F1 in the Pickets window or in any fence opens the `Keyboard shortcuts` window. [manual]
