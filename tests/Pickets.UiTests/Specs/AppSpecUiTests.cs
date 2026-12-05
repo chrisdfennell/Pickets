@@ -241,6 +241,9 @@ namespace Pickets.UiTests.Specs
 
         public static bool VisibleHandle(IntPtr hwnd) => IsWindowVisible(hwnd);
 
+        /// <summary>Asks a window to close, also while it is hidden (as the tray's Exit does).</summary>
+        public static void PostClose(IntPtr hwnd) => PostMessage(hwnd, 0x0010 /*WM_CLOSE*/, IntPtr.Zero, IntPtr.Zero);
+
         /// <summary>Presses Space on <paramref name="element"/>: focuses it through UI Automation, then
         /// posts the key to its window, so no real input is sent. (UI Automation's Toggle doesn't raise
         /// WPF's Click, which the Settings switches act on.)</summary>
@@ -549,6 +552,37 @@ namespace Pickets.UiTests.Specs
                 Assert.Equal(0, app.ExitCode);
             }
             finally { Kill(app); if (other != null) Kill(other); Ui.DeleteTempFolders(); }
+        }
+
+        [Fact]
+        public void A_maximized_window_stays_maximized_through_the_tray_and_a_restart()
+        {
+            var (sandbox, _, data) = NewSandbox();
+            WriteConfig(data, new { Fences = Array.Empty<object>(), Options = new { CheckForUpdates = false, MainMaximized = true, TrayHintShown = true } });
+            using var app = Start(sandbox);
+            try
+            {
+                var main = WaitForWindow(app.Id, "Pickets");
+                var hwnd = new IntPtr(main.Current.NativeWindowHandle);
+                var state = (WindowPattern)main.GetCurrentPattern(WindowPattern.Pattern);
+                Assert.True(Eventually(() => state.Current.WindowVisualState == WindowVisualState.Maximized), "APP-011 it opens maximized as saved");
+
+                // Bringing an open, maximized window forward.
+                using (var second = Start(sandbox))
+                    Assert.True(second.WaitForExit(20000), "APP-071 the second copy quits at once");
+                Thread.Sleep(1500); // the running copy handles the request
+                Assert.True(VisibleHandle(hwnd) && state.Current.WindowVisualState == WindowVisualState.Maximized,
+                            "APP-071 an open, maximized window stays maximized");
+
+                // Hidden in the tray, then quit (as the tray's Exit does).
+                state.SetWindowVisualState(WindowVisualState.Minimized);
+                Assert.True(Eventually(() => !VisibleHandle(hwnd)), "APP-040 minimizing hides the window");
+                PostClose(hwnd);
+                Assert.True(app.WaitForExit(20000), "APP-110 Pickets quits");
+                Assert.True(ReadConfig(data).GetProperty("Options").GetProperty("MainMaximized").GetBoolean(),
+                            "APP-010 quitting from the tray remembers it was maximized");
+            }
+            finally { Kill(app); Ui.DeleteTempFolders(); }
         }
 
         [Fact]

@@ -48,6 +48,11 @@ flagged when they can't be used; what each one does once pressed is in its own a
 - **KEY-024** Two Pickets shortcuts set to the same keys (compared as read back, KEY-013): the first in the order hide
   or show, search, in front, next profile keeps them, and each later one is flagged `<shortcut> is already used for
   “<box name>”.` (then `Pick a different shortcut.`, as in KEY-023) instead of being blamed on another app.
+- **KEY-025** While a shortcut box has keyboard focus, Pickets' global shortcuts are released, so every combination
+  reaches the box, the box's own shortcut and Pickets' other shortcuts included (a repeat is then flagged as in
+  KEY-024); when the box loses focus they are registered again.
+- **KEY-026** Tab and Shift+Tab in a shortcut box move the keyboard focus on, as anywhere else (leaving the box as in
+  KEY-021); with Ctrl, Alt or Win held, Tab is recorded like any other key.
 
 ## Keyboard help (F1)
 - **KEY-030** F1 in the Pickets window or in any fence opens the `Keyboard shortcuts` window. [manual]

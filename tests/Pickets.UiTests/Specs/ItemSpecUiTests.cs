@@ -643,6 +643,50 @@ namespace Pickets.UiTests.ItemFindSpecs
         }
 
         [Fact]
+        public void Pressing_a_fences_scrollbar_keeps_the_selection_and_starts_no_rubber_band()
+        {
+            Spec.Run(() =>
+            {
+                var dir = Ui.TempFolder();
+                var m = Spec.Model("Long", height: 200);
+                for (int i = 1; i <= 24; i++) m.ItemPaths.Add(Spec.File(dir, $"Long-{i:00}.txt"));
+                var f = Spec.Open(m);
+                var g = Abc(dir, "Home", 600);
+                var scroller = Spec.Get<ScrollViewer>(f, "Scroller");
+                Assert.True(scroller.ScrollableHeight > 0, "the fence scrolls");
+                f.ItemsSource[0].IsSelected = true;
+                g.ItemsSource[1].IsSelected = true;
+
+                var bar = FindVisual<System.Windows.Controls.Primitives.ScrollBar>(scroller)
+                    .First(b => b.Orientation == Orientation.Vertical && b.IsVisible);
+                var thumb = FindVisual<System.Windows.Controls.Primitives.Thumb>(bar).First();
+                // A rubber band takes the mouse for the scroll area as it starts.
+                bool banding = false;
+                scroller.AddHandler(Mouse.GotMouseCaptureEvent, new MouseEventHandler((_, e) => banding |= e.OriginalSource == scroller), true);
+                // A real press tunnels as PreviewMouseDown; each element on the way raises its own
+                // PreviewMouseLeftButtonDown, the scroll area's included.
+                thumb.RaiseEvent(Spec.Mouse(UIElement.PreviewMouseDownEvent));
+                try
+                {
+                    Assert.True(f.ItemsSource[0].IsSelected && g.ItemsSource[1].IsSelected,
+                                "ITEM-037 pressing the scrollbar keeps the selection in every fence");
+                    Assert.False(banding, "ITEM-037 pressing the scrollbar starts no rubber band");
+                }
+                finally { thumb.RaiseEvent(Spec.Mouse(UIElement.PreviewMouseUpEvent)); }
+            });
+        }
+
+        private static IEnumerable<T> FindVisual<T>(DependencyObject root) where T : DependencyObject
+        {
+            for (int i = 0; i < System.Windows.Media.VisualTreeHelper.GetChildrenCount(root); i++)
+            {
+                var child = System.Windows.Media.VisualTreeHelper.GetChild(root, i);
+                if (child is T t) yield return t;
+                foreach (var d in FindVisual<T>(child)) yield return d;
+            }
+        }
+
+        [Fact]
         public void Right_clicking_an_unselected_tile_selects_only_it()
         {
             Spec.Run(() =>
@@ -1564,6 +1608,22 @@ namespace Pickets.UiTests.ItemFindSpecs
                 var portal = Spec.Open(new FenceModel { Name = "Folder", IsPortal = true, FolderPath = dir, Left = 100, Top = 100, Width = 300, Height = 200 });
                 Assert.True(TriesToAsk(() => Spec.Call(portal, "AddSystemShortcuts_Click", portal, new RoutedEventArgs())), "ITEM-141 it says how many it added");
                 Assert.True(System.IO.File.Exists(Path.Combine(dir, "This PC.lnk")), "ITEM-141 the shortcuts are files in the portal's folder");
+
+                // Browsing a subfolder: they go to the folder the portal is showing.
+                var sub = Directory.CreateDirectory(Path.Combine(dir, "Sub")).FullName;
+                Spec.Call(portal, "NavigatePortal", sub);
+                Assert.True(TriesToAsk(() => Spec.Call(portal, "AddSystemShortcuts_Click", portal, new RoutedEventArgs())), "ITEM-141 it says how many it added");
+                Assert.True(System.IO.File.Exists(Path.Combine(sub, "This PC.lnk")), "ITEM-141 in a subfolder the shortcuts go to the folder shown");
+
+                // An unavailable portal: grayed out, and nothing is created when it runs anyway.
+                var gone = Path.Combine(Ui.TempFolder(), "Unplugged");
+                var lost = Spec.Open(new FenceModel { Name = "Lost", IsPortal = true, FolderPath = gone, Left = 450, Top = 100, Width = 300, Height = 200 });
+                lost.RefreshMenuChecks();
+                Assert.False(lost.MiSystemShortcuts.IsEnabled, "PORTAL-024 Add System Shortcuts is grayed out on an unavailable portal");
+                portal.RefreshMenuChecks();
+                Assert.True(portal.MiSystemShortcuts.IsEnabled, "PORTAL-024 ... and only there");
+                Assert.True(TriesToAsk(() => Spec.Call(lost, "AddSystemShortcuts_Click", lost, new RoutedEventArgs())), "PORTAL-024 run anyway, it says so");
+                Assert.False(Directory.Exists(gone), "PORTAL-024 the missing folder is never created");
             });
         }
 
@@ -1592,6 +1652,11 @@ namespace Pickets.UiTests.ItemFindSpecs
                 Thread.Sleep(3500); // past the 2-second settle
                 Assert.True(App.TileNames(work, "Work").SequenceEqual(new[] { "Ideas.txt" }), "ITEM-087 the renamed file stays in its fence under its new name");
                 Assert.True(App.FindWindow(app.Id, "Desktop fence") == null, "ITEM-087 it didn't go to the Desktop fence");
+
+                System.IO.File.Move(Path.Combine(desktop, "Ideas.txt"), Path.Combine(desktop, "IDEAS.txt")); // only the case changes
+                Thread.Sleep(3500);
+                Assert.True(App.TileNames(work, "Work").SequenceEqual(new[] { "IDEAS.txt" }),
+                            "DESK-062 a rename that only changes the case is followed too (" + string.Join(", ", App.TileNames(work, "Work")) + ")");
             }
             finally
             {

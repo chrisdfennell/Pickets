@@ -130,6 +130,12 @@ namespace Pickets.Services
                 sha);
         }
 
+        /// <summary>How long a download may go without any data, the server's answer or a piece of the
+        /// file, before it fails (UPD-025). Tests make it shorter.</summary>
+        internal static TimeSpan StallTimeout = TimeSpan.FromSeconds(60);
+
+        internal const string StalledMessage = "Nothing arrived from the server for 60 seconds.";
+
         /// <summary>Downloads and verifies the MSI. Returns its local path.</summary>
         public static async Task<string> DownloadAsync(UpdateInfo update, IProgress<double>? progress, CancellationToken ct = default)
         {
@@ -139,21 +145,33 @@ namespace Pickets.Services
             Directory.CreateDirectory(dir);
             var path = Path.Combine(dir, $"Pickets-{update.Version.ToString(3)}-" + MsiAssetName(Kind, Arch).Substring("Pickets-".Length));
 
-            using (var resp = await Http.GetAsync(update.MsiUrl, HttpCompletionOption.ResponseHeadersRead, ct).ConfigureAwait(false))
+            // Without data for StallTimeout (no answer, or the file stopped arriving) the download fails;
+            // HttpClient.Timeout only covers the wait for the answer, not the file (UPD-025).
+            using var stall = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            try
             {
+                stall.CancelAfter(StallTimeout);
+                using var resp = await Http.GetAsync(update.MsiUrl, HttpCompletionOption.ResponseHeadersRead, stall.Token).ConfigureAwait(false);
                 resp.EnsureSuccessStatusCode();
                 long? total = resp.Content.Headers.ContentLength;
-                await using var src = await resp.Content.ReadAsStreamAsync(ct).ConfigureAwait(false);
+                stall.CancelAfter(StallTimeout);
+                await using var src = await resp.Content.ReadAsStreamAsync(stall.Token).ConfigureAwait(false);
                 await using var dst = new FileStream(path, FileMode.Create, FileAccess.Write, FileShare.None);
                 var buf = new byte[81920];
                 long done = 0;
                 int n;
-                while ((n = await src.ReadAsync(buf, ct).ConfigureAwait(false)) > 0)
+                while ((n = await src.ReadAsync(buf, stall.Token).ConfigureAwait(false)) > 0)
                 {
+                    stall.CancelAfter(StallTimeout);
                     await dst.WriteAsync(buf.AsMemory(0, n), ct).ConfigureAwait(false);
                     done += n;
                     if (total > 0) progress?.Report((double)done / total.Value);
                 }
+            }
+            catch (OperationCanceledException) when (!ct.IsCancellationRequested)
+            {
+                // Not the caller (the window closing): our own limit, or HttpClient's.
+                throw new TimeoutException(StalledMessage);
             }
 
             if (update.MsiSha256 != null)

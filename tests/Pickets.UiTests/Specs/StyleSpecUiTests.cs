@@ -337,6 +337,45 @@ namespace Pickets.UiTests.Specs.Fences
             });
         }
 
+        private static void HighContrast(bool on) => typeof(Theme).GetProperty(nameof(Theme.IsHighContrast))!.SetValue(null, on);
+
+        [Fact]
+        public void A_background_chosen_under_high_contrast_is_kept_and_shows_once_contrast_is_off()
+        {
+            Ui.Run(() =>
+            {
+                FenceWindow.Options = new AppOptions();
+                var model = Model();
+                var fence = Open(model);
+                Settle();
+                var picture = Picture();
+                var broken = Path.Combine(Ui.TempFolder(), "broken.png");
+                File.WriteAllText(broken, "not a picture");
+                using var answers = new Answers();
+                HighContrast(true);
+                try
+                {
+                    fence.ApplyTheme();
+                    Assert.False((bool)SpecUi.Call(fence, "UseBackground", broken)!, "STYLE-080 a file that can't be shown is refused");
+                    Ui.Pump(200);
+                    Assert.True(answers.Seen.Any(s => s.Text == "That file couldn't be used as a background."), "STYLE-080 refused with the message, as in STYLE-050");
+                    Assert.True(model.BackgroundMedia == null, "STYLE-080 nothing is saved for a refused file");
+
+                    int seen = answers.Seen.Count;
+                    Assert.True((bool)SpecUi.Call(fence, "UseBackground", picture)!, "STYLE-080 under high contrast a picture can still be chosen");
+                    Ui.Pump(200);
+                    Assert.True(answers.Seen.Count == seen, "STYLE-080 no message for a file that can be shown");
+                    // STYLE-080 saved as BackgroundMedia
+                    Assert.Equal(picture, model.BackgroundMedia);
+                    Assert.True(fence.MediaLayer.Background == Brushes.Transparent, "STYLE-080 no picture shows under high contrast");
+                }
+                finally { HighContrast(false); }
+
+                fence.ApplyTheme();
+                Assert.True(fence.MediaLayer.Background is ImageBrush, "STYLE-080 the picture shows once contrast is off");
+            });
+        }
+
         [Fact]
         public void A_picture_background_fits_fades_and_darkens()
         {

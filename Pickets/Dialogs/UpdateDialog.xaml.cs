@@ -49,6 +49,11 @@ namespace Pickets
             return have + "This copy wasn't installed with the installer, so download the new version from the release page.";
         }
 
+        /// <summary>What the window says when the download ended without the installer, or null when
+        /// there is nothing to say (UPD-022, UPD-026).</summary>
+        internal static string? DownloadFailureText(Exception ex, bool closedByUser) =>
+            closedByUser ? null : "The update couldn't be downloaded: " + ex.Message;
+
         private async void Install_Click(object sender, RoutedEventArgs e)
         {
             if (!_canInstall)
@@ -71,14 +76,13 @@ namespace Pickets
                 Choice = Result.ReadyToInstall;
                 Close();
             }
-            catch (OperationCanceledException)
-            {
-                // Dialog closed mid-download ("Later").
-            }
             catch (Exception ex)
             {
+                // Only the window closing mid-download ("Later") is quiet; a request that timed out is
+                // a failure too, even though .NET reports it as canceled (UPD-026).
+                if (DownloadFailureText(ex, _download.IsCancellationRequested) is not string failure) return;
                 (System.Windows.Application.Current as App)?.SafeLog("Update download", ex);
-                StatusText.Text = "The update couldn't be downloaded: " + ex.Message;
+                StatusText.Text = failure;
                 Progress.Visibility = Visibility.Collapsed;
                 InstallButton.IsEnabled = SkipButton.IsEnabled = true;
             }

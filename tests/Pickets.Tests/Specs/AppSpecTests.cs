@@ -289,6 +289,62 @@ namespace Pickets.Tests.Specs
             });
         }
 
+        [Fact]
+        public void The_window_counts_as_it_was_shown_while_it_is_in_the_tray()
+        {
+            // APP-010 hidden in the tray (minimized), a window maximized before counts as maximized
+            Assert.Equal(WindowState.Maximized, MainWindow.ShownState(WindowState.Minimized, WindowState.Maximized));
+            // APP-010 and a normal one as normal
+            Assert.Equal(WindowState.Normal, MainWindow.ShownState(WindowState.Minimized, WindowState.Normal));
+            // APP-071 an open, maximized window is brought back maximized
+            Assert.Equal(WindowState.Maximized, MainWindow.ShownState(WindowState.Maximized, WindowState.Normal));
+            // APP-071 an open, normal window stays normal
+            Assert.Equal(WindowState.Normal, MainWindow.ShownState(WindowState.Normal, WindowState.Maximized));
+        }
+
+        [Fact]
+        public void A_start_that_fails_logs_says_so_gives_the_icons_back_and_quits()
+        {
+            var steps = new List<string>();
+            var result = App.OpenMainWindow<object>(() => throw new InvalidOperationException("boom"),
+                (tag, ex) => steps.Add($"log {tag}: {ex.Message}"),
+                message => steps.Add("tell " + message),
+                () => steps.Add("icons"),
+                code => steps.Add("shutdown " + code),
+                @"C:\Logs\error.log");
+            Assert.True(result == null, "APP-112 there is no window");
+            // APP-112 logged as Startup, the icons back, the message, then exit code 1
+            Assert.Equal(new[]
+            {
+                "log Startup: boom",
+                "icons",
+                "tell Pickets couldn't start: boom\n\nThe details are in the error log:\nC:\\Logs\\error.log",
+                "shutdown 1",
+            }, steps);
+
+            steps.Clear();
+            var window = new object();
+            var opened = App.OpenMainWindow(() => window, (_, __) => steps.Add("log"), _ => steps.Add("tell"),
+                                            () => steps.Add("icons"), _ => steps.Add("shutdown"), "log");
+            Assert.True(opened == window && steps.Count == 0, "APP-112 a window that builds is used, and nothing else happens");
+        }
+
+        [Fact]
+        public void A_window_that_never_read_its_settings_doesnt_save_over_them()
+        {
+            var dir = CfgSpecKit.TempDir();
+            try
+            {
+                File.WriteAllText(Path.Combine(dir, "config.json"), "the user's settings");
+                var w = CfgSpecKit.SettingsWindow(dir); // a fresh config, as when building failed before LoadConfig
+                CfgSpecKit.Set(w, "_desktopWatchers", new List<FileSystemWatcher>());
+                CfgSpecKit.Call(w, "OnClosed", EventArgs.Empty);
+                // APP-112 config.json is left as it was
+                Assert.Equal("the user's settings", File.ReadAllText(Path.Combine(dir, "config.json")));
+            }
+            finally { CfgSpecKit.Delete(dir); }
+        }
+
         // ---------- helpers ----------
 
         private static List<Button> Buttons(MessageDialog d) => d.ButtonRow.Children.OfType<Button>().ToList();

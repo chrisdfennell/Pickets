@@ -253,5 +253,24 @@ namespace Pickets.Tests.Specs
             // ORG-031 split at spaces, commas, semicolons and tabs; lowercase, no *, one dot; lone dots and repeats dropped
             Assert.Equal(expected, RulesDialog.ParseExtensions(typed));
         }
+
+        [Fact]
+        public void A_rule_number_above_36500_or_endless_is_refused()
+        {
+            var us = CultureInfo.GetCultureInfo("en-US");
+            foreach (var huge in new[] { "1e400", us.NumberFormat.PositiveInfinitySymbol, "36501" })
+            {
+                Assert.True(RulesDialog.AmountProblem(RuleKind.OlderThan, huge, us, out _) == "needs a number of days up to 36500",
+                            $"ORG-037 days “{huge}” are refused with the limit");
+                Assert.True(RulesDialog.AmountProblem(RuleKind.LargerThan, huge, us, out _) == "needs a size in MB up to 36500",
+                            $"ORG-037 MB “{huge}” are refused with the limit");
+            }
+            Assert.True(RulesDialog.AmountProblem(RuleKind.OlderThan, " 36500 ", us, out var limit) == null && limit == 36500,
+                        "ORG-037 36500 itself is allowed");
+            Assert.True(RulesDialog.AmountProblem(RuleKind.LargerThan, "2.5", us, out var part) == null && part == 2.5,
+                        "ORG-033 a part number as the region writes it");
+            Assert.True(RulesDialog.AmountProblem(RuleKind.OlderThan, "NaN", us, out _) == "needs a number of days, like 30",
+                        "ORG-033 NaN isn't a number above 0");
+        }
     }
 }

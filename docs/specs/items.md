@@ -50,6 +50,8 @@ folder portal (PORTAL) or a system monitor (MON); the lasso across fences on the
   Enter in another fence.
 - **ITEM-036** Selecting a tile through UI Automation (a screen reader) selects only that tile in its fence;
   adding or removing it changes only that tile (names and positions: see A11Y).
+- **ITEM-037** Pressing or dragging a fence's scrollbar (its arrows, track or thumb) only scrolls: the selection in
+  every fence stays as it was and no rubber band starts.
 
 ## Drag and drop
 - **ITEM-040** Dragging a tile past the system's drag distance drags the whole selection (a tile that wasn't
@@ -66,8 +68,9 @@ folder portal (PORTAL) or a system monitor (MON); the lasso across fences on the
   the desktop" and "Cancel".
 - **ITEM-045** Move to the desktop moves each dropped file into the user's desktop folder and adds it to the
   fence; dropped folders are not moved.
-- **ITEM-046** Create a shortcut puts a shortcut named after the item (`<name>.lnk`) on the user's desktop,
-  pointing at the item where it is (folders too), and adds it to the fence.
+- **ITEM-046** Create a shortcut puts a shortcut named after the item on the user's desktop, pointing at the item
+  where it is (folders too), and adds it to the fence: a file's name without its extension plus `.lnk` ("Report.pdf"
+  gives "Report.lnk"), a folder's whole name, dots included ("Project.Alpha.lnk", "v1.2.lnk").
 - **ITEM-047** A dropped item never overwrites or takes over something already on the desktop: it gets the first
   free name, "Notes.lnk", "Notes (2).lnk", "Notes (3).lnk" and so on (folders "Report (2)").
 - **ITEM-048** An item that can't be moved or linked is skipped; the other dropped items still go.
@@ -207,8 +210,9 @@ folder portal (PORTAL) or a system monitor (MON); the lasso across fences on the
 - **ITEM-140** Add System Shortcuts in an ordinary fence adds This PC, Control Panel, Network and Recycle Bin as
   tiles, the way a drop does (ITEM-042), and says so.
 - **ITEM-141** In a folder portal, Add System Shortcuts creates "This PC.lnk", "Control Panel.lnk", "Network.lnk",
-  "Recycle Bin.lnk" and a shortcut to the user's home folder named after it in the portal's folder, skipping any
-  that already exist, and says how many it added.
+  "Recycle Bin.lnk" and a shortcut to the user's home folder named after it in the folder the portal is showing (a
+  subfolder while browsing, PORTAL-030), skipping any that already exist, and says how many it added; a folder that
+  doesn't exist is never created (PORTAL-024).
 - **ITEM-142** A shortcut Pickets creates to a file or folder stores its target; one to a shell name (`shell:` or
   `::{CLSID}`) stores the shell item itself, and reading the target of such a shortcut gives none.
 - **ITEM-143** Add System Shortcuts says "Added system items to this fence." in a fence and "Added N system

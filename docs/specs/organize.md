@@ -76,6 +76,9 @@ Taking over the desktop and the Desktop fence itself are DESK; the welcome dialo
 - **ORG-035** Save writes the rules and the auto-organize box to config.json (`Rules`, `Options.AutoOrganize`).
 - **ORG-036** "Save & sort Desktop fence now" saves the same way, then saves the layout as "Before sorting the
   Desktop fence" and re-sorts the Desktop fence (ORG-050).
+- **ORG-037** A "Not changed in (days)…" or "Larger than (MB)…" number above 36500, infinity included (`1e400`,
+  `∞`), is refused with "Rule N needs a number of days up to 36500." or "Rule N needs a size in MB up to 36500.";
+  36500 itself is allowed (the same limit as LAYOUT-028).
 
 ## New desktop items
 - **ORG-040** With auto-organize on, an item that appears in a desktop folder (created, or renamed into place

@@ -167,6 +167,24 @@ namespace Pickets.Tests.Specs
         }
 
         [Fact]
+        public void A_number_JSON_cant_hold_is_saved_as_0()
+        {
+            var cfg = new AppConfig { Fences = { new FenceModel { Name = "Kept" } } };
+            cfg.Rules.Insert(0, new FenceRule { Kind = RuleKind.OlderThan, Amount = double.PositiveInfinity, TargetFence = "Archive" });
+            cfg.Options.MainLeft = double.NaN;
+            var w = CfgSpecKit.SettingsWindow(_dir, cfg);
+            CfgSpecKit.Call(w, "SaveConfig");
+
+            Assert.True(File.Exists(ConfigPath), "CFG-006 infinity or NaN doesn't stop config.json from being saved");
+            using var doc = JsonDocument.Parse(File.ReadAllText(ConfigPath));
+            // CFG-006 the rule's infinity is saved as 0
+            Assert.Equal(0, doc.RootElement.GetProperty("Rules")[0].GetProperty("Amount").GetDouble());
+            // CFG-006 a NaN window position is saved as 0
+            Assert.Equal(0, doc.RootElement.GetProperty("Options").GetProperty("MainLeft").GetDouble());
+            Assert.Equal("Kept", doc.RootElement.GetProperty("Fences")[0].GetProperty("Name").GetString()); // CFG-006 the rest is saved as usual
+        }
+
+        [Fact]
         public void A_config_from_an_older_version_that_is_only_a_list_of_fences_is_read()
         {
             File.WriteAllText(ConfigPath, """[ { "Name": "Old", "ItemPaths": [ "C:\\x.txt" ] } ]""");
@@ -225,6 +243,54 @@ namespace Pickets.Tests.Specs
         }
 
         [Fact]
+        public void Null_sections_take_their_defaults_and_the_file_is_kept()
+        {
+            File.WriteAllText(ConfigPath, """{ "Fences": null, "Options": null, "Profiles": null, "ActiveProfile": "Work", "Rules": null }""");
+            var w = CfgSpecKit.SettingsWindow(_dir);
+            CfgSpecKit.Call(w, "LoadConfig");
+            var cfg = CfgSpecKit.ConfigOf(w);
+            Assert.True(cfg.Options != null && cfg.Options.CheckForUpdates, "CFG-015 null Options are the default settings");
+            Assert.True(cfg.Fences != null && cfg.Fences.Count == 0, "CFG-015 null Fences are no fences");
+            Assert.True(cfg.Profiles != null && cfg.Profiles.Count == 0, "CFG-015 null Profiles are no profiles");
+            // CFG-015 null Rules are the default rules
+            Assert.Equal(new[] { "Apps", "Documents" }, cfg.Rules?.Select(r => r.TargetFence));
+            Assert.True(cfg.ActiveProfile == "Work", "CFG-015 the rest of the file is kept");
+            Assert.True(File.Exists(ConfigPath) && Directory.GetFiles(_dir, "config.damaged-*").Length == 0,
+                        "CFG-015 the file isn't set aside as damaged");
+        }
+
+        [Fact]
+        public void Null_entries_lists_and_names_inside_the_lists_are_filled()
+        {
+            File.WriteAllText(ConfigPath, """
+                {
+                  "Fences": [ null, { "Name": null, "FolderPath": null, "IconNames": null, "ItemPaths": null, "Tabs": [ null, { "Name": null, "ItemPaths": null } ] } ],
+                  "Profiles": [ null, { "Name": null, "Fences": [ null, { "Name": "Away", "ItemPaths": [ "C:\\a.txt", null ] } ] } ],
+                  "Rules": [ null, { "Kind": "Any", "TargetFence": null, "Extensions": null, "Pattern": null } ]
+                }
+                """);
+            var args = new object?[] { ConfigPath, null };
+            var ok = (bool)typeof(MainWindow).GetMethod("TryReadConfig", BindingFlags.NonPublic | BindingFlags.Static)!.Invoke(null, args)!;
+            var cfg = (AppConfig)args[1]!;
+            Assert.True(ok, "CFG-015 null entries don't make the file unreadable");
+
+            var fence = Assert.Single(cfg.Fences);
+            Assert.True(fence.Name == "Fence" && fence.FolderPath == "" && fence.IconNames.Count == 0 && fence.ItemPaths.Count == 0,
+                        "CFG-015 a fence's null name and lists get their defaults");
+            var tab = Assert.Single(fence.Tabs);
+            Assert.True(tab.Name == "Tab" && tab.ItemPaths.Count == 0, "CFG-015 a tab's null name and items get their defaults");
+
+            var profile = Assert.Single(cfg.Profiles);
+            Assert.True(profile.Name == "Profile", "CFG-015 a profile's null name is Profile");
+            // CFG-015 a profile's fences are filled the same way: null entries and null items dropped
+            Assert.Equal(new[] { "C:\\a.txt" }, Assert.Single(profile.Fences).ItemPaths);
+
+            var rule = Assert.Single(cfg.Rules);
+            Assert.True(rule.TargetFence == "Documents" && rule.Extensions.Count == 0 && rule.Pattern == "",
+                        "CFG-015 a rule's null fence goes to Documents, its null lists are empty");
+        }
+
+        [Fact]
         public void A_damaged_copy_never_overwrites_an_earlier_one()
         {
             var now = new DateTime(2026, 12, 3, 14, 5, 9);
@@ -274,6 +340,19 @@ namespace Pickets.Tests.Specs
                         "CFG-041 no entry while the setting is on: written for this copy");
             Assert.False(StartupHelper.ShouldRefreshAtStart(false, null, portable, Exists),
                          "CFG-041 no entry and the setting off: nothing is written");
+        }
+
+        [Fact]
+        public void Only_the_Start_with_Windows_switch_changes_the_startup_entry()
+        {
+            Assert.False(StartupHelper.SwitchChangesEntry(shownBefore: true, now: true),
+                         "CFG-042 another switch flipped while Start with Windows shows on: the entry is left alone");
+            Assert.False(StartupHelper.SwitchChangesEntry(shownBefore: false, now: false),
+                         "CFG-042 another switch flipped while it shows off: nothing is deleted");
+            Assert.True(StartupHelper.SwitchChangesEntry(shownBefore: false, now: true),
+                        "CFG-042 turning it on writes the entry");
+            Assert.True(StartupHelper.SwitchChangesEntry(shownBefore: true, now: false),
+                        "CFG-042 turning it off deletes the entry");
         }
 
         // ----- What config.json holds -----

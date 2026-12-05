@@ -95,6 +95,9 @@ namespace Pickets
         private string _label;
         public string Label { get => _label; set => Set(ref _label, value); }
 
+        /// <summary>A Disk space tile's volume label ("Windows"), from the last reading that read drives.</summary>
+        public string? Volume { get; set; }
+
         private string _value = "…";
         public string Value
         {

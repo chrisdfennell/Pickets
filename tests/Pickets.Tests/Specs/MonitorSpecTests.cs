@@ -756,6 +756,102 @@ namespace Pickets.Tests.Specs
             }
         }
 
+        [Fact]
+        public void A_reading_changes_only_the_tiles_of_the_kinds_it_read()
+        {
+            var o = new AppOptions();
+            var cpuOnly = SystemMonitor.Read(new HashSet<string> { "cpu" }, default);
+            Assert.True(cpuOnly.Kinds != null && cpuOnly.Kinds.SequenceEqual(new[] { "cpu" }), "MON-158 a reading says which kinds it read");
+
+            var memory = Tile("memory");
+            var netinfo = Tile("netinfo");
+            var cpu = Tile("cpu");
+            foreach (var t in new[] { memory, netinfo, cpu }) FenceWindow.ApplyReading(t, cpuOnly, null, o);
+            Assert.Equal("…", memory.Value); // MON-158 Memory wasn't read: not "0%"
+            Assert.Equal("", memory.Detail); // MON-158 nor "0 B of 0 B"
+            Assert.True(memory.Graph.Count == 0, "MON-158 no made-up 0 in the Memory graph");
+            Assert.Equal("…", netinfo.Value); // MON-158 Network info wasn't read: not "Offline"
+            Assert.NotEqual("…", cpu.Value); // MON-158 the CPU was read
+            Assert.Single(cpu.Graph); // MON-158
+
+            var disk = Tile("disk", "C:");
+            var drives = new SystemSnapshot { Kinds = new[] { "disk" }, Drives = new[] { new DriveSample("C:", "Windows", (long)(100 * GB), (long)(40 * GB)) } };
+            FenceWindow.ApplyReading(disk, drives, null, o);
+            Assert.Equal("Windows (C:)", disk.Label);
+            FenceWindow.ApplyReading(disk, cpuOnly, null, o);
+            Assert.Equal("Windows (C:)", disk.Label); // MON-158 a reading without drives keeps the volume name
+            Assert.Equal("40 GB free", disk.Value); // MON-158 and the value
+
+            var clock = Tile("clock");
+            FenceWindow.ApplyReading(clock, cpuOnly, null, o);
+            Assert.NotEqual("…", clock.Value); // MON-158 the clock needs no reading
+
+            FenceWindow.ApplyReading(memory, new SystemSnapshot { MemoryUsed = 4 * GB, MemoryTotal = 16 * GB }, null, o);
+            Assert.Equal("25%", memory.Value); // MON-158 made-up readings count as every kind
+
+            // Rolled up, only the graph kinds that were read change.
+            var both = new SystemSnapshot { Kinds = new[] { "memory", "netinfo" }, MemoryUsed = 8 * GB, MemoryTotal = 16 * GB, NetAddress = "10.0.0.2", NetName = "Wi-Fi" };
+            var rolledNet = Tile("netinfo");
+            var rolledMemory = Tile("memory");
+            FenceWindow.ApplyReading(rolledNet, both, new[] { "memory" }, o);
+            FenceWindow.ApplyReading(rolledMemory, both, new[] { "memory" }, o);
+            Assert.Equal("…", rolledNet.Value); // MON-154 rolled up, a tile without a graph keeps its value
+            Assert.Equal("50%", rolledMemory.Value); // MON-154 the graph tile takes the reading
+        }
+
+        [Fact]
+        public void A_monitor_that_appears_while_readings_run_gets_its_kinds_read_straight_away()
+        {
+            var a = new object();
+            var b = new object();
+            var got = new List<SystemSnapshot>();
+            void OnSampled(SystemSnapshot s) { lock (got) got.Add(s); }
+            try
+            {
+                SystemMonitor.SetInterval(10); // so the next interval can't stand in for the reading under test
+                SpinUntil(() => !SystemMonitor._busy);
+                SystemMonitor.SetViewing(a, new[] { "cpu" });
+                Assert.True(SpinUntil(() => !SystemMonitor._busy), "the first reading didn't finish");
+                SystemMonitor.Sampled += OnSampled;
+                SystemMonitor.SetViewing(b, new[] { "memory" }); // a second monitor appears
+                Assert.True(SpinUntil(() => { lock (got) return got.Any(s => s.MemoryTotal > 0); }, 5000),
+                            "MON-156 a monitor that appears while readings run gets its kinds read straight away");
+            }
+            finally
+            {
+                SystemMonitor.Sampled -= OnSampled;
+                SystemMonitor.SetViewing(a, null);
+                SystemMonitor.SetViewing(b, null);
+                SystemMonitor.SetInterval(2);
+                SpinUntil(() => !SystemMonitor._busy);
+            }
+        }
+
+        [Fact]
+        public void A_kind_shown_while_a_reading_runs_is_read_right_after_it()
+        {
+            var viewer = new object();
+            var got = new List<SystemSnapshot>();
+            void OnSampled(SystemSnapshot s) { lock (got) got.Add(s); }
+            try
+            {
+                SystemMonitor.SetInterval(10); // so the next interval can't stand in for the reading under test
+                SpinUntil(() => !SystemMonitor._busy);
+                SystemMonitor.Sampled += OnSampled;
+                SystemMonitor.SetViewing(viewer, new[] { "cpu" }); // readings start with one, still running now
+                SystemMonitor.SetViewing(viewer, new[] { "cpu", "memory" });
+                Assert.True(SpinUntil(() => { lock (got) return got.Any(s => s.MemoryTotal > 0); }, 5000),
+                            "MON-156 a kind shown while a reading runs is read as soon as it ends");
+            }
+            finally
+            {
+                SystemMonitor.Sampled -= OnSampled;
+                SystemMonitor.SetViewing(viewer, null);
+                SystemMonitor.SetInterval(2);
+                SpinUntil(() => !SystemMonitor._busy);
+            }
+        }
+
         private static bool SpinUntil(Func<bool> condition, int ms = 15000)
         {
             var until = DateTime.UtcNow.AddMilliseconds(ms);

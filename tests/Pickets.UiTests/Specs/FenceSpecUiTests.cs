@@ -794,6 +794,31 @@ namespace Pickets.UiTests.Specs.Fences
             });
         }
 
+        [Fact]
+        public void Opening_a_kept_fitted_fence_for_good_from_a_peek_fits_its_tiles()
+        {
+            Ui.Run(() =>
+            {
+                FenceWindow.Options = new AppOptions();
+                var model = Fence("Rolled", SpecUi.AwayFromPointerLeft(), 100, 320, 150, collapsed: true);
+                model.AutoHeight = true;
+                var fence = Open(model);
+                Settle();
+                fence.AddItems(SpecUi.Files(12)); // they arrive while it is rolled up: no refit yet
+                Settle();
+
+                SpecUi.Call(fence, "TempExpand", true);
+                Ui.Pump(300);
+                Assert.True(fence.Scroller.ScrollableHeight > 0, "peeking at its old height, the tiles don't fit");
+                fence.ToggleCollapsed();
+                Settle();
+                Assert.False(model.Collapsed, "FENCE-066 opened for good");
+                Assert.True(fence.ActualHeight > 150, $"FENCE-072 opening for good from a peek refits the fence ({fence.ActualHeight})");
+                // FENCE-072 no scrollbar once it opened
+                Assert.Equal(0, fence.Scroller.ScrollableHeight, 0);
+            });
+        }
+
         // ---------- Fit to contents ----------
 
         [Fact]
@@ -1031,6 +1056,62 @@ namespace Pickets.UiTests.Specs.Fences
             });
         }
 
+        /// <summary>How far below <paramref name="upper"/>'s bottom edge <paramref name="lower"/> starts, in pixels.</summary>
+        private static double GapPx(Window upper, Window lower) => Px(lower).Top - Px(upper).Bottom;
+
+        private static bool Stacked(Window upper, Window lower) =>
+            GapPx(upper, lower) >= -2 && GapPx(upper, lower) <= FenceSnapper.GapDip * Scale(upper) + 2;
+
+        [Fact]
+        public void Keep_fitted_on_a_rolled_up_fence_opens_it_and_takes_the_stack_below_along()
+        {
+            Ui.Run(() =>
+            {
+                FenceWindow.Options = new AppOptions();
+                var left = SpecUi.AwayFromPointerLeft();
+                var model = Fence("Rolled", left, 100, 320, 150, collapsed: true);
+                var top = Open(model);
+                top.AddItems(SpecUi.Files(12));
+                var below = Open(Fence("Below", left, 152, 320, 120)); // under the title bar, with the gap
+                Settle();
+                Assert.True(Stacked(top, below), "the fence below is stacked under the rolled-up one");
+
+                SpecUi.Click(top.MiAutoHeight);
+                Ui.Pump(1500);
+                Assert.False(model.Collapsed, "FENCE-074 the fence opened");
+                // FENCE-074 and is fitted once open
+                Assert.Equal(0, top.Scroller.ScrollableHeight, 0);
+                Assert.True(top.ActualHeight > 150, "FENCE-074 fitting made it taller");
+                Assert.True(Stacked(top, below), $"FENCE-091 the fence below moved along and sits under the fitted fence ({GapPx(top, below)} px)");
+            });
+        }
+
+        [Fact]
+        public void Fit_to_contents_opens_a_rolled_up_fence_like_its_title_bar_and_takes_the_stack_along()
+        {
+            Ui.Run(() =>
+            {
+                FenceWindow.Options = new AppOptions { StackOneOpen = true };
+                var left = SpecUi.AwayFromPointerLeft();
+                var above = Open(Fence("Above", left, 100, 320, 150));
+                var model = Fence("Rolled", left, 258, 320, 150, collapsed: true);
+                var middle = Open(model);
+                middle.AddItems(SpecUi.Files(9));
+                var below = Open(Fence("Below", left, 310, 320, 120)); // under the title bar, with the gap
+                Settle();
+                Assert.True(Stacked(above, middle) && Stacked(middle, below), "three fences in one stack");
+
+                SpecUi.Click(SpecUi.Item(middle.FenceMenu, "Fit to contents"));
+                Ui.Pump(1500);
+                Assert.False(model.Collapsed, "FENCE-070 a rolled-up fence opens first");
+                // FENCE-070 then fits
+                Assert.Equal(0, middle.Scroller.ScrollableHeight, 0);
+                Assert.True(above.IsCollapsed, "FENCE-093 opening it by Fit to contents rolls up the other fence of its stack");
+                Assert.True(Stacked(above, middle), $"FENCE-093 the stack closes up under the rolled-up fence ({GapPx(above, middle)} px)");
+                Assert.True(Stacked(middle, below), $"FENCE-091 the fence below moved along and sits under the fitted fence ({GapPx(middle, below)} px)");
+            });
+        }
+
         // ---------- Close, reopen, locate ----------
 
         [Fact]
@@ -1089,6 +1170,32 @@ namespace Pickets.UiTests.Specs.Fences
                 // FENCE-086 its own border again
                 Assert.Same(brush, fence.RootBorder.BorderBrush);
                 Assert.True((SpecUi.ExStyle(fence) & 0x8) == 0, "FENCE-086 back below the windows");
+            });
+        }
+
+        [Fact]
+        public void Locating_twice_gives_back_the_fences_own_border_which_follows_the_theme()
+        {
+            Ui.Run(() =>
+            {
+                FenceWindow.Options = new AppOptions();
+                var fence = Open(Fence("Work", 100, 100, 300, 200));
+                Settle();
+                var own = fence.RootBorder.BorderBrush;
+                fence.Locate();
+                Ui.Pump(500);
+                var pulse = fence.RootBorder.BorderBrush;
+                fence.Locate(); // again while it pulses
+                Assert.True(ReferenceEquals(pulse, fence.RootBorder.BorderBrush), "FENCE-086 Locate again while it pulses doesn't start another pulse");
+                Ui.Pump(2300);
+                // FENCE-086 its own 1 px border after the pulse
+                Assert.Equal(new Thickness(1), fence.RootBorder.BorderThickness);
+                Assert.True(ReferenceEquals(own, fence.RootBorder.BorderBrush),
+                            "FENCE-086 Locate again while it pulses leaves the fence's own border, not the blue one");
+
+                var edge = new SolidColorBrush(Colors.OrangeRed);
+                fence.Resources["Fence.Edge"] = edge; // what a theme change does (ApplyTextColors, ApplyContrastColors)
+                Assert.True(ReferenceEquals(edge, fence.RootBorder.BorderBrush), "FENCE-086 the border follows the theme again");
             });
         }
 

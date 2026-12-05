@@ -289,6 +289,95 @@ namespace Pickets.Tests.Specs
             Assert.Null(DesktopItems.ResolvePath("No such item " + Guid.NewGuid().ToString("N"))); // DESK-036 nothing matches: dropped
         }
 
+        // ----- Renames outside Pickets -----
+
+        [Fact]
+        public void A_rename_that_only_changes_case_is_followed()
+        {
+            var lower = Path.Combine(_dir, "report.docx");
+            File.WriteAllText(lower, "x");
+            var upper = Path.Combine(_dir, "Report.docx");
+            File.Move(lower, upper); // as Explorer does it: the old spelling still "exists" on this file system
+            Assert.True(Directory.GetFiles(_dir).Contains(upper), "the rename happened on disk");
+            // DESK-062 a case-only rename is a rename, not a save in place
+            Assert.Equal(MainWindow.PendingRename.Renamed, MainWindow.SettleRename(lower, upper));
+
+            var doc = Path.Combine(_dir, "Notes.docx");
+            File.WriteAllText(doc, "saved");
+            // DESK-062 renamed away and the original's name back (a save by renaming): it stays as it was
+            Assert.Equal(MainWindow.PendingRename.SavedInPlace, MainWindow.SettleRename(doc, Path.Combine(_dir, "~WRL0001.tmp")));
+            // DESK-062 a plain rename is followed
+            Assert.Equal(MainWindow.PendingRename.Renamed, MainWindow.SettleRename(Path.Combine(_dir, "Old.txt"), doc));
+            // DESK-062 renamed and then gone: it leaves its fence
+            Assert.Equal(MainWindow.PendingRename.Gone, MainWindow.SettleRename(Path.Combine(_dir, "Old.txt"), Path.Combine(_dir, "Gone.txt")));
+            // DESK-062 a case-only rename whose file is gone by then is gone too
+            Assert.Equal(MainWindow.PendingRename.Gone, MainWindow.SettleRename(Path.Combine(_dir, "gone.txt"), Path.Combine(_dir, "Gone.txt")));
+        }
+
+        // ----- Right-drag -----
+
+        [Fact]
+        public void Right_presses_on_Windows_icons_go_back_to_Explorer()
+        {
+            var (iconsVisible, underCursor, emptyAt, post, handBack) = (DesktopRightDragFenceSelector.IconsVisible,
+                DesktopRightDragFenceSelector.DesktopUnderCursor, DesktopRightDragFenceSelector.EmptyDesktopAt,
+                DesktopRightDragFenceSelector.Post, DesktopRightDragFenceSelector.HandBack);
+            var data = System.Runtime.InteropServices.Marshal.AllocHGlobal(64);
+            try
+            {
+                System.Runtime.InteropServices.Marshal.Copy(new byte[64], 0, data, 64); // at (0, 0), not one of Pickets' own clicks
+                const int WM_MOUSEMOVE = 0x200, WM_RBUTTONDOWN = 0x204, WM_RBUTTONUP = 0x205;
+                bool visible = true, onEmpty = false;
+                int handBacks = 0;
+                var posted = new List<Action>();
+                DesktopRightDragFenceSelector.IconsVisible = () => visible;
+                DesktopRightDragFenceSelector.DesktopUnderCursor = () => true;
+                DesktopRightDragFenceSelector.EmptyDesktopAt = (_, _) => onEmpty;
+                DesktopRightDragFenceSelector.Post = posted.Add; // run by hand: no dispatcher, no real input
+                DesktopRightDragFenceSelector.HandBack = () => handBacks++;
+
+                // Icons showing, press on an icon: taken in the hook, then given back once the check has run.
+                var s = new DesktopRightDragFenceSelector(_ => { }, _ => { }, _ => { });
+                Assert.Equal(new IntPtr(1), s.MouseHookProc(0, new IntPtr(WM_RBUTTONDOWN), data));
+                Assert.True(posted.Count == 1, "DESK-077 with Windows' icons showing, an icon check follows the press");
+                posted[0]();
+                Assert.True(handBacks == 1 && !s._rightDownOnDesktop, "DESK-077 a press on an icon goes back to Explorer");
+                Assert.True(s.MouseHookProc(0, new IntPtr(WM_MOUSEMOVE), data) != new IntPtr(1) &&
+                            s.MouseHookProc(0, new IntPtr(WM_RBUTTONUP), data) != new IntPtr(1),
+                            "DESK-077 and so does the rest of that drag");
+
+                // Icons showing, press on empty desktop: Pickets keeps it for its box.
+                posted.Clear(); onEmpty = true;
+                var t = new DesktopRightDragFenceSelector(_ => { }, _ => { }, _ => { });
+                Assert.Equal(new IntPtr(1), t.MouseHookProc(0, new IntPtr(WM_RBUTTONDOWN), data));
+                posted.ForEach(a => a());
+                Assert.True(handBacks == 1 && t._rightDownOnDesktop, "DESK-077 on empty desktop the box works as with the icons hidden");
+
+                // Icons hidden: taken, nothing to check (DESK-070).
+                posted.Clear(); visible = false;
+                var u = new DesktopRightDragFenceSelector(_ => { }, _ => { }, _ => { });
+                Assert.True(u.MouseHookProc(0, new IntPtr(WM_RBUTTONDOWN), data) == new IntPtr(1) && u._rightDownOnDesktop && posted.Count == 0,
+                            "DESK-070 with the icons hidden Pickets takes the press");
+
+                // A box released before the check ran opens its menu only if it started on empty desktop.
+                Assert.False(DesktopRightDragFenceSelector.ShowsMenu(bigEnough: true, checkStart: true, startedOnEmpty: () => false),
+                             "DESK-077 a box that started on an icon opens no menu");
+                Assert.True(DesktopRightDragFenceSelector.ShowsMenu(true, true, () => true) &&
+                            DesktopRightDragFenceSelector.ShowsMenu(true, false, () => false) &&
+                            !DesktopRightDragFenceSelector.ShowsMenu(false, false, () => true),
+                            "DESK-077 otherwise the menu follows DESK-074");
+            }
+            finally
+            {
+                System.Runtime.InteropServices.Marshal.FreeHGlobal(data);
+                DesktopRightDragFenceSelector.IconsVisible = iconsVisible;
+                DesktopRightDragFenceSelector.DesktopUnderCursor = underCursor;
+                DesktopRightDragFenceSelector.EmptyDesktopAt = emptyAt;
+                DesktopRightDragFenceSelector.Post = post;
+                DesktopRightDragFenceSelector.HandBack = handBack;
+            }
+        }
+
         // ----- Restoring the icons, DPI: the files that ship -----
 
         private static string RepoRoot()
@@ -323,6 +412,25 @@ namespace Pickets.Tests.Specs
             Assert.True(os.Contains("{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}"), "DESK-120 declares Windows 10 and 11");
             var csproj = File.ReadAllText(Path.Combine(RepoRoot(), "Pickets", "Pickets.csproj"));
             Assert.True(csproj.Contains("<ApplicationManifest>app.manifest</ApplicationManifest>"), "DESK-120 the manifest is the app's");
+        }
+
+        // ----- Lasso -----
+
+        [Fact]
+        public void The_lasso_counts_only_the_part_of_a_tile_the_fence_shows()
+        {
+            var shown = new System.Windows.Rect(100, 100, 300, 200);        // the fence's scroll area on screen
+            var inView = new System.Windows.Rect(110, 110, 90, 90);
+            var below = new System.Windows.Rect(110, 320, 90, 90);          // scrolled out of view, under the fence
+            var cut = new System.Windows.Rect(210, 250, 90, 90);            // half shown: 250-300 seen, 300-340 not
+            Assert.True(FenceWindow.LassoTouchesTile(new System.Windows.Rect(150, 150, 10, 10), inView, shown),
+                "DESK-082 a tile in view that the box touches is selected");
+            Assert.False(FenceWindow.LassoTouchesTile(new System.Windows.Rect(100, 310, 300, 200), below, shown),
+                "DESK-082 a tile scrolled out of view is never selected by the lasso");
+            Assert.False(FenceWindow.LassoTouchesTile(new System.Windows.Rect(200, 310, 200, 100), cut, shown),
+                "DESK-082 the hidden part of a tile cut by the edge doesn't count");
+            Assert.True(FenceWindow.LassoTouchesTile(new System.Windows.Rect(220, 280, 10, 10), cut, shown),
+                "DESK-082 the visible part of a tile cut by the edge counts");
         }
     }
 }

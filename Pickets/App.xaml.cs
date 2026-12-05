@@ -123,6 +123,23 @@ namespace Pickets
             catch { return true; /* can't tell: leave it be */ }
         }
 
+        /// <summary>Builds and shows the main window. When that fails, Pickets must not run on without
+        /// a window (holding the single-copy lock, so every later start would quit silently): it logs
+        /// the error, gives the desktop icons back, says so and quits with exit code 1 (APP-112).</summary>
+        internal static T? OpenMainWindow<T>(Func<T> create, Action<string, Exception> log, Action<string> tell,
+                                             Action restoreIcons, Action<int> shutdown, string logPath) where T : class
+        {
+            try { return create(); }
+            catch (Exception ex)
+            {
+                log("Startup", ex);
+                try { restoreIcons(); } catch { /* best effort */ }
+                tell($"Pickets couldn't start: {ex.Message}\n\nThe details are in the error log:\n{logPath}");
+                shutdown(1);
+                return null;
+            }
+        }
+
         protected override void OnStartup(System.Windows.StartupEventArgs e)
         {
             base.OnStartup(e);
@@ -157,9 +174,20 @@ namespace Pickets
                 return;
             }
 
-            var main = new MainWindow();
-            MainWindow = main;
-            main.Show();
+            var main = OpenMainWindow(() =>
+                {
+                    var window = new MainWindow();
+                    MainWindow = window;
+                    window.Show();
+                    return window;
+                },
+                SafeLog,
+                message => System.Windows.MessageBox.Show(message, "Pickets", System.Windows.MessageBoxButton.OK,
+                                                          System.Windows.MessageBoxImage.Error),
+                DesktopHelper.RestoreDesktopIconsOnExit,
+                Shutdown,
+                _logPath);
+            if (main == null) return; // APP-112
 
             // Later launches signal this event; bring the controller back from the tray.
             _showEvent = new EventWaitHandle(false, EventResetMode.AutoReset, ShowEventName);

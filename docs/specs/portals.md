@@ -27,6 +27,10 @@ none), opening, renaming and recycling tiles are ITEM's, layouts that carry port
   sorting.
 - **PORTAL-014** The Pickets window's Home list describes a portal as "Folder portal · N items · <folder>" ("1
   item" for one), counting the tiles it shows.
+- **PORTAL-015** A portal watches its folder with a 64 KB buffer (as the desktop does, DESK-063); when the watcher
+  still misses changes (more at once than the buffer holds, as when unzipping or syncing many files) and the folder
+  is still there, the portal watches again and reloads the folder it shows 300 ms later, so its list is never left
+  stale. A folder that is gone by then turns it unavailable (PORTAL-022).
 
 ## Unreachable folders
 - **PORTAL-020** When the folder doesn't exist or can't be read, the portal shows no tiles, its title ends in
@@ -39,6 +43,10 @@ none), opening, renaming and recycling tiles are ITEM's, layouts that carry port
   the portal unavailable.
 - **PORTAL-023** Portals of USB drives and network shares go unavailable when the drive or share goes away and
   come back with it. [manual]
+- **PORTAL-024** On an unavailable portal, Add System Shortcuts in the fence menu is grayed out; run anyway (the
+  folder went away while the menu was open) it creates nothing, the folder included, and says "This folder can't be
+  reached, so no shortcuts were added." When the shortcuts can't be written (no access, a read-only drive) it says
+  "The system shortcuts couldn't be added." and the reason.
 
 ## Browsing subfolders
 - **PORTAL-030** Opening a folder tile (double-click or Enter) shows that folder inside the portal; the folder
@@ -63,7 +71,10 @@ none), opening, renaming and recycling tiles are ITEM's, layouts that carry port
   which points the portal at it, and Cancel.
 - **PORTAL-044** Dropping files on a portal copies them into the folder it shows, never over a file: a name that is
   already there gets the first free name, "b (2).txt", "b (3).txt" and so on (as desktop drops do, ITEM-047).
-  Folders dropped together with other items are skipped.
+  Folders dropped together with other items are skipped, and so are files already in that folder (PORTAL-045).
+- **PORTAL-045** A drop that would only put a portal's files back where they are does nothing: tiles dragged inside
+  their own portal and released there (no copy, no menu), and files dropped from the folder the portal shows; over
+  the portal such a drag shows no copy cursor. In a drop that mixes them, only the files from elsewhere are copied.
 
 ## Filter
 - **PORTAL-050** Filter patterns are split at semicolons, commas and spaces; `.pdf` means `*.pdf`, a word without

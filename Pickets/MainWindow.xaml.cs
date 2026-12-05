@@ -43,6 +43,7 @@ namespace Pickets
             Directory.CreateDirectory(Path.GetDirectoryName(_configPath)!);
             bool firstRun = !File.Exists(_configPath) && !File.Exists(BackupConfigPath);
             LoadConfig();
+            _configLoaded = true; // from here on, closing saves it (APP-112)
 
             // Migrate legacy name-based ownership (IconNames) → path-based (ItemPaths).
             MigrateLegacyOwnership();
@@ -496,7 +497,8 @@ namespace Pickets
         internal void RestoreFromTray()
         {
             Show();
-            WindowState = WindowState.Normal;
+            // Back as it was before the tray; an open window keeps its state (APP-071).
+            WindowState = ShownState(WindowState, _lastShownState);
             ShowInTaskbar = true;
             Activate();
         }
@@ -505,7 +507,7 @@ namespace Pickets
         private static readonly JsonSerializerOptions JsonOpts = new()
         {
             WriteIndented = true,
-            Converters = { new JsonStringEnumConverter() }
+            Converters = { new JsonStringEnumConverter(), new FiniteNumberConverter() } // CFG-006
         };
 
         // SaveConfig keeps the previous good config here, so a damaged config.json can be recovered.
@@ -514,6 +516,10 @@ namespace Pickets
         // Set when a damaged config.json couldn't be set aside: the next save must not turn the
         // damaged file into config.json.bak, or the last good backup is lost (CFG-014).
         private bool _skipBackupOnce;
+
+        // Set once LoadConfig has run. A window whose start failed before that holds a fresh
+        // config, which must never be saved over the user's config.json when it closes (APP-112).
+        private bool _configLoaded;
 
         /// <summary>A name for setting a damaged config.json aside that no file has yet:
         /// config.damaged-yyyyMMdd-HHmmss.json, then -2, -3… when that's taken (CFG-011).</summary>
@@ -576,11 +582,13 @@ namespace Pickets
                     var legacy = JsonSerializer.Deserialize<List<FenceModel>>(json);
                     if (legacy == null) return false;
                     config.Fences = legacy;
+                    config.FillGaps(); // CFG-015
                     return true;
                 }
 
                 var cfg = JsonSerializer.Deserialize<AppConfig>(json, JsonOpts);
                 if (cfg == null) return false;
+                cfg.FillGaps(); // "Options": null and the like take their defaults (CFG-015)
                 config = cfg;
                 return true;
             }
@@ -1015,16 +1023,31 @@ namespace Pickets
             bool changed = false;
             foreach (var (oldPath, newPath) in _pendingRenames.ToList())
             {
-                if (File.Exists(oldPath) || Directory.Exists(oldPath)) continue; // saved in place
-                if (File.Exists(newPath) || Directory.Exists(newPath))
+                switch (SettleRename(oldPath, newPath))
                 {
-                    foreach (var w in RealFences)
-                        if (w.ReplaceItemPath(oldPath, newPath)) { changed = true; break; }
+                    case PendingRename.SavedInPlace: break;
+                    case PendingRename.Renamed:
+                        foreach (var w in RealFences)
+                            if (w.ReplaceItemPath(oldPath, newPath)) { changed = true; break; }
+                        break;
+                    default: OnDesktopFileRemoved(oldPath); break;
                 }
-                else OnDesktopFileRemoved(oldPath);
             }
             _pendingRenames.Clear();
             if (changed) SaveConfig();
+        }
+
+        internal enum PendingRename { SavedInPlace, Renamed, Gone }
+
+        /// <summary>How a rename outside Pickets ends once it has settled (DESK-062).</summary>
+        internal static PendingRename SettleRename(string oldPath, string newPath)
+        {
+            // Names are case-insensitive: after "report.docx" → "Report.docx" the old spelling still
+            // "exists", but that's the renamed file itself, not a save in place.
+            bool caseOnly = string.Equals(oldPath, newPath, StringComparison.OrdinalIgnoreCase);
+            if (!caseOnly && (File.Exists(oldPath) || Directory.Exists(oldPath))) return PendingRename.SavedInPlace;
+            if (File.Exists(newPath) || Directory.Exists(newPath)) return PendingRename.Renamed;
+            return PendingRename.Gone;
         }
 
         // Deletions are confirmed after a short delay. Apps like Office save by deleting the
@@ -1489,7 +1512,7 @@ namespace Pickets
             // Synchronous (no DispatcherTimer) because we Shutdown() moments later.
             try { DesktopHelper.RestoreDesktopIconsOnExit(); } catch { }
 
-            SaveConfig();
+            if (_configLoaded) SaveConfig(); // never a fresh config over the user's (APP-112)
 
             _updateTimer?.Stop();
             _displayTimer?.Stop();

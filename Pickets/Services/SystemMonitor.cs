@@ -38,6 +38,13 @@ namespace Pickets.Services
         /// <summary>Show public IP is on but the lookup didn't work (offline, blocked…).</summary>
         public bool PublicAddressFailed { get; init; }
         public BatterySample? Battery { get; init; }
+
+        /// <summary>The kinds of tile this reading was taken for (MON-158); null for made-up readings,
+        /// which count as every kind.</summary>
+        public IReadOnlyCollection<string>? Kinds { get; init; }
+
+        /// <summary>Whether this reading has <paramref name="kind"/>'s values. The clock needs no reading.</summary>
+        public bool Has(string kind) => Kinds == null || kind == MonitorMetrics.Clock || Kinds.Contains(kind);
     }
 
     public sealed record DriveSample(string Name, string Label, long TotalBytes, long FreeBytes);
@@ -77,7 +84,7 @@ namespace Pickets.Services
         internal static readonly Dictionary<object, HashSet<string>> Viewers = new();
         internal static HashSet<string> _needs = new();
         internal static DispatcherTimer? _timer;
-        internal static bool _locked, _busy, _sessionHooked;
+        internal static bool _locked, _busy, _again, _sessionHooked;
 
         /// <summary>Settings → how often monitors read.</summary>
         public static void SetInterval(int seconds)
@@ -90,15 +97,17 @@ namespace Pickets.Services
         /// can't be seen). Sampling runs while any can, for the kinds they show.</summary>
         public static void SetViewing(object viewer, IEnumerable<string>? kinds)
         {
-            bool had = Viewers.ContainsKey(viewer);
+            bool running = _timer?.IsEnabled == true;
             if (kinds == null) Viewers.Remove(viewer);
             else Viewers[viewer] = new HashSet<string>(kinds);
             var needs = new HashSet<string>(Viewers.Values.SelectMany(k => k));
             bool more = !needs.IsSubsetOf(_needs);
             _needs = needs;
             UpdateTimer();
-            // A newly added kind of tile gets its first numbers now, not at the next tick.
-            if (kinds != null && had && more && _timer?.IsEnabled == true) SampleNow();
+            // A newly shown kind of tile (a tile added, a monitor that appears, opens or peeks) gets its
+            // first numbers now, not at the next tick (MON-156). Readings that only just started have
+            // read already.
+            if (kinds != null && more && running && _timer?.IsEnabled == true) SampleNow(fresh: true);
         }
 
         internal static void UpdateTimer()
@@ -141,9 +150,15 @@ namespace Pickets.Services
             catch { return false; }
         }
 
-        private static async void SampleNow()
+        /// <param name="fresh">Asked for a newly shown kind: if a reading is running, another follows
+        /// it (MON-156). The interval's own readings just skip a turn.</param>
+        private static async void SampleNow(bool fresh = false)
         {
-            if (_busy) return; // a slow reading (network adapters) is still running
+            if (_busy) // a slow reading (network adapters) is still running
+            {
+                if (fresh) _again = true;
+                return;
+            }
             _busy = true;
             try
             {
@@ -158,7 +173,15 @@ namespace Pickets.Services
             {
                 (System.Windows.Application.Current as App)?.SafeLog("System monitor", ex);
             }
-            finally { _busy = false; }
+            finally
+            {
+                _busy = false;
+                if (_again)
+                {
+                    _again = false;
+                    if (_timer?.IsEnabled == true) SampleNow();
+                }
+            }
         }
 
         // ---------- What this PC has ----------
@@ -286,6 +309,7 @@ namespace Pickets.Services
                 PublicAddress = pub.address,
                 PublicAddressFailed = pub.failed,
                 Battery = Needs(MonitorMetrics.Battery) ? ReadBattery() : null,
+                Kinds = needs.ToArray(),
             };
         }
 

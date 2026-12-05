@@ -399,18 +399,44 @@ namespace Pickets
                          "|Videos|*.mp4;*.m4v;*.mov;*.wmv;*.avi;*.mkv;*.webm"
             };
             if (dlg.ShowDialog(this) != true) return;
+            UseBackground(dlg.FileName);
+        }
 
-            _model.BackgroundMedia = dlg.FileName;
+        /// <summary>Make <paramref name="path"/> the fence's background (saved), or refuse a file that can't be
+        /// shown. Returns whether it was taken.</summary>
+        internal bool UseBackground(string path)
+        {
+            _model.BackgroundMedia = path;
             ApplyBackground();
-            if (_mediaBrush == null)
+            // Under high contrast no picture shows (ApplyContrastColors), so judge the file itself: it shows once
+            // contrast is off (STYLE-080).
+            bool usable = Pickets.Services.Theme.IsHighContrast ? CanShowAsBackground(path) : _mediaBrush != null;
+            if (!usable)
             {
                 _model.BackgroundMedia = null;
                 MessageBox.Show("That file couldn't be used as a background.", "Pickets",
                                 MessageBoxButton.OK, MessageBoxImage.Warning);
                 ApplyBackground();
-                return;
+                return false;
             }
             Changed?.Invoke(this, EventArgs.Empty);
+            return true;
+        }
+
+        /// <summary>Can this file be shown as a background? It must be there; a video is taken as it is (it is
+        /// played once it shows), a picture must decode.</summary>
+        internal static bool CanShowAsBackground(string path)
+        {
+            if (string.IsNullOrWhiteSpace(path) || !File.Exists(path)) return false;
+            if (IsVideo(path)) return true;
+            try
+            {
+                using var stream = File.OpenRead(path);
+                var decoder = System.Windows.Media.Imaging.BitmapDecoder.Create(stream,
+                    System.Windows.Media.Imaging.BitmapCreateOptions.None, System.Windows.Media.Imaging.BitmapCacheOption.OnLoad);
+                return decoder.Frames.Count > 0;
+            }
+            catch { return false; }
         }
 
         // Per-fence: turn a background video's sound on or off.
@@ -1012,11 +1038,8 @@ namespace Pickets
 
                 ReloadItems();
 
-                _watcher = new FileSystemWatcher(folder)
-                {
-                    IncludeSubdirectories = false,
-                    EnableRaisingEvents = true
-                };
+                _watcher = NewPortalWatcher(folder);
+                _watcher.EnableRaisingEvents = true;
                 _watcher.Created += (_, __) => Dispatcher.BeginInvoke(ScheduleReload);
                 _watcher.Deleted += (_, __) => Dispatcher.BeginInvoke(ScheduleReload);
                 _watcher.Renamed += (_, __) => Dispatcher.BeginInvoke(ScheduleReload);
@@ -1025,8 +1048,9 @@ namespace Pickets
                 {
                     if (_model.Sort == FenceSort.DateModified) Dispatcher.BeginInvoke(ScheduleReload);
                 };
-                // Raised when the drive goes away (unplugged, network share dropped).
-                _watcher.Error += (_, __) => Dispatcher.BeginInvoke(CheckPortalFolderStillThere);
+                // Raised when the drive goes away (unplugged, network share dropped), or when the
+                // buffer overflowed and changes were missed (PORTAL-015).
+                _watcher.Error += (_, __) => Dispatcher.BeginInvoke(OnPortalWatcherError);
             }
             catch
             {
@@ -1056,6 +1080,39 @@ namespace Pickets
         {
             if (_model.IsPortal && !IsPortalUnavailable && !Directory.Exists(_currentFolder))
                 ShowPortalUnavailable(_currentFolder);
+        }
+
+        /// <summary>The portal's watcher: the folder itself, with a 64 KB buffer (the default 8 KB
+        /// overflows when many files land at once, an unzip or a sync), as the desktop's (PORTAL-015).</summary>
+        internal static FileSystemWatcher NewPortalWatcher(string folder) =>
+            new(folder) { IncludeSubdirectories = false, InternalBufferSize = 64 * 1024 };
+
+        internal enum PortalWatcherError { Nothing, Unavailable, Reload }
+
+        /// <summary>What a portal does when its watcher reports an error (PORTAL-015).</summary>
+        internal static PortalWatcherError AfterWatcherError(bool isPortal, bool unavailable, bool folderExists) =>
+            !isPortal || unavailable ? PortalWatcherError.Nothing
+            : folderExists ? PortalWatcherError.Reload
+            : PortalWatcherError.Unavailable;
+
+        // The watcher missed changes (more at once than its buffer holds) or lost the folder.
+        private void OnPortalWatcherError()
+        {
+            switch (AfterWatcherError(_model.IsPortal, IsPortalUnavailable, Directory.Exists(_currentFolder)))
+            {
+                case PortalWatcherError.Unavailable:
+                    ShowPortalUnavailable(_currentFolder);
+                    break;
+                case PortalWatcherError.Reload:
+                    // Watch again (an error can stop the watcher), then reload what was missed.
+                    try
+                    {
+                        if (_watcher != null) { _watcher.EnableRaisingEvents = false; _watcher.EnableRaisingEvents = true; }
+                    }
+                    catch { CheckPortalFolderStillThere(); return; }
+                    ScheduleReload();
+                    break;
+            }
         }
 
         // An unavailable portal checks back every few seconds. Off the UI thread: a network share
@@ -1538,6 +1595,10 @@ namespace Pickets
             }
         }
 
+        // The height animation running now (null when none), and whether a Keep fitted refit waits for its end.
+        private DoubleAnimation? _heightAnim;
+        private bool _autoFitAfterAnimation;
+
         private void AnimateHeight(double to, Action? onCompleted)
         {
             double from = ActualHeight > 0 ? ActualHeight : Height;
@@ -1553,8 +1614,12 @@ namespace Pickets
                 BeginAnimation(HeightProperty, null);
                 Height = to;                 // commit final value as a local value
                 _suppressGeometrySave = false;
+                bool latest = ReferenceEquals(_heightAnim, anim);
+                if (latest) _heightAnim = null;
                 onCompleted?.Invoke();
+                if (latest && _autoFitAfterAnimation) { _autoFitAfterAnimation = false; QueueAutoFit(); }
             };
+            _heightAnim = anim;
             BeginAnimation(HeightProperty, anim);
         }
 
@@ -1642,8 +1707,8 @@ namespace Pickets
         // User-driven collapse/expand. Bring this fence to the front of the other fences (still
         // in the desktop layer) first, so expanding never leaves its body hidden behind a
         // neighboring fence. Activated only re-stacks when the fence wasn't already active,
-        // so re-stack explicitly too.
-        internal void ToggleCollapsed()
+        // so re-stack explicitly too. `then` runs once the fence is open (Fit to contents).
+        internal void ToggleCollapsed(Action? then = null)
         {
             Activate();
             Focus();
@@ -1667,11 +1732,18 @@ namespace Pickets
                 EndPushFollowers();
                 ScheduleSave();
                 Announce("Opened");
+                QueueAutoFit(); // items that came while it was rolled up weren't fitted (FENCE-072)
+                then?.Invoke();
                 return;
             }
 
             BeginPushFollowers();
-            SetCollapsed(!_model.Collapsed, animate: true, done: () => { EndPushFollowers(); QueueAutoFit(); });
+            SetCollapsed(!_model.Collapsed, animate: true, done: () =>
+            {
+                EndPushFollowers();
+                QueueAutoFit();
+                if (!_model.Collapsed) then?.Invoke();
+            });
             ScheduleSave();
             Announce(_model.Collapsed ? $"Rolled up, {CountBadge.Text}" : "Opened");
         }
@@ -2151,11 +2223,18 @@ namespace Pickets
             Pickets.Services.AppCloser.Close(apps);
         }
 
-        // Fit to contents: narrow the fence if it has room to spare, then make it exactly as tall
-        // as its tiles (no scrollbar), within the screen.
+        // A rolled-up fence opens first, the way its title bar opens it (the stack below moves down, One open
+        // fence per stack applies), and is fitted once it is open.
         private void FitToContents_Click(object sender, RoutedEventArgs e)
         {
-            if (_model.Collapsed) SetCollapsed(false, animate: false);
+            if (_model.Collapsed) ToggleCollapsed(then: FitToContents);
+            else FitToContents();
+        }
+
+        // Fit to contents: narrow the fence if it has room to spare, then make it exactly as tall
+        // as its tiles (no scrollbar), within the screen.
+        private void FitToContents()
+        {
             int n = IsMonitor ? MonitorTiles.Count : ItemsSource.Count;
             if (n == 0) return;
 
@@ -2198,6 +2277,9 @@ namespace Pickets
             Dispatcher.BeginInvoke(() =>
             {
                 _autoFitQueued = false;
+                // Not while the height animates (opening, rolling up): the animation is moving the stack below,
+                // and fitting now would leave that stack behind. The animation's end fits again.
+                if (_heightAnim != null) { _autoFitAfterAnimation = true; return; }
                 if (!_model.AutoHeight || !IsLoaded || _model.Collapsed || _inSizeMove ||
                     Scroller.Visibility != Visibility.Visible) return;
                 double h = FittedHeight();
@@ -2390,24 +2472,53 @@ namespace Pickets
         }
 
         // Selects items whose on-screen bounds fall inside a physical-pixel rect
-        // (used by the cross-fence desktop lasso).
+        // (used by the cross-fence desktop lasso). Only what the fence shows counts: tiles
+        // scrolled out of view, or in a rolled-up fence, are never touched (DESK-082).
         public void SelectItemsInScreenRectPx(Rect lassoPx, bool additive)
         {
+            Rect? shownPx = ShownTilesAreaPx();
             for (int i = 0; i < ItemsSource.Count; i++)
             {
                 if (Items.ItemContainerGenerator.ContainerFromIndex(i) is not FrameworkElement c) continue;
-                Rect itemPx;
-                try
+                bool touched = false;
+                if (shownPx is Rect shown)
                 {
-                    var tl = c.PointToScreen(new Point(0, 0));
-                    var br = c.PointToScreen(new Point(c.ActualWidth, c.ActualHeight));
-                    itemPx = new Rect(tl, br);
+                    Rect itemPx;
+                    try
+                    {
+                        var tl = c.PointToScreen(new Point(0, 0));
+                        var br = c.PointToScreen(new Point(c.ActualWidth, c.ActualHeight));
+                        itemPx = new Rect(tl, br);
+                    }
+                    catch { continue; }
+                    touched = LassoTouchesTile(lassoPx, itemPx, shown);
                 }
-                catch { continue; }
 
-                if (lassoPx.IntersectsWith(itemPx)) ItemsSource[i].IsSelected = true;
+                if (touched) ItemsSource[i].IsSelected = true;
                 else if (!additive) ItemsSource[i].IsSelected = false;
             }
+        }
+
+        /// <summary>The part of the screen (physical pixels) where this fence shows its tiles: the scroll
+        /// area's viewport, within the window. Null while the body is hidden (rolled up).</summary>
+        private Rect? ShownTilesAreaPx()
+        {
+            if (!Scroller.IsVisible) return null;
+            try
+            {
+                var view = new Rect(Scroller.PointToScreen(new Point(0, 0)),
+                                    Scroller.PointToScreen(new Point(Scroller.ViewportWidth, Scroller.ViewportHeight)));
+                view.Intersect(DesktopHelper.WindowRectPx(Hwnd));
+                return view.IsEmpty ? null : view;
+            }
+            catch { return null; }
+        }
+
+        /// <summary>Does the lasso touch the part of a tile that can be seen (<paramref name="shownPx"/>)?</summary>
+        internal static bool LassoTouchesTile(Rect lassoPx, Rect tilePx, Rect shownPx)
+        {
+            var seen = Rect.Intersect(tilePx, shownPx);
+            return !seen.IsEmpty && seen.Width > 0 && seen.Height > 0 && lassoPx.IntersectsWith(seen);
         }
 
         // Fallback delete (single fence) used only if MainWindow hasn't wired the global one.
@@ -2564,6 +2675,8 @@ namespace Pickets
         {
             // Clicks that land on an item are handled by the item itself. Monitors have nothing to select.
             if (IsMonitor || FindItem(e.OriginalSource as DependencyObject) != null) return;
+            // The scrollbar only scrolls: the selection stays and no rubber band starts (ITEM-037).
+            if (OnScrollBar(e.OriginalSource as DependencyObject)) return;
 
             Scroller.Focus();
             _marqueeAdditive = (Keyboard.Modifiers & ModifierKeys.Control) == ModifierKeys.Control;
@@ -2639,6 +2752,17 @@ namespace Pickets
             return null;
         }
 
+        /// <summary>Is <paramref name="start"/> part of the scroll area's scrollbar (arrows, track, thumb)?</summary>
+        private bool OnScrollBar(DependencyObject? start)
+        {
+            while ((start is Visual or System.Windows.Media.Media3D.Visual3D) && start != Scroller)
+            {
+                if (start is System.Windows.Controls.Primitives.ScrollBar) return true;
+                start = VisualTreeHelper.GetParent(start);
+            }
+            return false;
+        }
+
         // WPF DragEventArgs explicitly (avoid WinForms ambiguity)
         private void FenceWindow_DragEnter(object sender, System.Windows.DragEventArgs e)
         {
@@ -2652,7 +2776,11 @@ namespace Pickets
             if (e.Data.GetDataPresent(ItemPathsFormat) && IsRealIcon)
                 e.Effects = System.Windows.DragDropEffects.Move;
             else if (e.Data.GetDataPresent(System.Windows.DataFormats.FileDrop))
-                e.Effects = System.Windows.DragDropEffects.Copy;
+                // A portal's own files going back where they are copy nothing (PORTAL-045).
+                e.Effects = !IsRealIcon && e.Data.GetData(System.Windows.DataFormats.FileDrop) is string[] dropped &&
+                            PortalDropDoesNothing(dropped, _currentFolder, ReferenceEquals(_dragSource, this), Directory.Exists)
+                    ? System.Windows.DragDropEffects.None
+                    : System.Windows.DragDropEffects.Copy;
             else
                 e.Effects = System.Windows.DragDropEffects.None;
             e.Handled = true;
@@ -2678,6 +2806,13 @@ namespace Pickets
 
             if (!IsRealIcon)
             {
+                // Tiles nudged inside this portal, or its own files dropped back: nothing (PORTAL-045).
+                if (PortalDropDoesNothing(paths, _currentFolder, ReferenceEquals(_dragSource, this), Directory.Exists))
+                {
+                    e.Handled = true;
+                    return;
+                }
+
                 // A single folder dropped on a portal: offer to show that folder here.
                 if (paths.Length == 1 && Directory.Exists(paths[0]))
                 {
@@ -2686,12 +2821,11 @@ namespace Pickets
                 }
 
                 // Files: copy them into the folder being shown. Dropped folders are skipped
-                // for safety (no recursive copies by accident).
-                foreach (var p in paths)
+                // for safety (no recursive copies by accident), and so are files already there.
+                foreach (var p in PortalFilesToCopy(paths, _currentFolder, Directory.Exists))
                 {
                     try
                     {
-                        if (Directory.Exists(p)) continue;
                         // Never over a file: a taken name gets the first free one, "b (2).txt" (PORTAL-044).
                         File.Copy(p, UniqueDesktopPath(_currentFolder, Path.GetFileName(p)));
                     }
@@ -2777,6 +2911,33 @@ namespace Pickets
             menu.IsOpen = true;
         }
 
+        /// <summary>True when a drop on a portal showing <paramref name="folder"/> would only put its
+        /// files back where they are (PORTAL-045): it came from this same portal, or every path is
+        /// already in that folder (a single folder still gets the PORTAL-043 menu). String checks plus
+        /// at most one folder check, so DragOver stays cheap.</summary>
+        internal static bool PortalDropDoesNothing(IReadOnlyList<string> paths, string folder, bool fromThisPortal, Func<string, bool> isDirectory)
+        {
+            if (fromThisPortal) return true;
+            if (paths.Count == 1 && isDirectory(paths[0])) return false;
+            return paths.Count > 0 && paths.All(p => IsDirectlyIn(p, folder));
+        }
+
+        /// <summary>The dropped files a portal showing <paramref name="folder"/> copies in: files only
+        /// (PORTAL-044), and never one already in that folder (PORTAL-045).</summary>
+        internal static List<string> PortalFilesToCopy(IEnumerable<string> paths, string folder, Func<string, bool> isDirectory)
+            => paths.Where(p => !isDirectory(p) && !IsDirectlyIn(p, folder)).ToList();
+
+        private static bool IsDirectlyIn(string path, string folder)
+        {
+            try
+            {
+                var parent = Path.GetDirectoryName(Path.GetFullPath(path).TrimEnd('\\'));
+                return parent != null && string.Equals(parent.TrimEnd('\\'), Path.GetFullPath(folder).TrimEnd('\\'),
+                                                       StringComparison.OrdinalIgnoreCase);
+            }
+            catch { return false; }
+        }
+
         /// <summary>"Notes.lnk", or "Notes (2).lnk" and so on when that name is taken, so a drop
         /// never overwrites (or takes over) something already on the desktop.</summary>
         internal static string UniqueDesktopPath(string folder, string fileName)
@@ -2798,7 +2959,7 @@ namespace Pickets
                     if (asShortcut)
                     {
                         // Reference the item in place with a .lnk on the real desktop.
-                        var linkPath = UniqueDesktopPath(userDesktop, $"{Path.GetFileNameWithoutExtension(src)}.lnk");
+                        var linkPath = UniqueDesktopPath(userDesktop, ShortcutNameFor(src));
                         ShellLink.CreateShortcut(linkPath, src);
                         assigned.Add(linkPath);
                     }
@@ -2816,6 +2977,11 @@ namespace Pickets
 
             if (assigned.Count > 0) AssignToThisFence(assigned);
         }
+
+        /// <summary>The name of a shortcut to a dropped item (ITEM-046): a file without its
+        /// extension, a folder by its whole name ("Project.Alpha" has no extension to drop).</summary>
+        internal static string ShortcutNameFor(string src) =>
+            (Directory.Exists(src) ? Path.GetFileName(src) : Path.GetFileNameWithoutExtension(src)) + ".lnk";
 
         // ---------- Context menu actions ----------
 
@@ -2892,18 +3058,26 @@ namespace Pickets
                 return;
             }
 
-            try
+            // Into the folder being shown; an unavailable portal's folder is never created (PORTAL-024).
+            bool added = false;
+            string message = SystemShortcuts.CantReachMessage;
+            if (!IsPortalUnavailable)
             {
-                SetWatcherEnabled(false);
-                int count = SystemShortcuts.AddToFolder(_model.FolderPath);
-                ReloadItems();
-                MessageBox.Show($"Added {count} system shortcut(s).",
-                    "Pickets", MessageBoxButton.OK, MessageBoxImage.Information);
+                try
+                {
+                    SetWatcherEnabled(false);
+                    added = SystemShortcuts.TryAddToFolder(_currentFolder, out message);
+                    if (added) ReloadItems();
+                }
+                finally
+                {
+                    SetWatcherEnabled(true);
+                }
             }
-            finally
-            {
-                SetWatcherEnabled(true);
-            }
+            // Only a write that failed is a warning; an unreachable folder is just reported.
+            bool failed = !added && message != SystemShortcuts.CantReachMessage;
+            MessageBox.Show(message, "Pickets", MessageBoxButton.OK,
+                            failed ? MessageBoxImage.Warning : MessageBoxImage.Information);
         }
 
         private void Transparency_Click(object sender, RoutedEventArgs e)
@@ -2935,6 +3109,7 @@ namespace Pickets
             MiMonitorAdd.Visibility = MiMonitorEdit.Visibility = IsMonitor ? Visibility.Visible : Visibility.Collapsed;
             if (IsMonitor) FillAddTileMenu(MiMonitorAdd);
             MiOpenFolder.Visibility = SortMenu.Visibility = MiSystemShortcuts.Visibility = itemsOnly;
+            MiSystemShortcuts.IsEnabled = !(_model.IsPortal && IsPortalUnavailable); // PORTAL-024
             IconSizeMenu.Header = IsMonitor ? "Tile size" : "Icon size";
             // A portal can hold a whole folder's worth of files, so "Open all" is for fences only.
             MiOpenAll.Visibility = IsRealIcon && ItemsSource.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -3027,14 +3202,17 @@ namespace Pickets
         /// <summary>Same as Delete Fence… in the fence menu (MainWindow confirms).</summary>
         public void RequestDelete() => DeleteRequested?.Invoke(this, EventArgs.Empty);
 
+        private bool _locating;
+
         /// <summary>Help the user find this fence: lift it above all windows for a moment and
         /// pulse its border.</summary>
         public void Locate()
         {
             if (!IsVisible) Show();
+            if (_locating) return; // one pulse at a time: a second would take the first's blue for the border
+            _locating = true;
             SetRaised(true);
 
-            var original = RootBorder.BorderBrush;
             var pulse = new SolidColorBrush(MediaColor.FromRgb(0x3B, 0x82, 0xF6));
             RootBorder.BorderBrush = pulse;
             RootBorder.BorderThickness = new Thickness(3);
@@ -3051,9 +3229,11 @@ namespace Pickets
             done.Tick += (_, __) =>
             {
                 done.Stop();
-                RootBorder.BorderBrush = original;
+                // Back to the XAML's theme brush, so the border follows light, dark and high contrast again.
+                RootBorder.SetResourceReference(Border.BorderBrushProperty, "Fence.Edge");
                 RootBorder.BorderThickness = new Thickness(1);
                 SetRaised(false);
+                _locating = false;
             };
             done.Start();
         }

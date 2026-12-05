@@ -30,6 +30,11 @@ namespace Pickets
             }
         }
 
+        /// <summary>Whether a change on the Settings page writes or deletes the startup entry (CFG-042):
+        /// only when the Start with Windows switch itself moved. Every switch shares one handler, and
+        /// writing on any of them would point the entry at this copy even when it is another copy's.</summary>
+        internal static bool SwitchChangesEntry(bool shownBefore, bool now) => shownBefore != now;
+
         /// <summary>Whether the startup entry should be written again when Pickets starts (CFG-041).</summary>
         /// Only this copy's own entry is kept up to date: missing while the setting is on, pointing at
         /// this exe, or pointing at a file that is gone. Another copy's entry (the installed Pickets,
