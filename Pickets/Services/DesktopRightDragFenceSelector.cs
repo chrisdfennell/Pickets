@@ -61,9 +61,20 @@ namespace Pickets.Services
         internal static Action<Action> Post = a => System.Windows.Application.Current?.Dispatcher.BeginInvoke(a);
         internal static Action HandBack = ReplayRightDown;
 
-        /// <summary>Whether a released box opens the menu (DESK-074, DESK-077).</summary>
-        internal static bool ShowsMenu(bool bigEnough, bool checkStart, Func<bool> startedOnEmpty) =>
-            bigEnough && (!checkStart || startedOnEmpty());
+        // Gives a drag that was Explorer's back to it, from the press to the release point (DESK-077).
+        internal static Action<POINT, POINT> HandBackDrag = ReplayRightDrag;
+
+        /// <summary>Whether a released box opens the menu (DESK-074, DESK-077). A box released before its icon
+        /// check ran that started on an icon (whatever its size) is handed to Explorer as a right-drag instead.</summary>
+        internal static bool ShowsMenu(bool bigEnough, bool checkStart, Func<bool> startedOnEmpty, Action handBackDrag)
+        {
+            if (checkStart && !startedOnEmpty())
+            {
+                handBackDrag();
+                return false;
+            }
+            return bigEnough;
+        }
 
         // The current press still waits for its icon check (Windows' icons showing).
         private bool _iconCheckPending;
@@ -181,8 +192,9 @@ namespace Pickets.Services
                                 _dragging = false;
                                 var rectDip = ScreenToDipRect(RectFromPointsPx(_ptStartPx, data.pt));
                                 bool valid = rectDip.Width >= 16 && rectDip.Height >= 16;
-                                var start = _ptStartPx;
-                                FinishSelectionAndAsk(rectDip, () => ShowsMenu(valid, checkStart, () => EmptyDesktopAt(start.X, start.Y)));
+                                var (start, end) = (_ptStartPx, data.pt);
+                                FinishSelectionAndAsk(rectDip, () => ShowsMenu(valid, checkStart,
+                                    () => EmptyDesktopAt(start.X, start.Y), () => HandBackDrag(start, end)));
                             }
                             else
                             {
@@ -225,6 +237,40 @@ namespace Pickets.Services
 
         private static void ReplayRightDown() =>
             mouse_event(MOUSEEVENTF_RIGHTDOWN, 0, 0, 0, (UIntPtr)InjectedMarker);
+
+        // One batch, so nothing real gets in between; marked so our hook lets every part through. The move in the
+        // middle is past Explorer's drag threshold before the end, so it starts its drag as for a real one.
+        private static void ReplayRightDrag(POINT from, POINT to)
+        {
+            var mid = new POINT { X = (from.X + to.X) / 2, Y = (from.Y + to.Y) / 2 };
+            var inputs = new[]
+            {
+                MouseInput(MOUSEEVENTF_MOVE | MOUSEEVENTF_ABSOLUTE | MOUSEEVENTF_VIRTUALDESK, from),
+                MouseInput(MOUSEEVENTF_RIGHTDOWN, default),
+                MouseInput(MOUSEEVENTF_MOVE | MOUSEEVENTF_ABSOLUTE | MOUSEEVENTF_VIRTUALDESK, mid),
+                MouseInput(MOUSEEVENTF_MOVE | MOUSEEVENTF_ABSOLUTE | MOUSEEVENTF_VIRTUALDESK, to),
+                MouseInput(MOUSEEVENTF_RIGHTUP, default),
+            };
+            SendInput((uint)inputs.Length, inputs, Marshal.SizeOf<INPUT>());
+        }
+
+        // Absolute coordinates run 0..65535 over the whole virtual desktop.
+        private static INPUT MouseInput(uint flags, POINT pt)
+        {
+            int dx = 0, dy = 0;
+            if ((flags & MOUSEEVENTF_ABSOLUTE) != 0)
+            {
+                int left = GetSystemMetrics(SM_XVIRTUALSCREEN), top = GetSystemMetrics(SM_YVIRTUALSCREEN);
+                int width = Math.Max(2, GetSystemMetrics(SM_CXVIRTUALSCREEN)), height = Math.Max(2, GetSystemMetrics(SM_CYVIRTUALSCREEN));
+                dx = (int)Math.Round((pt.X - left) * 65535.0 / (width - 1));
+                dy = (int)Math.Round((pt.Y - top) * 65535.0 / (height - 1));
+            }
+            return new INPUT
+            {
+                type = INPUT_MOUSE,
+                mi = new MOUSEINPUT { dx = dx, dy = dy, dwFlags = flags, dwExtraInfo = (IntPtr)InjectedMarker },
+            };
+        }
 
         private static void SynthesizeRightClick()
         {
@@ -365,6 +411,37 @@ namespace Pickets.Services
 
         [DllImport("user32.dll")]
         private static extern void mouse_event(uint dwFlags, uint dx, uint dy, uint dwData, UIntPtr dwExtraInfo);
+
+        private const uint MOUSEEVENTF_MOVE = 0x0001;
+        private const uint MOUSEEVENTF_VIRTUALDESK = 0x4000;
+        private const uint MOUSEEVENTF_ABSOLUTE = 0x8000;
+        private const uint INPUT_MOUSE = 0;
+        private const int SM_XVIRTUALSCREEN = 76, SM_YVIRTUALSCREEN = 77, SM_CXVIRTUALSCREEN = 78, SM_CYVIRTUALSCREEN = 79;
+
+        // INPUT with its union reduced to the mouse member, the largest one, so the size matches Windows' own.
+        [StructLayout(LayoutKind.Sequential)]
+        private struct INPUT
+        {
+            public uint type;
+            public MOUSEINPUT mi;
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct MOUSEINPUT
+        {
+            public int dx;
+            public int dy;
+            public uint mouseData;
+            public uint dwFlags;
+            public uint time;
+            public IntPtr dwExtraInfo;
+        }
+
+        [DllImport("user32.dll", SetLastError = true)]
+        private static extern uint SendInput(uint nInputs, INPUT[] pInputs, int cbSize);
+
+        [DllImport("user32.dll")]
+        private static extern int GetSystemMetrics(int nIndex);
 
         // Small int rect helper in pixels
         private readonly struct RectPx

@@ -56,14 +56,21 @@ namespace Pickets.Services
         }
 
         /// <summary>Registers the suspended shortcuts again under their own ids (KEY-025). One that
-        /// another app took in the meantime stays off.</summary>
+        /// another app took in the meantime stays off and is forgotten, so a later Resume never takes
+        /// its keys again without an action behind them (KEY-027).</summary>
         public void Resume()
         {
             if (!_suspended) return;
             _suspended = false;
+            var lost = new List<int>();
             foreach (var (id, k) in _keys)
                 if (!RegisterHotKey(_source.Handle, id, k.Modifiers | MOD_NOREPEAT, k.VirtualKey))
-                    _actions.Remove(id);
+                    lost.Add(id);
+            foreach (var id in lost)
+            {
+                _actions.Remove(id);
+                _keys.Remove(id);
+            }
         }
 
         private IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
