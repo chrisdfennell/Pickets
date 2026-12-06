@@ -510,10 +510,62 @@ namespace Pickets.UiTests.Specs.Fences
                     // STYLE-060 saved
                     Assert.Equal(Enum.Parse<FenceIconSize>(tag), model.IconSize);
                     // STYLE-060 the icon size and the tile around it
-                    Assert.Equal((icon, icon + 44.0, icon + 50.0, row), (fence.IconPx, fence.TileWidth, fence.TileHeight, fence.RowIconPx));
+                    Assert.Equal((icon, icon + 44.0, icon + 55.0, row), (fence.IconPx, fence.TileWidth, fence.TileHeight, fence.RowIconPx));
                     SpecUi.RefreshMenu(fence);
                     // STYLE-060 ticked
                     Assert.Equal(new[] { tag }, SpecUi.Ticked(fence.IconSizeMenu));
+                }
+            });
+        }
+
+        [Fact]
+        public void Tile_labels_show_two_full_lines_inside_the_tile()
+        {
+            Ui.Run(() =>
+            {
+                FenceWindow.Options = new AppOptions();
+                var model = SpecUi.Fence("Work", 100, 100, 420, 320);
+                var fence = Open(model);
+                const string name = "a folder name long enough to need three or more lines on any tile";
+                var folder = Path.Combine(Ui.TempFolder(), name);
+                Directory.CreateDirectory(folder);
+                fence.AddItems(new[] { folder });
+                Settle();
+                foreach (var tag in new[] { "Small", "Medium", "Large" })
+                {
+                    SpecUi.Click(SpecUi.ByTag(fence.IconSizeMenu, tag));
+                    Settle();
+                    var label = SpecUi.FindVisual<System.Windows.Controls.TextBlock>(fence).Single(t => t.Text == name);
+
+                    // The label's own line height, for Latin text and for text a fallback font draws.
+                    double Lines(string text)
+                    {
+                        var probe = new System.Windows.Controls.TextBlock
+                        {
+                            Text = text,
+                            FontFamily = label.FontFamily,
+                            FontSize = label.FontSize,
+                            LineHeight = label.LineHeight,
+                            LineStackingStrategy = label.LineStackingStrategy,
+                        };
+                        probe.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                        return probe.DesiredSize.Height;
+                    }
+                    foreach (var line in new[] { "Ag", "日本語" })
+                    {
+                        Assert.True(Math.Abs(Lines(line) - 15) < 0.01, $"ITEM-008 {tag}: a line of '{line}' is 15 px ({Lines(line)})");
+                        Assert.True(Lines(line + "\n" + line) <= label.MaxHeight, $"ITEM-008 {tag}: two lines of '{line}' fit ({Lines(line + "\n" + line)} > {label.MaxHeight})");
+                        Assert.True(Lines(line + "\n" + line + "\n" + line) > label.MaxHeight, $"ITEM-008 {tag}: a third line of '{line}' is cut");
+                    }
+                    Assert.True(label.TextWrapping == TextWrapping.Wrap && label.TextTrimming == TextTrimming.CharacterEllipsis,
+                        $"ITEM-008 {tag}: the label wraps and ends with an ellipsis when cut");
+
+                    // The tile's card, with the label at its full two lines, fits in the tile.
+                    var card = (FrameworkElement)VisualTreeHelper.GetParent(VisualTreeHelper.GetParent(label));
+                    card.Measure(new Size(fence.TileWidth, double.PositiveInfinity));
+                    Assert.True(card.DesiredSize.Height <= fence.TileHeight + 0.5,
+                        $"STYLE-060 {tag}: a two-line label fits in the tile ({card.DesiredSize.Height} > {fence.TileHeight})");
+                    card.InvalidateMeasure();
                 }
             });
         }

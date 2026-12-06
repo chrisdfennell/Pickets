@@ -63,7 +63,8 @@ belong to APP and A11Y. "Saved" means Pickets writes the change to config.json (
 
 ## Icons and view
 - **STYLE-060** Icon size: Small, Medium and Large (saved as `IconSize`, ticked in the menu) show 32, 48 and 64 px
-  icons; a tile is the icon plus 44 px wide and plus 50 px tall, and List rows show 16, 20 and 24 px icons.
+  icons; a tile is the icon plus 44 px wide and plus 55 px tall, room for a two-line label (see ITEM-008), and List
+  rows show 16, 20 and 24 px icons.
 - **STYLE-061** Ctrl + mouse wheel over a fence makes its icons one size larger (wheel up) or smaller (wheel down),
   stopping at Small and Large, and saves the size; without Ctrl the wheel just scrolls.
 - **STYLE-062** View → Icons or List (saved as `View`, ticked in the menu): List shows one row per item instead of
