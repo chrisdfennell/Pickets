@@ -71,7 +71,7 @@ namespace Pickets
         };
         private bool IsListView => _model?.View == FenceView.List;
         public double TileWidth => IconPx + 44;
-        public double TileHeight => IconPx + 50;
+        public double TileHeight => IconPx + 55; // margins 8 + border 2 + padding 10 + gap 5 + two 15 px label lines
         public double TileContentWidth => TileWidth - 8;
 
         public event PropertyChangedEventHandler? PropertyChanged;

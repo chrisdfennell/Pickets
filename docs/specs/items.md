@@ -18,6 +18,8 @@ folder portal (PORTAL) or a system monitor (MON); the lasso across fences on the
 - **ITEM-006** New tiles show at once, without an icon; the icon (or thumbnail) and the list-view details are
   loaded on a background thread and fill in afterwards.
 - **ITEM-007** An ordinary fence with no items says "Drag items here" while it is open.
+- **ITEM-008** In icon view a tile's label wraps onto at most two lines of 15 px each, shown in full; a name that
+  needs more is cut at the end of the second line with "…".
 
 ## Sort order
 - **ITEM-010** The fence menu's Sort by offers Name, Type, Date modified, Size and Manual; the choice is saved per

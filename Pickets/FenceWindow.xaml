@@ -125,7 +125,7 @@
                            Stretch="Uniform"
                            SnapsToDevicePixels="True"
                            UseLayoutRounding="True"/>
-                    <!-- Two-line label, like Fences -->
+                    <!-- Two-line label, like Fences: fixed 15 px lines so two always fit, whatever font draws the name -->
                     <TextBlock Text="{Binding DisplayName}"
                                Foreground="{DynamicResource Fence.LabelFg}"
                                FontSize="11"
@@ -133,7 +133,9 @@
                                TextAlignment="Center"
                                TextWrapping="Wrap"
                                TextTrimming="CharacterEllipsis"
-                               MaxHeight="28"/>
+                               LineHeight="15"
+                               LineStackingStrategy="BlockLineHeight"
+                               MaxHeight="30"/>
                 </StackPanel>
             </Border>
         </DataTemplate>
