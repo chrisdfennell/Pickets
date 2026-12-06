@@ -359,13 +359,20 @@ namespace Pickets.Tests.Specs
                 Assert.True(u.MouseHookProc(0, new IntPtr(WM_RBUTTONDOWN), data) == new IntPtr(1) && u._rightDownOnDesktop && posted.Count == 0,
                             "DESK-070 with the icons hidden Pickets takes the press");
 
-                // A box released before the check ran opens its menu only if it started on empty desktop.
-                Assert.False(DesktopRightDragFenceSelector.ShowsMenu(bigEnough: true, checkStart: true, startedOnEmpty: () => false),
+                // A box released before the check ran opens its menu only if it started on empty desktop; one that
+                // started on an icon is handed to Explorer as a right-drag instead.
+                int drags = 0;
+                void Drag() => drags++;
+                Assert.False(DesktopRightDragFenceSelector.ShowsMenu(bigEnough: true, checkStart: true, startedOnEmpty: () => false, Drag),
                              "DESK-077 a box that started on an icon opens no menu");
-                Assert.True(DesktopRightDragFenceSelector.ShowsMenu(true, true, () => true) &&
-                            DesktopRightDragFenceSelector.ShowsMenu(true, false, () => false) &&
-                            !DesktopRightDragFenceSelector.ShowsMenu(false, false, () => true),
+                Assert.True(drags == 1, "DESK-077 a box released before the check that started on an icon is given to Explorer as a right-drag");
+                Assert.False(DesktopRightDragFenceSelector.ShowsMenu(false, true, () => false, Drag));
+                Assert.True(drags == 2, "DESK-077 so is a box too small for Pickets' menu: the drag was Explorer's");
+                Assert.True(DesktopRightDragFenceSelector.ShowsMenu(true, true, () => true, Drag) &&
+                            DesktopRightDragFenceSelector.ShowsMenu(true, false, () => false, Drag) &&
+                            !DesktopRightDragFenceSelector.ShowsMenu(false, false, () => true, Drag),
                             "DESK-077 otherwise the menu follows DESK-074");
+                Assert.True(drags == 2, "DESK-077 a box that started on empty desktop, or whose check already ran, gives Explorer nothing");
             }
             finally
             {
