@@ -199,3 +199,7 @@ and keeps fences in the desktop layer, sharp on every monitor.
 - **DESK-122** The right-drag box and the lasso are drawn by one overlay over the whole virtual screen, sized in
   pixels and never activated, which draws the box at its screen-pixel spot whatever each monitor's scale; it shows
   nothing until the first box and ignores a box with a negative size.
+- **DESK-123** Drawing the lasso or the right-drag box leaves every monitor's taskbar on top, so the tray icons stay
+  where they are: Windows doesn't take the overlay for a full-screen app, and the box is never drawn above a taskbar
+  that's on top. The lasso stays above the desktop and the fences; fences lifted by Show desktop (DESK-100) that are
+  above a taskbar go just below the lasso. An auto-hiding taskbar that slides in covers the box.

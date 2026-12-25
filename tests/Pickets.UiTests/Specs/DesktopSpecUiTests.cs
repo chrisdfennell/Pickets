@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -745,6 +745,66 @@ namespace Pickets.UiTests.Specs
                 Assert.True(overlay._rect.Width == 40 / s, "DESK-122 a box with a negative size is ignored");
                 overlay.Close();
             });
+        }
+
+        [Fact]
+        public void The_overlays_leave_the_taskbars_alone_and_the_lasso_stays_above_the_fences()
+        {
+            Ui.Run(() =>
+            {
+                var real = ScreenOverlay.IsTaskbar;
+                // This machine's taskbars that are on top now (none while a full-screen app runs, or without Explorer).
+                var shell = TopDown().Where(h => real(h) && IsWindowVisible(h) && (ExStyle(h) & WS_EX_TOPMOST) != 0).ToList();
+                var standIn = Plain(100, 100); // a taskbar of its own, for a machine without one
+                var fence = new FenceWindow(new FenceModel { Name = "Lifted", Left = 200, Top = 200, Width = 300, Height = 200 });
+                ScreenOverlay? lasso = null, box = null;
+                try
+                {
+                    DesktopHelper.SetTopmost(Handle(standIn), true);
+                    ScreenOverlay.IsTaskbar = h => h == Handle(standIn) || real(h);
+                    fence.Show();
+                    Ui.Pump(300);
+                    // As on Show desktop (DESK-100): the fence is on top of everything, the taskbar too.
+                    ShowDesktopWatcher.Lift(new List<IntPtr> { Handle(fence) });
+
+                    lasso = new ScreenOverlay(Brushes.Red, 1, Brushes.Transparent, 0, topmost: true);
+                    lasso.Show();
+                    Ui.Pump(1000); // Windows looks for full-screen windows a moment after they show
+                    var z = TopDown();
+                    Assert.True(shell.All(h => (ExStyle(h) & WS_EX_TOPMOST) != 0),
+                        "DESK-123 the lasso leaves every taskbar on top: Windows doesn't take it for a full-screen app");
+                    var bars = shell.Append(Handle(standIn)).ToList();
+                    Assert.True(bars.All(b => z.IndexOf(b) < z.IndexOf(Handle(lasso))), "DESK-123 the lasso is below every taskbar");
+                    Assert.True(z.IndexOf(Handle(lasso)) < z.IndexOf(Handle(fence)) && (ExStyle(Handle(lasso)) & WS_EX_TOPMOST) != 0,
+                        "DESK-123 and above a fence that was lifted over the taskbar, still on top of the desktop");
+                    Assert.True(IsTopmost(fence), "DESK-123 the fence stays lifted");
+                    lasso.Close();
+                    Ui.Pump(500);
+
+                    box = new ScreenOverlay(Brushes.Red, 1, Brushes.Transparent, 6, topmost: false);
+                    box.Show();
+                    Ui.Pump(1000);
+                    z = TopDown();
+                    Assert.True(shell.All(h => (ExStyle(h) & WS_EX_TOPMOST) != 0 && z.IndexOf(h) < z.IndexOf(Handle(box))),
+                        "DESK-123 the right-drag box leaves every taskbar on top and stays below it");
+                }
+                finally
+                {
+                    ScreenOverlay.IsTaskbar = real;
+                    ShowDesktopWatcher.Stop();
+                    lasso?.Close();
+                    box?.Close();
+                    standIn.Close();
+                }
+            });
+        }
+
+        private static List<IntPtr> TopDown()
+        {
+            var list = new List<IntPtr>();
+            for (var h = GetTopWindow(IntPtr.Zero); h != IntPtr.Zero && list.Count < 10000; h = GetWindow(h, GW_HWNDNEXT))
+                list.Add(h);
+            return list;
         }
 
         [Fact]
