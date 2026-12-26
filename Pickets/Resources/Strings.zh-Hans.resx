@@ -29,4 +29,641 @@
   <data name="Icons_Hint" xml:space="preserve"><value>同时显示或隐藏分区后面的 Windows 桌面图标。</value></data>
   <data name="Tray_Restore" xml:space="preserve"><value>打开 Pickets</value></data>
   <data name="App_Version" xml:space="preserve"><value>版本 {0}</value></data>
+  <data name="About_AFreeOpenSourceAppThat" xml:space="preserve"><value>一款免费开源应用，可将 Windows 桌面整理成可移动、可调整大小的分区。文件留在原处，分区只决定各项目的显示位置。</value></data>
+  <data name="About_ChristopherFennellMITLicenseNotAffiliated" xml:space="preserve"><value>© Christopher Fennell · MIT 许可证 · 与 Stardock 无关联，亦未获其认可。“Fences”是其各自所有者的商标。</value></data>
+  <data name="About_CopyASummaryForABug" xml:space="preserve"><value>复制错误报告摘要，包括版本、Windows、显示器、设置和最近的错误。摘要不含用户名和分区名称。</value></data>
+  <data name="About_CopyDiagnostics" xml:space="preserve"><value>复制诊断信息</value></data>
+  <data name="About_PrivacyPolicy" xml:space="preserve"><value>隐私政策</value></data>
+  <data name="About_ReportAProblem" xml:space="preserve"><value>报告问题</value></data>
+  <data name="About_SourceCodeOnGitHub" xml:space="preserve"><value>GitHub 上的源代码</value></data>
+  <data name="About_Website" xml:space="preserve"><value>网站</value></data>
+  <data name="About_WelcomeTour" xml:space="preserve"><value>欢迎导览</value></data>
+  <data name="Command_Close" xml:space="preserve"><value>关闭</value></data>
+  <data name="Command_Delete" xml:space="preserve"><value>删除</value></data>
+  <data name="Command_DeleteFence" xml:space="preserve"><value>删除分区</value></data>
+  <data name="Command_NewFence" xml:space="preserve"><value>新建分区</value></data>
+  <data name="Command_Rename" xml:space="preserve"><value>重命名</value></data>
+  <data name="Command_Restore" xml:space="preserve"><value>恢复</value></data>
+  <data name="Command_Search" xml:space="preserve"><value>搜索分区…</value></data>
+  <data name="Command_Undo" xml:space="preserve"><value>撤销</value></data>
+  <data name="Count_Fences" xml:space="preserve"><value>{0} 个分区</value></data>
+  <data name="Count_Files" xml:space="preserve"><value>{0} 个文件</value></data>
+  <data name="Count_Items" xml:space="preserve"><value>{0} 个项目</value></data>
+  <data name="Count_OneFence" xml:space="preserve"><value>1 个分区</value></data>
+  <data name="Count_OneItem" xml:space="preserve"><value>1 个项目</value></data>
+  <data name="Count_Selected" xml:space="preserve"><value>{0} 个所选项目</value></data>
+  <data name="Desktop_ControlPanel" xml:space="preserve"><value>控制面板</value></data>
+  <data name="Desktop_CreateFenceHere" xml:space="preserve"><value>在此新建分区</value></data>
+  <data name="Desktop_CreateFolderPortalHere" xml:space="preserve"><value>在此新建文件夹窗口…</value></data>
+  <data name="Desktop_CreateSystemMonitorHere" xml:space="preserve"><value>在此新建系统监视器</value></data>
+  <data name="Desktop_Network" xml:space="preserve"><value>网络</value></data>
+  <data name="Desktop_RecycleBin" xml:space="preserve"><value>回收站</value></data>
+  <data name="Desktop_ThisPC" xml:space="preserve"><value>此电脑</value></data>
+  <data name="Desktop_UsersFiles" xml:space="preserve"><value>用户文件</value></data>
+  <data name="Dialog_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Dialog_No" xml:space="preserve"><value>否</value></data>
+  <data name="Dialog_OK" xml:space="preserve"><value>确定</value></data>
+  <data name="Dialog_Yes" xml:space="preserve"><value>是</value></data>
+  <data name="Fence_ANameCantContainAnyOf" xml:space="preserve"><value>名称不能包含以下字符：&#xA;\ / : * ? " &lt; &gt; |</value></data>
+  <data name="Fence_AddRemoveRenameAndReorderTiles" xml:space="preserve"><value>在设置中添加、删除、重命名和调整磁贴顺序</value></data>
+  <data name="Fence_AddSystemShortcuts" xml:space="preserve"><value>添加系统快捷方式</value></data>
+  <data name="Fence_AddTab" xml:space="preserve"><value>添加标签页</value></data>
+  <data name="Fence_AddTabEllipsis" xml:space="preserve"><value>添加标签页…</value></data>
+  <data name="Fence_AddTabLabel" xml:space="preserve"><value>添加标签页</value></data>
+  <data name="Fence_AddedSystemItemsToThisFence" xml:space="preserve"><value>已将系统项目添加到此分区。</value></data>
+  <data name="Fence_Amber" xml:space="preserve"><value>琥珀色</value></data>
+  <data name="Fence_AndMore" xml:space="preserve"><value>&#xA;……另有 {0} 个</value></data>
+  <data name="Fence_Back" xml:space="preserve"><value>返回</value></data>
+  <data name="Fence_BackBackspace" xml:space="preserve"><value>返回（Backspace）</value></data>
+  <data name="Fence_Background" xml:space="preserve"><value>背景</value></data>
+  <data name="Fence_Blue" xml:space="preserve"><value>蓝色</value></data>
+  <data name="Fence_ChangeFolder" xml:space="preserve"><value>更改文件夹…</value></data>
+  <data name="Fence_ChooseABackgroundPictureOrVideo" xml:space="preserve"><value>选择背景图片或视频</value></data>
+  <data name="Fence_ChooseImageOrVideo" xml:space="preserve"><value>选择图片或视频…</value></data>
+  <data name="Fence_ChooseTheFolderThisPortalShows" xml:space="preserve"><value>选择此文件夹窗口显示的文件夹</value></data>
+  <data name="Fence_ClickToShowDropTilesHere" xml:space="preserve"><value>单击显示 · 将磁贴拖到此处以移至此标签页 · 右键单击查看选项</value></data>
+  <data name="Fence_Close" xml:space="preserve"><value>关闭分区</value></data>
+  <data name="Fence_CloseAll" xml:space="preserve"><value>全部关闭</value></data>
+  <data name="Fence_CloseAllIn" xml:space="preserve"><value>关闭“{0}”中的全部应用</value></data>
+  <data name="Fence_CloseApps" xml:space="preserve"><value>关闭{0}？&#xD;&#xA;&#xD;&#xA;{1}&#xD;&#xA;&#xD;&#xA;有未保存内容的应用会先提示你保存。</value></data>
+  <data name="Fence_CloseFence" xml:space="preserve"><value>关闭分区</value></data>
+  <data name="Fence_CloseFenceReopenItFromThe" xml:space="preserve"><value>关闭分区（可从 Pickets 窗口重新打开）</value></data>
+  <data name="Fence_CloseTheRunningAppsThisFence" xml:space="preserve"><value>关闭此分区（或标签页）启动的应用。各应用仍会提示保存工作</value></data>
+  <data name="Fence_Closed" xml:space="preserve"><value>（已关闭）</value></data>
+  <data name="Fence_CollapseExpand" xml:space="preserve"><value>折叠 / 展开</value></data>
+  <data name="Fence_Color" xml:space="preserve"><value>颜色</value></data>
+  <data name="Fence_CreateAShortcutOnTheDesktop" xml:space="preserve"><value>在桌面创建快捷方式</value></data>
+  <data name="Fence_Custom" xml:space="preserve"><value>自定义…</value></data>
+  <data name="Fence_Darken" xml:space="preserve"><value>调暗</value></data>
+  <data name="Fence_DateModified" xml:space="preserve"><value>修改日期</value></data>
+  <data name="Fence_Default" xml:space="preserve"><value>默认</value></data>
+  <data name="Fence_DeleteFence" xml:space="preserve"><value>删除分区…</value></data>
+  <data name="Fence_DeleteRecycleBin" xml:space="preserve"><value>删除（回收站）</value></data>
+  <data name="Fence_DeleteTab" xml:space="preserve"><value>删除标签页“{0}”</value></data>
+  <data name="Fence_DeleteTabItemsMoveToThe" xml:space="preserve"><value>删除标签页（项目移至第一个标签页）</value></data>
+  <data name="Fence_DeleteTabLabel" xml:space="preserve"><value>删除标签页</value></data>
+  <data name="Fence_DeleteTheTabItsItemsMove" xml:space="preserve"><value>删除标签页“{0}”？&#xA;&#xA;其中的项目将移至“{1}”标签页。桌面上的文件不会被删除。</value></data>
+  <data name="Fence_DragItemsHere" xml:space="preserve"><value>将项目拖到此处</value></data>
+  <data name="Fence_EditManageFenceRenameSortDelete" xml:space="preserve"><value>编辑或管理分区（重命名、排序、删除…）</value></data>
+  <data name="Fence_EnterANewNameForThis" xml:space="preserve"><value>输入此分区的新名称：</value></data>
+  <data name="Fence_ExtraLarge" xml:space="preserve"><value>特大</value></data>
+  <data name="Fence_FillCropToCover" xml:space="preserve"><value>填充（裁剪以覆盖）</value></data>
+  <data name="Fence_Filter" xml:space="preserve"><value>筛选…</value></data>
+  <data name="Fence_Fit" xml:space="preserve"><value>适应</value></data>
+  <data name="Fence_FitShowAll" xml:space="preserve"><value>适应（完整显示）</value></data>
+  <data name="Fence_FitToContents" xml:space="preserve"><value>适合内容</value></data>
+  <data name="Fence_FoldersCantBeMovedOntoThe" xml:space="preserve"><value>无法将文件夹移至桌面，请使用“创建快捷方式”</value></data>
+  <data name="Fence_FrostedGlass" xml:space="preserve"><value>毛玻璃</value></data>
+  <data name="Fence_Glass20" xml:space="preserve"><value>玻璃（20%）</value></data>
+  <data name="Fence_Green" xml:space="preserve"><value>绿色</value></data>
+  <data name="Fence_GrowAndShrinkWithTheItems" xml:space="preserve"><value>随项目数量增减高度。手动调整高度会关闭此选项</value></data>
+  <data name="Fence_High60" xml:space="preserve"><value>高（60%）</value></data>
+  <data name="Fence_IconSize" xml:space="preserve"><value>图标大小</value></data>
+  <data name="Fence_Icons" xml:space="preserve"><value>图标</value></data>
+  <data name="Fence_InvalidName" xml:space="preserve"><value>名称无效</value></data>
+  <data name="Fence_Invisible0" xml:space="preserve"><value>不可见（0%）</value></data>
+  <data name="Fence_KeepFittedToContents" xml:space="preserve"><value>始终适合内容</value></data>
+  <data name="Fence_Large" xml:space="preserve"><value>大</value></data>
+  <data name="Fence_List" xml:space="preserve"><value>列表</value></data>
+  <data name="Fence_LockPositionAndSize" xml:space="preserve"><value>锁定位置和大小</value></data>
+  <data name="Fence_LockedCantBeMovedOrResized" xml:space="preserve"><value>已锁定，无法移动或调整大小</value></data>
+  <data name="Fence_Manual" xml:space="preserve"><value>手动</value></data>
+  <data name="Fence_Medium" xml:space="preserve"><value>中</value></data>
+  <data name="Fence_Medium75" xml:space="preserve"><value>中（75%）</value></data>
+  <data name="Fence_Menu" xml:space="preserve"><value>分区菜单</value></data>
+  <data name="Fence_MoveOneTo" xml:space="preserve"><value>将 1 个项目移至{0}</value></data>
+  <data name="Fence_MoveItemsTo" xml:space="preserve"><value>将 {0} 个项目移至{1}</value></data>
+  <data name="Fence_MoveToFence" xml:space="preserve"><value>移至分区…</value></data>
+  <data name="Fence_MoveToNewFence" xml:space="preserve"><value>移至新分区</value></data>
+  <data name="Fence_MoveToTheDesktop" xml:space="preserve"><value>将{0}移至桌面</value></data>
+  <data name="Fence_MoveToTheRecycleBinThis" xml:space="preserve"><value>将{0}移至回收站？&#xA;&#xA;这会从计算机中删除实际文件或文件夹，同时也会将其从分区移除。</value></data>
+  <data name="Fence_MuteVideoSound" xml:space="preserve"><value>静音背景视频</value></data>
+  <data name="Fence_Name" xml:space="preserve"><value>名称</value></data>
+  <data name="Fence_NameForTheNewTab" xml:space="preserve"><value>新标签页名称：</value></data>
+  <data name="Fence_NewFence" xml:space="preserve"><value>新建分区…</value></data>
+  <data name="Fence_NewName" xml:space="preserve"><value>新名称：</value></data>
+  <data name="Fence_NewNameForThisTab" xml:space="preserve"><value>此标签页的新名称：</value></data>
+  <data name="Fence_None" xml:space="preserve"><value>无</value></data>
+  <data name="Fence_NoneOfTheAppsInThis" xml:space="preserve"><value>此分区中的应用均未运行。</value></data>
+  <data name="Fence_Normal" xml:space="preserve"><value>正常</value></data>
+  <data name="Fence_NothingMatchesTheFilter" xml:space="preserve"><value>没有符合筛选条件的项目</value></data>
+  <data name="Fence_OneRowPerItemWithIts" xml:space="preserve"><value>每个项目占一行，显示大小和日期</value></data>
+  <data name="Fence_Opaque" xml:space="preserve"><value>不透明</value></data>
+  <data name="Fence_OpenAll" xml:space="preserve"><value>全部打开</value></data>
+  <data name="Fence_OpenAllIn" xml:space="preserve"><value>打开“{0}”中的全部项目</value></data>
+  <data name="Fence_OpenAllItems" xml:space="preserve"><value>打开全部 {0} 个项目？</value></data>
+  <data name="Fence_OpenEveryItemInThisFence" xml:space="preserve"><value>一次打开此分区（或标签页）中的所有项目</value></data>
+  <data name="Fence_OpenFileLocation" xml:space="preserve"><value>打开文件所在位置</value></data>
+  <data name="Fence_OpenFolder" xml:space="preserve"><value>打开文件夹</value></data>
+  <data name="Fence_Opened" xml:space="preserve"><value>已展开</value></data>
+  <data name="Fence_PickWhatToShowFenceMenu" xml:space="preserve"><value>选择要显示的内容：分区菜单 → 添加磁贴</value></data>
+  <data name="Fence_PicturesAndVideosJpgJpegPng" xml:space="preserve"><value>图片和视频|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.webp;*.tif;*.tiff;*.mp4;*.m4v;*.mov;*.wmv;*.avi;*.mkv;*.webm|图片|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.webp;*.tif;*.tiff|视频|*.mp4;*.m4v;*.mov;*.wmv;*.avi;*.mkv;*.webm</value></data>
+  <data name="Fence_Pink" xml:space="preserve"><value>粉色</value></data>
+  <data name="Fence_Purple" xml:space="preserve"><value>紫色</value></data>
+  <data name="Fence_QuickLookSpace" xml:space="preserve"><value>快速查看	Space</value></data>
+  <data name="Fence_RearrangeItems" xml:space="preserve"><value>重新排列项目</value></data>
+  <data name="Fence_Red" xml:space="preserve"><value>红色</value></data>
+  <data name="Fence_RemoveBackground" xml:space="preserve"><value>移除背景</value></data>
+  <data name="Fence_RemoveFromFence" xml:space="preserve"><value>从分区移除</value></data>
+  <data name="Fence_Rename" xml:space="preserve"><value>重命名分区</value></data>
+  <data name="Fence_RenameEllipsis" xml:space="preserve"><value>重命名…</value></data>
+  <data name="Fence_RenameTab" xml:space="preserve"><value>重命名标签页</value></data>
+  <data name="Fence_RenameTabEllipsis" xml:space="preserve"><value>重命名标签页…</value></data>
+  <data name="Fence_RenameTabLabel" xml:space="preserve"><value>重命名标签页</value></data>
+  <data name="Fence_ResizeTheFenceSoAllIts" xml:space="preserve"><value>调整分区大小，让所有磁贴无需滚动即可显示</value></data>
+  <data name="Fence_RollUpOrOpen" xml:space="preserve"><value>折叠或展开</value></data>
+  <data name="Fence_RolledUp" xml:space="preserve"><value>已收起，{0}</value></data>
+  <data name="Fence_ShowInThisPortal" xml:space="preserve"><value>在此文件夹窗口中显示“{0}”</value></data>
+  <data name="Fence_Showing" xml:space="preserve"><value>{0}&#xA;筛选：{1}</value></data>
+  <data name="Fence_Size" xml:space="preserve"><value>大小</value></data>
+  <data name="Fence_Slight90" xml:space="preserve"><value>轻微（90%）</value></data>
+  <data name="Fence_Small" xml:space="preserve"><value>小</value></data>
+  <data name="Fence_SortBy" xml:space="preserve"><value>排序依据</value></data>
+  <data name="Fence_Stretch" xml:space="preserve"><value>拉伸</value></data>
+  <data name="Fence_Strong" xml:space="preserve"><value>强</value></data>
+  <data name="Fence_Tab" xml:space="preserve"><value>标签页 {0}</value></data>
+  <data name="Fence_TabOf" xml:space="preserve"><value>标签页 {0}，第 {1} 个，共 {2} 个，</value></data>
+  <data name="Fence_Teal" xml:space="preserve"><value>蓝绿色</value></data>
+  <data name="Fence_ThatFileCouldntBeUsedAs" xml:space="preserve"><value>无法将该文件用作背景。</value></data>
+  <data name="Fence_ThatNameContainsInvalidCharactersFor" xml:space="preserve"><value>该名称包含文件夹名称不允许的字符。请选择其他名称。</value></data>
+  <data name="Fence_TheItemCouldntBeRenamed" xml:space="preserve"><value>无法重命名此项目：&#xA;</value></data>
+  <data name="Fence_TheSelectedItem" xml:space="preserve"><value>所选项目</value></data>
+  <data name="Fence_TheresAlreadyAnItemCalledThere" xml:space="preserve"><value>此处已有名为“{0}”的项目。</value></data>
+  <data name="Fence_TheseApps" xml:space="preserve"><value>这 {0} 个应用</value></data>
+  <data name="Fence_DeleteFailed" xml:space="preserve"><value>无法删除以下项目。项目可能正在使用、需要管理员权限，或删除操作已取消。&#xA;&#xA;{0}</value></data>
+  <data name="Fence_ThisFence" xml:space="preserve"><value>此分区 › {0}</value></data>
+  <data name="Fence_ThisFolderCantBeReachedIt" xml:space="preserve"><value>无法访问此文件夹：&#xA;{0}&#xA;&#xA;连接驱动器或文件夹恢复后，它会自动重新显示。</value></data>
+  <data name="Fence_ThisFolderIsEmpty" xml:space="preserve"><value>此文件夹为空</value></data>
+  <data name="Fence_TileSize" xml:space="preserve"><value>磁贴大小</value></data>
+  <data name="Fence_TitleSize" xml:space="preserve"><value>标题大小</value></data>
+  <data name="Fence_ToOnlyTakeItemsOutOf" xml:space="preserve"><value>&#xA;&#xA;如仅需从分区移除项目，请右键单击并选择“从分区移除”。</value></data>
+  <data name="Fence_Transparency" xml:space="preserve"><value>透明度</value></data>
+  <data name="Fence_Type" xml:space="preserve"><value>类型</value></data>
+  <data name="Fence_Unavailable" xml:space="preserve"><value> （不可用）</value></data>
+  <data name="Fence_VeryHigh40" xml:space="preserve"><value>很高（40%）</value></data>
+  <data name="Fence_View" xml:space="preserve"><value>视图</value></data>
+  <data name="Fence_WindowTitle" xml:space="preserve"><value>{0} 分区</value></data>
+  <data name="Home_AFenceOfWhatYouOpened" xml:space="preserve"><value>显示最近打开项目的分区</value></data>
+  <data name="Home_ALiveViewOfAnyFolder" xml:space="preserve"><value>实时显示任意文件夹的内容</value></data>
+  <data name="Home_AnEmptyFenceAtYourMouse" xml:space="preserve"><value>在鼠标指针处创建空分区</value></data>
+  <data name="Home_AutoImportDesktop" xml:space="preserve"><value>自动导入桌面</value></data>
+  <data name="Home_DeleteFence" xml:space="preserve"><value>删除分区…</value></data>
+  <data name="Home_FindAnyItem" xml:space="preserve"><value>查找任意项目</value></data>
+  <data name="Home_LiveCPUGPUMemoryNetworkAnd" xml:space="preserve"><value>查看处理器、内存和网络等实时数据</value></data>
+  <data name="Home_LocateOnScreen" xml:space="preserve"><value>在屏幕上定位</value></data>
+  <data name="Home_NewFence" xml:space="preserve"><value>新建分区</value></data>
+  <data name="Home_NewFolderPortal" xml:space="preserve"><value>新建文件夹窗口</value></data>
+  <data name="Home_QuitPickets" xml:space="preserve"><value>退出 Pickets</value></data>
+  <data name="Home_RecentFiles" xml:space="preserve"><value>最近使用的文件</value></data>
+  <data name="Home_RightDragOnEmptyDesktopTo" xml:space="preserve"><value>在桌面空白处按住右键拖动可新建分区。双击标题可折叠，右键单击可设置颜色和背景。</value></data>
+  <data name="Home_ShowDesktopIcons" xml:space="preserve"><value>显示桌面图标</value></data>
+  <data name="Home_ShowOrHideWindowsOwnDesktop" xml:space="preserve"><value>显示或隐藏分区后方 Windows 自带的桌面图标</value></data>
+  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>整理到应用、文档和系统分区</value></data>
+  <data name="Home_Tips" xml:space="preserve"><value>提示：</value></data>
+  <data name="Home_YourFences" xml:space="preserve"><value>你的分区</value></data>
+  <data name="Hotkey_IsAlreadyUsedFor" xml:space="preserve"><value>{0} 已用于“{1}”。</value></data>
+  <data name="Hub_ClosePickets" xml:space="preserve"><value>关闭 Pickets</value></data>
+  <data name="Hub_Closed" xml:space="preserve"><value> · {0} 个已关闭</value></data>
+  <data name="Hub_ClosedLabel" xml:space="preserve"><value>已关闭</value></data>
+  <data name="Hub_DeleteTheSavedLayout" xml:space="preserve"><value>删除已保存的布局“{0}”？</value></data>
+  <data name="Hub_DesktopItems" xml:space="preserve"><value> · {0} 个桌面项目</value></data>
+  <data name="Hub_DiagnosticsCopiedPasteThemIntoYour" xml:space="preserve"><value>诊断信息已复制。请将其粘贴到问题报告中。&#xA;&#xA;用户名和电脑名称已替换，分区和文件名称未包含在内，分享前请先检查内容。</value></data>
+  <data name="Hub_ExportYourPicketsLayout" xml:space="preserve"><value>导出 Pickets 布局</value></data>
+  <data name="Hub_FindAnyItem" xml:space="preserve"><value>查找任意项目（{0}）</value></data>
+  <data name="Hub_FindAnyItemInAnyFence" xml:space="preserve"><value>在所有分区中查找项目</value></data>
+  <data name="Hub_FolderPortal" xml:space="preserve"><value>文件夹窗口 · {0} · {1}</value></data>
+  <data name="Hub_Hidden" xml:space="preserve"><value>已隐藏</value></data>
+  <data name="Hub_ImportAPicketsLayout" xml:space="preserve"><value>导入 Pickets 布局</value></data>
+  <data name="Hub_ImportLayout" xml:space="preserve"><value>导入布局</value></data>
+  <data name="Hub_Maximize" xml:space="preserve"><value>最大化</value></data>
+  <data name="Hub_MinimizePicketsToTheTrayOr" xml:space="preserve"><value>将 Pickets 最小化到托盘，还是退出？&#xA;&#xA;仅在 Pickets 运行时，分区才会显示在桌面上。</value></data>
+  <data name="Hub_MinimizeToTray" xml:space="preserve"><value>最小化到托盘</value></data>
+  <data name="Hub_PickADifferentShortcut" xml:space="preserve"><value> 请选择其他快捷键。</value></data>
+  <data name="Hub_PicketsLayout" xml:space="preserve"><value>Pickets 布局 {0:yyyy-MM-dd}</value></data>
+  <data name="Hub_PicketsLayoutJson" xml:space="preserve"><value>Pickets 布局|*.json</value></data>
+  <data name="Hub_PicketsLayoutJsonAllFiles" xml:space="preserve"><value>Pickets 布局|*.json|所有文件|*.*</value></data>
+  <data name="Hub_PressAShortcut" xml:space="preserve"><value>请按快捷键…</value></data>
+  <data name="Hub_RolledUp" xml:space="preserve"><value>已收起</value></data>
+  <data name="Hub_Sandbox" xml:space="preserve"><value> · 沙盒</value></data>
+  <data name="Hub_ShowAllFences" xml:space="preserve"><value>显示所有分区</value></data>
+  <data name="Hub_Shown" xml:space="preserve"><value>已显示</value></data>
+  <data name="Hub_SystemMonitor" xml:space="preserve"><value>系统监视器 · </value></data>
+  <data name="Hub_Tabs" xml:space="preserve"><value>{0} · {1} 个标签页</value></data>
+  <data name="Hub_ThatFileCouldntBeImported" xml:space="preserve"><value>无法导入该文件：&#xA;</value></data>
+  <data name="Hub_TheDiagnosticsCouldntBeCopied" xml:space="preserve"><value>无法复制诊断信息：&#xA;</value></data>
+  <data name="Hub_TheLayoutCouldntBeExported" xml:space="preserve"><value>无法导出布局：&#xA;</value></data>
+  <data name="Hub_KeepNetworkPortals" xml:space="preserve"><value>此布局中的文件夹窗口指向其他电脑上的以下文件夹：&#xA;&#xA;{0}&#xA;&#xA;打开这些窗口会连接到相应的电脑。请仅保留指向可信电脑的窗口。&#xA;&#xA;要保留这些文件夹窗口吗？</value></data>
+  <data name="Import_Summary" xml:space="preserve"><value>自动导入完成。&#xA;&#xA;应用：{0}&#xA;文档：{1}&#xA;系统：{2}</value></data>
+  <data name="Input_Input" xml:space="preserve"><value>输入</value></data>
+  <data name="Item_1Byte" xml:space="preserve"><value>1 字节</value></data>
+  <data name="Item_Bytes" xml:space="preserve"><value>{0:N0} 字节</value></data>
+  <data name="Keyboard_ALetterOrNumber" xml:space="preserve"><value>字母或数字</value></data>
+  <data name="Keyboard_AltWhileDragging" xml:space="preserve"><value>拖动时按住 Alt</value></data>
+  <data name="Keyboard_Anywhere" xml:space="preserve"><value>任意位置</value></data>
+  <data name="Keyboard_ArrowKeysHomeEnd" xml:space="preserve"><value>方向键、Home、End</value></data>
+  <data name="Keyboard_BackspaceAltLeft" xml:space="preserve"><value>Backspace、Alt+左方向键</value></data>
+  <data name="Keyboard_BiggerOrSmallerIcons" xml:space="preserve"><value>放大或缩小图标</value></data>
+  <data name="Keyboard_BringFencesInFrontOfYour" xml:space="preserve"><value>将分区置于窗口前方（按 Esc 或单击其他位置可恢复）</value></data>
+  <data name="Keyboard_ClearTheSelection" xml:space="preserve"><value>清除选择</value></data>
+  <data name="Keyboard_CloseThePreview" xml:space="preserve"><value>关闭预览</value></data>
+  <data name="Keyboard_CtrlDoubleClick" xml:space="preserve"><value>Ctrl+双击</value></data>
+  <data name="Keyboard_CtrlMouseWheel" xml:space="preserve"><value>Ctrl + 鼠标滚轮</value></data>
+  <data name="Keyboard_DoubleClickAMonitorTile" xml:space="preserve"><value>双击监视器磁贴</value></data>
+  <data name="Keyboard_DoubleClickATitle" xml:space="preserve"><value>双击标题</value></data>
+  <data name="Keyboard_DragATitle" xml:space="preserve"><value>拖动标题</value></data>
+  <data name="Keyboard_DragOnTheDesktop" xml:space="preserve"><value>在桌面拖动</value></data>
+  <data name="Keyboard_EscSpace" xml:space="preserve"><value>Esc、空格</value></data>
+  <data name="Keyboard_F6ShiftF6" xml:space="preserve"><value>F6、Shift+F6</value></data>
+  <data name="Keyboard_HideOrShowAllFences" xml:space="preserve"><value>隐藏或显示所有分区</value></data>
+  <data name="Keyboard_InAFence" xml:space="preserve"><value>分区内</value></data>
+  <data name="Keyboard_InASystemMonitor" xml:space="preserve"><value>系统监视器内</value></data>
+  <data name="Keyboard_JumpToTheNextItemStarting" xml:space="preserve"><value>跳到下一个以该字符开头的项目</value></data>
+  <data name="Keyboard_LeftRightUpDown" xml:space="preserve"><value>左、右、上、下</value></data>
+  <data name="Keyboard_MenuKey" xml:space="preserve"><value>菜单键</value></data>
+  <data name="Keyboard_MoveBetweenItems" xml:space="preserve"><value>在项目之间移动</value></data>
+  <data name="Keyboard_MoveBetweenTiles" xml:space="preserve"><value>在磁贴之间移动</value></data>
+  <data name="Keyboard_MoveFreelyNoSnappingAndOut" xml:space="preserve"><value>自由移动，取消吸附并脱离堆叠</value></data>
+  <data name="Keyboard_MoveTheFenceAndTheFences" xml:space="preserve"><value>移动分区及与其堆叠的分区</value></data>
+  <data name="Keyboard_MoveTheSelectedItemsToThe" xml:space="preserve"><value>将选中项目移到回收站</value></data>
+  <data name="Keyboard_NextOrPreviousFence" xml:space="preserve"><value>下一个或上一个分区</value></data>
+  <data name="Keyboard_NextOrPreviousTab" xml:space="preserve"><value>下一个或上一个标签页</value></data>
+  <data name="Keyboard_OpenAFolderInAPortal" xml:space="preserve"><value>在文件资源管理器中打开文件夹窗口内的文件夹</value></data>
+  <data name="Keyboard_OpenDetailsForThatReading" xml:space="preserve"><value>打开该读数的详情</value></data>
+  <data name="Keyboard_OpenDetailsTaskManagerTheDrive" xml:space="preserve"><value>打开详情：任务管理器、驱动器或 Windows 设置</value></data>
+  <data name="Keyboard_OpenTheItem" xml:space="preserve"><value>打开项目</value></data>
+  <data name="Keyboard_OpenTheSelectedItems" xml:space="preserve"><value>打开选中的项目</value></data>
+  <data name="Keyboard_PressF1InAFenceOr" xml:space="preserve"><value>在分区或 Pickets 窗口中按 F1 查看此列表。可在设置中更改全局快捷键。</value></data>
+  <data name="Keyboard_PreviousOrNextItemInThe" xml:space="preserve"><value>分区中的上一个或下一个项目</value></data>
+  <data name="Keyboard_QuickLookALargePreview" xml:space="preserve"><value>快速查看：大图预览</value></data>
+  <data name="Keyboard_RemoveTheTile" xml:space="preserve"><value>移除磁贴</value></data>
+  <data name="Keyboard_RenameGraphOnOrOffMove" xml:space="preserve"><value>重命名、切换图表、移动、移除或添加磁贴</value></data>
+  <data name="Keyboard_RenameTheSelectedItemOrThe" xml:space="preserve"><value>重命名选中项目（未选中时重命名分区）</value></data>
+  <data name="Keyboard_RightClickAMonitorTile" xml:space="preserve"><value>右键单击监视器磁贴</value></data>
+  <data name="Keyboard_RollTheFenceUpOrOpen" xml:space="preserve"><value>折叠或重新展开分区</value></data>
+  <data name="Keyboard_SearchEveryFence" xml:space="preserve"><value>搜索所有分区</value></data>
+  <data name="Keyboard_SelectEverythingInTheFence" xml:space="preserve"><value>选择分区内所有项目</value></data>
+  <data name="Keyboard_SelectItemsAcrossFencesRightDrag" xml:space="preserve"><value>跨分区选择项目（右键拖动可绘制新分区）</value></data>
+  <data name="Keyboard_SelectMoreItems" xml:space="preserve"><value>选择更多项目</value></data>
+  <data name="Keyboard_ShiftArrowKeys" xml:space="preserve"><value>Shift + 方向键</value></data>
+  <data name="Keyboard_SwitchToTheNextDesktopProfile" xml:space="preserve"><value>切换到下一个桌面方案</value></data>
+  <data name="Keyboard_TheTilesMenuRenameGraphOn" xml:space="preserve"><value>打开磁贴菜单：重命名、切换图表、移动或添加磁贴</value></data>
+  <data name="Keyboard_ThisList" xml:space="preserve"><value>此列表</value></data>
+  <data name="Keyboard_Title" xml:space="preserve"><value>键盘快捷键</value></data>
+  <data name="Keyboard_TurnedOffInSettings" xml:space="preserve"><value>（已在设置中关闭）</value></data>
+  <data name="Keyboard_UndoTheLastMoveRemovalTab" xml:space="preserve"><value>撤销上次移动、移除、标签页更改或分区删除</value></data>
+  <data name="Keyboard_UpOneFolderInAFolder" xml:space="preserve"><value>在文件夹窗口中返回上一级</value></data>
+  <data name="Keyboard_WithTheMouse" xml:space="preserve"><value>鼠标操作</value></data>
+  <data name="Layout_Automatic" xml:space="preserve"><value>自动保存 · </value></data>
+  <data name="Layout_ThisFileDoesntContainAPickets" xml:space="preserve"><value>该文件不包含 Pickets 布局。</value></data>
+  <data name="Main_AutoImport" xml:space="preserve"><value>自动导入</value></data>
+  <data name="Main_AutoImportFailed" xml:space="preserve"><value>自动导入失败：&#xA;</value></data>
+  <data name="Main_BeforeAutoImport" xml:space="preserve"><value>自动导入前</value></data>
+  <data name="Main_BeforeDeletingAllFences" xml:space="preserve"><value>删除所有分区前</value></data>
+  <data name="Main_BeforeRestoring" xml:space="preserve"><value>恢复“{0}”前</value></data>
+  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>整理桌面分区前</value></data>
+  <data name="Main_ChooseAFolderToMirrorAs" xml:space="preserve"><value>选择要在文件夹窗口中显示的文件夹</value></data>
+  <data name="Main_CouldntCheckForUpdates" xml:space="preserve"><value>无法检查更新：&#xA;</value></data>
+  <data name="Main_DeleteAllFences" xml:space="preserve"><value>删除所有分区</value></data>
+  <data name="Main_DeleteAllFencesAndPortalsNothing" xml:space="preserve"><value>删除所有分区和文件夹窗口？&#xA;&#xA;桌面上的内容不会被删除，原有桌面图标将恢复。文件夹窗口将被移除，文件夹本身会保留。&#xA;&#xA;当前布局会先保存，可在设置 → 布局中恢复。</value></data>
+  <data name="Main_DeleteFence" xml:space="preserve"><value>删除分区“{0}”</value></data>
+  <data name="Main_DeleteFenceLabel" xml:space="preserve"><value>删除分区“{0}”？&#xA;&#xA;桌面上的项目不会被删除，将移至“{1}”分区。</value></data>
+  <data name="Main_DeleteSystemMonitor" xml:space="preserve"><value>删除系统监视器“{0}”</value></data>
+  <data name="Main_DeleteTheSystemMonitor" xml:space="preserve"><value>删除系统监视器“{0}”？</value></data>
+  <data name="Main_Fence" xml:space="preserve"><value>分区</value></data>
+  <data name="Main_IsAlreadyUsedByAnotherApp" xml:space="preserve"><value>{0} 已被其他应用使用。</value></data>
+  <data name="Main_IsntAValidShortcut" xml:space="preserve"><value>“{0}”不是有效快捷键。</value></data>
+  <data name="Main_Layout" xml:space="preserve"><value>布局 {0:MMM d}</value></data>
+  <data name="Main_Move1ItemToANew" xml:space="preserve"><value>将 1 个项目移至新分区</value></data>
+  <data name="Main_MoveItemsToANewFence" xml:space="preserve"><value>将 {0} 个项目移至新分区</value></data>
+  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>已将 {0} 个项目从桌面分区移至 {1} 个分区。</value></data>
+  <data name="Main_NameThisLayout" xml:space="preserve"><value>布局名称：</value></data>
+  <data name="Main_NoDesktopItemsWereFoundTo" xml:space="preserve"><value>未找到可整理的桌面项目。</value></data>
+  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>桌面分区中没有匹配规则的项目。</value></data>
+  <data name="Main_Portal" xml:space="preserve"><value>文件夹窗口</value></data>
+  <data name="Main_RemovePortal" xml:space="preserve"><value>移除文件夹窗口“{0}”</value></data>
+  <data name="Main_RemovePortalLabel" xml:space="preserve"><value>移除文件夹窗口</value></data>
+  <data name="Main_RemoveThePortalThisOnlyRemoves" xml:space="preserve"><value>移除文件夹窗口“{0}”？&#xA;&#xA;这只会移除分区，文件夹不会被删除：&#xA;{1}</value></data>
+  <data name="Main_RestoreLayout" xml:space="preserve"><value>恢复布局</value></data>
+  <data name="Main_RestoreFences" xml:space="preserve"><value>恢复布局“{0}”？&#xA;&#xA;当前分区将替换为此布局中的分区。桌面内容不会被删除，当前布局会先保存以便恢复。</value><comment>{0} = saved layout name</comment></data>
+  <data name="Main_RestoreFencesAndRules" xml:space="preserve"><value>恢复布局“{0}”？&#xA;&#xA;当前分区将替换为此布局中的分区，自动整理规则也将替换为此布局的规则。桌面内容不会被删除，当前布局会先保存以便恢复。</value><comment>{0} = saved layout name</comment></data>
+  <data name="Main_SaveLayout" xml:space="preserve"><value>保存布局</value></data>
+  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>整理桌面分区</value></data>
+  <data name="Main_MonitorName" xml:space="preserve"><value>系统监视器</value></data>
+  <data name="Main_System" xml:space="preserve"><value>系统监视器 ({0})</value></data>
+  <data name="Main_TheDamagedFileWasKeptAs" xml:space="preserve"><value>&#xA;&#xA;损坏的文件保存在：&#xA;{0}</value></data>
+  <data name="Main_TheFenceHoldsTheDesktopItem" xml:space="preserve"><value>“{0}”分区包含 {1} 个尚未归入其他分区的桌面项目，因此无法移除，但可以隐藏。&#xA;&#xA;隐藏此分区？重启后仍将隐藏。项目会保留在桌面上，仍可通过 Ctrl+Alt+F 查找，也可在 Pickets 窗口的主页恢复分区。</value></data>
+  <data name="Main_TheLayoutCouldntBeSaved" xml:space="preserve"><value>无法保存布局：&#xA;</value></data>
+  <data name="Main_TheUpdateCouldntBeStarted" xml:space="preserve"><value>无法启动更新：&#xA;</value></data>
+  <data name="Main_YourPicketsSettingsFileCouldntBe" xml:space="preserve"><value>无法读取 Pickets 设置文件，且没有可用备份，因此将使用新布局启动。</value></data>
+  <data name="Main_YourPicketsSettingsFileWasDamaged" xml:space="preserve"><value>Pickets 设置文件已损坏，已从上一次备份恢复分区。</value></data>
+  <data name="Main_YoureUpToDateVersion" xml:space="preserve"><value>当前已是最新版本（{0}）。</value></data>
+  <data name="Monitor_1Core" xml:space="preserve"><value>1 个核心</value></data>
+  <data name="Monitor_1Minute" xml:space="preserve"><value>1 分钟</value></data>
+  <data name="Monitor_1Second" xml:space="preserve"><value>1 秒</value></data>
+  <data name="Monitor_AddRemoveRenameAndReorderThis" xml:space="preserve"><value>添加、移除、重命名或调整此监视器的磁贴顺序。</value></data>
+  <data name="Monitor_AddTile" xml:space="preserve"><value>添加磁贴</value></data>
+  <data name="Monitor_Added" xml:space="preserve"><value>已添加 {0}</value></data>
+  <data name="Monitor_AlmostFull" xml:space="preserve"><value>，空间即将用尽</value></data>
+  <data name="Monitor_AsksCloudflaresIcanhazipComForThe" xml:space="preserve"><value>向 Cloudflare 的 icanhazip.com 查询公网地址（该服务也会看到你的地址）</value></data>
+  <data name="Monitor_Bar" xml:space="preserve"><value>条形图</value></data>
+  <data name="Monitor_Battery" xml:space="preserve"><value>电池</value></data>
+  <data name="Monitor_CPUCores" xml:space="preserve"><value>CPU 核心</value></data>
+  <data name="Monitor_ChargeAndTimeLeft" xml:space="preserve"><value>剩余电量和可用时间</value></data>
+  <data name="Monitor_Charging" xml:space="preserve"><value>充电中</value></data>
+  <data name="Monitor_ChooseAMonitorThenAddRemove" xml:space="preserve"><value>选择监视器后，可以添加、移除、重命名或调整其磁贴顺序。</value></data>
+  <data name="Monitor_Clock" xml:space="preserve"><value>时钟</value></data>
+  <data name="Monitor_ConnectionNameAndIPAddress" xml:space="preserve"><value>连接名称与 IP 地址</value></data>
+  <data name="Monitor_DH" xml:space="preserve"><value>{0} 天 {1} 小时</value></data>
+  <data name="Monitor_Disk" xml:space="preserve"><value>磁盘 {0}</value></data>
+  <data name="Monitor_DiskActivity" xml:space="preserve"><value>磁盘活动</value></data>
+  <data name="Monitor_DiskSpace" xml:space="preserve"><value>磁盘空间</value></data>
+  <data name="Monitor_DoubleClickForMoreDetails" xml:space="preserve"><value>双击查看详情</value></data>
+  <data name="Monitor_DownloadAndUploadSpeed" xml:space="preserve"><value>下载和上传速度</value></data>
+  <data name="Monitor_EditTiles" xml:space="preserve"><value>编辑磁贴…</value></data>
+  <data name="Monitor_Free" xml:space="preserve"><value>剩余 {0}</value></data>
+  <data name="Monitor_FreeOf" xml:space="preserve"><value>{0}，共 {2}，剩余 {1}</value></data>
+  <data name="Monitor_FreeSpaceOnADrive" xml:space="preserve"><value>驱动器可用空间</value></data>
+  <data name="Monitor_Graph" xml:space="preserve"><value>折线图</value></data>
+  <data name="Monitor_Graphics" xml:space="preserve"><value>图形处理</value></data>
+  <data name="Monitor_GraphicsProcessorUsage" xml:space="preserve"><value>图形处理器使用率</value></data>
+  <data name="Monitor_H" xml:space="preserve"><value>{0} 小时</value></data>
+  <data name="Monitor_HMin" xml:space="preserve"><value>{0} 小时 {1} 分钟</value></data>
+  <data name="Monitor_High" xml:space="preserve"><value>，高</value></data>
+  <data name="Monitor_Left" xml:space="preserve"><value>剩余 {0}</value></data>
+  <data name="Monitor_LessThanAMinute" xml:space="preserve"><value>不足 1 分钟</value></data>
+  <data name="Monitor_LocalAddress" xml:space="preserve"><value>{0}，{1}，本地地址 {2}</value></data>
+  <data name="Monitor_LogicalCores" xml:space="preserve"><value>{0} 个逻辑核心</value></data>
+  <data name="Monitor_LookingUp" xml:space="preserve"><value>查询中…</value></data>
+  <data name="Monitor_Low" xml:space="preserve"><value>，低</value></data>
+  <data name="Monitor_Memory" xml:space="preserve"><value>内存</value></data>
+  <data name="Monitor_MemoryInUse" xml:space="preserve"><value>已用内存</value></data>
+  <data name="Monitor_Min" xml:space="preserve"><value>{0} 分钟</value></data>
+  <data name="Monitor_Minutes" xml:space="preserve"><value>{0} 分钟</value></data>
+  <data name="Monitor_MoveDown" xml:space="preserve"><value>下移 {0}</value></data>
+  <data name="Monitor_MoveEarlier" xml:space="preserve"><value>向前移动</value></data>
+  <data name="Monitor_MoveLater" xml:space="preserve"><value>向后移动</value></data>
+  <data name="Monitor_MoveUp" xml:space="preserve"><value>上移 {0}</value></data>
+  <data name="Monitor_NameLeaveEmptyForTheUsual" xml:space="preserve"><value>名称（留空使用默认名称）：</value></data>
+  <data name="Monitor_NearlyFull" xml:space="preserve"><value>，剩余空间不足</value></data>
+  <data name="Monitor_NetworkInfo" xml:space="preserve"><value>网络信息</value></data>
+  <data name="Monitor_NoInternetConnection" xml:space="preserve"><value>无互联网连接</value></data>
+  <data name="Monitor_NoTiles" xml:space="preserve"><value>无磁贴</value></data>
+  <data name="Monitor_NotAvailableOnThisPC" xml:space="preserve"><value>此电脑不支持</value></data>
+  <data name="Monitor_NotOnThisPC" xml:space="preserve"><value>（此电脑上不存在）</value></data>
+  <data name="Monitor_Of" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Monitor_OfUsed" xml:space="preserve"><value>已用 {0:0}%（共 {1}）</value></data>
+  <data name="Monitor_Offline" xml:space="preserve"><value>{0}，离线</value></data>
+  <data name="Monitor_OfflineLabel" xml:space="preserve"><value>离线</value></data>
+  <data name="Monitor_OnBattery" xml:space="preserve"><value>使用电池</value></data>
+  <data name="Monitor_OpenDetails" xml:space="preserve"><value>打开详情</value></data>
+  <data name="Monitor_Percent" xml:space="preserve"><value>{0}，百分之 {1:0}，{2}</value></data>
+  <data name="Monitor_PercentAcrossCoresBusiestPercent" xml:space="preserve"><value>{0}，{2} 个核心平均百分之 {1:0}，最繁忙核心百分之 {3:0}</value></data>
+  <data name="Monitor_PercentLabel" xml:space="preserve"><value>{0}，百分之 {1:0}</value></data>
+  <data name="Monitor_PercentUsed" xml:space="preserve"><value>{0}，已用百分之 {1:0}，{2}</value></data>
+  <data name="Monitor_PluggedIn" xml:space="preserve"><value>已接通电源</value></data>
+  <data name="Monitor_PressEnterToOpenMoreDetails" xml:space="preserve"><value>按 Enter 键查看详情</value></data>
+  <data name="Monitor_ProcessorUsage" xml:space="preserve"><value>处理器使用率</value></data>
+  <data name="Monitor_Public" xml:space="preserve"><value>公网 {0}</value></data>
+  <data name="Monitor_PublicAddress" xml:space="preserve"><value>，公网地址 {0}</value></data>
+  <data name="Monitor_PutTheUsualTilesBackOn" xml:space="preserve"><value>将“{0}”恢复为默认磁贴？&#xA;&#xA;此监视器的自定义磁贴名称和选择将丢失。</value></data>
+  <data name="Monitor_RW" xml:space="preserve"><value>读 {0} · 写 {1}</value></data>
+  <data name="Monitor_ReadAndWriteSpeedOfYour" xml:space="preserve"><value>磁盘读写速度</value></data>
+  <data name="Monitor_ReadingWriting" xml:space="preserve"><value>{0}，读取 {1}，写入 {2}</value></data>
+  <data name="Monitor_TransferRate" xml:space="preserve"><value>{0}，接收 {1}，发送 {2}</value></data>
+  <data name="Monitor_Remove" xml:space="preserve"><value>移除 {0}</value></data>
+  <data name="Monitor_RemoveTile" xml:space="preserve"><value>移除磁贴</value></data>
+  <data name="Monitor_Removed" xml:space="preserve"><value>已移除 {0}</value></data>
+  <data name="Monitor_Rename" xml:space="preserve"><value>重命名 {0}</value></data>
+  <data name="Monitor_RenameTile" xml:space="preserve"><value>重命名磁贴…</value></data>
+  <data name="Monitor_RenameTileLabel" xml:space="preserve"><value>重命名磁贴</value></data>
+  <data name="Monitor_ResetTiles" xml:space="preserve"><value>重置磁贴</value></data>
+  <data name="Monitor_Seconds" xml:space="preserve"><value>{0} 秒</value></data>
+  <data name="Monitor_ShowBar" xml:space="preserve"><value>显示条形图</value></data>
+  <data name="Monitor_ShowFor" xml:space="preserve"><value>显示 {1} 的{0}</value></data>
+  <data name="Monitor_ShowGraph" xml:space="preserve"><value>显示曲线图</value></data>
+  <data name="Monitor_ShowPublicIP" xml:space="preserve"><value>显示公网 IP</value></data>
+  <data name="Monitor_ShowSpeedsInBits" xml:space="preserve"><value>以位为单位显示速度</value></data>
+  <data name="Monitor_TimeAndDate" xml:space="preserve"><value>时间和日期</value></data>
+  <data name="Monitor_Unavailable" xml:space="preserve"><value>不可用</value></data>
+  <data name="Monitor_Up" xml:space="preserve"><value>已运行 {0}</value></data>
+  <data name="Monitor_UsageOfEachProcessorCore" xml:space="preserve"><value>各处理器核心使用率</value></data>
+  <data name="Monitor_VeryHigh" xml:space="preserve"><value>，极高</value></data>
+  <data name="Monitor_VeryLow" xml:space="preserve"><value>，极低</value></data>
+  <data name="Monitor_WindowTitle" xml:space="preserve"><value>{0} 系统监视器</value></data>
+  <data name="Monitor_YouDontHaveASystemMonitor" xml:space="preserve"><value>尚无系统监视器。请使用“新建系统监视器”添加。</value></data>
+  <data name="Portal_AnyTime" xml:space="preserve"><value>不限时间</value></data>
+  <data name="Portal_ChangedWithin" xml:space="preserve"><value>修改时间范围</value></data>
+  <data name="Portal_FileNames" xml:space="preserve"><value>文件名</value></data>
+  <data name="Portal_FilterPortal" xml:space="preserve"><value>筛选文件夹窗口</value></data>
+  <data name="Portal_FilterThisPortal" xml:space="preserve"><value>筛选此文件夹窗口</value></data>
+  <data name="Portal_ForExamplePdfDocxOrScreenshot" xml:space="preserve"><value>例如 .pdf .docx 或 screenshot* 或 invoice。设置名称筛选后将隐藏子文件夹。</value></data>
+  <data name="Portal_Last24Hours" xml:space="preserve"><value>最近 24 小时</value></data>
+  <data name="Portal_Last30Days" xml:space="preserve"><value>最近 30 天</value></data>
+  <data name="Portal_Last7Days" xml:space="preserve"><value>最近 7 天</value></data>
+  <data name="Portal_Last90Days" xml:space="preserve"><value>最近 90 天</value></data>
+  <data name="Portal_LastDays" xml:space="preserve"><value>最近 {0} 天</value></data>
+  <data name="Portal_LastYear" xml:space="preserve"><value>最近一年</value></data>
+  <data name="Portal_Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Portal_ShowEverything" xml:space="preserve"><value>显示全部</value></data>
+  <data name="Portal_ShowOnlySomeOfTheFolders" xml:space="preserve"><value>仅显示文件夹中的部分内容，例如 PDF 或新项目。保持两项设置不变即可显示全部。</value></data>
+  <data name="Portal_WindowTitle" xml:space="preserve"><value>{0} 文件夹窗口</value></data>
+  <data name="Preview_CloseSpaceOrEsc" xml:space="preserve"><value>关闭（空格或 Esc）</value></data>
+  <data name="Preview_File" xml:space="preserve"><value>{0} 文件</value></data>
+  <data name="Preview_FileLabel" xml:space="preserve"><value>文件</value></data>
+  <data name="Preview_FolderModified" xml:space="preserve"><value>文件夹 · 修改于 {0:yyyy年M月d日 h:mm tt} · {1}</value></data>
+  <data name="Preview_Modified" xml:space="preserve"><value>{0} · {1} · 修改于 {2:yyyy年M月d日 h:mm tt} · {3}</value></data>
+  <data name="Preview_Next" xml:space="preserve"><value>下一个（→）</value></data>
+  <data name="Preview_NoPreviewForThisKindOf" xml:space="preserve"><value>无法预览此类型的文件。按 Enter 打开。</value></data>
+  <data name="Preview_Open" xml:space="preserve"><value>打开</value></data>
+  <data name="Preview_OpenEnter" xml:space="preserve"><value>打开（Enter）</value></data>
+  <data name="Preview_PlayPause" xml:space="preserve"><value>播放 / 暂停</value></data>
+  <data name="Preview_PressEnterToOpenIt" xml:space="preserve"><value>按 Enter 打开。</value></data>
+  <data name="Preview_PreviewShowsTheFirst256KB" xml:space="preserve"><value>&#xA;&#xA;…（仅预览前 256 KB）</value></data>
+  <data name="Preview_Previous" xml:space="preserve"><value>上一个（←）</value></data>
+  <data name="Preview_Title" xml:space="preserve"><value>快速查看</value></data>
+  <data name="Preview_WindowsItem" xml:space="preserve"><value>Windows 项目</value></data>
+  <data name="Profile_At" xml:space="preserve"><value>{0}</value></data>
+  <data name="Profile_AtOnWeekdays" xml:space="preserve"><value>工作日 {0}</value></data>
+  <data name="Profile_DeleteTheProfileAndItsFence" xml:space="preserve"><value>删除桌面方案“{0}”及其分区布局？&#xA;&#xA;桌面上的内容不会被删除。</value></data>
+  <data name="Profile_GoesToTheNextOne" xml:space="preserve"><value>（按 {0} 切换到下一套）</value></data>
+  <data name="Profile_IsntATimeUse24Hour" xml:space="preserve"><value>“{0}”不是有效时间。请使用 9:00 或 17:30 这样的 24 小时制时间。</value></data>
+  <data name="Profile_KeepSeveralFenceArrangementsLikeWork" xml:space="preserve"><value>保存多套分区布局，例如工作和家庭方案，并在它们之间切换</value></data>
+  <data name="Profile_Main" xml:space="preserve"><value>主方案</value></data>
+  <data name="Profile_MakeAProfile" xml:space="preserve"><value>创建桌面方案…</value></data>
+  <data name="Profile_Name" xml:space="preserve"><value>名称：</value></data>
+  <data name="Profile_NameYourCurrentFences" xml:space="preserve"><value>为当前分区布局命名</value></data>
+  <data name="Profile_NewProfile" xml:space="preserve"><value>新建桌面方案…</value></data>
+  <data name="Profile_NewProfileLabel" xml:space="preserve"><value>新建桌面方案</value></data>
+  <data name="Profile_Profile" xml:space="preserve"><value>方案 {0}</value></data>
+  <data name="Profile_Profiles" xml:space="preserve"><value>桌面方案</value></data>
+  <data name="Profile_Rename" xml:space="preserve"><value>重命名“{0}”…</value></data>
+  <data name="Profile_RenameProfile" xml:space="preserve"><value>重命名桌面方案</value></data>
+  <data name="Profile_StartsAsACopyOfYour" xml:space="preserve"><value>“{0}”最初会复制当前分区。你可以按需调整，切换方案时会保留各自的分区布局。</value></data>
+  <data name="Profile_SwitchAutomatically" xml:space="preserve"><value>自动切换</value></data>
+  <data name="Profile_SwitchBetweenYourFenceArrangements" xml:space="preserve"><value>切换分区布局</value></data>
+  <data name="Profile_SwitchToAutomatically" xml:space="preserve"><value>自动切换到“{0}”</value></data>
+  <data name="Profile_SwitchedToYourFences" xml:space="preserve"><value>已切换到“{0}”桌面方案。</value></data>
+  <data name="Profile_Switches" xml:space="preserve"><value>切换时间 {0}</value></data>
+  <data name="Profile_TheresAlreadyAProfileCalled" xml:space="preserve"><value>名为“{0}”的桌面方案已存在。</value></data>
+  <data name="Profile_TimeOfDayEG9" xml:space="preserve"><value>切换时间，例如 9:00 或 17:30（留空表示不自动切换）。&#xA;如需仅在工作日切换，请在时间后加上 weekdays，例如 9:00 weekdays。</value></data>
+  <data name="Profile_Work" xml:space="preserve"><value>工作</value></data>
+  <data name="Rules_AddRule" xml:space="preserve"><value>＋  添加规则</value></data>
+  <data name="Rules_AnythingElse" xml:space="preserve"><value>其他所有项目</value></data>
+  <data name="Rules_AppsAndAppShortcuts" xml:space="preserve"><value>应用和应用快捷方式</value></data>
+  <data name="Rules_AutoOrganizeNewDesktopItemsUsing" xml:space="preserve"><value>按以下规则自动整理新的桌面项目</value></data>
+  <data name="Rules_AutoOrganizeRules" xml:space="preserve"><value>自动整理规则</value></data>
+  <data name="Rules_ChooseAnExistingFence" xml:space="preserve"><value>选择现有分区</value></data>
+  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>天数，例如 30（提示：使用“保存并立即整理桌面分区”可应用于现有项目）</value></data>
+  <data name="Rules_DeleteRule" xml:space="preserve"><value>删除规则</value></data>
+  <data name="Rules_FenceToPutMatchingItemsIn" xml:space="preserve"><value>选择接收匹配项目的分区</value></data>
+  <data name="Rules_FileTypesEGPngJpg" xml:space="preserve"><value>文件类型，例如 .png .jpg .gif</value></data>
+  <data name="Rules_FilesOfType" xml:space="preserve"><value>指定类型的文件…</value></data>
+  <data name="Rules_Folders" xml:space="preserve"><value>文件夹</value></data>
+  <data name="Rules_LargerThanMB" xml:space="preserve"><value>大于（MB）…</value></data>
+  <data name="Rules_MoveDown" xml:space="preserve"><value>下移</value></data>
+  <data name="Rules_MoveUp" xml:space="preserve"><value>上移</value></data>
+  <data name="Rules_NamesEGInvoiceScreenshotAnything" xml:space="preserve"><value>名称，例如 invoice* screenshot*（* 代表任意内容）</value></data>
+  <data name="Rules_NamesLike" xml:space="preserve"><value>名称匹配…</value></data>
+  <data name="Rules_NeedsANumberOfDaysLike" xml:space="preserve"><value>需要填写天数，例如 30</value></data>
+  <data name="Rules_NeedsANumberOfDaysUp" xml:space="preserve"><value>需要填写天数，最大为 {0}</value></data>
+  <data name="Rules_NeedsASizeInMBLike" xml:space="preserve"><value>需要填写大小（MB），例如 100</value></data>
+  <data name="Rules_NeedsASizeInMBUp" xml:space="preserve"><value>需要填写大小（MB），最大为 {0}</value></data>
+  <data name="Rules_NeedsAtLeastOneFileType" xml:space="preserve"><value>至少需要一种文件类型，例如 .png 或 .pdf</value></data>
+  <data name="Rules_NeedsAtLeastOneNameLike" xml:space="preserve"><value>至少需要一个名称，例如 invoice* 或 screenshot*</value></data>
+  <data name="Rules_NoFencesYetTypeAName" xml:space="preserve"><value>（尚无分区，请输入名称）</value></data>
+  <data name="Rules_NotChangedInDays" xml:space="preserve"><value>未修改天数…</value></data>
+  <data name="Rules_ResetToDefaults" xml:space="preserve"><value>恢复默认值</value></data>
+  <data name="Rules_Rule" xml:space="preserve"><value>规则 {0} {1}。</value></data>
+  <data name="Rules_RuleNeedsAFenceToPut" xml:space="preserve"><value>规则 {0} 需要指定接收项目的分区。</value></data>
+  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>保存并立即整理桌面分区</value></data>
+  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>先保存，再按规则移动桌面分区中的现有项目</value></data>
+  <data name="Rules_SizeInMBEG100" xml:space="preserve"><value>大小（MB），例如 100</value></data>
+  <data name="Rules_WhatThisRuleMatches" xml:space="preserve"><value>此规则匹配的内容</value></data>
+  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>桌面出现新项目时，规则决定它进入哪个分区。规则从上到下检查，首个匹配项生效。未匹配的项目进入桌面分区。分区不存在时会自动创建。</value></data>
+  <data name="Search_ChooseEnterOpenEscClose" xml:space="preserve"><value>↑↓ 选择 · Enter 打开 · Esc 关闭</value></data>
+  <data name="Search_NoMatches" xml:space="preserve"><value>无匹配结果</value></data>
+  <data name="Search_Title" xml:space="preserve"><value>搜索分区</value></data>
+  <data name="Settings_AddATile" xml:space="preserve"><value>添加磁贴</value></data>
+  <data name="Settings_AddTile" xml:space="preserve"><value>添加磁贴  ▾</value></data>
+  <data name="Settings_AsksGitHubForNewVersionsAt" xml:space="preserve"><value>启动时及此后每天一次向 GitHub 检查新版本。</value></data>
+  <data name="Settings_AutoOrganizeNewDesktopItems" xml:space="preserve"><value>自动整理新的桌面项目</value></data>
+  <data name="Settings_BringFencesInFrontOfWindows" xml:space="preserve"><value>将分区置于窗口前方</value></data>
+  <data name="Settings_CheckForUpdatesAutomatically" xml:space="preserve"><value>自动检查更新</value></data>
+  <data name="Settings_ChooseWhichFenceAppsFoldersAnd" xml:space="preserve"><value>选择应用、文件夹和文件类型所属的分区。</value></data>
+  <data name="Settings_ClickTheBoxThenPressThe" xml:space="preserve"><value>单击方框，然后按下新的快捷键。</value></data>
+  <data name="Settings_CurrentVersion" xml:space="preserve"><value>当前版本</value></data>
+  <data name="Settings_DeleteAllFences" xml:space="preserve"><value>删除所有分区</value></data>
+  <data name="Settings_DeleteAllFencesEllipsis" xml:space="preserve"><value>删除所有分区…</value></data>
+  <data name="Settings_DeleteThisLayout" xml:space="preserve"><value>删除此布局</value></data>
+  <data name="Settings_DragTheWholeStack" xml:space="preserve"><value>拖动整个堆叠</value></data>
+  <data name="Settings_DraggingATitleBarMovesEvery" xml:space="preserve"><value>拖动标题栏可移动堆叠中的所有分区；按住 Alt 可只移动当前分区。需启用“保持分区堆叠”。</value></data>
+  <data name="Settings_EditRules" xml:space="preserve"><value>编辑规则…</value></data>
+  <data name="Settings_Export" xml:space="preserve"><value>导出…</value></data>
+  <data name="Settings_ExportYourFencesAndRulesTo" xml:space="preserve"><value>将分区和规则导出到文件，再在另一台电脑上导入。桌面和用户文件夹中的项目也会在那台电脑上找到。</value></data>
+  <data name="Settings_Fences" xml:space="preserve"><value>分区</value></data>
+  <data name="Settings_FencesSnappedOneUnderAnotherForm" xml:space="preserve"><value>上下吸附的分区会形成堆叠，折叠其中一个时，下方分区会随之上移。按住 Alt 拖动标题栏可移动整个堆叠。</value></data>
+  <data name="Settings_GoBackToTheUsualTiles" xml:space="preserve"><value>恢复常规磁贴</value></data>
+  <data name="Settings_GraphLength" xml:space="preserve"><value>图表历史长度</value></data>
+  <data name="Settings_HideFileExtensions" xml:space="preserve"><value>隐藏文件扩展名</value></data>
+  <data name="Settings_HoldAltWhileDraggingToMove" xml:space="preserve"><value>拖动时按住 Alt 可自由移动。</value></data>
+  <data name="Settings_HowMuchRecentHistoryTheGraphs" xml:space="preserve"><value>图表显示的近期历史长度。</value></data>
+  <data name="Settings_HowOftenMonitorsTakeNewReadings" xml:space="preserve"><value>监视器获取新读数的频率。降低频率可稍微减少功耗。</value></data>
+  <data name="Settings_Import" xml:space="preserve"><value>导入…</value></data>
+  <data name="Settings_KeepStackedFencesTogether" xml:space="preserve"><value>保持分区堆叠</value></data>
+  <data name="Settings_Layouts" xml:space="preserve"><value>布局</value></data>
+  <data name="Settings_LineFencesUpOnA20" xml:space="preserve"><value>将分区对齐到 20 像素网格。</value></data>
+  <data name="Settings_MonitorToEdit" xml:space="preserve"><value>要编辑的监视器</value></data>
+  <data name="Settings_MoveToAnotherPC" xml:space="preserve"><value>迁移到另一台电脑</value></data>
+  <data name="Settings_NetworkAndDiskSpeedsInMbps" xml:space="preserve"><value>将网速和磁盘读写速度的单位从 MB/s 改为 Mbps，与宽带套餐的单位一致。</value></data>
+  <data name="Settings_NetworkInfoTilesAlsoShowThe" xml:space="preserve"><value>网络信息磁贴也会显示互联网看到的地址。开启此选项后，Pickets 会向 Cloudflare 的 icanhazip.com 查询，该服务也会看到你的地址。连接变化时会查询，最多每 15 分钟一次。</value></data>
+  <data name="Settings_NewFilesGoToAFence" xml:space="preserve"><value>新文件将按规则放入对应分区。</value></data>
+  <data name="Settings_NewSystemMonitor" xml:space="preserve"><value>新建系统监视器</value></data>
+  <data name="Settings_NextDesktopProfile" xml:space="preserve"><value>下一个桌面方案</value></data>
+  <data name="Settings_NoSavedLayoutsYetPicketsAlso" xml:space="preserve"><value>尚无已保存的布局。进行重大更改前，Pickets 也会自动保存布局。</value></data>
+  <data name="Settings_OneOpenFencePerStack" xml:space="preserve"><value>每个堆叠仅展开一个分区</value></data>
+  <data name="Settings_OpenFolder" xml:space="preserve"><value>打开文件夹</value></data>
+  <data name="Settings_OpenRolledUpFencesOnHover" xml:space="preserve"><value>悬停时展开已折叠的分区</value></data>
+  <data name="Settings_OpeningAFenceInAStack" xml:space="preserve"><value>打开堆叠中的一个分区时会折叠其他分区。需启用“保持分区堆叠”。</value></data>
+  <data name="Settings_Organizing" xml:space="preserve"><value>正在整理</value></data>
+  <data name="Settings_PreviewsInsteadOfGenericFileIcons" xml:space="preserve"><value>使用预览代替通用文件图标。</value></data>
+  <data name="Settings_ReadingsThisPCCantGiveAre" xml:space="preserve"><value>此电脑无法提供的读数会显示为灰色。也可右键单击监视器中的磁贴。</value></data>
+  <data name="Settings_ReadingsTurnAmberThenRedWhen" xml:space="preserve"><value>CPU、GPU 或内存繁忙、磁盘即将用满或电量偏低时，读数会先变为琥珀色，再变为红色。</value></data>
+  <data name="Settings_Reset" xml:space="preserve"><value>重置</value></data>
+  <data name="Settings_RestTheMouseOnARolled" xml:space="preserve"><value>将鼠标停在已折叠的分区上可预览内容。</value></data>
+  <data name="Settings_Rules" xml:space="preserve"><value>规则</value></data>
+  <data name="Settings_SaveCurrentLayout" xml:space="preserve"><value>保存当前布局…</value></data>
+  <data name="Settings_ShowBudgetInsteadOfBudgetXlsx" xml:space="preserve"><value>显示“Budget”而非“Budget.xlsx”。</value></data>
+  <data name="Settings_ShowPictureAndVideoThumbnails" xml:space="preserve"><value>显示图片和视频缩略图</value></data>
+  <data name="Settings_SnapToAGrid" xml:space="preserve"><value>吸附到网格</value></data>
+  <data name="Settings_SnapToScreenEdgesAndOther" xml:space="preserve"><value>吸附到屏幕边缘和其他分区</value></data>
+  <data name="Settings_StartOver" xml:space="preserve"><value>重新开始</value></data>
+  <data name="Settings_SwitchToYourNextSetOf" xml:space="preserve"><value>切换到下一组分区（桌面方案位于主页）。</value></data>
+  <data name="Settings_SystemMonitor" xml:space="preserve"><value>系统监视器</value></data>
+  <data name="Settings_TheyWorkFromAnyAppEven" xml:space="preserve"><value>可在任意应用中使用，即使 Pickets 在托盘中运行。</value></data>
+  <data name="Settings_Tiles" xml:space="preserve"><value>磁贴</value></data>
+  <data name="Settings_UpdateEvery" xml:space="preserve"><value>更新间隔</value></data>
+  <data name="Settings_Updates" xml:space="preserve"><value>更新</value></data>
+  <data name="Settings_UseCtrlAltShiftOrWin" xml:space="preserve"><value>使用 Ctrl、Alt、Shift 或 Win 加一个按键。</value></data>
+  <data name="Settings_UseGlobalShortcuts" xml:space="preserve"><value>使用全局快捷键</value></data>
+  <data name="Settings_UseYourFencesWithoutMinimizingAnything" xml:space="preserve"><value>无需最小化窗口即可使用分区。单击其他窗口或按 Esc 可将其恢复。</value></data>
+  <data name="Settings_WarningColors" xml:space="preserve"><value>警告颜色</value></data>
+  <data name="Settings_YourNormalDesktopIconsComeBack" xml:space="preserve"><value>将恢复正常桌面图标。当前布局会先保存。</value></data>
+  <data name="Shortcuts_AddedSystemShortcutS" xml:space="preserve"><value>已添加 {0} 个系统快捷方式。</value></data>
+  <data name="Shortcuts_CouldNotFindTheFolder" xml:space="preserve"><value>找不到文件夹“{0}”。</value></data>
+  <data name="Shortcuts_TheSystemShortcutsCouldntBeAdded" xml:space="preserve"><value>无法添加系统快捷方式。&#xA;&#xA;</value></data>
+  <data name="Shortcuts_ThisFolderCantBeReachedSo" xml:space="preserve"><value>无法访问该文件夹，未添加快捷方式。</value></data>
+  <data name="Startup_AnotherCopyOfPicketsIsStuck" xml:space="preserve"><value>另一个 Pickets 实例已卡住且无响应。如果任务管理器也无法结束它，请重启 Windows 后再启动 Pickets。</value></data>
+  <data name="Startup_PicketsCouldntBringYourDesktopIcons" xml:space="preserve"><value>Pickets 无法自动恢复桌面图标。&#xA;&#xA;右键单击桌面空白处，选择“查看 → 显示桌面图标”。</value></data>
+  <data name="Startup_PicketsCouldntStartTheDetailsAre" xml:space="preserve"><value>Pickets 无法启动：{0}&#xA;&#xA;详情见错误日志：&#xA;{1}</value></data>
+  <data name="Startup_PicketsIsRunningWhileItRuns" xml:space="preserve"><value>Pickets 正在运行。运行期间，桌面项目会显示在分区中，而非显示为桌面图标。&#xA;&#xA;如需恢复原桌面，请通过托盘图标退出 Pickets。</value></data>
+  <data name="Startup_UnexpectedErrorUIThreadDetailsWere" xml:space="preserve"><value>意外错误（界面线程）。详情已记录。&#xA;</value></data>
+  <data name="Startup_YourDesktopIconsAreBack" xml:space="preserve"><value>桌面图标已恢复。</value></data>
+  <data name="Tray_CheckForUpdates" xml:space="preserve"><value>检查更新…</value></data>
+  <data name="Tray_DeleteAllFences" xml:space="preserve"><value>删除所有分区…</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>退出</value></data>
+  <data name="Tray_HideAllFences" xml:space="preserve"><value>隐藏所有分区</value></data>
+  <data name="Tray_NewFolderPortal" xml:space="preserve"><value>新建文件夹窗口…</value></data>
+  <data name="Tray_NewSystemMonitor" xml:space="preserve"><value>新建系统监视器</value></data>
+  <data name="Tray_SearchFences" xml:space="preserve"><value>搜索分区…</value></data>
+  <data name="Tray_ShowAllFences" xml:space="preserve"><value>显示所有分区</value></data>
+  <data name="Tray_StillRunningDoubleClickTheTray" xml:space="preserve"><value>仍在运行。双击托盘图标以恢复。</value></data>
+  <data name="Tray_ToggleDesktopIcons" xml:space="preserve"><value>切换桌面图标</value></data>
+  <data name="Undo_NothingToUndo" xml:space="preserve"><value>没有可撤销的操作</value></data>
+  <data name="Undo_Undo" xml:space="preserve"><value>撤销：{0}</value></data>
+  <data name="Undo_Undone" xml:space="preserve"><value>已撤销：{0}</value></data>
+  <data name="Updates_CheckNow" xml:space="preserve"><value>立即检查</value></data>
+  <data name="Updates_DownloadingUpdate" xml:space="preserve"><value>正在下载更新…</value></data>
+  <data name="Updates_InstallNow" xml:space="preserve"><value>立即安装</value></data>
+  <data name="Updates_Install" xml:space="preserve"><value>安装时会关闭 Pickets，完成更新后自动重启。现有分区会保留。</value></data>
+  <data name="Updates_InstallForEveryone" xml:space="preserve"><value>安装时会关闭 Pickets，Windows 会请求管理员权限。完成更新后自动重启。现有分区会保留。</value></data>
+  <data name="Updates_Later" xml:space="preserve"><value>稍后</value></data>
+  <data name="Updates_NoReleaseNotes" xml:space="preserve"><value>暂无版本说明。</value></data>
+  <data name="Updates_NothingArrivedFromTheServerFor" xml:space="preserve"><value>服务器已连续 60 秒未返回数据。</value></data>
+  <data name="Updates_OpenDownloadPage" xml:space="preserve"><value>打开下载页面</value></data>
+  <data name="Updates_PicketsIsAvailable" xml:space="preserve"><value>Pickets {0} 已发布</value></data>
+  <data name="Updates_PicketsUpdate" xml:space="preserve"><value>Pickets 更新</value></data>
+  <data name="Updates_SkipThisVersion" xml:space="preserve"><value>跳过此版本</value></data>
+  <data name="Updates_TheDownloadedUpdateDidntMatchIts" xml:space="preserve"><value>下载的更新与官方公布的校验值不符，已停止安装。</value></data>
+  <data name="Updates_TheUpdateCouldntBeDownloaded" xml:space="preserve"><value>无法下载更新：</value></data>
+  <data name="Updates_Portable" xml:space="preserve"><value>当前副本并非通过安装程序安装，请从发布页面下载新版本。</value></data>
+  <data name="Updates_NoInstaller" xml:space="preserve"><value>此版本没有适用于当前副本的安装程序，请从发布页面下载新版本。</value></data>
+  <data name="Updates_ThisReleaseHasNoInstallerForThisPC" xml:space="preserve"><value>本次发布没有适合此电脑的安装包。</value></data>
+  <data name="Updates_WhatsNew" xml:space="preserve"><value>更新内容</value></data>
+  <data name="Updates_YouHave" xml:space="preserve"><value>当前版本为 {0}。</value></data>
+  <data name="Welcome_DoubleClickAFencesTitle" xml:space="preserve"><value>双击分区标题</value></data>
+  <data name="Welcome_HideAllFences" xml:space="preserve"><value>隐藏所有分区</value></data>
+  <data name="Welcome_HidesOrShowsAllFences" xml:space="preserve"><value>隐藏或显示所有分区。</value></data>
+  <data name="Welcome_Manual" xml:space="preserve"><value>我自己设置</value></data>
+  <data name="Welcome_NothingChangesUntilYouSaySo" xml:space="preserve"><value>在你确认前不会更改任何内容。</value></data>
+  <data name="Welcome_OnTheHomePageHidesOr" xml:space="preserve"><value>可在主页隐藏或显示所有分区。</value></data>
+  <data name="Welcome_OnTheHomePageSearchesEvery" xml:space="preserve"><value>可在主页搜索所有分区。 </value></data>
+  <data name="Welcome_Organize" xml:space="preserve"><value>帮我整理桌面</value></data>
+  <data name="Welcome_RightDragOnEmptyDesktop" xml:space="preserve"><value>在桌面空白处按住右键拖动</value></data>
+  <data name="Welcome_SearchesEveryFence" xml:space="preserve"><value>搜索所有分区。 </value></data>
+  <data name="Welcome_Title" xml:space="preserve"><value>欢迎使用 Pickets</value></data>
+  <data name="Welcome_ToDrawANewFenceThen" xml:space="preserve"><value>即可新建分区，再把项目拖入。按住左键拖动可跨分区选择项目。</value></data>
+  <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>可折叠分区，悬停可预览内容。右键单击标题可设置颜色、排序等。</value></data>
+  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>想快速开始吗？Pickets 可将桌面整理为应用、文档和系统分区。之后仍可自由调整。</value></data>
+  <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>将桌面整理为分区。</value></data>
+  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>在你将项目放入分区或让 Pickets 整理之前，桌面保持原样。此后桌面项目会显示在分区中，未归入其他分区的项目显示在桌面分区。项目不会移动或复制，退出后恢复正常桌面图标。</value></data>
 </root>

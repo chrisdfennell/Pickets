@@ -328,16 +328,16 @@ namespace Pickets.Services
                     // opened from the click (the portal's folder picker) would otherwise belong to
                     // the owner window and close with it.
                     Action<Rect>? chosen = null;
-                    var miCreate = new System.Windows.Controls.MenuItem { Header = "Create fence here" };
+                    var miCreate = new System.Windows.Controls.MenuItem { Header = Loc.Get("Desktop_CreateFenceHere") };
                     miCreate.Click += (_, __) => chosen = _onConfirm;
 
-                    var miPortal = new System.Windows.Controls.MenuItem { Header = "Create folder portal here…" };
+                    var miPortal = new System.Windows.Controls.MenuItem { Header = Loc.Get("Desktop_CreateFolderPortalHere") };
                     miPortal.Click += (_, __) => chosen = _onPortal;
 
-                    var miMonitor = new System.Windows.Controls.MenuItem { Header = "Create system monitor here" };
+                    var miMonitor = new System.Windows.Controls.MenuItem { Header = Loc.Get("Desktop_CreateSystemMonitorHere") };
                     miMonitor.Click += (_, __) => chosen = _onMonitor;
 
-                    var miCancel = new System.Windows.Controls.MenuItem { Header = "Cancel" };
+                    var miCancel = new System.Windows.Controls.MenuItem { Header = Loc.Get("Dialog_Cancel") };
 
                     cm.Items.Add(miCreate);
                     cm.Items.Add(miPortal);

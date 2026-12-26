@@ -20,6 +20,7 @@ using MediaColor = System.Windows.Media.Color;
 using Point = System.Windows.Point;
 using KeyEventArgs = System.Windows.Input.KeyEventArgs;
 using MouseEventArgs = System.Windows.Input.MouseEventArgs;
+using Pickets.Services;
 
 namespace Pickets
 {
@@ -105,7 +106,7 @@ namespace Pickets
             AllFences.Add(this);
             Closed += (_, __) => AllFences.Remove(this);
 
-            TitleText.Text = model.IsPortal ? "🗁 " + model.Name : model.Name;
+            UpdateTitle();
             UpdateAccessibleName();
             Left = model.Left; Top = model.Top;
             Width = model.Width; Height = model.Height;
@@ -393,10 +394,8 @@ namespace Pickets
         {
             var dlg = new Microsoft.Win32.OpenFileDialog
             {
-                Title = "Choose a background picture or video",
-                Filter = "Pictures and videos|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.webp;*.tif;*.tiff;*.mp4;*.m4v;*.mov;*.wmv;*.avi;*.mkv;*.webm" +
-                         "|Pictures|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.webp;*.tif;*.tiff" +
-                         "|Videos|*.mp4;*.m4v;*.mov;*.wmv;*.avi;*.mkv;*.webm"
+                Title = Loc.Get("Fence_ChooseABackgroundPictureOrVideo"),
+                Filter = Loc.Get("Fence_PicturesAndVideosJpgJpegPng")
             };
             if (dlg.ShowDialog(this) != true) return;
             UseBackground(dlg.FileName);
@@ -414,7 +413,7 @@ namespace Pickets
             if (!usable)
             {
                 _model.BackgroundMedia = null;
-                MessageBox.Show("That file couldn't be used as a background.", "Pickets",
+                MessageBox.Show(Loc.Get("Fence_ThatFileCouldntBeUsedAs"), "Pickets",
                                 MessageBoxButton.OK, MessageBoxImage.Warning);
                 ApplyBackground();
                 return false;
@@ -548,9 +547,9 @@ namespace Pickets
         /// <summary>The window's title isn't shown, but it's what a screen reader calls the fence.</summary>
         private void UpdateAccessibleName()
         {
-            Title = _model.IsPortal ? $"{_model.Name} folder portal"
-                  : _model.IsMonitor ? $"{_model.Name} system monitor"
-                  : $"{_model.Name} fence";
+            Title = _model.IsPortal ? Loc.Format("Portal_WindowTitle", _model.Name)
+                  : _model.IsMonitor ? Loc.Format("Monitor_WindowTitle", _model.Name)
+                  : Loc.Format("Fence_WindowTitle", _model.Name);
             System.Windows.Automation.AutomationProperties.SetName(Items, _model.Name);
             System.Windows.Automation.AutomationProperties.SetName(MonitorItems, _model.Name);
         }
@@ -1026,9 +1025,10 @@ namespace Pickets
             _watcher = null;
             _reconnectTimer?.Stop();
             _currentFolder = folder;
-            TitleText.Text = "🗁 " + _model.Name;
+            IsPortalUnavailable = false;
+            UpdateTitle();
             var filter = Pickets.Services.PortalFilter.Describe(_model.PortalFilter, _model.PortalMaxAgeDays);
-            TitleText.ToolTip = filter.Length > 0 ? $"{_model.FolderPath}\nShowing: {filter}" : _model.FolderPath;
+            TitleText.ToolTip = filter.Length > 0 ? Loc.Format("Fence_Showing", _model.FolderPath, filter) : _model.FolderPath;
             EnsureAgeRefresh();
 
             try
@@ -1060,16 +1060,20 @@ namespace Pickets
             UpdateBreadcrumbs();
         }
 
-        private bool IsPortalUnavailable => TitleText.Text.EndsWith("(unavailable)", StringComparison.Ordinal);
+        private bool IsPortalUnavailable { get; set; }
+
+        private void UpdateTitle() => TitleText.Text = _model.IsPortal
+            ? "🗁 " + _model.Name + (IsPortalUnavailable ? Loc.Get("Fence_Unavailable") : "")
+            : _model.Name;
 
         private void ShowPortalUnavailable(string folder)
         {
             try { _watcher?.Dispose(); } catch { /* ignore */ }
             _watcher = null;
             ItemsSource.Clear();
-            TitleText.Text = "🗁 " + _model.Name + " (unavailable)";
-            TitleText.ToolTip = $"This folder can't be reached:\n{folder}\n\n" +
-                                "It shows up again by itself once the drive is connected (or the folder is back).";
+            IsPortalUnavailable = true;
+            UpdateTitle();
+            TitleText.ToolTip = Loc.Format("Fence_ThisFolderCantBeReachedIt", folder);
             UpdateEmptyHint();
             _reconnectTimer ??= NewTimer(ReconnectIntervalMs, TryReconnectPortal);
             _reconnectTimer.Start();
@@ -1257,7 +1261,7 @@ namespace Pickets
         {
             var dlg = new Microsoft.Win32.OpenFolderDialog
             {
-                Title = "Choose the folder this portal shows",
+                Title = Loc.Get("Fence_ChooseTheFolderThisPortalShows"),
                 InitialDirectory = Directory.Exists(_model.FolderPath) ? _model.FolderPath : ""
             };
             if (dlg.ShowDialog() == true) RetargetPortal(dlg.FolderName);
@@ -1731,7 +1735,7 @@ namespace Pickets
                 UpdateCountBadge();
                 EndPushFollowers();
                 ScheduleSave();
-                Announce("Opened");
+                Announce(Loc.Get("Fence_Opened"));
                 QueueAutoFit(); // items that came while it was rolled up weren't fitted (FENCE-072)
                 then?.Invoke();
                 return;
@@ -1745,7 +1749,7 @@ namespace Pickets
                 if (!_model.Collapsed) then?.Invoke();
             });
             ScheduleSave();
-            Announce(_model.Collapsed ? $"Rolled up, {CountBadge.Text}" : "Opened");
+            Announce(_model.Collapsed ? Loc.Format("Fence_RolledUp", CountBadge.Text) : Loc.Get("Fence_Opened"));
         }
 
 
@@ -1844,7 +1848,7 @@ namespace Pickets
                                     : Math.Max(0, order.FindIndex(p => string.Equals(p, target.Path, StringComparison.OrdinalIgnoreCase)));
             order.InsertRange(at, moved);
 
-            Undoable("Rearrange items", () =>
+            Undoable(Loc.Get("Fence_RearrangeItems"), () =>
             {
                 _model.ItemPaths = order;
                 _model.Sort = FenceSort.Manual;
@@ -1876,16 +1880,16 @@ namespace Pickets
             {
                 var extras = new List<Pickets.Services.ShellContextMenu.Extra>
                 {
-                    new("Quick Look\tSpace", () => QuickLookSelected(item))
+                    new(Loc.Get("Fence_QuickLookSpace"), () => QuickLookSelected(item))
                 };
                 if (IsRealIcon)
                 {
                     var moving = paths.ToList();
-                    extras.Add(new("Move to fence…", () => ShowMoveToMenu(moving)));
-                    extras.Add(new("Move to new fence", () => RequestNewFenceWithItems?.Invoke(this, moving)));
+                    extras.Add(new(Loc.Get("Fence_MoveToFence"), () => ShowMoveToMenu(moving)));
+                    extras.Add(new(Loc.Get("Fence_MoveToNewFence"), () => RequestNewFenceWithItems?.Invoke(this, moving)));
                 }
                 if (CanRemoveSelected)
-                    extras.Add(new("Remove from fence", () => RequestRemoveSelected?.Invoke()));
+                    extras.Add(new(Loc.Get("Fence_RemoveFromFence"), () => RequestRemoveSelected?.Invoke()));
 
                 var hwnd = new WindowInteropHelper(this).Handle;
                 if (Pickets.Services.ShellContextMenu.Show(hwnd, paths, extras, () => RenameItem(item)))
@@ -1931,7 +1935,7 @@ namespace Pickets
                     CornerRadius = new CornerRadius(6),
                     Cursor = System.Windows.Input.Cursors.Hand,
                     AllowDrop = true,
-                    ToolTip = "Click to show · drop tiles here to move them to this tab · right-click for options"
+                    ToolTip = Loc.Get("Fence_ClickToShowDropTilesHere")
                 };
                 if (active) header.Background = Pickets.Services.Theme.IsHighContrast
                     ? Pickets.Services.Theme.ContrastBrush(Pickets.Services.ContrastRole.Highlight)
@@ -1946,12 +1950,12 @@ namespace Pickets
                 header.Drop += (_, e) => DropOnTab(e, index);
 
                 var menu = new ContextMenu();
-                var rename = new MenuItem { Header = "Rename tab…" };
+                var rename = new MenuItem { Header = Loc.Get("Fence_RenameTabEllipsis") };
                 rename.Click += (_, __) => RenameTab(index);
                 menu.Items.Add(rename);
                 if (index > 0)
                 {
-                    var remove = new MenuItem { Header = "Delete tab (items move to the first tab)" };
+                    var remove = new MenuItem { Header = Loc.Get("Fence_DeleteTabItemsMoveToThe") };
                     remove.Click += (_, __) => DeleteTab(index);
                     menu.Items.Add(remove);
                 }
@@ -1978,18 +1982,18 @@ namespace Pickets
             ReloadRealItems();
             RebuildTabs();
             Changed?.Invoke(this, EventArgs.Empty);
-            Announce($"Tab {_model.Tabs[index].Name}, {index + 1} of {_model.Tabs.Count}, " +
-                     (ItemsSource.Count == 1 ? "1 item" : $"{ItemsSource.Count} items"));
+            Announce(Loc.Format("Fence_TabOf", _model.Tabs[index].Name, index + 1, _model.Tabs.Count) +
+                     (ItemsSource.Count == 1 ? Loc.Get("Count_OneItem") : Loc.Format("Count_Items", ItemsSource.Count)));
             Dispatcher.BeginInvoke(FocusCurrentTile, System.Windows.Threading.DispatcherPriority.Loaded);
         }
 
         private void AddTab_Click(object sender, RoutedEventArgs e)
         {
             if (IsPortal) return;
-            var prompt = new InputDialog("Add Tab", "Name for the new tab:", $"Tab {Math.Max(2, _model.Tabs.Count + 1)}") { Owner = this };
+            var prompt = new InputDialog(Loc.Get("Fence_AddTabLabel"), Loc.Get("Fence_NameForTheNewTab"), Loc.Format("Fence_Tab", Math.Max(2, _model.Tabs.Count + 1))) { Owner = this };
             if (prompt.ShowDialog() != true || string.IsNullOrWhiteSpace(prompt.Value)) return;
 
-            Undoable("Add tab", () =>
+            Undoable(Loc.Get("Fence_AddTab"), () =>
             {
                 _model.ActiveTab = Pickets.Services.FenceTabs.Add(_model, prompt.Value.Trim());
                 ReloadRealItems();
@@ -2000,9 +2004,9 @@ namespace Pickets
 
         private void RenameTab(int index)
         {
-            var prompt = new InputDialog("Rename Tab", "New name for this tab:", _model.Tabs[index].Name) { Owner = this };
+            var prompt = new InputDialog(Loc.Get("Fence_RenameTabLabel"), Loc.Get("Fence_NewNameForThisTab"), _model.Tabs[index].Name) { Owner = this };
             if (prompt.ShowDialog() != true || string.IsNullOrWhiteSpace(prompt.Value)) return;
-            Undoable("Rename tab", () =>
+            Undoable(Loc.Get("Fence_RenameTab"), () =>
             {
                 _model.Tabs[index].Name = prompt.Value.Trim();
                 RebuildTabs();
@@ -2013,9 +2017,9 @@ namespace Pickets
         private void DeleteTab(int index)
         {
             var name = _model.Tabs[index].Name;
-            if (MessageBox.Show($"Delete the tab “{name}”?\n\nIts items move to the “{_model.Tabs[0].Name}” tab. Nothing is deleted from your desktop.",
-                                "Delete Tab", MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK) return;
-            Undoable($"Delete tab “{name}”", () =>
+            if (MessageBox.Show(Loc.Format("Fence_DeleteTheTabItsItemsMove", name, _model.Tabs[0].Name),
+                                Loc.Get("Fence_DeleteTabLabel"), MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK) return;
+            Undoable(Loc.Format("Fence_DeleteTab", name), () =>
             {
                 Pickets.Services.FenceTabs.Remove(_model, index);
                 ReloadRealItems();
@@ -2074,7 +2078,7 @@ namespace Pickets
 
         /// <summary>"Move 3 items to “Apps”" (undo step names).</summary>
         internal static string MoveDescription(int count, string where) =>
-            (count == 1 ? "Move 1 item" : $"Move {count} items") + " to " + where;
+            count == 1 ? Loc.Format("Fence_MoveOneTo", where) : Loc.Format("Fence_MoveItemsTo", count, where);
 
         private void MoveToTab(IReadOnlyList<string> paths, int tab)
         {
@@ -2094,7 +2098,7 @@ namespace Pickets
                 {
                     if (i == _model.ActiveTab) continue;
                     int tab = i;
-                    var mi = new MenuItem { Header = $"This fence › {_model.Tabs[i].Name}" };
+                    var mi = new MenuItem { Header = Loc.Format("Fence_ThisFence", _model.Tabs[i].Name) };
                     mi.Click += (_, __) => TakeItems(paths, tab);
                     menu.Items.Add(mi);
                 }
@@ -2107,7 +2111,7 @@ namespace Pickets
             {
                 var target = f;
                 var tabs = target.TabNames;
-                var mi = new MenuItem { Header = target.FenceName + (target.IsClosedByUser ? " (closed)" : "") };
+                var mi = new MenuItem { Header = target.FenceName + (target.IsClosedByUser ? Loc.Get("Fence_Closed") : "") };
                 if (tabs.Count > 0)
                 {
                     for (int i = 0; i < tabs.Count; i++)
@@ -2126,7 +2130,7 @@ namespace Pickets
             }
 
             if (menu.Items.Count > 0) menu.Items.Add(new Separator());
-            var create = new MenuItem { Header = "New fence…" };
+            var create = new MenuItem { Header = Loc.Get("Fence_NewFence") };
             create.Click += (_, __) => RequestNewFenceWithItems?.Invoke(this, paths);
             menu.Items.Add(create);
             menu.IsOpen = true;
@@ -2153,17 +2157,17 @@ namespace Pickets
         {
             bool rolledUp = _model.Collapsed && !_tempExpanded && !IsMonitor;
             int n = ItemCount;
-            CountBadge.Text = n == 1 ? "1 item" : $"{n} items";
+            CountBadge.Text = n == 1 ? Loc.Get("Count_OneItem") : Loc.Format("Count_Items", n);
             CountBadge.Visibility = rolledUp ? Visibility.Visible : Visibility.Collapsed;
         }
 
         // An empty fence says what to do instead of being a blank box.
         private void UpdateEmptyHint()
         {
-            EmptyHint.Text = IsMonitor ? "Pick what to show: fence menu → Add tile"
-                : !IsPortal ? "Drag items here"
-                : Pickets.Services.PortalFilter.IsActive(_model.PortalFilter, _model.PortalMaxAgeDays) ? "Nothing matches the filter"
-                : "This folder is empty";
+            EmptyHint.Text = IsMonitor ? Loc.Get("Fence_PickWhatToShowFenceMenu")
+                : !IsPortal ? Loc.Get("Fence_DragItemsHere")
+                : Pickets.Services.PortalFilter.IsActive(_model.PortalFilter, _model.PortalMaxAgeDays) ? Loc.Get("Fence_NothingMatchesTheFilter")
+                : Loc.Get("Fence_ThisFolderIsEmpty");
             int shown = IsMonitor ? MonitorTiles.Count : ItemsSource.Count;
             // Only with the body showing: a rolled-up fence would show it cut off under the title.
             EmptyHint.Visibility = shown == 0 && Scroller.Visibility == Visibility.Visible && !IsPortalUnavailable
@@ -2175,7 +2179,7 @@ namespace Pickets
         {
             if (sender is not FrameworkElement fe || fe.DataContext is not FenceItem item) return;
             var details = item.Path.StartsWith("shell:", StringComparison.OrdinalIgnoreCase)
-                ? "Windows item"
+                ? Loc.Get("Preview_WindowsItem")
                 : QuickLookWindow.Details(item.Path).Replace(" · ", "\n");
             fe.ToolTip = item.DisplayName + "\n" + details;
         }
@@ -2200,7 +2204,7 @@ namespace Pickets
             var paths = ItemsSource.Select(i => i.Path).ToList();
             if (paths.Count == 0) return;
             if (paths.Count > 8 &&
-                MessageBox.Show(this, $"Open all {paths.Count} items?", "Open all",
+                MessageBox.Show(this, Loc.Format("Fence_OpenAllItems", paths.Count), Loc.Get("Fence_OpenAll"),
                                 MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK) return;
             foreach (var p in paths) LaunchPath(p);
         }
@@ -2211,15 +2215,14 @@ namespace Pickets
             var apps = Pickets.Services.AppCloser.FindRunning(ItemsSource.Select(i => i.Path));
             if (apps.Count == 0)
             {
-                MessageBox.Show(this, "None of the apps in this fence are running.", "Close all",
+                MessageBox.Show(this, Loc.Get("Fence_NoneOfTheAppsInThis"), Loc.Get("Fence_CloseAll"),
                                 MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
             string names = string.Join(Environment.NewLine, apps.Select(a => "  • " + a.Name));
-            string what = apps.Count == 1 ? apps[0].Name : $"these {apps.Count} apps";
-            if (MessageBox.Show(this, $"Close {what}?{Environment.NewLine}{Environment.NewLine}{names}" +
-                                      $"{Environment.NewLine}{Environment.NewLine}Apps with unsaved work will ask you to save it first.",
-                                "Close all", MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK) return;
+            string what = apps.Count == 1 ? apps[0].Name : Loc.Format("Fence_TheseApps", apps.Count);
+            if (MessageBox.Show(this, Loc.Format("Fence_CloseApps", what, names),
+                                Loc.Get("Fence_CloseAll"), MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK) return;
             Pickets.Services.AppCloser.Close(apps);
         }
 
@@ -2329,15 +2332,15 @@ namespace Pickets
                                       ext.Equals(".url", StringComparison.OrdinalIgnoreCase));
             string current = hideExt ? Path.GetFileNameWithoutExtension(path) : Path.GetFileName(path);
 
-            var prompt = new InputDialog("Rename", "New name:", current) { Owner = this };
+            var prompt = new InputDialog(Loc.Get("Command_Rename"), Loc.Get("Fence_NewName"), current) { Owner = this };
             if (prompt.ShowDialog() != true) return;
 
             var name = prompt.Value.Trim();
             if (name.Length == 0 || name == current) return;
             if (name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
             {
-                MessageBox.Show("A name can't contain any of these characters:\n\\ / : * ? \" < > |",
-                                "Rename", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(Loc.Get("Fence_ANameCantContainAnyOf"),
+                                Loc.Get("Command_Rename"), MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -2346,8 +2349,8 @@ namespace Pickets
             bool caseOnly = string.Equals(newPath, path, StringComparison.OrdinalIgnoreCase);
             if (!caseOnly && (File.Exists(newPath) || Directory.Exists(newPath)))
             {
-                MessageBox.Show($"There's already an item called “{Path.GetFileName(newPath)}” there.",
-                                "Rename", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(Loc.Format("Fence_TheresAlreadyAnItemCalledThere", Path.GetFileName(newPath)),
+                                Loc.Get("Command_Rename"), MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -2361,7 +2364,7 @@ namespace Pickets
             catch (Exception ex)
             {
                 if (owned) ReplaceItemPath(newPath, path);
-                MessageBox.Show("The item couldn't be renamed:\n" + ex.Message, "Rename",
+                MessageBox.Show(Loc.Get("Fence_TheItemCouldntBeRenamed") + ex.Message, Loc.Get("Command_Rename"),
                                 MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
@@ -2424,12 +2427,11 @@ namespace Pickets
         /// (to the Recycle Bin), and points at "Remove from fence" when that applies.</summary>
         public static bool ConfirmDelete(int count, bool offerRemove)
         {
-            string what = count == 1 ? "the selected item" : $"{count} selected items";
-            string msg = $"Move {what} to the Recycle Bin?\n\n" +
-                         "This deletes the actual file(s) or folder(s) from your computer, not just from the fence.";
+            string what = count == 1 ? Loc.Get("Fence_TheSelectedItem") : Loc.Format("Count_Selected", count);
+            string msg = Loc.Format("Fence_MoveToTheRecycleBinThis", what);
             if (offerRemove)
-                msg += "\n\nTo only take items out of a fence, right-click and choose “Remove from fence” instead.";
-            return MessageBox.Show(msg, "Delete", MessageBoxButton.YesNo, MessageBoxImage.Warning,
+                msg += Loc.Get("Fence_ToOnlyTakeItemsOutOf");
+            return MessageBox.Show(msg, Loc.Get("Command_Delete"), MessageBoxButton.YesNo, MessageBoxImage.Warning,
                                    MessageBoxResult.No) == MessageBoxResult.Yes;
         }
 
@@ -2437,10 +2439,9 @@ namespace Pickets
         {
             if (failed.Count == 0) return;
             var names = string.Join("\n", failed.Take(10).Select(p => "• " + Path.GetFileName(p)));
-            if (failed.Count > 10) names += $"\n…and {failed.Count - 10} more";
-            MessageBox.Show($"These items couldn't be deleted (they may be in use, need admin rights, " +
-                            $"or the delete was canceled):\n\n{names}",
-                            "Delete", MessageBoxButton.OK, MessageBoxImage.Warning);
+            if (failed.Count > 10) names += Loc.Format("Fence_AndMore", failed.Count - 10);
+            MessageBox.Show(Loc.Format("Fence_DeleteFailed", names),
+                            Loc.Get("Command_Delete"), MessageBoxButton.OK, MessageBoxImage.Warning);
         }
 
         // Sends this fence's selected items to the Recycle Bin without prompting (caller
@@ -2869,11 +2870,11 @@ namespace Pickets
             {
                 Placement = System.Windows.Controls.Primitives.PlacementMode.MousePoint
             };
-            var show = new MenuItem { Header = $"Show “{new DirectoryInfo(folder).Name}” in this portal" };
+            var show = new MenuItem { Header = Loc.Format("Fence_ShowInThisPortal", new DirectoryInfo(folder).Name) };
             show.Click += (_, __) => RetargetPortal(folder);
             menu.Items.Add(show);
             menu.Items.Add(new Separator());
-            menu.Items.Add(new MenuItem { Header = "Cancel" });
+            menu.Items.Add(new MenuItem { Header = Loc.Get("Dialog_Cancel") });
             menu.IsOpen = true;
         }
 
@@ -2894,20 +2895,20 @@ namespace Pickets
 
             if (files.Count > 0)
             {
-                string what = files.Count == 1 ? $"“{Path.GetFileName(files[0])}”" : $"{files.Count} files";
-                var move = new MenuItem { Header = $"Move {what} to the desktop" };
+                string what = files.Count == 1 ? $"“{Path.GetFileName(files[0])}”" : Loc.Format("Count_Files", files.Count);
+                var move = new MenuItem { Header = Loc.Format("Fence_MoveToTheDesktop", what) };
                 move.Click += (_, __) => CompleteOffDesktopDrop(files, userDesktop, asShortcut: false);
                 menu.Items.Add(move);
             }
             if (hasFolders)
-                menu.Items.Add(new MenuItem { Header = "Folders can't be moved onto the desktop: use Create a shortcut", IsEnabled = false });
+                menu.Items.Add(new MenuItem { Header = Loc.Get("Fence_FoldersCantBeMovedOntoThe"), IsEnabled = false });
 
-            var link = new MenuItem { Header = "Create a shortcut on the desktop" };
+            var link = new MenuItem { Header = Loc.Get("Fence_CreateAShortcutOnTheDesktop") };
             link.Click += (_, __) => CompleteOffDesktopDrop(sources, userDesktop, asShortcut: true);
 
             menu.Items.Add(link);
             menu.Items.Add(new Separator());
-            menu.Items.Add(new MenuItem { Header = "Cancel" });
+            menu.Items.Add(new MenuItem { Header = Loc.Get("Dialog_Cancel") });
             menu.IsOpen = true;
         }
 
@@ -2998,7 +2999,7 @@ namespace Pickets
 
         private void Rename_Click(object sender, RoutedEventArgs e)
         {
-            var prompt = new InputDialog("Rename Fence", "Enter a new name for this fence:", _model.Name)
+            var prompt = new InputDialog(Loc.Get("Fence_Rename"), Loc.Get("Fence_EnterANewNameForThis"), _model.Name)
             {
                 Owner = this
             };
@@ -3012,15 +3013,15 @@ namespace Pickets
                 var invalid = Path.GetInvalidFileNameChars();
                 if (newName.IndexOfAny(invalid) >= 0)
                 {
-                    MessageBox.Show("That name contains invalid characters for a folder. Please choose a different name.",
-                                    "Invalid Name", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show(Loc.Get("Fence_ThatNameContainsInvalidCharactersFor"),
+                                    Loc.Get("Fence_InvalidName"), MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
 
                 // Renaming only changes the fence's display label. Portals never touch the
                 // mirrored folder, and real-icon fences have no backing folder at all.
                 _model.Name = newName;
-                TitleText.Text = _model.IsPortal ? "🗁 " + _model.Name : _model.Name;
+                UpdateTitle();
                 UpdateAccessibleName();
                 FenceRenamed?.Invoke(this, EventArgs.Empty);
             }
@@ -3053,7 +3054,7 @@ namespace Pickets
                     "shell:::{645FF040-5081-101B-9F08-00AA002F954E}", // Recycle Bin
                 };
                 AssignToThisFence(monikers);
-                MessageBox.Show("Added system items to this fence.",
+                MessageBox.Show(Loc.Get("Fence_AddedSystemItemsToThisFence"),
                     "Pickets", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
@@ -3110,12 +3111,12 @@ namespace Pickets
             if (IsMonitor) FillAddTileMenu(MiMonitorAdd);
             MiOpenFolder.Visibility = SortMenu.Visibility = MiSystemShortcuts.Visibility = itemsOnly;
             MiSystemShortcuts.IsEnabled = !(_model.IsPortal && IsPortalUnavailable); // PORTAL-024
-            IconSizeMenu.Header = IsMonitor ? "Tile size" : "Icon size";
+            IconSizeMenu.Header = IsMonitor ? Loc.Get("Fence_TileSize") : Loc.Get("Fence_IconSize");
             // A portal can hold a whole folder's worth of files, so "Open all" is for fences only.
             MiOpenAll.Visibility = IsRealIcon && ItemsSource.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
-            MiOpenAll.Header = HasTabs ? $"Open all in “{_model.Tabs[_model.ActiveTab].Name}”" : "Open all";
+            MiOpenAll.Header = HasTabs ? Loc.Format("Fence_OpenAllIn", _model.Tabs[_model.ActiveTab].Name) : Loc.Get("Fence_OpenAll");
             MiCloseAll.Visibility = MiOpenAll.Visibility;
-            MiCloseAll.Header = HasTabs ? $"Close all in “{_model.Tabs[_model.ActiveTab].Name}”" : "Close all";
+            MiCloseAll.Header = HasTabs ? Loc.Format("Fence_CloseAllIn", _model.Tabs[_model.ActiveTab].Name) : Loc.Get("Fence_CloseAll");
             MiLock.IsChecked = _model.Locked;
             MiAutoHeight.IsChecked = _model.AutoHeight;
             MiAddTab.Visibility = IsRealIcon ? Visibility.Visible : Visibility.Collapsed;

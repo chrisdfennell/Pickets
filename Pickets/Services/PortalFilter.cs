@@ -15,16 +15,16 @@ namespace Pickets.Services
         /// <summary>Choices offered for "Changed within" (days; null = any time).</summary>
         public static readonly (int? Days, string Label)[] AgeChoices =
         {
-            (null, "Any time"),
-            (1, "Last 24 hours"),
-            (7, "Last 7 days"),
-            (30, "Last 30 days"),
-            (90, "Last 90 days"),
-            (365, "Last year"),
+            (null, Loc.Get("Portal_AnyTime")),
+            (1, Loc.Get("Portal_Last24Hours")),
+            (7, Loc.Get("Portal_Last7Days")),
+            (30, Loc.Get("Portal_Last30Days")),
+            (90, Loc.Get("Portal_Last90Days")),
+            (365, Loc.Get("Portal_LastYear")),
         };
 
         public static string AgeLabel(int? days) =>
-            AgeChoices.FirstOrDefault(c => c.Days == days).Label ?? $"Last {days} days";
+            AgeChoices.FirstOrDefault(c => c.Days == days).Label ?? Loc.Format("Portal_LastDays", days);
 
         /// <summary>
         /// Splits "*.pdf; .docx invoice" into wildcard patterns. ".docx" means "*.docx", and a

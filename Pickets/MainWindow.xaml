@@ -50,11 +50,11 @@
                     <TextBlock Text="Pickets" Margin="10,0,0,0" FontWeight="SemiBold" VerticalAlignment="Center"/>
                 </StackPanel>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                    <Button Style="{StaticResource Hub.CaptionButton}" Content="&#xE921;" ToolTip="Minimize to tray"
+                    <Button Style="{StaticResource Hub.CaptionButton}" Content="&#xE921;" ToolTip="{controls:Tr Hub_MinimizeToTray}"
                             shell:WindowChrome.IsHitTestVisibleInChrome="True" Click="MinimizeButton_Click"/>
-                    <Button x:Name="MaxButton" Style="{StaticResource Hub.CaptionButton}" Content="&#xE922;" ToolTip="Maximize"
+                    <Button x:Name="MaxButton" Style="{StaticResource Hub.CaptionButton}" Content="&#xE922;" ToolTip="{controls:Tr Hub_Maximize}"
                             shell:WindowChrome.IsHitTestVisibleInChrome="True" Click="MaximizeButton_Click"/>
-                    <Button Style="{StaticResource Hub.CloseCaptionButton}" Content="&#xE8BB;" ToolTip="Quit Pickets"
+                    <Button Style="{StaticResource Hub.CloseCaptionButton}" Content="&#xE8BB;" ToolTip="{controls:Tr Home_QuitPickets}"
                             shell:WindowChrome.IsHitTestVisibleInChrome="True" Click="CloseButton_Click"/>
                 </StackPanel>
             </DockPanel>
@@ -107,7 +107,7 @@
                         <Button x:Name="ProfileButton" DockPanel.Dock="Right" VerticalAlignment="Top" Margin="0,6,0,0"
                                 Style="{StaticResource Hub.SecondaryButton}" Click="ProfileButton_Click"/>
                         <StackPanel>
-                            <TextBlock Text="Your fences" Style="{StaticResource Hub.PageTitle}"/>
+                            <TextBlock Text="{controls:Tr Home_YourFences}" Style="{StaticResource Hub.PageTitle}"/>
                             <TextBlock x:Name="SummaryText" Style="{StaticResource Hub.PageSubtitle}"/>
                         </StackPanel>
                     </DockPanel>
@@ -116,43 +116,43 @@
                         <Button Style="{StaticResource Hub.ActionTile}" Click="NewFence_Click">
                             <StackPanel>
                                 <TextBlock Style="{StaticResource Hub.TileGlyph}" Text="&#xE710;"/>
-                                <TextBlock Style="{StaticResource Hub.TileTitle}" Text="New fence"/>
-                                <TextBlock Style="{StaticResource Hub.TileText}" Text="An empty fence at your mouse pointer"/>
+                                <TextBlock Style="{StaticResource Hub.TileTitle}" Text="{controls:Tr Home_NewFence}"/>
+                                <TextBlock Style="{StaticResource Hub.TileText}" Text="{controls:Tr Home_AnEmptyFenceAtYourMouse}"/>
                             </StackPanel>
                         </Button>
                         <Button Style="{StaticResource Hub.ActionTile}" Click="NewFolderPortal_Click">
                             <StackPanel>
                                 <TextBlock Style="{StaticResource Hub.TileGlyph}" Text="&#xE8B7;"/>
-                                <TextBlock Style="{StaticResource Hub.TileTitle}" Text="New folder portal"/>
-                                <TextBlock Style="{StaticResource Hub.TileText}" Text="A live view of any folder"/>
+                                <TextBlock Style="{StaticResource Hub.TileTitle}" Text="{controls:Tr Home_NewFolderPortal}"/>
+                                <TextBlock Style="{StaticResource Hub.TileText}" Text="{controls:Tr Home_ALiveViewOfAnyFolder}"/>
                             </StackPanel>
                         </Button>
                         <Button Style="{StaticResource Hub.ActionTile}" Click="NewSystemMonitor_Click">
                             <StackPanel>
                                 <TextBlock Style="{StaticResource Hub.TileGlyph}" Text="&#xE9D9;"/>
-                                <TextBlock Style="{StaticResource Hub.TileTitle}" Text="System monitor"/>
-                                <TextBlock Style="{StaticResource Hub.TileText}" Text="Live CPU, GPU, memory, network and more"/>
+                                <TextBlock Style="{StaticResource Hub.TileTitle}" Text="{controls:Tr Settings_SystemMonitor}"/>
+                                <TextBlock Style="{StaticResource Hub.TileText}" Text="{controls:Tr Home_LiveCPUGPUMemoryNetworkAnd}"/>
                             </StackPanel>
                         </Button>
                         <Button Style="{StaticResource Hub.ActionTile}" Click="RecentFiles_Click">
                             <StackPanel>
                                 <TextBlock Style="{StaticResource Hub.TileGlyph}" Text="&#xE81C;"/>
-                                <TextBlock Style="{StaticResource Hub.TileTitle}" Text="Recent files"/>
-                                <TextBlock Style="{StaticResource Hub.TileText}" Text="A fence of what you opened lately"/>
+                                <TextBlock Style="{StaticResource Hub.TileTitle}" Text="{controls:Tr Home_RecentFiles}"/>
+                                <TextBlock Style="{StaticResource Hub.TileText}" Text="{controls:Tr Home_AFenceOfWhatYouOpened}"/>
                             </StackPanel>
                         </Button>
                         <Button Style="{StaticResource Hub.ActionTile}" Click="AutoImportDesktop_Click">
                             <StackPanel>
                                 <TextBlock Style="{StaticResource Hub.TileGlyph}" Text="&#xE945;"/>
-                                <TextBlock Style="{StaticResource Hub.TileTitle}" Text="Auto-import desktop"/>
-                                <TextBlock Style="{StaticResource Hub.TileText}" Text="Sort into Apps, Documents and System"/>
+                                <TextBlock Style="{StaticResource Hub.TileTitle}" Text="{controls:Tr Home_AutoImportDesktop}"/>
+                                <TextBlock Style="{StaticResource Hub.TileText}" Text="{controls:Tr Home_SortIntoAppsDocumentsAndSystem}"/>
                             </StackPanel>
                         </Button>
                         <Button x:Name="SearchTile" Style="{StaticResource Hub.ActionTile}" Click="Search_Click">
                             <StackPanel>
                                 <TextBlock Style="{StaticResource Hub.TileGlyph}" Text="&#xE721;"/>
-                                <TextBlock Style="{StaticResource Hub.TileTitle}" Text="Search fences"/>
-                                <TextBlock x:Name="SearchTileHint" Style="{StaticResource Hub.TileText}" Text="Find any item"/>
+                                <TextBlock Style="{StaticResource Hub.TileTitle}" Text="{controls:Tr Search_Title}"/>
+                                <TextBlock x:Name="SearchTileHint" Style="{StaticResource Hub.TileText}" Text="{controls:Tr Home_FindAnyItem}"/>
                             </StackPanel>
                         </Button>
                     </UniformGrid>
@@ -160,10 +160,10 @@
                     <DockPanel Margin="0,32,0,10">
                         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                             <Button x:Name="ToggleAllButton" Style="{StaticResource Hub.SecondaryButton}" Click="ToggleAllFences_Click"/>
-                            <Button Style="{StaticResource Hub.SecondaryButton}" Margin="8,0,0,0" Content="Show desktop icons" Click="ToggleDesktopIcons_Click"
-                                    ToolTip="Show or hide Windows' own desktop icons behind the fences"/>
+                            <Button Style="{StaticResource Hub.SecondaryButton}" Margin="8,0,0,0" Content="{controls:Tr Home_ShowDesktopIcons}" Click="ToggleDesktopIcons_Click"
+                                    ToolTip="{controls:Tr Home_ShowOrHideWindowsOwnDesktop}"/>
                         </StackPanel>
-                        <TextBlock Text="Fences" Style="{StaticResource Hub.SectionTitle}" VerticalAlignment="Center"/>
+                        <TextBlock Text="{controls:Tr Settings_Fences}" Style="{StaticResource Hub.SectionTitle}" VerticalAlignment="Center"/>
                     </DockPanel>
 
                     <ItemsControl x:Name="FenceList">
@@ -191,8 +191,8 @@
 
                                         <StackPanel Grid.Column="3" Orientation="Horizontal">
                                             <Button Style="{StaticResource Hub.RowButton}" Content="{Binding ShowLabel}" Click="FenceRow_ShowClose_Click" Tag="{Binding}"/>
-                                            <Button Style="{StaticResource Hub.IconButton}" Content="&#xE7B3;" ToolTip="Locate on screen" Click="FenceRow_Locate_Click" Tag="{Binding}"/>
-                                            <Button Style="{StaticResource Hub.IconDangerButton}" Content="&#xE74D;" ToolTip="Delete fence…" Click="FenceRow_Delete_Click" Tag="{Binding}"/>
+                                            <Button Style="{StaticResource Hub.IconButton}" Content="&#xE7B3;" ToolTip="{controls:Tr Home_LocateOnScreen}" Click="FenceRow_Locate_Click" Tag="{Binding}"/>
+                                            <Button Style="{StaticResource Hub.IconDangerButton}" Content="&#xE74D;" ToolTip="{controls:Tr Home_DeleteFence}" Click="FenceRow_Delete_Click" Tag="{Binding}"/>
                                         </StackPanel>
                                     </Grid>
                                 </Border>
@@ -202,8 +202,8 @@
 
                     <Border Style="{StaticResource Hub.Card}" Margin="0,18,0,0" Padding="16,12">
                         <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource Hub.Muted}">
-                            <Run Foreground="{DynamicResource Hub.Text}" FontWeight="SemiBold" Text="Tips:"/>
-                            <Run Text="right-drag on empty desktop to draw a fence · double-click a title to roll it up · right-click a title for colors, backgrounds and more."/>
+                            <Run Foreground="{DynamicResource Hub.Text}" FontWeight="SemiBold" Text="{controls:Tr Home_Tips}"/>
+                            <Run Text="{controls:Tr Home_RightDragOnEmptyDesktopTo}"/>
                         </TextBlock>
                     </Border>
                 </StackPanel>
@@ -253,154 +253,154 @@
                     </Border>
 
                     <!-- Fences -->
-                    <TextBlock Text="Fences" Style="{StaticResource Hub.SectionTitle}" Margin="0,26,0,10"/>
+                    <TextBlock Text="{controls:Tr Settings_Fences}" Style="{StaticResource Hub.SectionTitle}" Margin="0,26,0,10"/>
                     <Border Style="{StaticResource Hub.Card}">
                         <StackPanel>
                             <DockPanel Style="{StaticResource Hub.SettingRow}">
                                 <controls:SettingSwitch DockPanel.Dock="Right" Style="{StaticResource Hub.Toggle}" IsChecked="{Binding SnapToEdges}" Click="Setting_Changed"/>
-                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="Snap to screen edges and other fences"/>
-                                    <TextBlock Style="{StaticResource Hub.RowText}" Text="Hold Alt while dragging to move freely."/></StackPanel>
+                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="{controls:Tr Settings_SnapToScreenEdgesAndOther}"/>
+                                    <TextBlock Style="{StaticResource Hub.LocalizedRowText}" Text="{controls:Tr Settings_HoldAltWhileDraggingToMove}"/></StackPanel>
                             </DockPanel>
                             <Border Style="{StaticResource Hub.RowDivider}"/>
                             <DockPanel Style="{StaticResource Hub.SettingRow}">
                                 <controls:SettingSwitch DockPanel.Dock="Right" Style="{StaticResource Hub.Toggle}" IsChecked="{Binding SnapToGrid}" Click="Setting_Changed"/>
-                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="Snap to a grid"/>
-                                    <TextBlock Style="{StaticResource Hub.RowText}" Text="Line fences up on a 20-pixel grid."/></StackPanel>
+                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="{controls:Tr Settings_SnapToAGrid}"/>
+                                    <TextBlock Style="{StaticResource Hub.LocalizedRowText}" Text="{controls:Tr Settings_LineFencesUpOnA20}"/></StackPanel>
                             </DockPanel>
                             <Border Style="{StaticResource Hub.RowDivider}"/>
                             <DockPanel Style="{StaticResource Hub.SettingRow}">
                                 <controls:SettingSwitch DockPanel.Dock="Right" Style="{StaticResource Hub.Toggle}" IsChecked="{Binding MoveStacksTogether}" Click="Setting_Changed"/>
-                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="Keep stacked fences together"/>
-                                    <TextBlock Style="{StaticResource Hub.RowText}" Text="Fences snapped one under another form a stack: rolling one up pulls the ones below it up. Hold Alt while dragging a title bar to move the whole stack."/></StackPanel>
+                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="{controls:Tr Settings_KeepStackedFencesTogether}"/>
+                                    <TextBlock Style="{StaticResource Hub.LocalizedRowText}" Text="{controls:Tr Settings_FencesSnappedOneUnderAnotherForm}"/></StackPanel>
                             </DockPanel>
                             <Border Style="{StaticResource Hub.RowDivider}"/>
                             <DockPanel Style="{StaticResource Hub.SettingRow}">
                                 <controls:SettingSwitch DockPanel.Dock="Right" Style="{StaticResource Hub.Toggle}" IsChecked="{Binding DragStacksTogether}" Click="Setting_Changed"/>
-                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="Drag the whole stack"/>
-                                    <TextBlock Style="{StaticResource Hub.RowText}" Text="Dragging a title bar moves every fence in its stack; hold Alt to move just that one. Works with Keep stacked fences together."/></StackPanel>
+                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="{controls:Tr Settings_DragTheWholeStack}"/>
+                                    <TextBlock Style="{StaticResource Hub.LocalizedRowText}" Text="{controls:Tr Settings_DraggingATitleBarMovesEvery}"/></StackPanel>
                             </DockPanel>
                             <Border Style="{StaticResource Hub.RowDivider}"/>
                             <DockPanel Style="{StaticResource Hub.SettingRow}">
                                 <controls:SettingSwitch DockPanel.Dock="Right" Style="{StaticResource Hub.Toggle}" IsChecked="{Binding StackOneOpen}" Click="Setting_Changed"/>
-                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="One open fence per stack"/>
-                                    <TextBlock Style="{StaticResource Hub.RowText}" Text="Opening a fence in a stack rolls the others up. Works with Keep stacked fences together."/></StackPanel>
+                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="{controls:Tr Settings_OneOpenFencePerStack}"/>
+                                    <TextBlock Style="{StaticResource Hub.LocalizedRowText}" Text="{controls:Tr Settings_OpeningAFenceInAStack}"/></StackPanel>
                             </DockPanel>
                             <Border Style="{StaticResource Hub.RowDivider}"/>
                             <DockPanel Style="{StaticResource Hub.SettingRow}">
                                 <controls:SettingSwitch DockPanel.Dock="Right" Style="{StaticResource Hub.Toggle}" IsChecked="{Binding ExpandCollapsedOnHover}" Click="Setting_Changed"/>
-                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="Open rolled-up fences on hover"/>
-                                    <TextBlock Style="{StaticResource Hub.RowText}" Text="Rest the mouse on a rolled-up fence to peek inside."/></StackPanel>
+                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="{controls:Tr Settings_OpenRolledUpFencesOnHover}"/>
+                                    <TextBlock Style="{StaticResource Hub.LocalizedRowText}" Text="{controls:Tr Settings_RestTheMouseOnARolled}"/></StackPanel>
                             </DockPanel>
                             <Border Style="{StaticResource Hub.RowDivider}"/>
                             <DockPanel Style="{StaticResource Hub.SettingRow}">
                                 <controls:SettingSwitch DockPanel.Dock="Right" Style="{StaticResource Hub.Toggle}" IsChecked="{Binding ShowThumbnails}" Click="Setting_Changed"/>
-                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="Show picture and video thumbnails"/>
-                                    <TextBlock Style="{StaticResource Hub.RowText}" Text="Previews instead of generic file icons."/></StackPanel>
+                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="{controls:Tr Settings_ShowPictureAndVideoThumbnails}"/>
+                                    <TextBlock Style="{StaticResource Hub.LocalizedRowText}" Text="{controls:Tr Settings_PreviewsInsteadOfGenericFileIcons}"/></StackPanel>
                             </DockPanel>
                             <Border Style="{StaticResource Hub.RowDivider}"/>
                             <DockPanel Style="{StaticResource Hub.SettingRow}">
                                 <controls:SettingSwitch DockPanel.Dock="Right" Style="{StaticResource Hub.Toggle}" IsChecked="{Binding HideFileExtensions}" Click="Setting_Changed"/>
-                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="Hide file extensions"/>
-                                    <TextBlock Style="{StaticResource Hub.RowText}" Text="Show “Budget” instead of “Budget.xlsx”."/></StackPanel>
+                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="{controls:Tr Settings_HideFileExtensions}"/>
+                                    <TextBlock Style="{StaticResource Hub.LocalizedRowText}" Text="{controls:Tr Settings_ShowBudgetInsteadOfBudgetXlsx}"/></StackPanel>
                             </DockPanel>
                         </StackPanel>
                     </Border>
 
                     <!-- Shortcuts -->
-                    <TextBlock Text="Keyboard shortcuts" Style="{StaticResource Hub.SectionTitle}" Margin="0,26,0,10"/>
+                    <TextBlock Text="{controls:Tr Keyboard_Title}" Style="{StaticResource Hub.SectionTitle}" Margin="0,26,0,10"/>
                     <Border Style="{StaticResource Hub.Card}">
                         <StackPanel>
                             <DockPanel Style="{StaticResource Hub.SettingRow}">
                                 <controls:SettingSwitch DockPanel.Dock="Right" Style="{StaticResource Hub.Toggle}" IsChecked="{Binding GlobalHotkeys}" Click="Setting_Changed"/>
-                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="Use global shortcuts"/>
-                                    <TextBlock Style="{StaticResource Hub.RowText}" Text="They work from any app, even while Pickets is in the tray."/></StackPanel>
+                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="{controls:Tr Settings_UseGlobalShortcuts}"/>
+                                    <TextBlock Style="{StaticResource Hub.LocalizedRowText}" Text="{controls:Tr Settings_TheyWorkFromAnyAppEven}"/></StackPanel>
                             </DockPanel>
                             <Border Style="{StaticResource Hub.RowDivider}"/>
                             <DockPanel Style="{StaticResource Hub.SettingRow}">
                                 <TextBox x:Name="SearchHotkeyBox" DockPanel.Dock="Right" Style="{StaticResource Hub.HotkeyBox}" Tag="Search"
                                          PreviewKeyDown="HotkeyBox_PreviewKeyDown" GotKeyboardFocus="HotkeyBox_GotFocus" LostKeyboardFocus="HotkeyBox_LostFocus"/>
-                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="Search fences"/>
-                                    <TextBlock Style="{StaticResource Hub.RowText}" Text="Click the box, then press the new shortcut."/></StackPanel>
+                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="{controls:Tr Search_Title}"/>
+                                    <TextBlock Style="{StaticResource Hub.LocalizedRowText}" Text="{controls:Tr Settings_ClickTheBoxThenPressThe}"/></StackPanel>
                             </DockPanel>
                             <Border Style="{StaticResource Hub.RowDivider}"/>
                             <DockPanel Style="{StaticResource Hub.SettingRow}">
                                 <TextBox x:Name="ToggleHotkeyBox" DockPanel.Dock="Right" Style="{StaticResource Hub.HotkeyBox}" Tag="Toggle"
                                          PreviewKeyDown="HotkeyBox_PreviewKeyDown" GotKeyboardFocus="HotkeyBox_GotFocus" LostKeyboardFocus="HotkeyBox_LostFocus"/>
-                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="Hide or show all fences"/>
-                                    <TextBlock Style="{StaticResource Hub.RowText}" Text="Use Ctrl, Alt, Shift or Win plus a key."/></StackPanel>
+                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="{controls:Tr Keyboard_HideOrShowAllFences}"/>
+                                    <TextBlock Style="{StaticResource Hub.LocalizedRowText}" Text="{controls:Tr Settings_UseCtrlAltShiftOrWin}"/></StackPanel>
                             </DockPanel>
                             <Border Style="{StaticResource Hub.RowDivider}"/>
                             <DockPanel Style="{StaticResource Hub.SettingRow}">
                                 <TextBox x:Name="FrontHotkeyBox" DockPanel.Dock="Right" Style="{StaticResource Hub.HotkeyBox}" Tag="Front"
                                          PreviewKeyDown="HotkeyBox_PreviewKeyDown" GotKeyboardFocus="HotkeyBox_GotFocus" LostKeyboardFocus="HotkeyBox_LostFocus"/>
-                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="Bring fences in front of windows"/>
-                                    <TextBlock Style="{StaticResource Hub.RowText}" Text="Use your fences without minimizing anything. Click another window or press Esc to put them back."/></StackPanel>
+                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="{controls:Tr Settings_BringFencesInFrontOfWindows}"/>
+                                    <TextBlock Style="{StaticResource Hub.LocalizedRowText}" Text="{controls:Tr Settings_UseYourFencesWithoutMinimizingAnything}"/></StackPanel>
                             </DockPanel>
                             <Border Style="{StaticResource Hub.RowDivider}"/>
                             <DockPanel Style="{StaticResource Hub.SettingRow}">
                                 <TextBox x:Name="ProfileHotkeyBox" DockPanel.Dock="Right" Style="{StaticResource Hub.HotkeyBox}" Tag="Profile"
                                          PreviewKeyDown="HotkeyBox_PreviewKeyDown" GotKeyboardFocus="HotkeyBox_GotFocus" LostKeyboardFocus="HotkeyBox_LostFocus"/>
-                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="Next desktop profile"/>
-                                    <TextBlock Style="{StaticResource Hub.RowText}" Text="Switch to your next set of fences (profiles are on the Home page)."/></StackPanel>
+                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="{controls:Tr Settings_NextDesktopProfile}"/>
+                                    <TextBlock Style="{StaticResource Hub.LocalizedRowText}" Text="{controls:Tr Settings_SwitchToYourNextSetOf}"/></StackPanel>
                             </DockPanel>
                             <TextBlock x:Name="HotkeyStatus" Margin="16,0,16,14" TextWrapping="Wrap" Foreground="{DynamicResource Hub.Warning}" Visibility="Collapsed"/>
                         </StackPanel>
                     </Border>
 
                     <!-- Organizing -->
-                    <TextBlock Text="Organizing" Style="{StaticResource Hub.SectionTitle}" Margin="0,26,0,10"/>
+                    <TextBlock Text="{controls:Tr Settings_Organizing}" Style="{StaticResource Hub.SectionTitle}" Margin="0,26,0,10"/>
                     <Border Style="{StaticResource Hub.Card}">
                         <StackPanel>
                             <DockPanel Style="{StaticResource Hub.SettingRow}">
                                 <controls:SettingSwitch DockPanel.Dock="Right" Style="{StaticResource Hub.Toggle}" IsChecked="{Binding AutoOrganize}" Click="Setting_Changed"/>
-                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="Auto-organize new desktop items"/>
-                                    <TextBlock Style="{StaticResource Hub.RowText}" Text="New files go to a fence chosen by your rules."/></StackPanel>
+                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="{controls:Tr Settings_AutoOrganizeNewDesktopItems}"/>
+                                    <TextBlock Style="{StaticResource Hub.LocalizedRowText}" Text="{controls:Tr Settings_NewFilesGoToAFence}"/></StackPanel>
                             </DockPanel>
                             <Border Style="{StaticResource Hub.RowDivider}"/>
                             <DockPanel Style="{StaticResource Hub.SettingRow}">
-                                <Button DockPanel.Dock="Right" Style="{StaticResource Hub.SecondaryButton}" Content="Edit rules…" Click="EditRules_Click"/>
-                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="Rules"/>
-                                    <TextBlock Style="{StaticResource Hub.RowText}" Text="Choose which fence apps, folders and file types go to."/></StackPanel>
+                                <Button DockPanel.Dock="Right" Style="{StaticResource Hub.SecondaryButton}" Content="{controls:Tr Settings_EditRules}" Click="EditRules_Click"/>
+                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="{controls:Tr Settings_Rules}"/>
+                                    <TextBlock Style="{StaticResource Hub.LocalizedRowText}" Text="{controls:Tr Settings_ChooseWhichFenceAppsFoldersAnd}"/></StackPanel>
                             </DockPanel>
                         </StackPanel>
                     </Border>
 
                     <!-- System monitor -->
                     <DockPanel x:Name="MonitorSection" Margin="0,26,0,10">
-                        <Button DockPanel.Dock="Right" Style="{StaticResource Hub.SecondaryButton}" Content="New system monitor" Click="NewSystemMonitor_Click"/>
-                        <TextBlock Text="System monitor" Style="{StaticResource Hub.SectionTitle}" VerticalAlignment="Center"/>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource Hub.SecondaryButton}" Content="{controls:Tr Settings_NewSystemMonitor}" Click="NewSystemMonitor_Click"/>
+                        <TextBlock Text="{controls:Tr Settings_SystemMonitor}" Style="{StaticResource Hub.SectionTitle}" VerticalAlignment="Center"/>
                     </DockPanel>
                     <Border Style="{StaticResource Hub.Card}">
                         <StackPanel>
                             <DockPanel Style="{StaticResource Hub.SettingRow}">
                                 <Button x:Name="MonitorIntervalButton" DockPanel.Dock="Right" Style="{StaticResource Hub.SecondaryButton}" Click="MonitorInterval_Click"/>
-                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="Update every"/>
-                                    <TextBlock Style="{StaticResource Hub.RowText}" Text="How often monitors take new readings. Less often uses a little less power."/></StackPanel>
+                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="{controls:Tr Settings_UpdateEvery}"/>
+                                    <TextBlock Style="{StaticResource Hub.LocalizedRowText}" Text="{controls:Tr Settings_HowOftenMonitorsTakeNewReadings}"/></StackPanel>
                             </DockPanel>
                             <Border Style="{StaticResource Hub.RowDivider}"/>
                             <DockPanel Style="{StaticResource Hub.SettingRow}">
                                 <Button x:Name="MonitorHistoryButton" DockPanel.Dock="Right" Style="{StaticResource Hub.SecondaryButton}" Click="MonitorHistory_Click"/>
-                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="Graph length"/>
-                                    <TextBlock Style="{StaticResource Hub.RowText}" Text="How much recent history the graphs show."/></StackPanel>
+                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="{controls:Tr Settings_GraphLength}"/>
+                                    <TextBlock Style="{StaticResource Hub.LocalizedRowText}" Text="{controls:Tr Settings_HowMuchRecentHistoryTheGraphs}"/></StackPanel>
                             </DockPanel>
                             <Border Style="{StaticResource Hub.RowDivider}"/>
                             <DockPanel Style="{StaticResource Hub.SettingRow}">
                                 <controls:SettingSwitch DockPanel.Dock="Right" Style="{StaticResource Hub.Toggle}" IsChecked="{Binding MonitorNetworkBits}" Click="Setting_Changed"/>
-                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="Show speeds in bits"/>
-                                    <TextBlock Style="{StaticResource Hub.RowText}" Text="Network and disk speeds in Mbps, like internet plans, instead of MB/s."/></StackPanel>
+                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="{controls:Tr Monitor_ShowSpeedsInBits}"/>
+                                    <TextBlock Style="{StaticResource Hub.LocalizedRowText}" Text="{controls:Tr Settings_NetworkAndDiskSpeedsInMbps}"/></StackPanel>
                             </DockPanel>
                             <Border Style="{StaticResource Hub.RowDivider}"/>
                             <DockPanel Style="{StaticResource Hub.SettingRow}">
                                 <controls:SettingSwitch DockPanel.Dock="Right" Style="{StaticResource Hub.Toggle}" IsChecked="{Binding MonitorWarnColors}" Click="Setting_Changed"/>
-                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="Warning colors"/>
-                                    <TextBlock Style="{StaticResource Hub.RowText}" Text="Readings turn amber, then red, when the CPU, GPU or memory is busy, a drive is nearly full or the battery is low."/></StackPanel>
+                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="{controls:Tr Settings_WarningColors}"/>
+                                    <TextBlock Style="{StaticResource Hub.LocalizedRowText}" Text="{controls:Tr Settings_ReadingsTurnAmberThenRedWhen}"/></StackPanel>
                             </DockPanel>
                             <Border Style="{StaticResource Hub.RowDivider}"/>
                             <DockPanel Style="{StaticResource Hub.SettingRow}">
                                 <controls:SettingSwitch DockPanel.Dock="Right" Style="{StaticResource Hub.Toggle}" IsChecked="{Binding MonitorPublicIp}" Click="Setting_Changed"/>
-                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="Show public IP"/>
-                                    <TextBlock Style="{StaticResource Hub.RowText}" TextWrapping="Wrap"
-                                               Text="Network info tiles also show the address the internet sees. To find it, Pickets asks Cloudflare's icanhazip.com, which sees your address too: when you turn this on, when your connection changes, and at most every 15 minutes."/></StackPanel>
+                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="{controls:Tr Monitor_ShowPublicIP}"/>
+                                    <TextBlock Style="{StaticResource Hub.LocalizedRowText}" TextWrapping="Wrap"
+                                               Text="{controls:Tr Settings_NetworkInfoTilesAlsoShowThe}"/></StackPanel>
                             </DockPanel>
                         </StackPanel>
                     </Border>
@@ -408,9 +408,9 @@
                         <StackPanel>
                             <DockPanel Style="{StaticResource Hub.SettingRow}">
                                 <Button x:Name="MonitorPickButton" DockPanel.Dock="Right" Style="{StaticResource Hub.SecondaryButton}" Click="MonitorPick_Click"
-                                        AutomationProperties.Name="Monitor to edit"/>
-                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="Tiles"/>
-                                    <TextBlock x:Name="MonitorTilesHint" Style="{StaticResource Hub.RowText}"/></StackPanel>
+                                        AutomationProperties.Name="{controls:Tr Settings_MonitorToEdit}"/>
+                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="{controls:Tr Settings_Tiles}"/>
+                                    <TextBlock x:Name="MonitorTilesHint" Style="{StaticResource Hub.LocalizedRowText}"/></StackPanel>
                             </DockPanel>
                             <ItemsControl x:Name="MonitorTileList" Focusable="False">
                                 <ItemsControl.ItemTemplate>
@@ -424,17 +424,17 @@
                                                     <controls:SettingSwitch Style="{StaticResource Hub.Toggle}" IsChecked="{Binding Graph, Mode=TwoWay}" Visibility="{Binding GraphVisibility}"
                                                               ToolTip="{Binding GraphName}" AutomationProperties.Name="{Binding GraphName}"
                                                               Margin="0,0,10,0"/>
-                                                    <Button Style="{StaticResource Hub.IconButton}" Content="&#xE70E;" ToolTip="Move up" Visibility="{Binding UpVisibility}"
+                                                    <Button Style="{StaticResource Hub.IconButton}" Content="&#xE70E;" ToolTip="{controls:Tr Rules_MoveUp}" Visibility="{Binding UpVisibility}"
                                                             AutomationProperties.Name="{Binding MoveUpName}" Click="MonitorTileUp_Click" Tag="{Binding}"/>
-                                                    <Button Style="{StaticResource Hub.IconButton}" Content="&#xE70D;" ToolTip="Move down" Visibility="{Binding DownVisibility}"
+                                                    <Button Style="{StaticResource Hub.IconButton}" Content="&#xE70D;" ToolTip="{controls:Tr Rules_MoveDown}" Visibility="{Binding DownVisibility}"
                                                             AutomationProperties.Name="{Binding MoveDownName}" Click="MonitorTileDown_Click" Tag="{Binding}"/>
-                                                    <Button Style="{StaticResource Hub.IconButton}" Content="&#xE8AC;" ToolTip="Rename"
+                                                    <Button Style="{StaticResource Hub.IconButton}" Content="&#xE8AC;" ToolTip="{controls:Tr Command_Rename}"
                                                             AutomationProperties.Name="{Binding RenameName}" Click="MonitorTileRename_Click" Tag="{Binding}"/>
-                                                    <Button Style="{StaticResource Hub.IconDangerButton}" Content="&#xE74D;" ToolTip="Remove tile"
+                                                    <Button Style="{StaticResource Hub.IconDangerButton}" Content="&#xE74D;" ToolTip="{controls:Tr Monitor_RemoveTile}"
                                                             AutomationProperties.Name="{Binding RemoveName}" Click="MonitorTileRemove_Click" Tag="{Binding}"/>
                                                 </StackPanel>
                                                 <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="{Binding Title}"/>
-                                                    <TextBlock Style="{StaticResource Hub.RowText}" Text="{Binding Details}"/></StackPanel>
+                                                    <TextBlock Style="{StaticResource Hub.LocalizedRowText}" Text="{Binding Details}"/></StackPanel>
                                             </DockPanel>
                                         </StackPanel>
                                     </DataTemplate>
@@ -443,12 +443,12 @@
                             <Border x:Name="MonitorAddDivider" Style="{StaticResource Hub.RowDivider}"/>
                             <DockPanel x:Name="MonitorAddRow" Style="{StaticResource Hub.SettingRow}">
                                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                                    <Button Style="{StaticResource Hub.SecondaryButton}" Content="Reset" Click="MonitorReset_Click"
-                                            ToolTip="Go back to the usual tiles"/>
-                                    <Button x:Name="MonitorAddButton" Style="{StaticResource Hub.PrimaryButton}" Margin="8,0,0,0" Content="Add tile  ▾" Click="MonitorAdd_Click"/>
+                                    <Button Style="{StaticResource Hub.SecondaryButton}" Content="{controls:Tr Settings_Reset}" Click="MonitorReset_Click"
+                                            ToolTip="{controls:Tr Settings_GoBackToTheUsualTiles}"/>
+                                    <Button x:Name="MonitorAddButton" Style="{StaticResource Hub.PrimaryButton}" Margin="8,0,0,0" Content="{controls:Tr Settings_AddTile}" Click="MonitorAdd_Click"/>
                                 </StackPanel>
-                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="Add a tile"/>
-                                    <TextBlock Style="{StaticResource Hub.RowText}" Text="Readings this PC can't give are grayed out. You can also right-click a tile on the monitor."/></StackPanel>
+                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="{controls:Tr Settings_AddATile}"/>
+                                    <TextBlock Style="{StaticResource Hub.LocalizedRowText}" Text="{controls:Tr Settings_ReadingsThisPCCantGiveAre}"/></StackPanel>
                             </DockPanel>
                         </StackPanel>
                     </Border>
@@ -456,25 +456,25 @@
                     <!-- Layouts -->
                     <DockPanel Margin="0,26,0,10">
                         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                            <Button Style="{StaticResource Hub.SecondaryButton}" Content="Open folder" Click="OpenLayoutsFolder_Click"/>
-                            <Button Style="{StaticResource Hub.PrimaryButton}" Margin="8,0,0,0" Content="Save current layout…" Click="SaveLayout_Click"/>
+                            <Button Style="{StaticResource Hub.SecondaryButton}" Content="{controls:Tr Settings_OpenFolder}" Click="OpenLayoutsFolder_Click"/>
+                            <Button Style="{StaticResource Hub.PrimaryButton}" Margin="8,0,0,0" Content="{controls:Tr Settings_SaveCurrentLayout}" Click="SaveLayout_Click"/>
                         </StackPanel>
-                        <TextBlock Text="Layouts" Style="{StaticResource Hub.SectionTitle}" VerticalAlignment="Center"/>
+                        <TextBlock Text="{controls:Tr Settings_Layouts}" Style="{StaticResource Hub.SectionTitle}" VerticalAlignment="Center"/>
                     </DockPanel>
                     <Border Style="{StaticResource Hub.Card}">
                         <StackPanel>
                             <TextBlock x:Name="NoLayoutsText" Margin="16,14" Foreground="{DynamicResource Hub.Muted}"
-                                       Text="No saved layouts yet. Pickets also saves one automatically before big changes."/>
+                                       Text="{controls:Tr Settings_NoSavedLayoutsYetPicketsAlso}"/>
                             <ItemsControl x:Name="LayoutList">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
                                         <DockPanel Style="{StaticResource Hub.SettingRow}">
                                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                                                <Button Style="{StaticResource Hub.RowButton}" Content="Restore" Click="LayoutRestore_Click" Tag="{Binding Snapshot}"/>
-                                                <Button Style="{StaticResource Hub.IconDangerButton}" Content="&#xE74D;" ToolTip="Delete this layout" Click="LayoutDelete_Click" Tag="{Binding Snapshot}"/>
+                                                <Button Style="{StaticResource Hub.RowButton}" Content="{controls:Tr Command_Restore}" Click="LayoutRestore_Click" Tag="{Binding Snapshot}"/>
+                                                <Button Style="{StaticResource Hub.IconDangerButton}" Content="&#xE74D;" ToolTip="{controls:Tr Settings_DeleteThisLayout}" Click="LayoutDelete_Click" Tag="{Binding Snapshot}"/>
                                             </StackPanel>
                                             <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="{Binding Title}"/>
-                                                <TextBlock Style="{StaticResource Hub.RowText}" Text="{Binding Details}"/></StackPanel>
+                                                <TextBlock Style="{StaticResource Hub.LocalizedRowText}" Text="{Binding Details}"/></StackPanel>
                                         </DockPanel>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
@@ -484,39 +484,39 @@
                     <Border Style="{StaticResource Hub.Card}" Margin="0,8,0,0">
                         <DockPanel Style="{StaticResource Hub.SettingRow}">
                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                                <Button Style="{StaticResource Hub.SecondaryButton}" Content="Import…" Click="ImportLayout_Click"/>
-                                <Button Style="{StaticResource Hub.SecondaryButton}" Margin="8,0,0,0" Content="Export…" Click="ExportLayout_Click"/>
+                                <Button Style="{StaticResource Hub.SecondaryButton}" Content="{controls:Tr Settings_Import}" Click="ImportLayout_Click"/>
+                                <Button Style="{StaticResource Hub.SecondaryButton}" Margin="8,0,0,0" Content="{controls:Tr Settings_Export}" Click="ExportLayout_Click"/>
                             </StackPanel>
-                            <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="Move to another PC"/>
-                                <TextBlock Style="{StaticResource Hub.RowText}" Text="Export your fences and rules to a file, then import it on the other PC. Items in your desktop and user folders are found there too."/></StackPanel>
+                            <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="{controls:Tr Settings_MoveToAnotherPC}"/>
+                                <TextBlock Style="{StaticResource Hub.LocalizedRowText}" Text="{controls:Tr Settings_ExportYourFencesAndRulesTo}"/></StackPanel>
                         </DockPanel>
                     </Border>
 
                     <!-- Updates -->
-                    <TextBlock Text="Updates" Style="{StaticResource Hub.SectionTitle}" Margin="0,26,0,10"/>
+                    <TextBlock Text="{controls:Tr Settings_Updates}" Style="{StaticResource Hub.SectionTitle}" Margin="0,26,0,10"/>
                     <Border Style="{StaticResource Hub.Card}">
                         <StackPanel>
                             <DockPanel Style="{StaticResource Hub.SettingRow}">
                                 <controls:SettingSwitch DockPanel.Dock="Right" Style="{StaticResource Hub.Toggle}" IsChecked="{Binding CheckForUpdates}" Click="Setting_Changed"/>
-                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="Check for updates automatically"/>
-                                    <TextBlock Style="{StaticResource Hub.RowText}" Text="Asks GitHub for new versions at startup and once a day."/></StackPanel>
+                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="{controls:Tr Settings_CheckForUpdatesAutomatically}"/>
+                                    <TextBlock Style="{StaticResource Hub.LocalizedRowText}" Text="{controls:Tr Settings_AsksGitHubForNewVersionsAt}"/></StackPanel>
                             </DockPanel>
                             <Border Style="{StaticResource Hub.RowDivider}"/>
                             <DockPanel Style="{StaticResource Hub.SettingRow}">
-                                <Button DockPanel.Dock="Right" Style="{StaticResource Hub.SecondaryButton}" Content="Check now" Click="CheckForUpdatesNow_Click"/>
-                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="Current version"/>
-                                    <TextBlock x:Name="VersionText" Style="{StaticResource Hub.RowText}"/></StackPanel>
+                                <Button DockPanel.Dock="Right" Style="{StaticResource Hub.SecondaryButton}" Content="{controls:Tr Updates_CheckNow}" Click="CheckForUpdatesNow_Click"/>
+                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="{controls:Tr Settings_CurrentVersion}"/>
+                                    <TextBlock x:Name="VersionText" Style="{StaticResource Hub.LocalizedRowText}"/></StackPanel>
                             </DockPanel>
                         </StackPanel>
                     </Border>
 
                     <!-- Reset -->
-                    <TextBlock Text="Start over" Style="{StaticResource Hub.SectionTitle}" Margin="0,26,0,10"/>
+                    <TextBlock Text="{controls:Tr Settings_StartOver}" Style="{StaticResource Hub.SectionTitle}" Margin="0,26,0,10"/>
                     <Border Style="{StaticResource Hub.Card}">
                         <DockPanel Style="{StaticResource Hub.SettingRow}">
-                            <Button DockPanel.Dock="Right" Style="{StaticResource Hub.DangerButton}" Content="Delete all fences…" Click="DeleteAllFences_Click"/>
-                            <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="Delete all fences"/>
-                                <TextBlock Style="{StaticResource Hub.RowText}" Text="Your normal desktop icons come back. The current layout is saved first."/></StackPanel>
+                            <Button DockPanel.Dock="Right" Style="{StaticResource Hub.DangerButton}" Content="{controls:Tr Settings_DeleteAllFencesEllipsis}" Click="DeleteAllFences_Click"/>
+                            <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="{controls:Tr Settings_DeleteAllFences}"/>
+                                <TextBlock Style="{StaticResource Hub.LocalizedRowText}" Text="{controls:Tr Settings_YourNormalDesktopIconsComeBack}"/></StackPanel>
                         </DockPanel>
                     </Border>
                 </StackPanel>
@@ -533,21 +533,21 @@
                                 </StackPanel>
                             </StackPanel>
                             <TextBlock Margin="0,18,0,0" TextWrapping="Wrap" Foreground="{DynamicResource Hub.Muted}" MaxWidth="640" HorizontalAlignment="Left"
-                                       Text="A free, open-source app that organizes your Windows desktop into movable, resizable fences. Your files stay where they are; fences only decide where each item is shown."/>
+                                       Text="{controls:Tr About_AFreeOpenSourceAppThat}"/>
                             <WrapPanel Margin="0,20,0,0">
-                                <Button Style="{StaticResource Hub.SecondaryButton}" Margin="0,0,8,8" Content="Website" Tag="https://chrisdfennell.github.io/Pickets/" Click="Link_Click"/>
-                                <Button Style="{StaticResource Hub.SecondaryButton}" Margin="0,0,8,8" Content="Source code on GitHub" Tag="https://github.com/chrisdfennell/Pickets" Click="Link_Click"/>
-                                <Button Style="{StaticResource Hub.SecondaryButton}" Margin="0,0,8,8" Content="Report a problem" Tag="https://github.com/chrisdfennell/Pickets/issues" Click="Link_Click"/>
-                                <Button Style="{StaticResource Hub.SecondaryButton}" Margin="0,0,8,8" Content="Privacy policy" Tag="https://chrisdfennell.github.io/Pickets/privacy.html" Click="Link_Click"/>
-                                <Button Style="{StaticResource Hub.SecondaryButton}" Margin="0,0,8,8" Content="Welcome tour" Click="Welcome_Click"/>
-                                <Button Style="{StaticResource Hub.SecondaryButton}" Margin="0,0,8,8" Content="Keyboard shortcuts" Click="KeyboardHelp_Click"/>
-                                <Button Style="{StaticResource Hub.SecondaryButton}" Margin="0,0,8,8" Content="Copy diagnostics" Click="CopyDiagnostics_Click"
-                                        ToolTip="Copy a summary for a bug report: version, Windows, monitors, settings and recent errors. Your name and fence names are left out."/>
+                                <Button Style="{StaticResource Hub.SecondaryButton}" Margin="0,0,8,8" Content="{controls:Tr About_Website}" Tag="https://chrisdfennell.github.io/Pickets/" Click="Link_Click"/>
+                                <Button Style="{StaticResource Hub.SecondaryButton}" Margin="0,0,8,8" Content="{controls:Tr About_SourceCodeOnGitHub}" Tag="https://github.com/chrisdfennell/Pickets" Click="Link_Click"/>
+                                <Button Style="{StaticResource Hub.SecondaryButton}" Margin="0,0,8,8" Content="{controls:Tr About_ReportAProblem}" Tag="https://github.com/chrisdfennell/Pickets/issues" Click="Link_Click"/>
+                                <Button Style="{StaticResource Hub.SecondaryButton}" Margin="0,0,8,8" Content="{controls:Tr About_PrivacyPolicy}" Tag="https://chrisdfennell.github.io/Pickets/privacy.html" Click="Link_Click"/>
+                                <Button Style="{StaticResource Hub.SecondaryButton}" Margin="0,0,8,8" Content="{controls:Tr About_WelcomeTour}" Click="Welcome_Click"/>
+                                <Button Style="{StaticResource Hub.SecondaryButton}" Margin="0,0,8,8" Content="{controls:Tr Keyboard_Title}" Click="KeyboardHelp_Click"/>
+                                <Button Style="{StaticResource Hub.SecondaryButton}" Margin="0,0,8,8" Content="{controls:Tr About_CopyDiagnostics}" Click="CopyDiagnostics_Click"
+                                        ToolTip="{controls:Tr About_CopyASummaryForABug}"/>
                             </WrapPanel>
                         </StackPanel>
                     </Border>
                     <TextBlock Margin="4,18,0,0" TextWrapping="Wrap" FontSize="12.5" Foreground="{DynamicResource Hub.Muted}"
-                               Text="© Christopher Fennell · MIT license · Not affiliated with or endorsed by Stardock. “Fences” is a trademark of its respective owner."/>
+                               Text="{controls:Tr About_ChristopherFennellMITLicenseNotAffiliated}"/>
                 </StackPanel>
             </Grid>
         </ScrollViewer>

@@ -21,8 +21,8 @@ namespace Pickets.Services
         /// <summary>A file size as list view, the tooltip and Quick Look all show it (ITEM-122).</summary>
         public static string Size(long bytes) => bytes switch
         {
-            1 => "1 byte",
-            < 1024 => $"{bytes:N0} bytes",
+            1 => Loc.Get("Item_1Byte"),
+            < 1024 => Loc.Format("Item_Bytes", bytes),
             < 1024 * 1024 => $"{Math.Max(1, (long)Math.Round(bytes / 1024.0))} KB", // as Explorer and Quick Look
             < 1024L * 1024 * 1024 => $"{bytes / (1024.0 * 1024):0.#} MB",
             _ => $"{bytes / (1024.0 * 1024 * 1024):0.#} GB",

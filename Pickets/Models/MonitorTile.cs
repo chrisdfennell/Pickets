@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using Pickets.Services;
 
 namespace Pickets
 {
@@ -31,30 +32,30 @@ namespace Pickets
         public static string Title(string kind) => kind switch
         {
             Cpu => "CPU",
-            Cores => "CPU cores",
-            Memory => "Memory",
+            Cores => Loc.Get("Monitor_CPUCores"),
+            Memory => Loc.Get("Monitor_Memory"),
             Gpu => "GPU",
-            Disk => "Disk space",
-            DiskIo => "Disk activity",
-            Network => "Network",
-            NetInfo => "Network info",
-            Battery => "Battery",
-            Clock => "Clock",
+            Disk => Loc.Get("Monitor_DiskSpace"),
+            DiskIo => Loc.Get("Monitor_DiskActivity"),
+            Network => Loc.Get("Desktop_Network"),
+            NetInfo => Loc.Get("Monitor_NetworkInfo"),
+            Battery => Loc.Get("Monitor_Battery"),
+            Clock => Loc.Get("Monitor_Clock"),
             _ => kind
         };
 
         public static string Description(string kind) => kind switch
         {
-            Cpu => "Processor usage",
-            Cores => "Usage of each processor core",
-            Memory => "Memory in use",
-            Gpu => "Graphics processor usage",
-            Disk => "Free space on a drive",
-            DiskIo => "Read and write speed of your drives",
-            Network => "Download and upload speed",
-            NetInfo => "Connection name and IP address",
-            Battery => "Charge and time left",
-            Clock => "Time and date",
+            Cpu => Loc.Get("Monitor_ProcessorUsage"),
+            Cores => Loc.Get("Monitor_UsageOfEachProcessorCore"),
+            Memory => Loc.Get("Monitor_MemoryInUse"),
+            Gpu => Loc.Get("Monitor_GraphicsProcessorUsage"),
+            Disk => Loc.Get("Monitor_FreeSpaceOnADrive"),
+            DiskIo => Loc.Get("Monitor_ReadAndWriteSpeedOfYour"),
+            Network => Loc.Get("Monitor_DownloadAndUploadSpeed"),
+            NetInfo => Loc.Get("Monitor_ConnectionNameAndIPAddress"),
+            Battery => Loc.Get("Monitor_ChargeAndTimeLeft"),
+            Clock => Loc.Get("Monitor_TimeAndDate"),
             _ => ""
         };
 
@@ -123,8 +124,8 @@ namespace Pickets
 
         /// <summary>List rows show no detail line, so their tooltip does.</summary>
         public string RowToolTip => string.IsNullOrEmpty(_detail)
-            ? "Double-click for more details"
-            : _detail + Environment.NewLine + "Double-click for more details";
+            ? Loc.Get("Monitor_DoubleClickForMoreDetails")
+            : _detail + Environment.NewLine + Loc.Get("Monitor_DoubleClickForMoreDetails");
 
         /// <summary>What a screen reader says ("CPU, 37 percent").</summary>
         private string _spoken = "";

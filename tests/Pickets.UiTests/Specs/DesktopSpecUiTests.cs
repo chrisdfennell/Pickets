@@ -39,11 +39,11 @@ namespace Pickets.UiTests.Specs
             using var app = Start(sandbox);
             try
             {
-                Click(Retry(() => FindWindow(app.Id, "Welcome to Pickets"), timeoutMs: 30000), "Organize my desktop for me");
-                Click(Retry(() => FindWindow(app.Id, "Pickets", HasButton("OK"))), "OK");
-                WaitForWindow(app.Id, "Apps fence");
+                Click(Retry(() => FindWindow(app.Id, FirstRun.Text("Welcome_Title")), timeoutMs: 30000), FirstRun.Text("Welcome_Organize"));
+                Click(Retry(() => FindWindow(app.Id, "Pickets", HasButton(FirstRun.Text("Dialog_OK")))), FirstRun.Text("Dialog_OK"));
+                WaitForWindow(app.Id, FirstRun.Fence("Apps"));
                 Thread.Sleep(1000);
-                Assert.True(FindWindow(app.Id, "Desktop fence") == null, "DESK-041 other fences hold everything: no Desktop fence");
+                Assert.True(FindWindow(app.Id, FirstRun.Fence("Desktop")) == null, "DESK-041 other fences hold everything: no Desktop fence");
 
                 Quit(app);
                 using var saved = ReadConfig(data);
@@ -275,9 +275,9 @@ namespace Pickets.UiTests.Specs
 
         // ----- --restore-icons -----
 
-        private const string CouldNot = "Pickets couldn't bring your desktop icons back by itself.";
-        private const string ShowByHand = "Right-click an empty spot on the desktop and choose View → Show desktop icons.";
-        private const string Stuck = "Another copy of Pickets is stuck and isn't responding. If Task Manager can't end it either, restart Windows before starting Pickets again.";
+        private static readonly string CouldNot = FirstRun.Text("Startup_PicketsCouldntBringYourDesktopIcons");
+        private static readonly string Running = FirstRun.Text("Startup_PicketsIsRunningWhileItRuns");
+        private static readonly string Stuck = FirstRun.Text("Startup_AnotherCopyOfPicketsIsStuck");
 
         [Theory]
         [InlineData("--restore-icons")]
@@ -290,9 +290,9 @@ namespace Pickets.UiTests.Specs
             {
                 var box = Retry(() => FindWindow(app.Id, "Pickets", HasButton("OK")), timeoutMs: 30000);
                 var text = Text(box);
-                Assert.True(text.Contains(CouldNot) && text.Contains(ShowByHand),
+                Assert.True(text.Contains(CouldNot),
                     "DESK-020 / DESK-022 in a sandbox it leaves the real desktop alone and says it couldn't: " + text);
-                Assert.True(FindWindow(app.Id, "Desktop fence") == null && FindWindow(app.Id, "Welcome to Pickets") == null,
+                Assert.True(FindWindow(app.Id, FirstRun.Fence("Desktop")) == null && FindWindow(app.Id, FirstRun.Text("Welcome_Title")) == null,
                     "DESK-020 no fences, no welcome");
                 Click(box, "OK");
                 Assert.True(app.WaitForExit(20000), "DESK-020 it quits after the message");
@@ -314,8 +314,7 @@ namespace Pickets.UiTests.Specs
                 second = Start(sandbox, "--restore-icons");
                 var box = Retry(() => FindWindow(second.Id, "Pickets", HasButton("OK")), timeoutMs: 30000);
                 var text = Text(box);
-                Assert.True(text.Contains("Pickets is running. While it runs, your desktop items show inside fences instead of as desktop icons.")
-                            && text.Contains("To get your normal desktop back, exit Pickets from its tray icon."),
+                Assert.True(text.Contains(Running),
                     "DESK-023 a running copy that answers: say so, leave the icons alone: " + text);
                 Assert.True(!text.Contains(CouldNot), "DESK-023 no attempt to restore the icons");
                 Click(box, "OK");
@@ -335,7 +334,7 @@ namespace Pickets.UiTests.Specs
             try
             {
                 var box = Retry(() => FindWindow(app.Id, "Pickets", HasButton("OK")), timeoutMs: 30000);
-                Assert.True(Text(box).StartsWith("Pickets is running."), "DESK-023 a copy without the answer events (before 1.16.3) counts as answering");
+                Assert.True(Text(box).Contains(Running), "DESK-023 a copy without the answer events (before 1.16.3) counts as answering");
                 Click(box, "OK");
                 Assert.True(app.WaitForExit(20000));
             }

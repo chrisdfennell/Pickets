@@ -16,6 +16,21 @@ namespace Pickets.Tests.Specs
     public class LocalizationTests
     {
         [Theory]
+        [InlineData("Settings_Layouts", "Layouts", "布局", "APP-125")]
+        [InlineData("Tray_Exit", "Exit", "退出", "APP-125")]
+        [InlineData("Welcome_Title", "Welcome to Pickets", "欢迎使用 Pickets", "APP-126")]
+        [InlineData("Keyboard_Title", "Keyboard shortcuts", "键盘快捷键", "APP-126")]
+        [InlineData("Fence_Rename", "Rename Fence", "重命名分区", "APP-127")]
+        [InlineData("Monitor_Battery", "Battery", "电池", "APP-128")]
+        [InlineData("Updates_Install", "Installing closes Pickets, updates it, and starts it again. Your fences are kept.",
+                    "安装时会关闭 Pickets，完成更新后自动重启。现有分区会保留。", "APP-126")]
+        public void Both_catalogs_ship_the_expected_caption(string key, string english, string chinese, string requirement)
+        {
+            Assert.True(Loc.Get(key, CultureInfo.InvariantCulture) == english, requirement + " English " + key);
+            Assert.True(Loc.Get(key, CultureInfo.GetCultureInfo("zh-CN")) == chinese, requirement + " Chinese " + key);
+        }
+
+        [Theory]
         [InlineData("{}", "en-US")]
         [InlineData("{\"Language\":null}", "en-US")]
         [InlineData("{\"Language\":\"missing\"}", "en-US")]
@@ -72,6 +87,13 @@ namespace Pickets.Tests.Specs
                 var entries = Read(file);
                 Assert.True(entries.ContainsKey("Language_Name"), "APP-123 missing language name in " + file);
                 Assert.True(Loc.LanguageName(culture) == entries["Language_Name"], "APP-120 menu name for " + culture);
+                if (culture == "zh-Hans")
+                {
+                    // APP-129 the full Chinese catalog covers dialogs as well as the main window
+                    Assert.Contains("Welcome_Title", entries.Keys);
+                    // APP-129 other languages can omit keys and fall back to English
+                    Assert.Equal(english.Keys.Order(), entries.Keys.Order());
+                }
                 foreach (var (key, value) in entries)
                 {
                     Assert.True(english.TryGetValue(key, out var source), $"APP-123 unknown key {key} in {file}");
