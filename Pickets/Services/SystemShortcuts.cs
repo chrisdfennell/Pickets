@@ -1,11 +1,12 @@
 ﻿using System;
 using System.IO;
+using Pickets.Services;
 
 namespace Pickets
 {
     internal static class SystemShortcuts
     {
-        public const string CantReachMessage = "This folder can't be reached, so no shortcuts were added.";
+        public static string CantReachMessage => Loc.Get("Shortcuts_ThisFolderCantBeReachedSo");
 
         /// <summary>Add the shortcuts to a portal's folder and say what happened, for the user: a
         /// folder that can't be reached is never created, and a write that fails (no access, a
@@ -20,12 +21,12 @@ namespace Pickets
             try
             {
                 int count = AddToFolder(folder);
-                message = $"Added {count} system shortcut(s).";
+                message = Loc.Format("Shortcuts_AddedSystemShortcutS", count);
                 return true;
             }
             catch (Exception ex)
             {
-                message = "The system shortcuts couldn't be added.\n\n" + ex.Message;
+                message = Loc.Get("Shortcuts_TheSystemShortcutsCouldntBeAdded") + ex.Message;
                 return false;
             }
         }
@@ -34,7 +35,7 @@ namespace Pickets
         // Returns number of links created. The folder must exist: it's never created (PORTAL-024).
         public static int AddToFolder(string folder)
         {
-            if (!Directory.Exists(folder)) throw new DirectoryNotFoundException($"Could not find the folder '{folder}'.");
+            if (!Directory.Exists(folder)) throw new DirectoryNotFoundException(Loc.Format("Shortcuts_CouldNotFindTheFolder", folder));
             int count = 0;
 
             count += CreateIfMissing(folder, "This PC.lnk", @"::{20D04FE0-3AEA-1069-A2D8-08002B30309D}");

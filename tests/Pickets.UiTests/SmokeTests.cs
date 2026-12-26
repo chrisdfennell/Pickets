@@ -141,11 +141,11 @@ namespace Pickets.UiTests
             using var app = Start(sandbox);
             try
             {
-                var welcome = Retry(() => FindWindow(app.Id, "Welcome to Pickets"), timeoutMs: 30000);
+                var welcome = Retry(() => FindWindow(app.Id, FirstRun.Text("Welcome_Title")), timeoutMs: 30000);
                 Thread.Sleep(1500); // time for anything that would take over to happen
-                Assert.Null(FindWindow(app.Id, "Desktop fence")); // DESK-001 no Desktop fence on a first start
+                Assert.Null(FindWindow(app.Id, FirstRun.Fence("Desktop"))); // DESK-001 no Desktop fence on a first start
 
-                Click(welcome, "I'll set it up myself");
+                Click(welcome, FirstRun.Text("Welcome_Manual"));
                 var main = WaitForWindow(app.Id, "Pickets");
                 ((WindowPattern)main.GetCurrentPattern(WindowPattern.Pattern)).Close();
                 Assert.True(app.WaitForExit(20000), "Pickets didn't quit after its window was closed.");
@@ -172,19 +172,19 @@ namespace Pickets.UiTests
             using var app = Start(sandbox);
             try
             {
-                Click(Retry(() => FindWindow(app.Id, "Welcome to Pickets"), timeoutMs: 30000), "Organize my desktop for me");
+                Click(Retry(() => FindWindow(app.Id, FirstRun.Text("Welcome_Title")), timeoutMs: 30000), FirstRun.Text("Welcome_Organize"));
                 // "Auto-import complete" (a message box, also called Pickets).
                 var done = Retry(() => FindWindow(app.Id, "Pickets", w => w.FindFirst(TreeScope.Descendants, new AndCondition(
                     new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Button),
-                    new PropertyCondition(AutomationElement.NameProperty, "OK"))) != null));
-                Click(done, "OK");
+                    new PropertyCondition(AutomationElement.NameProperty, FirstRun.Text("Dialog_OK")))) != null));
+                Click(done, FirstRun.Text("Dialog_OK"));
 
                 // ORG-067 the program goes to Apps
-                Assert.Equal(new[] { "Setup.exe" }, TileNames(WaitForWindow(app.Id, "Apps fence"), "Apps"));
+                Assert.Equal(new[] { "Setup.exe" }, TileNames(WaitForWindow(app.Id, FirstRun.Fence("Apps")), "Apps"));
                 // ORG-067 the rest to Documents
-                Assert.Equal(new[] { "Notes.txt" }, TileNames(WaitForWindow(app.Id, "Documents fence"), "Documents"));
+                Assert.Equal(new[] { "Notes.txt" }, TileNames(WaitForWindow(app.Id, FirstRun.Fence("Documents")), "Documents"));
                 // ORG-067 and no Desktop fence is made
-                Assert.Null(FindWindow(app.Id, "Desktop fence"));
+                Assert.Null(FindWindow(app.Id, FirstRun.Fence("Desktop")));
             }
             finally
             {

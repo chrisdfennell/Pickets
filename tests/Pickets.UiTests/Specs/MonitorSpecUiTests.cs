@@ -502,6 +502,7 @@ namespace Pickets.UiTests.Specs
                 Assert.True(Retry(() => TileCount(list) == shown - 1 ? "" : null) != null, "MON-174 the change shows on the monitor");
                 Click(main, "Move Battery up");
                 Toggle(main, "Show graph for Memory");
+                Rename(app.Id, main, "Rename Battery", "Battery");
                 Rename(app.Id, main, "Rename GPU", "  Graphics card  ");
                 Rename(app.Id, main, "Rename Memory", "RAM");
                 Rename(app.Id, main, "Rename RAM", "   ");
@@ -520,6 +521,8 @@ namespace Pickets.UiTests.Specs
                 Assert.Equal(expected, Kinds(two2));
                 var tiles = two2.GetProperty("Tiles").EnumerateArray().ToList();
                 var memory = tiles.Single(t => t.GetProperty("Kind").GetString() == "memory");
+                // MON-031 confirming the usual name leaves it free to follow the interface language
+                Assert.Equal(JsonValueKind.Null, tiles.Single(t => t.GetProperty("Kind").GetString() == "battery").GetProperty("Label").ValueKind);
                 Assert.False(memory.GetProperty("Graph").GetBoolean(), "MON-174 the graph switch, saved");
                 Assert.Equal(JsonValueKind.Null, memory.GetProperty("Label").ValueKind); // MON-031 an empty name is no name
                 Assert.Equal("Graphics card", tiles.Single(t => t.GetProperty("Kind").GetString() == "gpu").GetProperty("Label").GetString()); // MON-031 trimmed

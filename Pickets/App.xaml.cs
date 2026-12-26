@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Pickets.Services;
 
 namespace Pickets
 {
@@ -38,7 +39,7 @@ namespace Pickets
             this.DispatcherUnhandledException += (s, e) =>
             {
                 SafeLog("DispatcherUnhandledException", e.Exception);
-                System.Windows.MessageBox.Show("Unexpected error (UI thread). Details were logged.\n" + e.Exception.Message,
+                System.Windows.MessageBox.Show(Loc.Get("Startup_UnexpectedErrorUIThreadDetailsWere") + e.Exception.Message,
                     "Pickets", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error);
                 e.Handled = true; // keep app alive
             };
@@ -76,8 +77,7 @@ namespace Pickets
             var icon = System.Windows.MessageBoxImage.Information;
             bool stuck = !_isPrimaryInstance && !RunningInstanceAnswers();
             if (!_isPrimaryInstance && !stuck)
-                message = "Pickets is running. While it runs, your desktop items show inside fences instead of as " +
-                          "desktop icons.\n\nTo get your normal desktop back, exit Pickets from its tray icon.";
+                message = Loc.Get("Startup_PicketsIsRunningWhileItRuns");
             else
             {
                 (message, icon) = ForceShowIconsMessage();
@@ -87,15 +87,13 @@ namespace Pickets
             Shutdown();
         }
 
-        private const string StuckMessage =
-            "Another copy of Pickets is stuck and isn't responding. If Task Manager can't end it either, " +
-            "restart Windows before starting Pickets again.";
+        private static string StuckMessage =>
+            Loc.Get("Startup_AnotherCopyOfPicketsIsStuck");
 
         private static (string, System.Windows.MessageBoxImage) ForceShowIconsMessage() =>
             DesktopHelper.ForceShowDesktopIcons()
-                ? ("Your desktop icons are back.", System.Windows.MessageBoxImage.Information)
-                : ("Pickets couldn't bring your desktop icons back by itself.\n\n" +
-                   "Right-click an empty spot on the desktop and choose View → Show desktop icons.",
+                ? (Loc.Get("Startup_YourDesktopIconsAreBack"), System.Windows.MessageBoxImage.Information)
+                : (Loc.Get("Startup_PicketsCouldntBringYourDesktopIcons"),
                    System.Windows.MessageBoxImage.Warning);
 
         /// <summary>
@@ -134,7 +132,7 @@ namespace Pickets
             {
                 log("Startup", ex);
                 try { restoreIcons(); } catch { /* best effort */ }
-                tell($"Pickets couldn't start: {ex.Message}\n\nThe details are in the error log:\n{logPath}");
+                tell(Loc.Format("Startup_PicketsCouldntStartTheDetailsAre", ex.Message, logPath));
                 shutdown(1);
                 return null;
             }
@@ -142,6 +140,8 @@ namespace Pickets
 
         protected override void OnStartup(System.Windows.StartupEventArgs e)
         {
+            // Recovery and second-instance messages can appear before we load a profile.
+            Loc.Initialize(Loc.SystemDefault);
             base.OnStartup(e);
 
             if (RestoreIconsOnly)

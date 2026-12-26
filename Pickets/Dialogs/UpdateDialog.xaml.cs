@@ -27,11 +27,11 @@ namespace Pickets
             // release page instead.
             _canInstall = UpdateService.IsInstalledCopy && update.MsiUrl != null;
 
-            TitleText.Text = $"Pickets {update.Version.ToString(3)} is available";
+            TitleText.Text = Loc.Format("Updates_PicketsIsAvailable", update.Version.ToString(3));
             SubtitleText.Text = Subtitle(UpdateService.CurrentVersion, UpdateService.IsInstalledCopy,
                                          update.MsiUrl != null, UpdateService.Kind == InstallKind.AllUsers);
-            NotesBox.Text = string.IsNullOrWhiteSpace(update.Notes) ? "No release notes." : update.Notes.Trim();
-            InstallButton.Content = _canInstall ? "Install now" : "Open download page";
+            NotesBox.Text = string.IsNullOrWhiteSpace(update.Notes) ? Loc.Get("Updates_NoReleaseNotes") : update.Notes.Trim();
+            InstallButton.Content = _canInstall ? Loc.Get("Updates_InstallNow") : Loc.Get("Updates_OpenDownloadPage");
 
             Closing += (_, __) => _download?.Cancel();
         }
@@ -39,20 +39,16 @@ namespace Pickets
         /// <summary>What the window says under its title (UPD-011, UPD-012, UPD-015).</summary>
         internal static string Subtitle(Version current, bool installedCopy, bool hasInstaller, bool forEveryone)
         {
-            string have = $"You have {current.ToString(3)}. ";
-            if (installedCopy && hasInstaller)
-                return have + "Installing closes Pickets, updates it" +
-                       (forEveryone ? " (Windows will ask for permission)" : "") +
-                       ", and starts it again. Your fences are kept.";
-            if (installedCopy)
-                return have + "This release has no installer for this copy, so download the new version from the release page.";
-            return have + "This copy wasn't installed with the installer, so download the new version from the release page.";
+            string message = !installedCopy ? "Updates_Portable"
+                : !hasInstaller ? "Updates_NoInstaller"
+                : forEveryone ? "Updates_InstallForEveryone" : "Updates_Install";
+            return Loc.Format("Updates_YouHave", current.ToString(3)) + Loc.Get(message);
         }
 
         /// <summary>What the window says when the download ended without the installer, or null when
         /// there is nothing to say (UPD-022, UPD-026).</summary>
         internal static string? DownloadFailureText(Exception ex, bool closedByUser) =>
-            closedByUser ? null : "The update couldn't be downloaded: " + ex.Message;
+            closedByUser ? null : Loc.Get("Updates_TheUpdateCouldntBeDownloaded") + ex.Message;
 
         private async void Install_Click(object sender, RoutedEventArgs e)
         {
@@ -66,7 +62,7 @@ namespace Pickets
 
             InstallButton.IsEnabled = SkipButton.IsEnabled = false;
             Progress.Visibility = StatusText.Visibility = Visibility.Visible;
-            StatusText.Text = "Downloading update…";
+            StatusText.Text = Loc.Get("Updates_DownloadingUpdate");
             _download = new CancellationTokenSource();
 
             try

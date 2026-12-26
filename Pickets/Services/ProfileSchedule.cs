@@ -39,9 +39,10 @@ namespace Pickets.Services
         }
 
         /// <summary>"Switches at 9:00 on weekdays" (for menus), or "" when it doesn't.</summary>
-        public static string Describe(DeskProfile p) =>
-            TryParseTime(p.SwitchAt, out var t)
-                ? $"at {t:h\\:mm}{(p.WeekdaysOnly ? " on weekdays" : "")}"
-                : "";
+        public static string Describe(DeskProfile p)
+        {
+            if (!TryParseTime(p.SwitchAt, out var t)) return "";
+            return Loc.Format(p.WeekdaysOnly ? "Profile_AtOnWeekdays" : "Profile_At", t.ToString(@"h\:mm"));
+        }
     }
 }

@@ -158,12 +158,12 @@ namespace Pickets
         {
             if (!HotkeyText.TryParse(text, out var mods, out var vk))
             {
-                _hotkeyProblems.Add($"“{text}” isn't a valid shortcut.");
+                _hotkeyProblems.Add(Loc.Format("Main_IsntAValidShortcut", text));
                 return;
             }
             if (!_hotkeys!.Register(mods, vk, action))
             {
-                _hotkeyProblems.Add($"{text} is already used by another app.");
+                _hotkeyProblems.Add(Loc.Format("Main_IsAlreadyUsedByAnotherApp", text));
                 (System.Windows.Application.Current as App)?.SafeLog("Hotkey " + text, new InvalidOperationException("Already in use by another app."));
             }
         }
@@ -181,10 +181,10 @@ namespace Pickets
                 var o = _config.Options;
                 var shortcuts = new (string Name, string Text, Action Run)[]
                 {
-                    ("Hide or show all fences", o.ToggleFencesHotkey, TogglePeek),
-                    ("Search fences", o.SearchHotkey, OpenSearch),
-                    ("Bring fences in front of windows", o.FrontHotkey, ToggleFencesInFront),
-                    ("Next desktop profile", o.ProfileHotkey, NextProfile),
+                    (Loc.Get("Keyboard_HideOrShowAllFences"), o.ToggleFencesHotkey, TogglePeek),
+                    (Loc.Get("Search_Title"), o.SearchHotkey, OpenSearch),
+                    (Loc.Get("Settings_BringFencesInFrontOfWindows"), o.FrontHotkey, ToggleFencesInFront),
+                    (Loc.Get("Settings_NextDesktopProfile"), o.ProfileHotkey, NextProfile),
                 };
                 // Two of Pickets' own shortcuts on the same keys: the first keeps them (KEY-024).
                 var repeated = HotkeyText.RepeatedFrom(shortcuts.Select(s => (s.Name, s.Text)).ToList());
@@ -295,7 +295,7 @@ namespace Pickets
                 .ToList();
             if (paths.Count == 0) return;
 
-            Undoable("Remove from fence", () => AssignItemsToFence(EnsureRealFence(CatchAllFenceName), paths));
+            Undoable(Loc.Get("Fence_RemoveFromFence"), () => AssignItemsToFence(EnsureRealFence(CatchAllFenceName), paths));
         }
 
         private static bool IsCatchAll(FenceWindow w) =>
@@ -339,7 +339,7 @@ namespace Pickets
                 // Automatic checks fail quietly (offline, rate-limited…); a manual check says why.
                 (System.Windows.Application.Current as App)?.SafeLog("Update check", ex);
                 if (manual)
-                    MessageBox.Show("Couldn't check for updates:\n" + ex.Message,
+                    MessageBox.Show(Loc.Get("Main_CouldntCheckForUpdates") + ex.Message,
                                     "Pickets", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
@@ -347,7 +347,7 @@ namespace Pickets
             if (update == null)
             {
                 if (manual)
-                    MessageBox.Show($"You're up to date (version {UpdateService.CurrentVersion.ToString(3)}).",
+                    MessageBox.Show(Loc.Format("Main_YoureUpToDateVersion", UpdateService.CurrentVersion.ToString(3)),
                                     "Pickets", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
@@ -381,7 +381,7 @@ namespace Pickets
                     catch (Exception ex)
                     {
                         (System.Windows.Application.Current as App)?.SafeLog("Update install", ex);
-                        MessageBox.Show("The update couldn't be started:\n" + ex.Message,
+                        MessageBox.Show(Loc.Get("Main_TheUpdateCouldntBeStarted") + ex.Message,
                                         "Pickets", MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
@@ -402,18 +402,18 @@ namespace Pickets
             Theme.Changed += () => { if (_trayMenu != null) TrayMenuTheme.Apply(_trayMenu, Theme.IsLight); };
 
             var restore = new WinForms.ToolStripMenuItem(Loc.Get("Tray_Restore"), null, (_, __) => RestoreFromTray());
-            var undo = new WinForms.ToolStripMenuItem("Undo", null, (_, __) => Undo());
+            var undo = new WinForms.ToolStripMenuItem(Loc.Get("Command_Undo"), null, (_, __) => Undo());
             _trayMenu.Opening += (_, __) => { undo.Text = UndoMenuText; undo.Enabled = _undo.Count > 0; };
-            var newFence = new WinForms.ToolStripMenuItem("New Fence", null, (_, __) => NewFence_Click(null!, null!));
-            var newPortal = new WinForms.ToolStripMenuItem("New Folder Portal…", null, (_, __) => NewFolderPortal_Click(null!, null!));
-            var newMonitor = new WinForms.ToolStripMenuItem("New System Monitor", null, (_, __) => NewSystemMonitor_Click(null, null));
-            var search = new WinForms.ToolStripMenuItem("Search Fences…", null, (_, __) => OpenSearch());
-            var showAll = new WinForms.ToolStripMenuItem("Show All Fences", null, (_, __) => ShowAll_Click(null!, null!));
-            var deleteAll = new WinForms.ToolStripMenuItem("Delete All Fences…", null, (_, __) => DeleteAllFences_Click(null, null));
-            var hideAll = new WinForms.ToolStripMenuItem("Hide All Fences", null, (_, __) => HideAll_Click(null!, null!));
-            var toggle = new WinForms.ToolStripMenuItem("Toggle Desktop Icons", null, (_, __) => ToggleDesktopIcons_Click(null!, null!));
-            var updates = new WinForms.ToolStripMenuItem("Check for Updates…", null, (_, __) => CheckForUpdatesNow_Click(null, null));
-            var exit = new WinForms.ToolStripMenuItem("Exit", null, (_, __) => Close());
+            var newFence = new WinForms.ToolStripMenuItem(Loc.Get("Command_NewFence"), null, (_, __) => NewFence_Click(null!, null!));
+            var newPortal = new WinForms.ToolStripMenuItem(Loc.Get("Tray_NewFolderPortal"), null, (_, __) => NewFolderPortal_Click(null!, null!));
+            var newMonitor = new WinForms.ToolStripMenuItem(Loc.Get("Tray_NewSystemMonitor"), null, (_, __) => NewSystemMonitor_Click(null, null));
+            var search = new WinForms.ToolStripMenuItem(Loc.Get("Tray_SearchFences"), null, (_, __) => OpenSearch());
+            var showAll = new WinForms.ToolStripMenuItem(Loc.Get("Tray_ShowAllFences"), null, (_, __) => ShowAll_Click(null!, null!));
+            var deleteAll = new WinForms.ToolStripMenuItem(Loc.Get("Tray_DeleteAllFences"), null, (_, __) => DeleteAllFences_Click(null, null));
+            var hideAll = new WinForms.ToolStripMenuItem(Loc.Get("Tray_HideAllFences"), null, (_, __) => HideAll_Click(null!, null!));
+            var toggle = new WinForms.ToolStripMenuItem(Loc.Get("Tray_ToggleDesktopIcons"), null, (_, __) => ToggleDesktopIcons_Click(null!, null!));
+            var updates = new WinForms.ToolStripMenuItem(Loc.Get("Tray_CheckForUpdates"), null, (_, __) => CheckForUpdatesNow_Click(null, null));
+            var exit = new WinForms.ToolStripMenuItem(Loc.Get("Tray_Exit"), null, (_, __) => Close());
 
             _trayMenu.Items.Add(restore);
             _trayMenu.Items.Add(undo);
@@ -489,7 +489,7 @@ namespace Pickets
             if (_tray is { } ni && !_config.Options.TrayHintShown)
             {
                 ni.BalloonTipTitle = "Pickets";
-                ni.BalloonTipText = "Still running. Double-click the tray icon to restore.";
+                ni.BalloonTipText = Loc.Get("Tray_StillRunningDoubleClickTheTray");
                 ni.ShowBalloonTip(1200);
                 _config.Options.TrayHintShown = true;
                 SaveConfig();
@@ -552,22 +552,15 @@ namespace Pickets
                 catch { damagedCopy = null; _skipBackupOnce = true; }
             }
 
-            if (TryReadConfig(BackupConfigPath, out var backup))
-            {
-                _config = backup;
-                if (mainExists)
-                    MessageBox.Show("Your Pickets settings file was damaged, so your fences were restored " +
-                                    "from the last backup." +
-                                    (damagedCopy != null ? $"\n\nThe damaged file was kept as:\n{damagedCopy}" : ""),
-                                    "Pickets", MessageBoxButton.OK, MessageBoxImage.Warning);
-                return;
-            }
+            bool restored = TryReadConfig(BackupConfigPath, out var backup);
+            if (restored) _config = backup;
+            if (!mainExists) return;
 
-            if (mainExists)
-                MessageBox.Show("Your Pickets settings file couldn't be read and no backup was available, " +
-                                "so Pickets is starting with a fresh layout." +
-                                (damagedCopy != null ? $"\n\nThe damaged file was kept as:\n{damagedCopy}" : ""),
-                                "Pickets", MessageBoxButton.OK, MessageBoxImage.Warning);
+            Loc.Initialize(_config.Options.Language);
+            var warning = restored ? Loc.Get("Main_YourPicketsSettingsFileWasDamaged")
+                                   : Loc.Get("Main_YourPicketsSettingsFileCouldntBe");
+            if (damagedCopy != null) warning += Loc.Format("Main_TheDamagedFileWasKeptAs", damagedCopy);
+            MessageBox.Show(warning, "Pickets", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
 
         private static bool TryReadConfig(string path, out AppConfig config)
@@ -662,9 +655,9 @@ namespace Pickets
                 if (model.IsMonitor)
                 {
                     // Nothing to re-home: a monitor holds no items.
-                    if (MessageBox.Show($"Delete the system monitor “{model.Name}”?", "Delete Fence",
+                    if (MessageBox.Show(Loc.Format("Main_DeleteTheSystemMonitor", model.Name), Loc.Get("Command_DeleteFence"),
                                         MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK) return;
-                    Undoable($"Delete system monitor “{model.Name}”", () =>
+                    Undoable(Loc.Format("Main_DeleteSystemMonitor", model.Name), () =>
                     {
                         _fences.Remove(model);
                         SaveConfig();
@@ -677,14 +670,14 @@ namespace Pickets
                 {
                     // A portal points at the user's own folder — NEVER delete it; just unlink.
                     var ok = MessageBox.Show(
-                        $"Remove the portal “{model.Name}”?\n\nThis only removes the fence. Your folder is not deleted:\n{model.FolderPath}",
-                        "Remove Portal",
+                        Loc.Format("Main_RemoveThePortalThisOnlyRemoves", model.Name, model.FolderPath),
+                        Loc.Get("Main_RemovePortalLabel"),
                         MessageBoxButton.OKCancel,
                         MessageBoxImage.Question);
 
                     if (ok != MessageBoxResult.OK) return;
 
-                    Undoable($"Remove portal “{model.Name}”", () =>
+                    Undoable(Loc.Format("Main_RemovePortal", model.Name), () =>
                     {
                         _fences.Remove(model);
                         SaveConfig();
@@ -698,26 +691,22 @@ namespace Pickets
                 {
                     // Its items have nowhere else to go, so "delete" hides it for good instead.
                     var hide = MessageBox.Show(
-                        $"The “{CatchAllFenceName}” fence holds the {model.ItemPaths.Count} desktop item(s) that aren't in any " +
-                        "other fence, so it can't be removed, but it can be hidden.\n\n" +
-                        "Hide it? It stays hidden after restarts. Its items stay on your desktop: Ctrl+Alt+F still finds them, " +
-                        "and the Pickets window (Home) brings the fence back.",
-                        "Delete Fence", MessageBoxButton.OKCancel, MessageBoxImage.Question, MessageBoxResult.OK);
+                        Loc.Format("Main_TheFenceHoldsTheDesktopItem", CatchAllFenceName, model.ItemPaths.Count),
+                        Loc.Get("Command_DeleteFence"), MessageBoxButton.OKCancel, MessageBoxImage.Question, MessageBoxResult.OK);
                     if (hide == MessageBoxResult.OK) win.CloseFence();
                     return;
                 }
 
                 var choice = MessageBox.Show(
-                    $"Delete fence “{model.Name}”?\n\n" +
-                    $"Nothing is deleted from your desktop — its items move to the “{CatchAllFenceName}” fence.",
-                    "Delete Fence",
+                    Loc.Format("Main_DeleteFenceLabel", model.Name, CatchAllFenceName),
+                    Loc.Get("Command_DeleteFence"),
                     MessageBoxButton.OKCancel,
                     MessageBoxImage.Warning,
                     MessageBoxResult.OK);
 
                 if (choice != MessageBoxResult.OK) return;
 
-                Undoable($"Delete fence “{model.Name}”", () =>
+                Undoable(Loc.Format("Main_DeleteFence", model.Name), () =>
                 {
                     var released = model.ItemPaths.ToList();
                     _fences.Remove(model);
@@ -763,7 +752,7 @@ namespace Pickets
         private void CreateFenceWithItems(FenceWindow source, IReadOnlyList<string> paths)
         {
             if (paths.Count == 0) return;
-            Undoable(paths.Count == 1 ? "Move 1 item to a new fence" : $"Move {paths.Count} items to a new fence",
+            Undoable(paths.Count == 1 ? Loc.Get("Main_Move1ItemToANew") : Loc.Format("Main_MoveItemsToANewFence", paths.Count),
                      () => CreateFenceWithItemsCore(source, paths));
         }
 
@@ -790,7 +779,7 @@ namespace Pickets
 
         private string UniqueFenceName()
         {
-            string baseName = "Fence";
+            string baseName = Loc.Get("Main_Fence");
             int suffix = 1;
             string name;
             do { name = $"{baseName} {suffix++}"; }
@@ -1135,7 +1124,7 @@ namespace Pickets
         {
             var dlg = new Microsoft.Win32.OpenFolderDialog
             {
-                Title = "Choose a folder to mirror as a Portal"
+                Title = Loc.Get("Main_ChooseAFolderToMirrorAs")
             };
             if (dlg.ShowDialog() != true) return;
 
@@ -1150,7 +1139,7 @@ namespace Pickets
         {
             var recent = Environment.GetFolderPath(Environment.SpecialFolder.Recent);
             if (!Directory.Exists(recent)) return;
-            AddPortal(recent, "Recent files", null, m =>
+            AddPortal(recent, Loc.Get("Home_RecentFiles"), null, m =>
             {
                 m.Sort = FenceSort.DateModified;
                 m.PortalFilter = "*.lnk";
@@ -1164,7 +1153,7 @@ namespace Pickets
         private void AddPortal(string folder, string baseName, Rect? screenRect, Action<FenceModel>? setup = null)
         {
             // De-dupe the name against existing fences.
-            if (string.IsNullOrWhiteSpace(baseName)) baseName = "Portal";
+            if (string.IsNullOrWhiteSpace(baseName)) baseName = Loc.Get("Main_Portal");
             string name = baseName;
             int n = 1;
             while (_fences.Any(f => f.Name.Equals(name, StringComparison.OrdinalIgnoreCase)))
@@ -1203,10 +1192,10 @@ namespace Pickets
         /// <paramref name="screenRect"/> (a box drawn by right-dragging on the desktop), or near the mouse.</summary>
         private void CreateSystemMonitor(Rect? screenRect)
         {
-            string name = "System";
+            string name = Loc.Get("Main_MonitorName");
             int n = 1;
             while (_fences.Any(f => f.Name.Equals(name, StringComparison.OrdinalIgnoreCase)))
-                name = $"System ({++n})";
+                name = Loc.Format("Main_System", ++n);
 
             // Two tiles across, as tall as the tiles need (a drive or battery can come and go);
             // a box drawn on the desktop keeps the size it was drawn at.
@@ -1265,7 +1254,7 @@ namespace Pickets
                 var entries = DesktopItems.Enumerate();
                 if (entries.Count == 0)
                 {
-                    MessageBox.Show("No desktop items were found to organize.",
+                    MessageBox.Show(Loc.Get("Main_NoDesktopItemsWereFoundTo"),
                                     "Pickets", MessageBoxButton.OK, MessageBoxImage.Information);
                     return;
                 }
@@ -1277,7 +1266,7 @@ namespace Pickets
                     list.Add(path);
                 }
 
-                AutoSnapshot("Before Auto-Import");
+                AutoSnapshot(Loc.Get("Main_BeforeAutoImport"));
 
                 int apps = 0, docs = 0, sys = 0;
                 foreach (var entry in entries)
@@ -1293,7 +1282,7 @@ namespace Pickets
                     ["Documents"] = (520, 80),
                     ["System"] = (80, 380),
                 };
-                Undoable("Auto-Import", () =>
+                Undoable(Loc.Get("Main_AutoImport"), () =>
                 {
                     foreach (var kv in groups)
                     {
@@ -1306,12 +1295,12 @@ namespace Pickets
                 TakeOverIfNeeded();
 
                 SaveConfig();
-                MessageBox.Show($"Auto-import complete.\n\nApps: {apps}\nDocuments: {docs}\nSystem: {sys}",
+                MessageBox.Show(Loc.Format("Import_Summary", apps, docs, sys),
                                 "Pickets", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Auto-import failed:\n" + ex.Message,
+                MessageBox.Show(Loc.Get("Main_AutoImportFailed") + ex.Message,
                                 "Pickets", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
@@ -1322,16 +1311,13 @@ namespace Pickets
         private void DeleteAllFences_Click(object? sender, RoutedEventArgs? e)
         {
             var ok = MessageBox.Show(
-                "Delete all fences and portals?\n\n" +
-                "Nothing on your desktop is deleted: your normal desktop icons come back. " +
-                "Portals are removed but their folders are left alone.\n\n" +
-                "The current layout is saved first, so you can bring it back from Settings → Layouts.",
-                "Delete All Fences", MessageBoxButton.OKCancel, MessageBoxImage.Warning, MessageBoxResult.Cancel);
+                Loc.Get("Main_DeleteAllFencesAndPortalsNothing"),
+                Loc.Get("Main_DeleteAllFences"), MessageBoxButton.OKCancel, MessageBoxImage.Warning, MessageBoxResult.Cancel);
             if (ok != MessageBoxResult.OK) return;
 
-            AutoSnapshot("Before deleting all fences");
+            AutoSnapshot(Loc.Get("Main_BeforeDeletingAllFences"));
 
-            Undoable("Delete all fences", () =>
+            Undoable(Loc.Get("Settings_DeleteAllFences"), () =>
             {
                 foreach (var w in _openWindows.ToList()) w.Close();
                 _openWindows.Clear();
@@ -1348,7 +1334,7 @@ namespace Pickets
         // ========== Layout snapshots ==========
         private void SaveLayoutSnapshot()
         {
-            var prompt = new InputDialog("Save Layout", "Name this layout:", $"Layout {DateTime.Now:MMM d}");
+            var prompt = new InputDialog(Loc.Get("Main_SaveLayout"), Loc.Get("Main_NameThisLayout"), Loc.Format("Main_Layout", DateTime.Now));
             if (IsVisible) prompt.Owner = this;
             if (prompt.ShowDialog() != true) return;
 
@@ -1357,7 +1343,7 @@ namespace Pickets
             try { LayoutSnapshots.Save(name, _fences, automatic: false); }
             catch (Exception ex)
             {
-                MessageBox.Show("The layout couldn't be saved:\n" + ex.Message, "Pickets",
+                MessageBox.Show(Loc.Get("Main_TheLayoutCouldntBeSaved") + ex.Message, "Pickets",
                                 MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
@@ -1372,13 +1358,11 @@ namespace Pickets
         private void RestoreLayoutSnapshot(LayoutSnapshots.Snapshot snap)
         {
             var ok = MessageBox.Show(
-                $"Restore the layout “{snap.Name}”?\n\nYour current fences are replaced by the ones in this layout" +
-                (snap.Rules != null ? ", and your auto-organize rules by its rules" : "") + ". " +
-                "Nothing on your desktop is deleted, and the current layout is saved first so you can go back.",
-                "Restore Layout", MessageBoxButton.OKCancel, MessageBoxImage.Question);
+                Loc.Format(snap.Rules == null ? "Main_RestoreFences" : "Main_RestoreFencesAndRules", snap.Name),
+                Loc.Get("Main_RestoreLayout"), MessageBoxButton.OKCancel, MessageBoxImage.Question);
             if (ok != MessageBoxResult.OK) return;
 
-            AutoSnapshot($"Before restoring “{snap.Name}”");
+            AutoSnapshot(Loc.Format("Main_BeforeRestoring", snap.Name));
             ReplaceFences(snap.Fences);
             if (snap.Rules != null) { _config.Rules = snap.Rules; SaveConfig(); } // imported from a file, once the fences are in
         }
@@ -1426,7 +1410,7 @@ namespace Pickets
 
             if (dlg.ApplyNow)
             {
-                AutoSnapshot("Before sorting the Desktop fence");
+                AutoSnapshot(Loc.Get("Main_BeforeSortingTheDesktopFence"));
                 ApplyRulesToCatchAll();
             }
         }
@@ -1448,7 +1432,7 @@ namespace Pickets
 
             int moved = 0;
             if (groups.Count > 0)
-                Undoable("Sort the Desktop fence", () =>
+                Undoable(Loc.Get("Main_SortTheDesktopFence"), () =>
                 {
                     foreach (var g in groups)
                     {
@@ -1459,8 +1443,8 @@ namespace Pickets
                 });
 
             MessageBox.Show(moved == 0
-                    ? "Nothing in the Desktop fence matched a rule."
-                    : $"Moved {moved} item(s) out of the Desktop fence into {groups.Count} fence(s).",
+                    ? Loc.Get("Main_NothingInTheDesktopFenceMatched")
+                    : Loc.Format("Main_MovedItemSOutOfThe", moved, groups.Count),
                 "Pickets", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 

@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using Pickets.Services;
 
 namespace Pickets
 {
@@ -12,49 +13,49 @@ namespace Pickets
             InitializeComponent();
             Pickets.Services.DarkTitleBar.Apply(this);
 
-            string off = options.GlobalHotkeys ? "" : " (turned off in Settings)";
-            AddSection("Anywhere" + off,
-                (options.ToggleFencesHotkey, "Hide or show all fences"),
-                (options.SearchHotkey, "Search every fence"),
-                (options.FrontHotkey, "Bring fences in front of your windows (Esc or a click elsewhere sends them back)"),
-                (options.ProfileHotkey, "Switch to the next desktop profile"));
+            string off = options.GlobalHotkeys ? "" : Loc.Get("Keyboard_TurnedOffInSettings");
+            AddSection(Loc.Get("Keyboard_Anywhere") + off,
+                (options.ToggleFencesHotkey, Loc.Get("Keyboard_HideOrShowAllFences")),
+                (options.SearchHotkey, Loc.Get("Keyboard_SearchEveryFence")),
+                (options.FrontHotkey, Loc.Get("Keyboard_BringFencesInFrontOfYour")),
+                (options.ProfileHotkey, Loc.Get("Keyboard_SwitchToTheNextDesktopProfile")));
 
-            AddSection("In a fence",
-                ("Arrow keys, Home, End", "Move between items"),
-                ("Shift + arrow keys", "Select more items"),
-                ("A letter or number", "Jump to the next item starting with it"),
-                ("Ctrl+A", "Select everything in the fence"),
-                ("Enter", "Open the selected items"),
-                ("Space", "Quick Look: a large preview"),
-                ("F2", "Rename the selected item (or the fence, with nothing selected)"),
-                ("Delete", "Move the selected items to the Recycle Bin"),
-                ("Ctrl+Z", "Undo the last move, removal, tab change or deleted fence"),
-                ("Ctrl+Tab, Ctrl+Shift+Tab", "Next or previous tab"),
-                ("Ctrl + mouse wheel", "Bigger or smaller icons"),
-                ("Backspace, Alt+Left", "Up one folder in a folder portal"),
-                ("Esc", "Clear the selection"),
-                ("F6, Shift+F6", "Next or previous fence"),
-                ("F1", "This list"));
+            AddSection(Loc.Get("Keyboard_InAFence"),
+                (Loc.Get("Keyboard_ArrowKeysHomeEnd"), Loc.Get("Keyboard_MoveBetweenItems")),
+                (Loc.Get("Keyboard_ShiftArrowKeys"), Loc.Get("Keyboard_SelectMoreItems")),
+                (Loc.Get("Keyboard_ALetterOrNumber"), Loc.Get("Keyboard_JumpToTheNextItemStarting")),
+                ("Ctrl+A", Loc.Get("Keyboard_SelectEverythingInTheFence")),
+                ("Enter", Loc.Get("Keyboard_OpenTheSelectedItems")),
+                ("Space", Loc.Get("Keyboard_QuickLookALargePreview")),
+                ("F2", Loc.Get("Keyboard_RenameTheSelectedItemOrThe")),
+                ("Delete", Loc.Get("Keyboard_MoveTheSelectedItemsToThe")),
+                ("Ctrl+Z", Loc.Get("Keyboard_UndoTheLastMoveRemovalTab")),
+                ("Ctrl+Tab, Ctrl+Shift+Tab", Loc.Get("Keyboard_NextOrPreviousTab")),
+                (Loc.Get("Keyboard_CtrlMouseWheel"), Loc.Get("Keyboard_BiggerOrSmallerIcons")),
+                (Loc.Get("Keyboard_BackspaceAltLeft"), Loc.Get("Keyboard_UpOneFolderInAFolder")),
+                ("Esc", Loc.Get("Keyboard_ClearTheSelection")),
+                (Loc.Get("Keyboard_F6ShiftF6"), Loc.Get("Keyboard_NextOrPreviousFence")),
+                ("F1", Loc.Get("Keyboard_ThisList")));
 
-            AddSection("In a system monitor",
-                ("Arrow keys, Home, End", "Move between tiles"),
-                ("Enter", "Open details: Task Manager, the drive, or Windows settings"),
-                ("Delete", "Remove the tile"),
-                ("Menu key", "The tile's menu: rename, graph on or off, move, add a tile"));
+            AddSection(Loc.Get("Keyboard_InASystemMonitor"),
+                (Loc.Get("Keyboard_ArrowKeysHomeEnd"), Loc.Get("Keyboard_MoveBetweenTiles")),
+                ("Enter", Loc.Get("Keyboard_OpenDetailsTaskManagerTheDrive")),
+                ("Delete", Loc.Get("Keyboard_RemoveTheTile")),
+                (Loc.Get("Keyboard_MenuKey"), Loc.Get("Keyboard_TheTilesMenuRenameGraphOn")));
 
-            AddSection("Quick Look",
-                ("Left, Right, Up, Down", "Previous or next item in the fence"),
-                ("Enter", "Open the item"),
-                ("Esc, Space", "Close the preview"));
+            AddSection(Loc.Get("Preview_Title"),
+                (Loc.Get("Keyboard_LeftRightUpDown"), Loc.Get("Keyboard_PreviousOrNextItemInThe")),
+                ("Enter", Loc.Get("Keyboard_OpenTheItem")),
+                (Loc.Get("Keyboard_EscSpace"), Loc.Get("Keyboard_CloseThePreview")));
 
-            AddSection("With the mouse",
-                ("Double-click a title", "Roll the fence up, or open it again"),
-                ("Drag a title", "Move the fence (and the fences stacked with it)"),
-                ("Alt while dragging", "Move freely: no snapping, and out of its stack"),
-                ("Ctrl+double-click", "Open a folder in a portal in File Explorer instead"),
-                ("Drag on the desktop", "Select items across fences (right-drag draws a new fence)"),
-                ("Double-click a monitor tile", "Open details for that reading"),
-                ("Right-click a monitor tile", "Rename, graph on or off, move, remove or add tiles"));
+            AddSection(Loc.Get("Keyboard_WithTheMouse"),
+                (Loc.Get("Keyboard_DoubleClickATitle"), Loc.Get("Keyboard_RollTheFenceUpOrOpen")),
+                (Loc.Get("Keyboard_DragATitle"), Loc.Get("Keyboard_MoveTheFenceAndTheFences")),
+                (Loc.Get("Keyboard_AltWhileDragging"), Loc.Get("Keyboard_MoveFreelyNoSnappingAndOut")),
+                (Loc.Get("Keyboard_CtrlDoubleClick"), Loc.Get("Keyboard_OpenAFolderInAPortal")),
+                (Loc.Get("Keyboard_DragOnTheDesktop"), Loc.Get("Keyboard_SelectItemsAcrossFencesRightDrag")),
+                (Loc.Get("Keyboard_DoubleClickAMonitorTile"), Loc.Get("Keyboard_OpenDetailsForThatReading")),
+                (Loc.Get("Keyboard_RightClickAMonitorTile"), Loc.Get("Keyboard_RenameGraphOnOrOffMove")));
         }
 
         private void AddSection(string title, params (string Keys, string What)[] rows)

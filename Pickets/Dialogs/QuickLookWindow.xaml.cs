@@ -10,6 +10,7 @@ using System.Windows.Media.Imaging;
 
 using WinForms = System.Windows.Forms;
 using KeyEventArgs = System.Windows.Input.KeyEventArgs;
+using Pickets.Services;
 
 namespace Pickets
 {
@@ -82,7 +83,7 @@ namespace Pickets
             }
             catch (Exception ex)
             {
-                (System.Windows.Application.Current as App)?.SafeLog("Quick Look", ex);
+                (System.Windows.Application.Current as App)?.SafeLog(Loc.Get("Preview_Title"), ex);
             }
             ShowInfo(item);
         }
@@ -119,7 +120,7 @@ namespace Pickets
             if (buffer.Take(read).Contains((byte)0)) return false; // binary after all
 
             var text = Encoding.UTF8.GetString(buffer, 0, read);
-            if (fs.Length > MaxTextBytes) text += "\n\n… (preview shows the first 256 KB)";
+            if (fs.Length > MaxTextBytes) text += Loc.Get("Preview_PreviewShowsTheFirst256KB");
             TextView.Text = text;
             TextView.Visibility = Visibility.Visible;
             TextView.ScrollToHome();
@@ -131,8 +132,8 @@ namespace Pickets
         {
             InfoImage.Source = Pickets.Services.ShellThumbnail.GetLarge(item.Path, 256) ?? item.Icon;
             InfoText.Text = item.Path.StartsWith("shell:", StringComparison.OrdinalIgnoreCase)
-                ? "Press Enter to open it."
-                : "No preview for this kind of file. Press Enter to open it.";
+                ? Loc.Get("Preview_PressEnterToOpenIt")
+                : Loc.Get("Preview_NoPreviewForThisKindOf");
             InfoView.Visibility = Visibility.Visible;
         }
 
@@ -140,20 +141,20 @@ namespace Pickets
         {
             try
             {
-                if (path.StartsWith("shell:", StringComparison.OrdinalIgnoreCase)) return "Windows item";
+                if (path.StartsWith("shell:", StringComparison.OrdinalIgnoreCase)) return Loc.Get("Preview_WindowsItem");
                 if (Directory.Exists(path))
                 {
                     var d = new DirectoryInfo(path);
-                    return $"Folder · modified {d.LastWriteTime:MMM d, yyyy h:mm tt} · {d.Parent?.FullName}";
+                    return Loc.Format("Preview_FolderModified", d.LastWriteTime, d.Parent?.FullName);
                 }
                 var f = new FileInfo(path);
-                return $"{TypeName(f.Extension)} · {Size(f.Length)} · modified {f.LastWriteTime:MMM d, yyyy h:mm tt} · {f.DirectoryName}";
+                return Loc.Format("Preview_Modified", TypeName(f.Extension), Size(f.Length), f.LastWriteTime, f.DirectoryName);
             }
             catch { return path; }
         }
 
         private static string TypeName(string ext) =>
-            string.IsNullOrEmpty(ext) ? "File" : ext.TrimStart('.').ToUpperInvariant() + " file";
+            string.IsNullOrEmpty(ext) ? Loc.Get("Preview_FileLabel") : Loc.Format("Preview_File", ext.TrimStart('.').ToUpperInvariant());
 
         // Sizes read the same as in list view and the tooltip (ITEM-122, FIND-022).
         private static string Size(long bytes) => Pickets.Services.ItemDetails.Size(bytes);

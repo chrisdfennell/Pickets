@@ -29,7 +29,7 @@ namespace Pickets
             RefreshHome();
 
             if (automatic)
-                _tray?.ShowBalloonTip(3000, "Pickets", $"Switched to your “{target.Name}” fences.", WinForms.ToolTipIcon.Info);
+                _tray?.ShowBalloonTip(3000, "Pickets", Loc.Format("Profile_SwitchedToYourFences", target.Name), WinForms.ToolTipIcon.Info);
         }
 
         private void NextProfile()
@@ -46,14 +46,14 @@ namespace Pickets
 
         private string? AskProfileName(string title, string suggestion, DeskProfile? renaming = null)
         {
-            var prompt = new InputDialog(title, "Name:", suggestion);
+            var prompt = new InputDialog(title, Loc.Get("Profile_Name"), suggestion);
             if (IsVisible) prompt.Owner = this;
             if (prompt.ShowDialog() != true) return null;
             var name = prompt.Value.Trim();
             if (name.Length == 0) return null;
             if (ProfileNameTaken(_config.Profiles, name, renaming))
             {
-                MessageBox.Show($"There's already a profile called “{name}”.", "Profiles",
+                MessageBox.Show(Loc.Format("Profile_TheresAlreadyAProfileCalled", name), Loc.Get("Profile_Profiles"),
                                 MessageBoxButton.OK, MessageBoxImage.Information);
                 return null;
             }
@@ -65,26 +65,25 @@ namespace Pickets
         {
             if (_config.Profiles.Count == 0)
             {
-                var first = AskProfileName("Name your current fences", "Main");
+                var first = AskProfileName(Loc.Get("Profile_NameYourCurrentFences"), Loc.Get("Profile_Main"));
                 if (first == null) return;
                 _config.Profiles.Add(new DeskProfile { Name = first });
                 _config.ActiveProfile = first;
             }
 
-            var name = AskProfileName("New profile", _config.Profiles.Count == 1 ? "Work" : $"Profile {_config.Profiles.Count + 1}");
+            var name = AskProfileName(Loc.Get("Profile_NewProfileLabel"), _config.Profiles.Count == 1 ? Loc.Get("Profile_Work") : Loc.Format("Profile_Profile", _config.Profiles.Count + 1));
             if (name == null) { SaveConfig(); RefreshHome(); return; }
 
             var profile = new DeskProfile { Name = name, Fences = LayoutSnapshots.Clone(_fences) };
             _config.Profiles.Add(profile);
             SwitchProfile(profile);
-            MessageBox.Show($"“{name}” starts as a copy of your current fences. Arrange it the way you want; " +
-                            "switching profiles keeps each one's fences.", "Profiles",
+            MessageBox.Show(Loc.Format("Profile_StartsAsACopyOfYour", name), Loc.Get("Profile_Profiles"),
                             MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         private void RenameProfile(DeskProfile p)
         {
-            var name = AskProfileName("Rename profile", p.Name, renaming: p);
+            var name = AskProfileName(Loc.Get("Profile_RenameProfile"), p.Name, renaming: p);
             if (name == null) return;
             if (p == ActiveProfile) _config.ActiveProfile = name;
             p.Name = name;
@@ -94,9 +93,8 @@ namespace Pickets
 
         private void ScheduleProfile(DeskProfile p)
         {
-            var prompt = new InputDialog($"Switch to “{p.Name}” automatically",
-                "Time of day, e.g. 9:00 or 17:30 (empty = never).\n" +
-                "To skip weekends: 9:00 weekdays",
+            var prompt = new InputDialog(Loc.Format("Profile_SwitchToAutomatically", p.Name),
+                Loc.Get("Profile_TimeOfDayEG9"),
                 (p.SwitchAt ?? "") + (p.WeekdaysOnly ? " weekdays" : ""));
             if (IsVisible) prompt.Owner = this;
             if (prompt.ShowDialog() != true) return;
@@ -108,7 +106,7 @@ namespace Pickets
             else if (ProfileSchedule.TryParseTime(time, out var t)) { p.SwitchAt = t.ToString(@"hh\:mm"); p.WeekdaysOnly = weekdays; }
             else
             {
-                MessageBox.Show($"“{time}” isn't a time. Use 24-hour time like 9:00 or 17:30.", "Profiles",
+                MessageBox.Show(Loc.Format("Profile_IsntATimeUse24Hour", time), Loc.Get("Profile_Profiles"),
                                 MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
@@ -117,8 +115,8 @@ namespace Pickets
 
         private void DeleteProfile(DeskProfile p)
         {
-            if (MessageBox.Show($"Delete the profile “{p.Name}” and its fence arrangement?\n\nNothing on your desktop is deleted.",
-                                "Profiles", MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK) return;
+            if (MessageBox.Show(Loc.Format("Profile_DeleteTheProfileAndItsFence", p.Name),
+                                Loc.Get("Profile_Profiles"), MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK) return;
             _config.Profiles.Remove(p);
             if (_config.Profiles.Count == 1 && _config.ActiveProfile != null)
                 _config.ActiveProfile = _config.Profiles[0].Name; // the one left is what's on screen
@@ -138,7 +136,7 @@ namespace Pickets
                     Header = p.Name,
                     IsCheckable = true,
                     IsChecked = p == ActiveProfile,
-                    InputGestureText = when.Length > 0 ? "switches " + when : ""
+                    InputGestureText = when.Length > 0 ? Loc.Format("Profile_Switches", when) : ""
                 };
                 var target = p;
                 item.Click += (_, __) => SwitchProfile(target);
@@ -146,12 +144,12 @@ namespace Pickets
             }
             if (_config.Profiles.Count > 0) menu.Items.Add(new Separator());
 
-            menu.Items.Add(MenuAction(_config.Profiles.Count == 0 ? "Make a profile…" : "New profile…", NewProfile));
+            menu.Items.Add(MenuAction(_config.Profiles.Count == 0 ? Loc.Get("Profile_MakeAProfile") : Loc.Get("Profile_NewProfile"), NewProfile));
             if (ActiveProfile is { } active)
             {
-                menu.Items.Add(MenuAction($"Rename “{active.Name}”…", () => RenameProfile(active)));
+                menu.Items.Add(MenuAction(Loc.Format("Profile_Rename", active.Name), () => RenameProfile(active)));
 
-                var schedule = new MenuItem { Header = "Switch automatically" };
+                var schedule = new MenuItem { Header = Loc.Get("Profile_SwitchAutomatically") };
                 foreach (var p in _config.Profiles)
                 {
                     var when = ProfileSchedule.Describe(p);
@@ -163,7 +161,7 @@ namespace Pickets
                 var others = _config.Profiles.Where(p => p != active).ToList();
                 if (others.Count > 0)
                 {
-                    var delete = new MenuItem { Header = "Delete" };
+                    var delete = new MenuItem { Header = Loc.Get("Command_Delete") };
                     foreach (var p in others) delete.Items.Add(MenuAction($"{p.Name}…", () => DeleteProfile(p)));
                     menu.Items.Add(delete);
                 }
@@ -181,17 +179,17 @@ namespace Pickets
         private void RefreshProfileButton()
         {
             if (ProfileButton == null) return;
-            ProfileButton.Content = (ActiveProfile?.Name ?? "Profiles") + "  ▾";
+            ProfileButton.Content = (ActiveProfile?.Name ?? Loc.Get("Profile_Profiles")) + "  ▾";
             ProfileButton.ToolTip = _config.Profiles.Count == 0
-                ? "Keep several fence arrangements, like Work and Home, and switch between them"
-                : "Switch between your fence arrangements" +
-                  (_config.Options.GlobalHotkeys ? $" ({_config.Options.ProfileHotkey} goes to the next one)" : "");
+                ? Loc.Get("Profile_KeepSeveralFenceArrangementsLikeWork")
+                : Loc.Get("Profile_SwitchBetweenYourFenceArrangements") +
+                  (_config.Options.GlobalHotkeys ? Loc.Format("Profile_GoesToTheNextOne", _config.Options.ProfileHotkey) : "");
         }
 
         // Tray: a submenu listing the profiles, rebuilt each time the tray menu opens.
         private WinForms.ToolStripMenuItem BuildTrayProfilesMenu()
         {
-            var sub = new WinForms.ToolStripMenuItem("Profiles");
+            var sub = new WinForms.ToolStripMenuItem(Loc.Get("Profile_Profiles"));
             sub.DropDownOpening += (_, __) =>
             {
                 sub.DropDownItems.Clear();
@@ -202,7 +200,7 @@ namespace Pickets
                         { Checked = p == ActiveProfile });
                 }
                 if (_config.Profiles.Count > 0) sub.DropDownItems.Add(new WinForms.ToolStripSeparator());
-                sub.DropDownItems.Add(new WinForms.ToolStripMenuItem("New profile…", null, (_, __) => NewProfile()));
+                sub.DropDownItems.Add(new WinForms.ToolStripMenuItem(Loc.Get("Profile_NewProfile"), null, (_, __) => NewProfile()));
             };
             sub.DropDownItems.Add("…"); // placeholder so the arrow shows before the first open
             return sub;

@@ -659,9 +659,9 @@ namespace Pickets.Services
         /// <summary>"3 h 12 min", "45 min", "less than a minute".</summary>
         public static string FormatDuration(int seconds)
         {
-            if (seconds < 60) return "less than a minute";
+            if (seconds < 60) return Loc.Get("Monitor_LessThanAMinute");
             int h = seconds / 3600, m = seconds % 3600 / 60;
-            return h == 0 ? $"{m} min" : m == 0 ? $"{h} h" : $"{h} h {m} min";
+            return h == 0 ? Loc.Format("Monitor_Min", m) : m == 0 ? Loc.Format("Monitor_H", h) : Loc.Format("Monitor_HMin", h, m);
         }
 
         // ---------- Win32 ----------

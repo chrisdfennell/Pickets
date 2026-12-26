@@ -26,11 +26,11 @@ namespace Pickets
                 var visual = MonitorMetrics.Visual(config.Kind);
                 var details = new List<string> { MonitorMetrics.Description(config.Kind) };
                 if (!string.IsNullOrWhiteSpace(config.Label)) details.Insert(0, MonitorMetrics.Title(config.Kind));
-                if (!SystemMonitor.IsAvailable(config.Kind)) details.Add("not available on this PC");
+                if (!SystemMonitor.IsAvailable(config.Kind)) details.Add(Loc.Get("Monitor_NotAvailableOnThisPC"));
                 Details = string.Join(" · ", details);
                 GraphVisibility = visual == MonitorVisual.None ? Visibility.Collapsed : Visibility.Visible;
-                GraphWord = visual == MonitorVisual.Bar ? "Bar" : "Graph";
-                GraphName = $"Show {GraphWord.ToLowerInvariant()} for {Title}";
+                GraphWord = visual == MonitorVisual.Bar ? Loc.Get("Monitor_Bar") : Loc.Get("Monitor_Graph");
+                GraphName = Loc.Format("Monitor_ShowFor", GraphWord.ToLowerInvariant(), Title);
                 // Hidden rather than grayed out, so the buttons still line up.
                 UpVisibility = index > 0 ? Visibility.Visible : Visibility.Hidden;
                 DownVisibility = index < count - 1 ? Visibility.Visible : Visibility.Hidden;
@@ -51,10 +51,10 @@ namespace Pickets
             public string GraphName { get; }
             public Visibility UpVisibility { get; }
             public Visibility DownVisibility { get; }
-            public string MoveUpName => "Move " + Title + " up";
-            public string MoveDownName => "Move " + Title + " down";
-            public string RenameName => "Rename " + Title;
-            public string RemoveName => "Remove " + Title;
+            public string MoveUpName => Loc.Format("Monitor_MoveUp", Title);
+            public string MoveDownName => Loc.Format("Monitor_MoveDown", Title);
+            public string RenameName => Loc.Format("Monitor_Rename", Title);
+            public string RemoveName => Loc.Format("Monitor_Remove", Title);
         }
 
         // The monitor whose tiles Settings shows.
@@ -90,8 +90,8 @@ namespace Pickets
                                    System.Windows.Threading.DispatcherPriority.Loaded);
         }
 
-        private static string Seconds(int s) => s == 1 ? "1 second" : $"{s} seconds";
-        private static string Minutes(int m) => m == 1 ? "1 minute" : $"{m} minutes";
+        private static string Seconds(int s) => s == 1 ? Loc.Get("Monitor_1Second") : Loc.Format("Monitor_Seconds", s);
+        private static string Minutes(int m) => m == 1 ? Loc.Get("Monitor_1Minute") : Loc.Format("Monitor_Minutes", m);
 
         private void RefreshMonitorSettings()
         {
@@ -108,9 +108,9 @@ namespace Pickets
             MonitorPickButton.Content = (_monitorTarget?.FenceName ?? "") + (monitors.Count > 1 ? "  ▾" : "");
             MonitorPickButton.IsEnabled = monitors.Count > 1;
             MonitorAddRow.Visibility = MonitorAddDivider.Visibility = any ? Visibility.Visible : Visibility.Collapsed;
-            MonitorTilesHint.Text = !any ? "You don't have a system monitor yet. Add one with New system monitor."
-                : monitors.Count > 1 ? "Choose a monitor, then add, remove, rename and reorder its tiles."
-                : "Add, remove, rename and reorder this monitor's tiles.";
+            MonitorTilesHint.Text = !any ? Loc.Get("Monitor_YouDontHaveASystemMonitor")
+                : monitors.Count > 1 ? Loc.Get("Monitor_ChooseAMonitorThenAddRemove")
+                : Loc.Get("Monitor_AddRemoveRenameAndReorderThis");
 
             if (_monitorTarget == null) { MonitorTileList.ItemsSource = null; return; }
             var tiles = _monitorTarget.MonitorConfig;
@@ -197,9 +197,10 @@ namespace Pickets
         private void MonitorTileRename_Click(object sender, RoutedEventArgs e)
         {
             if (RowOf(sender) is not { } row) return;
-            var prompt = new InputDialog("Rename Tile", "Name (leave empty for the usual name):", row.Title) { Owner = this };
+            var prompt = new InputDialog(Loc.Get("Monitor_RenameTileLabel"), Loc.Get("Monitor_NameLeaveEmptyForTheUsual"), row.Title) { Owner = this };
             if (prompt.ShowDialog() != true) return;
             var name = prompt.Value.Trim();
+            if (name == row.Title) return;
             ChangeTiles(_ => row.Config.Label = name.Length == 0 ? null : name);
         }
 
@@ -220,8 +221,8 @@ namespace Pickets
         private void MonitorReset_Click(object sender, RoutedEventArgs e)
         {
             if (_monitorTarget is not { } w) return;
-            if (MessageBox.Show(this, $"Put the usual tiles back on “{w.FenceName}”?\n\nYour own tile names and choices for this monitor are lost.",
-                                "Reset tiles", MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK) return;
+            if (MessageBox.Show(this, Loc.Format("Monitor_PutTheUsualTilesBackOn", w.FenceName),
+                                Loc.Get("Monitor_ResetTiles"), MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK) return;
             ChangeTiles(list =>
             {
                 list.Clear();
