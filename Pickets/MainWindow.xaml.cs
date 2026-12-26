@@ -78,7 +78,7 @@ namespace Pickets
             // Cross-fence drops route through here so an item leaves any prior fence.
             FenceWindow.RequestAssignItems = (target, paths) =>
             {
-                Undoable(FenceWindow.MoveDescription(paths.Count, $"“{target.FenceName}”"), () => AssignItemsToFence(target, paths));
+                Undoable(FenceWindow.MoveDescription(paths.Count, $"“{target.DisplayName}”"), () => AssignItemsToFence(target, paths));
                 TakeOverIfNeeded(); // the first items dragged into a fence
             };
 
@@ -141,7 +141,7 @@ namespace Pickets
         // ========== Welcome tour ==========
         private void ShowWelcome()
         {
-            var dlg = new WelcomeDialog(_config.Options); // the user's own shortcuts (APP-081)
+            var dlg = new WelcomeDialog(_config.Options, DesktopLabel); // the user's own shortcuts (APP-081)
             if (IsVisible) { dlg.Owner = this; dlg.WindowStartupLocation = WindowStartupLocation.CenterOwner; }
             dlg.ShowDialog();
             if (dlg.OrganizeRequested) AutoImportDesktop_Click(null, null);
@@ -289,7 +289,7 @@ namespace Pickets
         private void RemoveSelectedFromFences()
         {
             var paths = RealFences.Where(w => w.IsVisible)
-                .Where(w => !IsCatchAll(w))
+                .Where(w => !w.IsCatchAllFence)
                 .SelectMany(w => w.SelectedPaths)
                 .Distinct(StringComparer.OrdinalIgnoreCase)
                 .ToList();
@@ -297,9 +297,6 @@ namespace Pickets
 
             Undoable(Loc.Get("Fence_RemoveFromFence"), () => AssignItemsToFence(EnsureRealFence(CatchAllFenceName), paths));
         }
-
-        private static bool IsCatchAll(FenceWindow w) =>
-            !w.IsPortal && !w.IsMonitor && string.Equals(w.FenceName, CatchAllFenceName, StringComparison.OrdinalIgnoreCase);
 
         private void OpenAllSelected()
         {
@@ -640,14 +637,35 @@ namespace Pickets
             }
         }
 
+        private string DesktopLabel =>
+            DesktopTakeover.DesktopLabel(_fences.Select(f => f.Name), Loc.Get("Desktop_Label"));
+
+        private void RefreshDesktopLabel(string? addedOrRemoved = null)
+        {
+            // Only a matching name can change the label. Always check both sides of a rename.
+            if (addedOrRemoved == null || string.Equals(addedOrRemoved, Loc.Get("Desktop_Label"), StringComparison.OrdinalIgnoreCase))
+                FindRealFence(CatchAllFenceName)?.SetDesktopLabel(DesktopLabel);
+        }
+
         private void HookFenceWindow(FenceWindow win, FenceModel model)
         {
-            win.FenceRenamed += (_, __) => SaveConfig();
+            if (win.IsCatchAllFence) win.SetDesktopLabel(DesktopLabel);
+            else RefreshDesktopLabel(model.Name);
+
+            win.FenceRenamed += (_, __) =>
+            {
+                RefreshDesktopLabel();
+                SaveConfig();
+            };
             win.Changed += (_, __) => SaveConfig();
             // A monitor's tiles changed on the fence: keep Settings → System monitor in step.
             if (model.IsMonitor)
                 win.Changed += (_, __) => { if (SettingsPage.Visibility == Visibility.Visible) RefreshMonitorSettings(); };
-            win.Closed += (_, __) => _openWindows.Remove(win);
+            win.Closed += (_, __) =>
+            {
+                _openWindows.Remove(win);
+                RefreshDesktopLabel(model.Name);
+            };
 
             // Delete fence → remove from config (+ optional folder delete)
             win.DeleteRequested += (_, __) =>
@@ -687,18 +705,18 @@ namespace Pickets
                 }
 
                 // The catch-all is where released items go, so it can only be deleted once empty.
-                if (IsCatchAll(win) && model.ItemPaths.Count > 0)
+                if (win.IsCatchAllFence && model.ItemPaths.Count > 0)
                 {
                     // Its items have nowhere else to go, so "delete" hides it for good instead.
                     var hide = MessageBox.Show(
-                        Loc.Format("Main_TheFenceHoldsTheDesktopItem", CatchAllFenceName, model.ItemPaths.Count),
+                        Loc.Format("Main_TheFenceHoldsTheDesktopItem", win.DisplayName, model.ItemPaths.Count),
                         Loc.Get("Command_DeleteFence"), MessageBoxButton.OKCancel, MessageBoxImage.Question, MessageBoxResult.OK);
                     if (hide == MessageBoxResult.OK) win.CloseFence();
                     return;
                 }
 
                 var choice = MessageBox.Show(
-                    Loc.Format("Main_DeleteFenceLabel", model.Name, CatchAllFenceName),
+                    Loc.Format("Main_DeleteFenceLabel", win.DisplayName, DesktopLabel),
                     Loc.Get("Command_DeleteFence"),
                     MessageBoxButton.OKCancel,
                     MessageBoxImage.Warning,
@@ -706,7 +724,7 @@ namespace Pickets
 
                 if (choice != MessageBoxResult.OK) return;
 
-                Undoable(Loc.Format("Main_DeleteFence", model.Name), () =>
+                Undoable(Loc.Format("Main_DeleteFence", win.DisplayName), () =>
                 {
                     var released = model.ItemPaths.ToList();
                     _fences.Remove(model);
@@ -1398,7 +1416,7 @@ namespace Pickets
         // ========== Rules editor ==========
         private void EditRules_Click(object? sender, RoutedEventArgs? e)
         {
-            var dlg = new RulesDialog(_config.Rules, _config.Options.AutoOrganize, RealFences.Select(w => w.FenceName));
+            var dlg = new RulesDialog(_config.Rules, _config.Options.AutoOrganize, RealFences.Select(w => w.FenceName), DesktopLabel);
             if (IsVisible) dlg.Owner = this;
             else dlg.WindowStartupLocation = WindowStartupLocation.CenterScreen;
             if (dlg.ShowDialog() != true) return;
@@ -1410,7 +1428,7 @@ namespace Pickets
 
             if (dlg.ApplyNow)
             {
-                AutoSnapshot(Loc.Get("Main_BeforeSortingTheDesktopFence"));
+                AutoSnapshot(Loc.Format("Main_BeforeSortingTheDesktopFence", DesktopLabel));
                 ApplyRulesToCatchAll();
             }
         }
@@ -1432,7 +1450,7 @@ namespace Pickets
 
             int moved = 0;
             if (groups.Count > 0)
-                Undoable(Loc.Get("Main_SortTheDesktopFence"), () =>
+                Undoable(Loc.Format("Main_SortTheDesktopFence", catchAll.DisplayName), () =>
                 {
                     foreach (var g in groups)
                     {
@@ -1443,8 +1461,8 @@ namespace Pickets
                 });
 
             MessageBox.Show(moved == 0
-                    ? Loc.Get("Main_NothingInTheDesktopFenceMatched")
-                    : Loc.Format("Main_MovedItemSOutOfThe", moved, groups.Count),
+                    ? Loc.Format("Main_NothingInTheDesktopFenceMatched", catchAll.DisplayName)
+                    : Loc.Format("Main_MovedItemSOutOfThe", moved, groups.Count, catchAll.DisplayName),
                 "Pickets", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 

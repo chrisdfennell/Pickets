@@ -30,7 +30,7 @@
         <StackPanel>
             <TextBlock Text="{controls:Tr Rules_AutoOrganizeRules}" FontSize="18" FontWeight="SemiBold"/>
             <TextBlock Margin="0,6,0,12" TextWrapping="Wrap" Foreground="{DynamicResource Dlg.Subtle}"
-                       Text="{controls:Tr Rules_WhenSomethingNewAppearsOnYour}"/>
+                       x:Name="Instructions"/>
             <CheckBox x:Name="ChkAutoOrganize" Margin="0,0,0,12"
                       Content="{controls:Tr Rules_AutoOrganizeNewDesktopItemsUsing}"/>
         </StackPanel>
@@ -75,7 +75,7 @@
                                 <!-- Target fence: type a name or pick an existing fence -->
                                 <Grid Grid.Column="4">
                                     <TextBox Height="32" Padding="6,6,30,6"
-                                             Text="{Binding Target, UpdateSourceTrigger=PropertyChanged}"
+                                             Text="{Binding TargetText, UpdateSourceTrigger=PropertyChanged}"
                                              ToolTip="{controls:Tr Rules_FenceToPutMatchingItemsIn}"/>
                                     <Button Style="{StaticResource IconButton}" BorderThickness="0"
                                             HorizontalAlignment="Right" Width="28" Height="28" Margin="0,0,2,0"
@@ -100,8 +100,7 @@
         </StackPanel>
 
         <DockPanel Grid.Row="3" Margin="0,16,0,0" LastChildFill="False">
-            <Button DockPanel.Dock="Left" Content="{controls:Tr Rules_SaveSortDesktopFenceNow}" Click="SaveAndApply_Click"
-                    ToolTip="{controls:Tr Rules_SaveThenMoveItemsAlreadyIn}"/>
+            <Button x:Name="SortButton" DockPanel.Dock="Left" Click="SaveAndApply_Click"/>
             <Button DockPanel.Dock="Right" Content="{controls:Tr Portal_Save}" Width="100" Style="{StaticResource PrimaryButton}"
                     IsDefault="True" Click="Save_Click"/>
             <Button DockPanel.Dock="Right" Content="{controls:Tr Dialog_Cancel}" Width="100" Margin="0,0,8,0"

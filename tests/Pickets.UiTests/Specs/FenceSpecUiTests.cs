@@ -353,6 +353,55 @@ namespace Pickets.UiTests.Specs.Fences
         }
 
         [Fact]
+        public void Desktop_label_tracks_other_fences_without_renaming_the_builtin_fence()
+        {
+            Ui.Run(() =>
+            {
+                var previous = Loc.LanguageTag;
+                try
+                {
+                    Loc.Initialize("zh-Hans");
+                    var desktop = Fence("Desktop", 100, 100, 300, 200);
+                    var custom = Fence("Work", 410, 100, 300, 200);
+                    desktop.ItemPaths = SpecUi.Files(1);
+                    var layout = new List<FenceModel> { desktop, custom };
+                    var shell = AppSpecUi.Shell(layout, Path.Combine(Ui.TempFolder(), "config.json"));
+                    var builtIn = AppSpecUi.Open(shell, desktop);
+                    var other = AppSpecUi.Open(shell, custom);
+                    // DESK-042 the title bar and screen reader use the same label
+                    Assert.Equal("桌面", builtIn.TitleText.Text);
+                    Assert.Equal("桌面 分区", builtIn.Title);
+                    Assert.Equal("桌面", builtIn.SearchableItems().Single().Where);
+                    using (var prompt = new Answers(Answers.Type("桌面")))
+                    {
+                        builtIn.PromptRename();
+                        Assert.Equal("桌面", prompt.Seen.Single().Text);
+                    }
+                    // FENCE-013 accepting the displayed name keeps the saved name
+                    Assert.Equal("Desktop", desktop.Name);
+
+                    using (new Answers(Answers.Type("桌面"))) other.PromptRename();
+                    // DESK-043 an existing name takes precedence, even after startup
+                    Assert.Equal("Desktop", builtIn.TitleText.Text);
+                    Assert.Equal("桌面", other.TitleText.Text);
+                    using (new Answers(Answers.Type("Work"))) other.PromptRename();
+                    Assert.Equal("桌面", builtIn.TitleText.Text);
+
+                    var closed = Fence("桌面", 100, 320, 300, 200);
+                    closed.Closed = true;
+                    closed.IsMonitor = true;
+                    layout.Add(closed);
+                    var monitor = AppSpecUi.Open(shell, closed);
+                    Assert.Equal("Desktop", builtIn.SearchableItems().Single().Where);
+                    layout.Remove(closed);
+                    monitor.Close();
+                    Assert.Equal("桌面", builtIn.TitleText.Text);
+                }
+                finally { Loc.Initialize(previous); }
+            });
+        }
+
+        [Fact]
         public void Rename_asks_for_a_trimmed_new_name_and_refuses_bad_ones()
         {
             Ui.Run(() =>

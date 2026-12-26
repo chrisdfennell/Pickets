@@ -50,7 +50,7 @@
                     <TextBlock Style="{StaticResource TipGlyph}" Text="▦"/>
                     <TextBlock Style="{StaticResource TipText}">
                         <Run FontWeight="SemiBold" Foreground="{DynamicResource Dlg.Strong}" Text="{controls:Tr Welcome_NothingChangesUntilYouSaySo}"/>
-                        <Run Text="{controls:Tr Welcome_YourDesktopStaysAsItIs}"/>
+                        <Run x:Name="DesktopExplanation"/>
                     </TextBlock>
                 </DockPanel>
                 <DockPanel Margin="0,0,0,12">

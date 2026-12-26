@@ -20,6 +20,7 @@ namespace Pickets.Tests.Specs
         [InlineData("Settings_Organizing", "Organizing", "整理", "APP-125")]
         [InlineData("Hub_RolledUp", "Rolled up", "已折叠", "APP-125")]
         [InlineData("Tray_Exit", "Exit", "退出", "APP-125")]
+        [InlineData("Desktop_Label", "Desktop", "桌面", "DESK-042")]
         [InlineData("Welcome_Title", "Welcome to Pickets", "欢迎使用 Pickets", "APP-126")]
         [InlineData("Keyboard_Title", "Keyboard shortcuts", "键盘快捷键", "APP-126")]
         [InlineData("Preview_Title", "Quick Look", "快速查看", "APP-126")]

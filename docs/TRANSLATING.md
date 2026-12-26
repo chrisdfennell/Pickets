@@ -6,8 +6,13 @@ keep English (US) until you choose a language.
 
 Simplified Chinese covers the main window, tray, fences, dialogs, system monitors and screen-reader
 labels. Windows shell menus, release notes and messages from other software may use other languages.
-Switching languages leaves existing names, paths and rule targets alone. Pickets still uses the
-names Desktop, Apps, Documents and System when sorting items.
+Switching languages leaves saved names, paths and rule targets alone. Apps, Documents and System
+keep their names.
+
+Translate the built-in Desktop fence with `Desktop_Label`. Pickets shows 桌面 in Simplified Chinese.
+If a fence in the current layout already has that name, even a closed one, the built-in fence
+keeps the label Desktop. The same label fills the placeholders in the sort button and prompts.
+Choosing this fence from the rules menu saves `Desktop`. Typing 桌面 saves that name as typed.
 
 ## Add a language
 

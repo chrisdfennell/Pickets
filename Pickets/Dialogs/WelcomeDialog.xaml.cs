@@ -8,10 +8,11 @@ namespace Pickets
     {
         public bool OrganizeRequested { get; private set; }
 
-        public WelcomeDialog(AppOptions? options = null)
+        public WelcomeDialog(AppOptions? options = null, string? desktopLabel = null)
         {
             InitializeComponent();
             Pickets.Services.DarkTitleBar.Apply(this);
+            DesktopExplanation.Text = Loc.Format("Welcome_YourDesktopStaysAsItIs", desktopLabel ?? Loc.Get("Desktop_Label"));
             ShowShortcuts(options ?? new AppOptions());
         }
 

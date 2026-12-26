@@ -56,6 +56,7 @@
   <data name="Desktop_CreateFenceHere" xml:space="preserve"><value>Create fence here</value></data>
   <data name="Desktop_CreateFolderPortalHere" xml:space="preserve"><value>Create folder portal here…</value></data>
   <data name="Desktop_CreateSystemMonitorHere" xml:space="preserve"><value>Create system monitor here</value></data>
+  <data name="Desktop_Label" xml:space="preserve"><value>Desktop</value><comment>Display name of the built-in Desktop fence.</comment></data>
   <data name="Desktop_Network" xml:space="preserve"><value>Network</value></data>
   <data name="Desktop_RecycleBin" xml:space="preserve"><value>Recycle Bin</value></data>
   <data name="Desktop_ThisPC" xml:space="preserve"><value>This PC</value></data>
@@ -320,7 +321,7 @@
   <data name="Main_BeforeAutoImport" xml:space="preserve"><value>Before Auto-Import</value></data>
   <data name="Main_BeforeDeletingAllFences" xml:space="preserve"><value>Before deleting all fences</value></data>
   <data name="Main_BeforeRestoring" xml:space="preserve"><value>Before restoring “{0}”</value><comment>{0} = snap.Name</comment></data>
-  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>Before sorting the Desktop fence</value></data>
+  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>Before sorting the {0} fence</value><comment>{0} = Desktop fence label</comment></data>
   <data name="Main_ChooseAFolderToMirrorAs" xml:space="preserve"><value>Choose a folder to mirror as a Portal</value></data>
   <data name="Main_CouldntCheckForUpdates" xml:space="preserve"><value>Couldn't check for updates:&#xA;</value></data>
   <data name="Main_DeleteAllFences" xml:space="preserve"><value>Delete All Fences</value></data>
@@ -335,10 +336,10 @@
   <data name="Main_Layout" xml:space="preserve"><value>Layout {0:MMM d}</value><comment>{0} = DateTime.Now</comment></data>
   <data name="Main_Move1ItemToANew" xml:space="preserve"><value>Move 1 item to a new fence</value></data>
   <data name="Main_MoveItemsToANewFence" xml:space="preserve"><value>Move {0} items to a new fence</value><comment>{0} = paths.Count</comment></data>
-  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>Moved {0} item(s) out of the Desktop fence into {1} fence(s).</value><comment>{0} = moved, {1} = groups.Count</comment></data>
+  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>Moved {0} item(s) out of the {2} fence into {1} fence(s).</value><comment>{0} = moved, {1} = groups.Count, {2} = Desktop fence label</comment></data>
   <data name="Main_NameThisLayout" xml:space="preserve"><value>Name this layout:</value></data>
   <data name="Main_NoDesktopItemsWereFoundTo" xml:space="preserve"><value>No desktop items were found to organize.</value></data>
-  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>Nothing in the Desktop fence matched a rule.</value></data>
+  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>Nothing in the {0} fence matched a rule.</value><comment>{0} = Desktop fence label</comment></data>
   <data name="Main_Portal" xml:space="preserve"><value>Portal</value></data>
   <data name="Main_RemovePortal" xml:space="preserve"><value>Remove portal “{0}”</value><comment>{0} = model.Name</comment></data>
   <data name="Main_RemovePortalLabel" xml:space="preserve"><value>Remove Portal</value></data>
@@ -347,11 +348,11 @@
   <data name="Main_RestoreFences" xml:space="preserve"><value>Restore the layout “{0}”?&#xA;&#xA;Your current fences are replaced by the ones in this layout. Nothing on your desktop is deleted, and the current layout is saved first so you can go back.</value><comment>{0} = saved layout name</comment></data>
   <data name="Main_RestoreFencesAndRules" xml:space="preserve"><value>Restore the layout “{0}”?&#xA;&#xA;Your current fences are replaced by the ones in this layout, and your auto-organize rules by its rules. Nothing on your desktop is deleted, and the current layout is saved first so you can go back.</value><comment>{0} = saved layout name</comment></data>
   <data name="Main_SaveLayout" xml:space="preserve"><value>Save Layout</value></data>
-  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Sort the Desktop fence</value></data>
+  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Sort the {0} fence</value><comment>{0} = Desktop fence label</comment></data>
   <data name="Main_MonitorName" xml:space="preserve"><value>System</value></data>
   <data name="Main_System" xml:space="preserve"><value>System ({0})</value><comment>{0} = monitor number</comment></data>
   <data name="Main_TheDamagedFileWasKeptAs" xml:space="preserve"><value>&#xA;&#xA;The damaged file was kept as:&#xA;{0}</value><comment>{0} = damagedCopy</comment></data>
-  <data name="Main_TheFenceHoldsTheDesktopItem" xml:space="preserve"><value>The “{0}” fence holds the {1} desktop item(s) that aren't in any other fence, so it can't be removed, but it can be hidden.&#xA;&#xA;Hide it? It stays hidden after restarts. Its items stay on your desktop: Ctrl+Alt+F still finds them, and the Pickets window (Home) brings the fence back.</value><comment>{0} = CatchAllFenceName, {1} = model.ItemPaths.Count</comment></data>
+  <data name="Main_TheFenceHoldsTheDesktopItem" xml:space="preserve"><value>The “{0}” fence holds the {1} desktop item(s) that aren't in any other fence, so it can't be removed, but it can be hidden.&#xA;&#xA;Hide it? It stays hidden after restarts. Its items stay on your desktop: Ctrl+Alt+F still finds them, and the Pickets window (Home) brings the fence back.</value><comment>{0} = Desktop fence label, {1} = model.ItemPaths.Count</comment></data>
   <data name="Main_TheLayoutCouldntBeSaved" xml:space="preserve"><value>The layout couldn't be saved:&#xA;</value></data>
   <data name="Main_TheUpdateCouldntBeStarted" xml:space="preserve"><value>The update couldn't be started:&#xA;</value></data>
   <data name="Main_YourPicketsSettingsFileCouldntBe" xml:space="preserve"><value>Your Pickets settings file couldn't be read and no backup was available, so Pickets is starting with a fresh layout.</value></data>
@@ -513,7 +514,7 @@
   <data name="Rules_AutoOrganizeNewDesktopItemsUsing" xml:space="preserve"><value>Auto-organize new desktop items using these rules</value></data>
   <data name="Rules_AutoOrganizeRules" xml:space="preserve"><value>Auto-organize rules</value></data>
   <data name="Rules_ChooseAnExistingFence" xml:space="preserve"><value>Choose an existing fence</value></data>
-  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Days, e.g. 30 (tip: use “Save &amp; sort Desktop fence now” to apply it to what's already there)</value></data>
+  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Days, e.g. 30 (tip: use “Save &amp; sort {0} fence now” to apply it to what's already there)</value><comment>{0} = Desktop fence label</comment></data>
   <data name="Rules_DeleteRule" xml:space="preserve"><value>Delete rule</value></data>
   <data name="Rules_FenceToPutMatchingItemsIn" xml:space="preserve"><value>Fence to put matching items in</value></data>
   <data name="Rules_FileTypesEGPngJpg" xml:space="preserve"><value>File types, e.g. .png .jpg .gif</value></data>
@@ -535,11 +536,11 @@
   <data name="Rules_ResetToDefaults" xml:space="preserve"><value>Reset to defaults</value></data>
   <data name="Rules_Rule" xml:space="preserve"><value>Rule {0} {1}.</value><comment>{0} = row.Number, {1} = problem</comment></data>
   <data name="Rules_RuleNeedsAFenceToPut" xml:space="preserve"><value>Rule {0} needs a fence to put items in.</value><comment>{0} = row.Number</comment></data>
-  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Save &amp; sort Desktop fence now</value></data>
-  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Save, then move items already in the Desktop fence to wherever these rules send them</value></data>
+  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Save &amp; sort {0} fence now</value><comment>{0} = Desktop fence label</comment></data>
+  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Save, then move items already in the {0} fence to wherever these rules send them</value><comment>{0} = Desktop fence label</comment></data>
   <data name="Rules_SizeInMBEG100" xml:space="preserve"><value>Size in MB, e.g. 100</value></data>
   <data name="Rules_WhatThisRuleMatches" xml:space="preserve"><value>What this rule matches</value></data>
-  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>When something new appears on your desktop, these rules decide which fence it goes into. They're checked top to bottom and the first match wins; anything no rule matches goes to the Desktop fence. A fence that doesn't exist yet is created.</value></data>
+  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>When something new appears on your desktop, these rules decide which fence it goes into. They're checked top to bottom and the first match wins; anything no rule matches goes to the {0} fence. A fence that doesn't exist yet is created.</value><comment>{0} = Desktop fence label</comment></data>
   <data name="Search_ChooseEnterOpenEscClose" xml:space="preserve"><value>↑↓ choose · Enter open · Esc close</value></data>
   <data name="Search_NoMatches" xml:space="preserve"><value>No matches</value></data>
   <data name="Search_Title" xml:space="preserve"><value>Search fences</value></data>
@@ -665,5 +666,5 @@
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>to roll it up; hover over it to peek inside. Right-click the title for color, sorting and more.</value></data>
   <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Want a head start? Pickets can sort your desktop into Apps, Documents and System fences. You can rearrange everything afterwards.</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Your desktop, sorted into fences.</value></data>
-  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Your desktop stays as it is until you put items in a fence or let Pickets sort it. From then on your desktop items show inside fences (anything not in another fence shows in the Desktop fence). Nothing is moved or copied, and your normal desktop icons come back when you quit.</value></data>
+  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Your desktop stays as it is until you put items in a fence or let Pickets sort it. From then on your desktop items show inside fences (anything not in another fence shows in the {0} fence). Nothing is moved or copied, and your normal desktop icons come back when you quit.</value><comment>{0} = Desktop fence label</comment></data>
 </root>
