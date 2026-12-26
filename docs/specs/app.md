@@ -3,6 +3,7 @@ The Pickets window is the one home for everything: Home (quick actions and every
 hides to the system tray, only one copy of Pickets runs at a time, and it can be light, dark or follow Windows. What
 a setting does once switched belongs to its own area (stacks are FENCE, thumbnails ITEM...); this area specs that
 the switch exists, its default and that it is saved in `config.json`.
+UI captions in this spec use US English. Bundled translations can change the captions (APP-120 to APP-123).
 
 ## The window
 - **APP-001** The Pickets window is titled `Pickets` and its sidebar has three pages, `Home`, `Settings` and
@@ -58,11 +59,12 @@ the switch exists, its default and that it is saved in `config.json`.
   profile button (PROF). [manual]
 
 ## Settings
-- **APP-030** Settings says `Changes apply right away.`: there is no Save button; each switch takes effect and is
-  saved to `config.json` as soon as it is clicked.
-- **APP-031** General: `Theme` (APP-100); `Start with Windows` (`RunAtStartup`, off; CFG);
-  `Double-click the desktop to hide fences` (`DoubleClickPeekFences`, off);
-  `Double-click the desktop to show desktop icons` (`DoubleClickDesktopToToggleIcons`, on).
+- **APP-030** Settings says `Changes are saved automatically.` There is no Save button. Each switch takes
+  effect and saves to `config.json` when clicked. The language choice takes effect on the next launch
+  (APP-120).
+- **APP-031** General offers `Language` (APP-120), `Theme` (APP-100), `Start with Windows` (`RunAtStartup`,
+  off), `Double-click the desktop to hide fences` (`DoubleClickPeekFences`, off) and `Double-click the desktop
+  to show desktop icons` (`DoubleClickDesktopToToggleIcons`, on).
 - **APP-032** Fences: `Snap to screen edges and other fences` (`SnapToEdges`, on), `Snap to a grid` (`SnapToGrid`,
   off), `Keep stacked fences together` (`MoveStacksTogether`, on), `Drag the whole stack` (`DragStacksTogether`,
   off), `One open fence per stack` (`StackOneOpen`, off), `Open rolled-up fences on hover`
@@ -174,3 +176,22 @@ the switch exists, its default and that it is saved in `config.json`.
   icons back (if it hid them), says "Pickets couldn't start: <reason>" with "The details are in the error log:" and
   the log's path, and quits with exit code 1 instead of running on without a window; a window that never read
   config.json doesn't save over it.
+
+## Interface language
+
+- **APP-120** Settings → General → Language lists System default, English (US) and each bundled translation by
+  its own name, including 简体中文. The current choice and restart instruction are accessible by keyboard and
+  screen reader. Selecting a language saves it immediately and leaves the running interface in its current
+  language until the next launch.
+- **APP-121** System default follows the Windows display language at launch. Pickets looks up a string in the
+  requested language, then its parents, then US English. The UI language does not change regional number or
+  date formatting.
+- **APP-122** In Simplified Chinese, the sidebar, Settings heading and General section, tray Restore Pickets
+  command and version label use Chinese. Page IDs, user names for fences and profiles, paths and rules are
+  unchanged. Other sections can still appear in English.
+- **APP-123** A translation can omit strings. Each supplied string must have a unique key from the English
+  catalog, nonempty text and the same numbered placeholders as the English text, in any order. Each
+  translation includes its language name.
+- **APP-124** The main window uses the active catalog's language for WPF font fallback. Simplified Chinese
+  descriptions in General use 14 device-independent units. English descriptions keep their original size of
+  12.5. The choice takes effect on restart.

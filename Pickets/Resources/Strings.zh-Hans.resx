@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language_Name" xml:space="preserve"><value>简体中文</value></data>
+  <data name="Language_System" xml:space="preserve"><value>跟随系统</value></data>
+  <data name="Language_Label" xml:space="preserve"><value>语言</value></data>
+  <data name="Language_Restart" xml:space="preserve"><value>退出并重新打开 Pickets 后生效。</value></data>
+  <data name="Language_Choice" xml:space="preserve"><value>语言，{0}</value></data>
+  <data name="Nav_Home" xml:space="preserve"><value>主页</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>设置</value></data>
+  <data name="Nav_About" xml:space="preserve"><value>关于</value></data>
+  <data name="Nav_Hide" xml:space="preserve"><value>隐藏到托盘</value></data>
+  <data name="Nav_HideHint" xml:space="preserve"><value>让 Pickets 在系统托盘中继续运行</value></data>
+  <data name="Settings_Saved" xml:space="preserve"><value>更改会自动保存。</value></data>
+  <data name="Settings_General" xml:space="preserve"><value>常规</value></data>
+  <data name="Theme_Label" xml:space="preserve"><value>主题</value></data>
+  <data name="Theme_Hint" xml:space="preserve"><value>设置窗口、菜单和分区的外观。选择“跟随系统”时使用 Windows 的主题。</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>浅色</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>深色</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>跟随系统</value></data>
+  <data name="Startup_Label" xml:space="preserve"><value>随 Windows 启动</value></data>
+  <data name="Startup_Hint" xml:space="preserve"><value>登录 Windows 时自动启动 Pickets。</value></data>
+  <data name="Peek_Label" xml:space="preserve"><value>双击桌面隐藏分区</value></data>
+  <data name="Peek_Hint" xml:space="preserve"><value>双击桌面空白处，隐藏或显示所有分区。</value></data>
+  <data name="Icons_Label" xml:space="preserve"><value>双击桌面显示桌面图标</value></data>
+  <data name="Icons_Hint" xml:space="preserve"><value>同时显示或隐藏分区后面的 Windows 桌面图标。</value></data>
+  <data name="Tray_Restore" xml:space="preserve"><value>打开 Pickets</value></data>
+  <data name="App_Version" xml:space="preserve"><value>版本 {0}</value></data>
+</root>

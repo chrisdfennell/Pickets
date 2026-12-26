@@ -335,6 +335,26 @@ namespace Pickets.UiTests.Specs
     {
         // ---------- in-process ----------
 
+        [Theory]
+        [InlineData("en-US", 12.5)]
+        [InlineData("zh-Hans", 14)]
+        public void General_hint_size_follows_the_displayed_language(string tag, double size)
+        {
+            Ui.Run(() =>
+            {
+                var styles = (ResourceDictionary)System.Windows.Application.LoadComponent(
+                    new Uri("/Pickets;component/Themes/HubStyles.xaml", UriKind.Relative));
+                var row = new StackPanel { Language = System.Windows.Markup.XmlLanguage.GetLanguage(tag) };
+                var hint = new TextBlock { Style = (Style)styles["Hub.LocalizedRowText"] };
+                row.Children.Add(hint);
+                // APP-124 localized text inherits the language and its hint size
+                Assert.Equal(size, hint.FontSize);
+                hint.Style = (Style)styles["Hub.RowText"];
+                // APP-124 untranslated rows keep the original size
+                Assert.Equal(12.5, hint.FontSize);
+            });
+        }
+
         [Fact]
         public void The_tray_icon_and_its_menu()
         {
@@ -743,7 +763,7 @@ namespace Pickets.UiTests.Specs
                             "APP-021 with global shortcuts off the Search tile names no shortcut");
 
                 Page(main, "Settings");
-                Assert.True(Eventually(() => RawNames(main).Any(n => n.Name == "Changes apply right away.")), "APP-030 the promise");
+                Assert.True(Eventually(() => RawNames(main).Any(n => n.Name == "Changes are saved automatically.")), "APP-030 the promise");
                 var mainHwnd = new IntPtr(main.Current.NativeWindowHandle);
                 foreach (var name in new[] { "Start with Windows", "Double-click the desktop to hide fences", "Double-click the desktop to show desktop icons",
                                              "Snap to screen edges and other fences", "Snap to a grid", "Keep stacked fences together", "Drag the whole stack",
@@ -845,6 +865,58 @@ namespace Pickets.UiTests.Specs
             finally { Kill(app); Ui.DeleteTempFolders(); }
         }
 
+        [Theory]
+        [InlineData("config.json")]
+        [InlineData("config.json.bak")]
+        public void Language_choice_is_saved_now_and_applied_on_the_next_launch(string file)
+        {
+            var (sandbox, desktop, data) = NewSandbox();
+            var path = Path.Combine(desktop, "报告.txt");
+            File.WriteAllText(path, "x");
+            CfgUiKit.WriteConfig(data, new
+            {
+                Fences = new[] { new { Name = "Work 工作", ItemPaths = new[] { path } } },
+                Options = new { CheckForUpdates = false, MainPage = "Settings", DesktopTakenOver = true },
+            }, file);
+            using var app = Start(sandbox);
+            try
+            {
+                var main = WaitForWindow(app.Id, "Pickets");
+                var picker = Find(main, ControlType.Button, "Language, English (US)");
+                Assert.True(picker.Current.IsKeyboardFocusable && picker.Current.HelpText.Contains("reopen"),
+                            "APP-031 APP-120 CFG-023 the old config starts in English and explains the restart");
+                Pick(main, app.Id, picker.Current.Name, "简体中文");
+                Assert.True(ConfigBecomes(data, c => c.GetProperty("Options").GetProperty("Language").GetString() == "zh-Hans"),
+                            "APP-120 saved immediately");
+                Assert.True(Eventually(() => TryFind(main, ControlType.Button, "Language, 简体中文") != null),
+                            "APP-120 only the selection changes until restart");
+                Quit(app);
+
+                using var next = Start(sandbox);
+                try
+                {
+                    main = WaitForWindow(next.Id, "Pickets");
+                    var button = Find(main, ControlType.Button, "语言，简体中文");
+                    Assert.True(button.Current.HelpText.Contains("退出"), "APP-120 the restart hint is translated");
+                    Assert.True(TryFind(main, ControlType.RadioButton, "设置") != null &&
+                                TryFind(main, ControlType.Button, "隐藏到托盘") != null &&
+                                TryFind(main, ControlType.CheckBox, "随 Windows 启动") != null &&
+                                RawNames(main).Any(n => n.Name.StartsWith("版本 ")), "APP-122 translated navigation, General and version");
+                    Pick(main, next.Id, button.Current.Name, "English (US)");
+                    Assert.True(ConfigBecomes(data, c => c.GetProperty("Options").GetProperty("Language").GetString() == "en-US"),
+                                "APP-120 English is always selectable by its own name");
+                    Quit(next);
+                    var saved = ReadConfig(data);
+                    var fence = saved.GetProperty("Fences")[0];
+                    Assert.True(saved.GetProperty("Options").GetProperty("MainPage").GetString() == "Settings" &&
+                                fence.GetProperty("Name").GetString() == "Work 工作" &&
+                                fence.GetProperty("ItemPaths")[0].GetString() == path, "APP-122 page ID, name and path survive");
+                }
+                finally { Kill(next); }
+            }
+            finally { Kill(app); Ui.DeleteTempFolders(); }
+        }
+
         [Fact]
         public void The_theme_is_light_dark_or_follows_Windows_and_switches_at_once()
         {
@@ -877,7 +949,7 @@ namespace Pickets.UiTests.Specs
         [Fact]
         public void The_welcome_comes_on_a_first_start_and_from_About_as_do_the_keyboard_shortcuts()
         {
-            var (sandbox, _, _) = NewSandbox();
+            var (sandbox, _, data) = NewSandbox();
             using var app = Start(sandbox);
             try
             {
@@ -885,7 +957,11 @@ namespace Pickets.UiTests.Specs
                 Invoke(welcome, "I'll set it up myself");
                 var main = WaitForWindow(app.Id, "Pickets");
 
-                Page(main, "About");
+                var about = Retry(() => CfgUiKit.Navigation(main, "About"));
+                var strings = new System.Resources.ResourceManager("Pickets.Resources.Strings", typeof(AppConfig).Assembly);
+                // APP-121 first start uses the Windows display language
+                Assert.Equal(strings.GetString("Nav_About"), about.Current.Name);
+                ((SelectionItemPattern)about.GetCurrentPattern(SelectionItemPattern.Pattern)).Select();
                 Invoke(main, "Welcome tour");
                 var again = Retry(() => FindWindow(app.Id, "Welcome to Pickets"));
                 Assert.True(again != null, "APP-083 About opens the welcome again");
@@ -902,6 +978,8 @@ namespace Pickets.UiTests.Specs
                 // KEY-031 only one at a time
                 Assert.Equal(1, count);
                 Quit(app);
+                Assert.True(ReadConfig(data).GetProperty("Options").GetProperty("Language").GetString() == "system",
+                            "CFG-023 first start follows the system");
 
                 using var second = Start(sandbox);
                 try

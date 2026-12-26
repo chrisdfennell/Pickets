@@ -79,8 +79,14 @@ namespace Pickets.UiTests.Specs
 
         public static void Click(AutomationElement window, string button) => Invoke(Find(window, ControlType.Button, button));
 
+        // The first start can be in any language. NavHome and NavSettings are stable.
+        internal static AutomationElement? Navigation(AutomationElement main, string page) =>
+            main.FindFirst(TreeScope.Descendants, new AndCondition(
+                new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.RadioButton),
+                new PropertyCondition(AutomationElement.AutomationIdProperty, "Nav" + page)));
+
         public static void Select(AutomationElement main, string page) =>
-            ((SelectionItemPattern)Find(main, ControlType.RadioButton, page).GetCurrentPattern(SelectionItemPattern.Pattern)).Select();
+            ((SelectionItemPattern)Retry(() => Navigation(main, page)).GetCurrentPattern(SelectionItemPattern.Pattern)).Select();
 
         /// <summary>The text box of an input dialog.</summary>
         public static ValuePattern Input(AutomationElement dialog) =>
@@ -181,7 +187,7 @@ namespace Pickets.UiTests.Specs
         }
 
         public static AutomationElement Main(Process app) =>
-            WaitForWindow(app.Id, "Pickets", w => TryFind(w, ControlType.RadioButton, "Settings") != null);
+            WaitForWindow(app.Id, "Pickets", w => Navigation(w, "Settings") != null);
 
         public static JsonElement ReadConfig(string data)
         {

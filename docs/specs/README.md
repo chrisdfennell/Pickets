@@ -19,7 +19,7 @@ again.
 | [organize.md](organize.md) | Auto-organize rules, Auto-Import, recent files | `ORG-` |
 | [portals.md](portals.md) | Folder portals: browsing, filters, unreachable folders | `PORTAL-` |
 | [monitor.md](monitor.md) | System monitor fences: readings, tiles, graphs, warnings, public IP | `MON-` |
-| [app.md](app.md) | The Pickets window, tray, settings, welcome, theme, one copy at a time | `APP-` |
+| [app.md](app.md) | The Pickets window, tray, settings, language, welcome, theme, one copy at a time | `APP-` |
 | [shortcuts.md](shortcuts.md) | Global shortcuts and the F1 help | `KEY-` |
 | [undo.md](undo.md) | Undo | `UNDO-` |
 | [access.md](access.md) | Accessibility: screen readers, keyboard focus, high contrast | `A11Y-` |
@@ -33,5 +33,5 @@ again.
 Tags at the end of a requirement: `[manual]` only checkable with the app running on a real desktop (no test
 needed), `[todo]` planned, not built.
 
-Written in American English, like everything the user reads (color, center, gray, canceled, dialog): the spec
-check reports British spellings and terms.
+These specs use American English (color, center, gray, canceled, dialog). It is also the source and
+fallback for translated UI text and screen-reader labels.

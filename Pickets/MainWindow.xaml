@@ -65,10 +65,10 @@
             <DockPanel Margin="12,16,12,14">
                 <StackPanel DockPanel.Dock="Bottom">
                     <Button Style="{StaticResource Hub.SecondaryButton}" HorizontalAlignment="Stretch" Click="MinimizeButton_Click"
-                            ToolTip="Keep Pickets running in the tray">
+                            ToolTip="{controls:Tr Nav_HideHint}">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Style="{StaticResource Hub.Glyph}" Text="&#xE73F;" Margin="0,0,8,0"/>
-                            <TextBlock Text="Hide to tray"/>
+                            <TextBlock Text="{controls:Tr Nav_Hide}"/>
                         </StackPanel>
                     </Button>
                     <TextBlock x:Name="SidebarVersion" Margin="4,12,0,0" FontSize="12" Foreground="{DynamicResource Hub.Muted}"/>
@@ -78,19 +78,19 @@
                     <RadioButton x:Name="NavHome" Style="{StaticResource Hub.NavItem}" GroupName="Nav" IsChecked="True" Tag="Home" Checked="Nav_Checked">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Style="{StaticResource Hub.Glyph}" Text="&#xE80F;" Margin="0,0,12,0"/>
-                            <TextBlock Text="Home"/>
+                            <TextBlock Text="{controls:Tr Nav_Home}"/>
                         </StackPanel>
                     </RadioButton>
                     <RadioButton x:Name="NavSettings" Style="{StaticResource Hub.NavItem}" GroupName="Nav" Tag="Settings" Checked="Nav_Checked">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Style="{StaticResource Hub.Glyph}" Text="&#xE713;" Margin="0,0,12,0"/>
-                            <TextBlock Text="Settings"/>
+                            <TextBlock Text="{controls:Tr Nav_Settings}"/>
                         </StackPanel>
                     </RadioButton>
                     <RadioButton x:Name="NavAbout" Style="{StaticResource Hub.NavItem}" GroupName="Nav" Tag="About" Checked="Nav_Checked">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Style="{StaticResource Hub.Glyph}" Text="&#xE946;" Margin="0,0,12,0"/>
-                            <TextBlock Text="About"/>
+                            <TextBlock Text="{controls:Tr Nav_About}"/>
                         </StackPanel>
                     </RadioButton>
                 </StackPanel>
@@ -210,36 +210,44 @@
 
                 <!-- ===================== SETTINGS ===================== -->
                 <StackPanel x:Name="SettingsPage" Visibility="Collapsed">
-                    <TextBlock Text="Settings" Style="{StaticResource Hub.PageTitle}"/>
-                    <TextBlock Text="Changes apply right away." Style="{StaticResource Hub.PageSubtitle}"/>
+                    <TextBlock Text="{controls:Tr Nav_Settings}" Style="{StaticResource Hub.PageTitle}"/>
+                    <TextBlock Text="{controls:Tr Settings_Saved}" Style="{StaticResource Hub.PageSubtitle}"/>
 
                     <!-- General -->
-                    <TextBlock Text="General" Style="{StaticResource Hub.SectionTitle}" Margin="0,26,0,10"/>
+                    <TextBlock Text="{controls:Tr Settings_General}" Style="{StaticResource Hub.SectionTitle}" Margin="0,26,0,10"/>
                     <Border Style="{StaticResource Hub.Card}">
                         <StackPanel>
                             <DockPanel Style="{StaticResource Hub.SettingRow}">
+                                <Button x:Name="LanguageButton" DockPanel.Dock="Right" Style="{StaticResource Hub.SecondaryButton}"
+                                        Margin="16,0,0,0" MinWidth="150" Click="LanguageButton_Click"
+                                        AutomationProperties.HelpText="{controls:Tr Language_Restart}"/>
+                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="{controls:Tr Language_Label}"/>
+                                    <TextBlock Style="{StaticResource Hub.LocalizedRowText}" Text="{controls:Tr Language_Restart}"/></StackPanel>
+                            </DockPanel>
+                            <Border Style="{StaticResource Hub.RowDivider}"/>
+                            <DockPanel Style="{StaticResource Hub.SettingRow}">
                                 <Button x:Name="ThemeButton" DockPanel.Dock="Right" Style="{StaticResource Hub.SecondaryButton}"
                                         Margin="16,0,0,0" MinWidth="150" Click="ThemeButton_Click"/>
-                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="Theme"/>
-                                    <TextBlock Style="{StaticResource Hub.RowText}" Text="Light or dark look for this window, menus and fences. System follows your Windows setting."/></StackPanel>
+                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="{controls:Tr Theme_Label}"/>
+                                    <TextBlock Style="{StaticResource Hub.LocalizedRowText}" Text="{controls:Tr Theme_Hint}"/></StackPanel>
                             </DockPanel>
                             <Border Style="{StaticResource Hub.RowDivider}"/>
                             <DockPanel Style="{StaticResource Hub.SettingRow}">
                                 <controls:SettingSwitch DockPanel.Dock="Right" Style="{StaticResource Hub.Toggle}" IsChecked="{Binding RunAtStartup}" Click="Setting_Changed"/>
-                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="Start with Windows"/>
-                                    <TextBlock Style="{StaticResource Hub.RowText}" Text="Open Pickets when you sign in."/></StackPanel>
+                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="{controls:Tr Startup_Label}"/>
+                                    <TextBlock Style="{StaticResource Hub.LocalizedRowText}" Text="{controls:Tr Startup_Hint}"/></StackPanel>
                             </DockPanel>
                             <Border Style="{StaticResource Hub.RowDivider}"/>
                             <DockPanel Style="{StaticResource Hub.SettingRow}">
                                 <controls:SettingSwitch DockPanel.Dock="Right" Style="{StaticResource Hub.Toggle}" IsChecked="{Binding DoubleClickPeekFences}" Click="Setting_Changed"/>
-                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="Double-click the desktop to hide fences"/>
-                                    <TextBlock Style="{StaticResource Hub.RowText}" Text="Double-click empty desktop to hide or show all fences."/></StackPanel>
+                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="{controls:Tr Peek_Label}"/>
+                                    <TextBlock Style="{StaticResource Hub.LocalizedRowText}" Text="{controls:Tr Peek_Hint}"/></StackPanel>
                             </DockPanel>
                             <Border Style="{StaticResource Hub.RowDivider}"/>
                             <DockPanel Style="{StaticResource Hub.SettingRow}">
                                 <controls:SettingSwitch DockPanel.Dock="Right" Style="{StaticResource Hub.Toggle}" IsChecked="{Binding DoubleClickDesktopToToggleIcons}" Click="Setting_Changed"/>
-                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="Double-click the desktop to show desktop icons"/>
-                                    <TextBlock Style="{StaticResource Hub.RowText}" Text="Also toggles Windows' own desktop icons behind the fences."/></StackPanel>
+                                <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="{controls:Tr Icons_Label}"/>
+                                    <TextBlock Style="{StaticResource Hub.LocalizedRowText}" Text="{controls:Tr Icons_Hint}"/></StackPanel>
                             </DockPanel>
                         </StackPanel>
                     </Border>

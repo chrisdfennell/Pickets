@@ -42,6 +42,9 @@ over from OpenFences, the sandbox for trying a build next to the installed Picke
   anything else to "Documents".
 - **CFG-022** The options this area owns default to: start with Windows off (`RunAtStartup`), update checks on
   (`CheckForUpdates`) and no skipped version (`SkippedVersion`).
+- **CFG-023** Pickets saves `system`, `en-US` or a bundled tag such as `zh-Hans` in `Options.Language`.
+  A first start without config.json or its backup uses `system`. A saved config or recovered backup with
+  a missing, null or unknown language opens in English.
 
 ## Moving over from OpenFences
 - **CFG-025** On the first start after the rename, `%AppData%\OpenFences` (fences, layouts, error log) is moved to
