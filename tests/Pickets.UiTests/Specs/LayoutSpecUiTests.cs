@@ -162,8 +162,9 @@ namespace Pickets.UiTests.Specs
                 // LAYOUT-004 newest first
                 Assert.True(TopOf(main, "Before Auto-Import") < TopOf(main, "Old auto 10") && TopOf(main, "Old auto 10") < TopOf(main, "From my old PC"),
                             "LAYOUT-004 the list is newest first");
-                K.Find(main, ControlType.Text, "Saved automatically · Jan 10, 2020 12:00 AM · 1 fence"); // LAYOUT-004 the details of an automatic one
-                K.Find(main, ControlType.Text, "Jun 1, 2019 12:00 AM · 2 fences"); // LAYOUT-004 and of one the user saved
+                // LAYOUT-004 APP-121 the date follows regional settings, independently of the UI language
+                K.Find(main, ControlType.Text, $"Saved automatically · {new DateTime(2020, 1, 10):MMM d, yyyy h:mm tt} · 1 fence");
+                K.Find(main, ControlType.Text, $"{new DateTime(2019, 6, 1):MMM d, yyyy h:mm tt} · 2 fences");
                 Assert.Null(K.TryFind(main, ControlType.Text, "(unreadable)"));
                 var restoreButtons = main.FindAll(TreeScope.Descendants, new AndCondition(
                     new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Button),

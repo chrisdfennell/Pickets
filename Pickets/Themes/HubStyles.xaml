@@ -33,6 +33,13 @@
         <Setter Property="Margin" Value="0,2,0,0"/>
         <Setter Property="TextWrapping" Value="Wrap"/>
     </Style>
+    <Style x:Key="Hub.LocalizedRowText" TargetType="TextBlock" BasedOn="{StaticResource Hub.RowText}">
+        <Style.Triggers>
+            <Trigger Property="Language" Value="zh-Hans">
+                <Setter Property="FontSize" Value="14"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
     <Style x:Key="Hub.TileGlyph" TargetType="TextBlock" BasedOn="{StaticResource Hub.Glyph}">
         <Setter Property="FontSize" Value="22"/>
         <Setter Property="Foreground" Value="{DynamicResource Hub.Accent}"/>

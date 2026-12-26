@@ -34,16 +34,18 @@ namespace Pickets
 
         public MainWindow()
         {
-            InitializeComponent();
-
-            // Desktop host handles (WorkerW/Progman/DefView)
-            DesktopHelper.InitializeDesktopHandles();
-
-            // Load or create config
+            // Resolve the language before XAML looks up its first string.
             Directory.CreateDirectory(Path.GetDirectoryName(_configPath)!);
             bool firstRun = !File.Exists(_configPath) && !File.Exists(BackupConfigPath);
             LoadConfig();
+            if (firstRun) _config.Options.Language = Loc.SystemDefault;
+            var culture = Loc.Initialize(_config.Options.Language);
+            Language = System.Windows.Markup.XmlLanguage.GetLanguage(culture.IetfLanguageTag);
+            InitializeComponent();
             _configLoaded = true; // from here on, closing saves it (APP-112)
+
+            // Desktop host handles (WorkerW/Progman/DefView)
+            DesktopHelper.InitializeDesktopHandles();
 
             // Migrate legacy name-based ownership (IconNames) → path-based (ItemPaths).
             MigrateLegacyOwnership();
@@ -399,7 +401,7 @@ namespace Pickets
             TrayMenuTheme.Apply(_trayMenu, Theme.IsLight);
             Theme.Changed += () => { if (_trayMenu != null) TrayMenuTheme.Apply(_trayMenu, Theme.IsLight); };
 
-            var restore = new WinForms.ToolStripMenuItem("Restore Pickets", null, (_, __) => RestoreFromTray());
+            var restore = new WinForms.ToolStripMenuItem(Loc.Get("Tray_Restore"), null, (_, __) => RestoreFromTray());
             var undo = new WinForms.ToolStripMenuItem("Undo", null, (_, __) => Undo());
             _trayMenu.Opening += (_, __) => { undo.Text = UndoMenuText; undo.Enabled = _undo.Count > 0; };
             var newFence = new WinForms.ToolStripMenuItem("New Fence", null, (_, __) => NewFence_Click(null!, null!));

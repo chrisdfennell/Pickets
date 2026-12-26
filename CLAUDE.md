@@ -72,7 +72,7 @@ correctly". Don't end a requirement's text with something in square brackets oth
 | DesktopRules, DesktopOrganizer, RulesDialog | `organize.md` ORG |
 | PortalFilter, PortalFilterDialog, FenceWindow (portal parts) | `portals.md` PORTAL |
 | SystemMonitor, Pdh, MonitorLayout, MonitorTile, MonitorTiles, Sparkline, *.Monitor.cs | `monitor.md` MON |
-| MainWindow, MainWindow.Hub, App, Theme, TrayMenuTheme, DarkTitleBar, dialogs, Themes/ | `app.md` APP |
+| MainWindow, MainWindow.Hub, App, Theme, TrayMenuTheme, DarkTitleBar, dialogs, Themes/, Loc, TrExtension, Resources/ | `app.md` APP |
 | GlobalHotkeys, HotkeyText, KeyboardHelpWindow | `shortcuts.md` KEY |
 | UndoHistory, MainWindow.Undo | `undo.md` UNDO |
 | Accessibility, automation peers, high contrast | `access.md` A11Y |
@@ -87,9 +87,9 @@ A requirement that touches two areas lives in one, with "(see FENCE-020)" pointi
 
 ## Also
 
-- **American English** everywhere people read: UI strings, README, specs, release notes, commit messages (color,
-  gray, center, canceled, dialog, recognized). The spec check reports British words. Don't rename settings keys
-  in `config.json` for spelling; change only the text users read.
+- **American English** in source UI strings, README, specs, release notes and commit messages (color,
+  gray, center, canceled, dialog, recognized). Bundled UI translations may use other languages. Keep
+  American English as the fallback. Don't translate settings keys in `config.json`.
 - **Shipping:** feature branch → PR → CI green (x64 + arm64, tests, spec check) → squash-merge → bump `<Version>`
   in `Pickets/Pickets.csproj` → tag `vX.Y.Z`. A requirement retired or added names the version it changed in.
 - **Tests stay offline and sandboxed:** never the real desktop, `%AppData%\Pickets`, the network, or the user's

@@ -50,7 +50,7 @@ namespace Pickets
             _startupSwitchShown = _config.Options.RunAtStartup;
             SettingsPage.DataContext = _config.Options;
 
-            var version = "Version " + UpdateService.CurrentVersion.ToString(3) + (Sandbox.IsActive ? " · sandbox" : "");
+            var version = Loc.Format("App_Version", UpdateService.CurrentVersion.ToString(3)) + (Sandbox.IsActive ? " · sandbox" : "");
             SidebarVersion.Text = version;
             VersionText.Text = version;
             AboutVersion.Text = version;
@@ -313,36 +313,39 @@ namespace Pickets
             ToggleHotkeyBox.Text = _config.Options.ToggleFencesHotkey;
             FrontHotkeyBox.Text = _config.Options.FrontHotkey;
             ProfileHotkeyBox.Text = _config.Options.ProfileHotkey;
+            RefreshLanguageButton();
             ThemeButton.Content = ThemeLabel(_config.Options.Theme) + "  ▾";
             UpdateHotkeyStatus();
             RefreshLayouts();
             RefreshMonitorSettings();
         }
 
-        private static string ThemeLabel(AppTheme t) => t switch
+        private void RefreshLanguageButton()
         {
-            AppTheme.Light => "Light",
-            AppTheme.Dark => "Dark",
-            _ => "System",
-        };
-
-        private void ThemeButton_Click(object sender, RoutedEventArgs e)
-        {
-            var menu = new ContextMenu { PlacementTarget = ThemeButton, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
-            foreach (var t in new[] { AppTheme.System, AppTheme.Light, AppTheme.Dark })
-            {
-                var item = new MenuItem { Header = ThemeLabel(t), IsCheckable = true, IsChecked = t == _config.Options.Theme };
-                item.Click += (_, __) =>
-                {
-                    _config.Options.Theme = t;
-                    Theme.Apply(t);
-                    ThemeButton.Content = ThemeLabel(t) + "  ▾";
-                    SaveConfig();
-                };
-                menu.Items.Add(item);
-            }
-            menu.IsOpen = true;
+            var name = Loc.LanguageName(_config.Options.Language);
+            LanguageButton.Content = name + "  ▾";
+            System.Windows.Automation.AutomationProperties.SetName(LanguageButton, Loc.Format("Language_Choice", name));
         }
+
+        private void LanguageButton_Click(object sender, RoutedEventArgs e) =>
+            ShowChoices(LanguageButton, Loc.Languages, _config.Options.Language, Loc.LanguageName, language =>
+            {
+                _config.Options.Language = language;
+                RefreshLanguageButton();
+                SaveConfig();
+            });
+
+        private static string ThemeLabel(AppTheme theme) =>
+            Loc.Get("Theme_" + (Enum.GetName(theme) ?? nameof(AppTheme.System)));
+
+        private void ThemeButton_Click(object sender, RoutedEventArgs e) =>
+            ShowChoices(ThemeButton, Enum.GetValues<AppTheme>(), _config.Options.Theme, ThemeLabel, theme =>
+            {
+                _config.Options.Theme = theme;
+                Theme.Apply(theme);
+                ThemeButton.Content = ThemeLabel(theme) + "  ▾";
+                SaveConfig();
+            });
 
         // Every switch on the Settings page: the binding has already updated the option.
         /// <summary>The caption button and margin for the window's state: Restore while maximized,

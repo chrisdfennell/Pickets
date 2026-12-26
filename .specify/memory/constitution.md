@@ -63,8 +63,9 @@ off) and the public IP lookup, which is off until the user turns it on. Nothing 
 ### VI. Accessible and clear
 
 Every fence and tile has a screen-reader name, everything works from the keyboard, and high-contrast themes are
-honored. Everything people read (UI text, README, specs, release notes, commit messages) is American English:
-color, gray, center, canceled, dialog.
+honored. UI text and screen-reader labels may ship in other languages. American English is the source
+and fallback for both. Keep the README, specs, release notes and commit messages in American English
+(color, gray, center, canceled, dialog).
 
 ### VII. Simple
 
@@ -76,7 +77,7 @@ project, a dependency or an abstraction justifies it in its plan's Complexity Tr
 A change is done when all of these pass, locally and in CI (`.github/workflows/build.yml`, x64 and arm64):
 
 - `pwsh tools/spec-check.ps1`: every requirement in `docs/specs` is named by a test or tagged `[manual]`/`[todo]`,
-  the specs parse, and nothing people read is British English (the same check runs in CI with `--strict`).
+  the specs parse, and the English text uses American spelling (CI runs the same check with `--strict`).
 - `dotnet test tests/Pickets.Tests -c Release`.
 - `dotnet test tests/Pickets.UiTests -c Release` when windows, start-up or the desktop changed.
 - `/speckit-converge` reports "Converged" for the feature folder.
@@ -95,4 +96,4 @@ and must agree with it. An amendment is a pull request that states why, updates 
 (`.specify/templates/overrides/`) and `CLAUDE.md`, and bumps the version: MAJOR for a removed or redefined
 principle, MINOR for a new principle or section, PATCH for wording.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-03 | **Last Amended**: 2026-12-03
+**Version**: 2.0.0 | **Ratified**: 2026-12-03 | **Last Amended**: 2026-12-26

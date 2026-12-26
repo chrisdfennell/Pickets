@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language_Name" xml:space="preserve"><value>English (US)</value><comment>Write this language's name in the language itself.</comment></data>
+  <data name="Language_System" xml:space="preserve"><value>System default</value></data>
+  <data name="Language_Label" xml:space="preserve"><value>Language</value></data>
+  <data name="Language_Restart" xml:space="preserve"><value>Quit and reopen Pickets to apply this change.</value></data>
+  <data name="Language_Choice" xml:space="preserve"><value>Language, {0}</value><comment>Screen reader label. {0} is the saved choice.</comment></data>
+  <data name="Nav_Home" xml:space="preserve"><value>Home</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Nav_About" xml:space="preserve"><value>About</value></data>
+  <data name="Nav_Hide" xml:space="preserve"><value>Hide to tray</value></data>
+  <data name="Nav_HideHint" xml:space="preserve"><value>Keep Pickets running in the tray</value></data>
+  <data name="Settings_Saved" xml:space="preserve"><value>Changes are saved automatically.</value></data>
+  <data name="Settings_General" xml:space="preserve"><value>General</value></data>
+  <data name="Theme_Label" xml:space="preserve"><value>Theme</value></data>
+  <data name="Theme_Hint" xml:space="preserve"><value>Light or dark look for this window, menus and fences. System follows your Windows setting.</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Light</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Dark</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>System</value></data>
+  <data name="Startup_Label" xml:space="preserve"><value>Start with Windows</value></data>
+  <data name="Startup_Hint" xml:space="preserve"><value>Open Pickets when you sign in.</value></data>
+  <data name="Peek_Label" xml:space="preserve"><value>Double-click the desktop to hide fences</value></data>
+  <data name="Peek_Hint" xml:space="preserve"><value>Double-click empty desktop to hide or show all fences.</value></data>
+  <data name="Icons_Label" xml:space="preserve"><value>Double-click the desktop to show desktop icons</value></data>
+  <data name="Icons_Hint" xml:space="preserve"><value>Also toggles Windows' own desktop icons behind the fences.</value></data>
+  <data name="Tray_Restore" xml:space="preserve"><value>Restore Pickets</value></data>
+  <data name="App_Version" xml:space="preserve"><value>Version {0}</value><comment>{0} is the version number.</comment></data>
+</root>

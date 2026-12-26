@@ -80,6 +80,9 @@ namespace Pickets
 
         // Light or dark look; System follows Windows' app mode.
         public Pickets.Services.AppTheme Theme { get; set; } = Pickets.Services.AppTheme.System;
+
+        // Existing configs without a language keep the interface they used before.
+        public string Language { get; set; } = Services.Loc.English;
     }
 
     // How a desktop item is matched to a target fence by the rules engine.
@@ -136,6 +139,7 @@ namespace Pickets
         internal void FillGaps()
         {
             Options ??= new AppOptions();
+            if (!Services.Loc.Languages.Contains(Options.Language)) Options.Language = Services.Loc.English;
             Fences = FillFences(Fences);
             Profiles = (Profiles ?? new()).Where(p => p != null).ToList();
             foreach (var p in Profiles)

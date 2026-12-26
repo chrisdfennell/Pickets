@@ -95,4 +95,4 @@ each requirement ID and is seen failing, then the code.
 - [P] tasks = different files, no dependencies
 - A test cites an ID only at an assertion that fails without the behavior
 - Commit after each story; the commit message names the requirement IDs
-- American English in everything people read
+- American English in source text and documentation. Bundled UI translations keep US English as the fallback.

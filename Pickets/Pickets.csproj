@@ -7,6 +7,7 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <NeutralLanguage>en-US</NeutralLanguage>
 
     <!-- Shown in About. CI overrides this with the release tag (-p:Version=...). -->
     <Version>1.18.3</Version>
@@ -21,6 +22,14 @@
     <!-- WFAC010 suggests WinForms' own DPI setting; this is a WPF app, which needs the manifest. -->
     <NoWarn>$(NoWarn);WFAC010</NoWarn>
   </PropertyGroup>
+
+  <!-- Use the culture in Strings.<culture>.resx for the language picker, even when bundled. -->
+  <ItemGroup>
+    <Translation Include="Resources\Strings.*.resx">
+      <Value>$([System.String]::Copy('%(Filename)').Replace('Strings.', ''))</Value>
+    </Translation>
+    <AssemblyMetadata Include="@(Translation->'PicketsLanguage')" />
+  </ItemGroup>
 
   <!-- Prevent default wildcard from including the ico as <None> -->
   <ItemGroup>

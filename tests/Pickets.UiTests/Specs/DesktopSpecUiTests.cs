@@ -1029,9 +1029,20 @@ namespace Pickets.UiTests.Specs
             return "." + Convert.ToHexString(BitConverter.GetBytes(hash));
         }
 
-        private static Func<AutomationElement, bool> HasButton(string name) => w => w.FindFirst(TreeScope.Descendants, new AndCondition(
-            new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Button),
-            new PropertyCondition(AutomationElement.NameProperty, name))) != null;
+        // Windows translates the caption on a native message box's only button.
+        private static AutomationElement? FindButton(AutomationElement window, string name)
+        {
+            var button = new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Button);
+            if (name == "OK" && window.Current.ClassName == "#32770")
+            {
+                var buttons = window.FindAll(TreeScope.Children, button); // exclude the title bar's Close button
+                return buttons.Count == 1 ? buttons[0] : null;
+            }
+            return window.FindFirst(TreeScope.Descendants, new AndCondition(button,
+                new PropertyCondition(AutomationElement.NameProperty, name)));
+        }
+
+        private static Func<AutomationElement, bool> HasButton(string name) => w => FindButton(w, name) != null;
 
         private static string Text(AutomationElement window) =>
             string.Join("\n", window.FindAll(TreeScope.Descendants, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Text))
@@ -1051,9 +1062,7 @@ namespace Pickets.UiTests.Specs
 
         private static void Click(AutomationElement window, string button)
         {
-            var found = Retry(() => window.FindFirst(TreeScope.Descendants, new AndCondition(
-                new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Button),
-                new PropertyCondition(AutomationElement.NameProperty, button))));
+            var found = Retry(() => FindButton(window, button));
             ((InvokePattern)found.GetCurrentPattern(InvokePattern.Pattern)).Invoke();
         }
 
