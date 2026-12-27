@@ -123,6 +123,10 @@ internal static class Program
         foreach (var file in new[] { "Agenda.pdf", "Timeline.txt", "Notes.txt" })
             File.WriteAllText(Path.Combine(projects, file), "");
 
+        // In a folder of their own, so Recent files doesn't list them.
+        var home = Directory.CreateDirectory(Path.Combine(root, "Home")).FullName;
+        foreach (var file in WeekendFiles.Concat(MusicFiles)) File.WriteAllText(Path.Combine(home, file), "");
+
         // Shortcuts to apps every Windows PC has.
         var win = Environment.GetFolderPath(Environment.SpecialFolder.Windows);
         var sys = Environment.SystemDirectory;
@@ -145,6 +149,9 @@ internal static class Program
         }
         return root;
     }
+
+    private static readonly string[] WeekendFiles = { "Garden Plan.pdf", "Paint Colors.txt", "Mower Manual.pdf", "Seed List.txt", "Shed Drawings.zip", "Picnic.txt" };
+    private static readonly string[] MusicFiles = { "Porch Songs.mp3", "Slow Sunday.mp3", "Rain Radio.mp3" };
 
     private static List<FenceWindow> BuildFences()
     {
@@ -192,8 +199,18 @@ internal static class Program
             // A picture behind the icons.
             new FenceModel
             {
-                Name = "Photos", BackgroundMedia = D("Mountains.png"), BackgroundDim = 0.1,
+                Name = "Photos", BackgroundMedia = D("Mountains.png"), BackgroundDim = 0.4,
                 ItemPaths = new[] { "Mountains.png", "Team Photo.jpg" }.Select(D).ToList(), Left = -5000, Top = 0, Width = 380, Height = 250
+            },
+            new FenceModel
+            {
+                Name = "Weekend", AccentColor = "#4D7C0F", Left = -5000, Top = 0, Width = 430, Height = 290,
+                ItemPaths = WeekendFiles.Select(f => Path.Combine(_demo, "Home", f)).ToList()
+            },
+            new FenceModel
+            {
+                Name = "Music", AccentColor = "#B45309", Left = -5000, Top = 0, Width = 340, Height = 180,
+                ItemPaths = MusicFiles.Select(f => Path.Combine(_demo, "Home", f)).ToList()
             },
             // A system monitor in list view.
             new FenceModel
