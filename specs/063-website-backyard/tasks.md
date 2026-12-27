@@ -43,7 +43,7 @@ description: "Task list for the website as a backyard"
 - [x] T017 [US1] [US2] [US3] REL-080 to REL-084 and REL-087 say what the new layout shows; the tests for them seen failing
 - [x] T018 [US2] Fences and windows by themselves in tools/Screenshots, light and dark
 - [x] T019 [US1] [US2] [US3] Lawn, wall, track and clothesline in site/index.html and site/styles.css, English
-- [ ] T020 [US2] The changed English texts in site-text/ for 26 languages, once the English page is approved
+- [x] T020 [US2] The changed English texts in site-text/ for 26 languages, once the English page is approved
 
 ## Phase 5: Validate
 

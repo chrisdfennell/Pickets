@@ -65,6 +65,7 @@ h1, h2, h3, p, dt, dd { hyphens: auto; }
 :lang(en) :is(h1, h2, h3, p, dt, dd) { hyphens: manual; }
 :lang(ko) { word-break: keep-all; }
 :lang(ja) { line-break: strict; word-break: auto-phrase; }
+:is(:lang(zh-Hans), :lang(zh-Hant)) :is(h1, h2, h3) { word-break: keep-all; overflow-wrap: anywhere; } /* a heading breaks after its comma, not inside a word */
 :is(:lang(ja), :lang(ko), :lang(zh-Hans), :lang(zh-Hant)) :is(h1, h2, h3) { letter-spacing: 0; line-height: 1.3; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -162,6 +163,7 @@ source { display: none; }
   .hero-more .foot { top: calc(52.05 * var(--u)); height: calc(14.583 * var(--u)); background: url("yard/hero-foot-day-1440.webp") 0 0 / 100% 100%; }
   .hero .wrap { position: relative; width: 100%; max-width: none; padding: calc(4.6 * var(--u)) calc(7 * var(--u)) 0; }
   .hero-text { max-width: calc(39 * var(--u)); }
+  .hero .actions { max-width: calc(31.5 * var(--u)); } /* a long second link goes below, not over the stray paper */
   .hero-text::before { content: ""; position: absolute; z-index: -1; inset: calc(-2 * var(--u)) calc(-4 * var(--u)); background: rgb(16 34 5 / .3); filter: blur(calc(2 * var(--u))); } /* calmer grass behind the small text */
   .site-header .wrap { max-width: none; width: calc(100 * var(--u)); padding-inline: calc(7 * var(--u)); }
   .hero .btn { font-size: clamp(19px, calc(1.3 * var(--u)), 32px); } .hero .btn-primary { padding: .75em 1.25em; }
@@ -313,8 +315,15 @@ source { display: none; }
   .lawn-2 .plot.plot::before { scale: none; inset: auto 0 150px auto; width: 195px; mask: url("yard/trail-pen.webp") 0 0 / 100% 100%; }
   @media (prefers-color-scheme: dark) { .lawn { --press: .95; } }
 }
-@media (max-width: 385px) { .site-nav { gap: 0 14px; } .site-nav a { font-size: 16px; } }
+@media (max-width: 385px) { .site-nav { gap: 0 14px; } .site-nav a { font-size: 16px; } .site-header .wrap { column-gap: 12px; } .site-header .lang-picker { font-size: 14px; } }
 @media (max-width: 520px) { .site-nav a[href^="https://github.com"] { display: none; } } /* one line; GitHub is on the page and in the footer */
+/* Most languages need two rows for the menu: then two columns, instead of a word left over. */
+@media (max-width: 520px) {
+  :root:not(:lang(en), :lang(zh-Hans), :lang(zh-Hant)) .site-nav { display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: 24px; }
+  .site-nav a { line-height: 1.35; }
+  .lang-picker { font-size: 15px; }
+}
+@media (min-width: 700px) and (max-width: 1300px) { :root:not(:lang(en)) :is(.site-nav, .site-nav a, .lang-picker) { font-size: 16px; column-gap: 18px; } }
 
 @media (max-width: 760px) { .lawn :is(.notes-pen, .photos-pen) { display: none; } } /* less to load on a phone */
 
@@ -351,6 +360,7 @@ source { display: none; }
 
   #sort { --h: 64; }
   #sort h2 { --x: 60; --y: 4; --w: 38; font-size: clamp(56px, calc(6.4 * var(--u)), 166px); line-height: .95; }
+  :is(:lang(fi), :lang(uk), :lang(ru)) #sort h2 { font-size: calc(4.9 * var(--u)); } /* one long word */
   .mess .m1 { --x: 4; --y: 1; } .mess .m2 { --x: 17; --y: 5; } .mess .m3 { --x: 31; --y: -2; rotate: 48deg; } .mess .m4 { --x: 41; --y: 7; } .mess .m5 { --x: 5; --y: 13; rotate: -31deg; } .mess .m6 { --x: 26; --y: 12; rotate: -80deg; }
   .mess img { --w: 14.6; }
   .three .apps { --x: 3; --y: 26; --w: 30; } .three .docs { --x: 28; --y: 31; --w: 36; } .three .system { --x: 66; --y: 25; --w: 29; }
@@ -369,7 +379,8 @@ source { display: none; }
   #search { --h: 78; }
   .found .apps { --x: 15; --y: 4; --w: 38; } .found .docs { --x: 51; --y: -2; --w: 47; } .found .box { --x: 33; --y: 15; --w: 40; z-index: 1; }
   .stray-2 { --x: 0; --y: 40; --w: 19; }
-  #search h2 { --x: 23; --y: 36; --w: 74; font-size: clamp(44px, calc(4.6 * var(--u)), 120px); }
+  #search h2 { --x: 23; --y: 41.4; --w: 74; translate: 0 -100%; font-size: clamp(44px, calc(4.6 * var(--u)), 120px); } /* a second line goes up, not over the text */
+  :root:not(:lang(en)) #search h2 { font-size: calc(3.9 * var(--u)); }
   #search .mown { --x: 23; --y: 43; --w: 68; columns: 2; column-gap: calc(4 * var(--u)); }
   #search .mown p { margin: 0; break-inside: avoid; }
 
@@ -389,7 +400,7 @@ source { display: none; }
 
   #app { --h: 80; }
   #app .settings { --x: 5; --y: -4; --w: 34; }
-  #app .tuned { --x: 43; --y: -1; --w: 29; }
+  #app .tuned { --x: 43; --y: -1; --w: 32; }
   #app .window { --x: 45; --y: 24; --w: 52; }
   #app .tuned + picture + .mown { --x: 8; --y: 50; --w: 31; }
 
@@ -403,10 +414,10 @@ source { display: none; }
   .jobs h3 { font-size: clamp(26px, calc(2.4 * var(--u)), 60px); }
   .wall #languages { padding-top: 0; padding-right: calc(5 * var(--u)); }
   #languages > div { width: calc(52 * var(--u)); }
-  .lang-list { font-size: clamp(22px, calc(2.1 * var(--u)), 52px); gap: .1em 1.1em; width: calc(62 * var(--u)); }
+  .lang-list { font-size: clamp(22px, calc(2.1 * var(--u)), 52px); gap: .1em 1.1em; width: calc(64 * var(--u)); }
   .plot .stray-3 { position: absolute; z-index: 3; left: calc(68 * var(--u)); bottom: calc(-8.8 * var(--u)); width: calc(31 * var(--u)); max-width: none; margin: 0; }
 
-  .lawn-2 .plot { --h: 48; }
+  .lawn-2 .plot { --h: 49.5; }
   .lawn-2 .say { --x: 7; --y: 9; --w: 46; }
   .lawn-2 h2 { font-size: clamp(44px, calc(5 * var(--u)), 130px); }
   .lawn-2 .btn { font-size: clamp(20px, calc(1.8 * var(--u)), 42px); padding: .8em 1.4em; }
