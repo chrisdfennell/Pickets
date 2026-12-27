@@ -129,6 +129,9 @@ Các mục trong đó sẽ chuyển sang tab “{1}”. Không có gì bị xóa
   <data name="Fence_GrowAndShrinkWithTheItems" xml:space="preserve"><value>Giãn ra và thu lại theo các mục bên trong. Tự chỉnh chiều cao sẽ tắt tính năng này</value></data>
   <data name="Fence_High60" xml:space="preserve"><value>Cao (60%)</value></data>
   <data name="Fence_IconSize" xml:space="preserve"><value>Cỡ biểu tượng</value></data>
+  <data name="Fence_Alignment" xml:space="preserve"><value>Căn chỉnh</value></data>
+  <data name="Fence_AlignLeft" xml:space="preserve"><value>Căn trái</value></data>
+  <data name="Fence_AlignCentered" xml:space="preserve"><value>Căn giữa</value></data>
   <data name="Fence_Icons" xml:space="preserve"><value>Biểu tượng</value></data>
   <data name="Fence_InvalidName" xml:space="preserve"><value>Tên không hợp lệ</value></data>
   <data name="Fence_Invisible0" xml:space="preserve"><value>Vô hình (0%)</value></data>

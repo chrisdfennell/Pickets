@@ -121,6 +121,9 @@
   <data name="Fence_GrowAndShrinkWithTheItems" xml:space="preserve"><value>随项目数量增减高度。手动调整高度会关闭此选项</value></data>
   <data name="Fence_High60" xml:space="preserve"><value>高（60%）</value></data>
   <data name="Fence_IconSize" xml:space="preserve"><value>图标大小</value></data>
+  <data name="Fence_Alignment" xml:space="preserve"><value>对齐方式</value></data>
+  <data name="Fence_AlignLeft" xml:space="preserve"><value>左对齐</value></data>
+  <data name="Fence_AlignCentered" xml:space="preserve"><value>居中</value></data>
   <data name="Fence_Icons" xml:space="preserve"><value>图标</value></data>
   <data name="Fence_InvalidName" xml:space="preserve"><value>名称无效</value></data>
   <data name="Fence_Invisible0" xml:space="preserve"><value>不可见（0%）</value></data>

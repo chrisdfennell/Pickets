@@ -129,6 +129,9 @@ De items gaan naar het tabblad “{1}”. Er wordt niets van je bureaublad verwi
   <data name="Fence_GrowAndShrinkWithTheItems" xml:space="preserve"><value>Groeit en krimpt mee met de items in het vak. Als je zelf een hoogte kiest, wordt dit uitgeschakeld</value></data>
   <data name="Fence_High60" xml:space="preserve"><value>Hoog (60%)</value></data>
   <data name="Fence_IconSize" xml:space="preserve"><value>Pictogramgrootte</value></data>
+  <data name="Fence_Alignment" xml:space="preserve"><value>Uitlijning</value></data>
+  <data name="Fence_AlignLeft" xml:space="preserve"><value>Links</value></data>
+  <data name="Fence_AlignCentered" xml:space="preserve"><value>Gecentreerd</value></data>
   <data name="Fence_Icons" xml:space="preserve"><value>Pictogrammen</value></data>
   <data name="Fence_InvalidName" xml:space="preserve"><value>Ongeldige naam</value></data>
   <data name="Fence_Invisible0" xml:space="preserve"><value>Onzichtbaar (0%)</value></data>

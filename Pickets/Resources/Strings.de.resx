@@ -129,6 +129,9 @@ Die Elemente darauf werden auf die Registerkarte „{1}“ verschoben. Von Ihrem
   <data name="Fence_GrowAndShrinkWithTheItems" xml:space="preserve"><value>Wird mit den enthaltenen Elementen größer und kleiner. Wenn Sie die Höhe von Hand ändern, wird dies ausgeschaltet</value></data>
   <data name="Fence_High60" xml:space="preserve"><value>Hoch (60 %)</value></data>
   <data name="Fence_IconSize" xml:space="preserve"><value>Symbolgröße</value></data>
+  <data name="Fence_Alignment" xml:space="preserve"><value>Ausrichtung</value></data>
+  <data name="Fence_AlignLeft" xml:space="preserve"><value>Links</value></data>
+  <data name="Fence_AlignCentered" xml:space="preserve"><value>Zentriert</value></data>
   <data name="Fence_Icons" xml:space="preserve"><value>Symbole</value></data>
   <data name="Fence_InvalidName" xml:space="preserve"><value>Ungültiger Name</value></data>
   <data name="Fence_Invisible0" xml:space="preserve"><value>Unsichtbar (0 %)</value></data>

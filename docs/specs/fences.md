@@ -31,8 +31,8 @@ Pickets writes it to config.json (see CFG); pixel sizes are at 100 % scaling and
 
 ## The fence menu
 - **FENCE-020** Right-clicking a fence's title bar, or clicking its ✎ button, opens the fence menu. Among its entries:
-  Rename…, Add tab…, Lock position and size, Fit to contents, Keep fitted to contents, View, Icon size, Color, Title
-  size, Background, Transparency, Delete Fence… and Close Fence.
+  Rename…, Add tab…, Lock position and size, Fit to contents, Keep fitted to contents, View, Icon size, Alignment,
+  Color, Title size, Background, Transparency, Delete Fence… and Close Fence.
 
 ## Moving and resizing
 - **FENCE-030** Dragging the title bar moves the fence, and double-clicking it rolls the fence up or opens it (see

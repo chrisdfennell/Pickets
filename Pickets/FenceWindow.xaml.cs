@@ -74,6 +74,9 @@ namespace Pickets
         public double TileWidth => IconPx + 44;
         public double TileHeight => IconPx + 55; // margins 8 + border 2 + padding 10 + gap 5 + two 15 px label lines
         public double TileContentWidth => TileWidth - 8;
+        public bool CentersTiles => _model?.Alignment == FenceAlignment.Centered;
+        /// <summary>How many tiles a full row holds (one in list view).</summary>
+        private int TilesAcross => IsListView ? 1 : Math.Max(1, (int)(Scroller.ViewportWidth / TileWidth));
 
         public event PropertyChangedEventHandler? PropertyChanged;
         private void OnPropertyChanged([CallerMemberName] string? name = null)
@@ -1445,6 +1448,16 @@ namespace Pickets
             }
         }
 
+        private void Alignment_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is MenuItem mi && Enum.TryParse<FenceAlignment>(Convert.ToString(mi.Tag), out var alignment))
+            {
+                _model.Alignment = alignment;
+                OnPropertyChanged(nameof(CentersTiles));
+                Changed?.Invoke(this, EventArgs.Empty);
+            }
+        }
+
         // ---------- Search ----------
         /// <summary>Fade out items that don't match <paramref name="query"/> (null clears), and
         /// hold a rolled-up fence open while it has matches. Returns the number of matches.</summary>
@@ -2642,7 +2655,7 @@ namespace Pickets
 
             int count = ItemsSource.Count;
             int cur = _cursorIndex >= 0 && _cursorIndex < count ? _cursorIndex : -1;
-            int cols = IsListView ? 1 : Math.Max(1, (int)(Scroller.ViewportWidth / TileWidth));
+            int cols = TilesAcross;
             int next = key switch
             {
                 Key.Right => cur < 0 ? 0 : Math.Min(count - 1, cur + 1),
@@ -2759,6 +2772,21 @@ namespace Pickets
             }
         }
 
+        /// <summary>Centered tiles leave room on their left: the first tile of the row that <paramref name="p"/>
+        /// (in the scroll area) lies to the left of, or null anywhere else (ITEM-024).</summary>
+        internal FenceItem? RowStartRightOf(Point p)
+        {
+            if (!CentersTiles || IsListView) return null;
+            for (int i = 0; i < ItemsSource.Count; i += TilesAcross)
+            {
+                if (Items.ItemContainerGenerator.ContainerFromIndex(i) is not FrameworkElement c) continue;
+                var at = c.TranslatePoint(new Point(0, 0), Scroller);
+                // Half a tile in: the thin gap around the tile's card counts as left of it too.
+                if (p.Y >= at.Y && p.Y < at.Y + TileHeight && p.X < at.X + TileWidth / 2) return ItemsSource[i];
+            }
+            return null;
+        }
+
         private static FenceItem? FindItem(DependencyObject? start)
         {
             while (start != null)
@@ -2813,7 +2841,7 @@ namespace Pickets
             {
                 e.Handled = true;
                 if (ReferenceEquals(_dragSource, this))
-                    ReorderItems(fencePaths, FindItem(e.OriginalSource as DependencyObject));
+                    ReorderItems(fencePaths, FindItem(e.OriginalSource as DependencyObject) ?? RowStartRightOf(e.GetPosition(Scroller)));
                 else
                     AssignToThisFence(fencePaths);
                 return;
@@ -3121,6 +3149,8 @@ namespace Pickets
             CheckByTag(SortMenu, _model.Sort.ToString());
             CheckByTag(ViewMenu, _model.View.ToString());
             CheckByTag(IconSizeMenu, _model.IconSize.ToString());
+            CheckByTag(AlignmentMenu, _model.Alignment.ToString());
+            AlignmentMenu.IsEnabled = !IsListView; // rows span the fence (STYLE-066)
             CheckByTag(ColorMenu, _model.AccentColor ?? "");
             CheckByTag(TitleSizeMenu, _model.TitleFontSize.ToString(inv));
             CheckByTag(TransparencyMenu, _model.BackgroundOpacity.ToString("0.00", inv));

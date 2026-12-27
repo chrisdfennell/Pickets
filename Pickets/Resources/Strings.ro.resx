@@ -129,6 +129,9 @@ Elementele ei trec în fila „{1}”. Nu se șterge nimic de pe desktop.</value
   <data name="Fence_GrowAndShrinkWithTheItems" xml:space="preserve"><value>Se mărește și se micșorează odată cu elementele din interior. Dacă alegeți manual o înălțime, opțiunea se dezactivează</value></data>
   <data name="Fence_High60" xml:space="preserve"><value>Mare (60%)</value></data>
   <data name="Fence_IconSize" xml:space="preserve"><value>Dimensiune pictograme</value></data>
+  <data name="Fence_Alignment" xml:space="preserve"><value>Aliniere</value></data>
+  <data name="Fence_AlignLeft" xml:space="preserve"><value>La stânga</value></data>
+  <data name="Fence_AlignCentered" xml:space="preserve"><value>La centru</value></data>
   <data name="Fence_Icons" xml:space="preserve"><value>Pictograme</value></data>
   <data name="Fence_InvalidName" xml:space="preserve"><value>Nume nevalid</value></data>
   <data name="Fence_Invisible0" xml:space="preserve"><value>Invizibilă (0%)</value></data>

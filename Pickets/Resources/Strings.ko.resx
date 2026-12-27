@@ -129,6 +129,9 @@
   <data name="Fence_GrowAndShrinkWithTheItems" xml:space="preserve"><value>안에 있는 항목에 맞춰 높이가 바뀝니다. 높이를 직접 조정하면 꺼집니다</value></data>
   <data name="Fence_High60" xml:space="preserve"><value>높음(60%)</value></data>
   <data name="Fence_IconSize" xml:space="preserve"><value>아이콘 크기</value></data>
+  <data name="Fence_Alignment" xml:space="preserve"><value>맞춤</value></data>
+  <data name="Fence_AlignLeft" xml:space="preserve"><value>왼쪽</value></data>
+  <data name="Fence_AlignCentered" xml:space="preserve"><value>가운데</value></data>
   <data name="Fence_Icons" xml:space="preserve"><value>아이콘</value></data>
   <data name="Fence_InvalidName" xml:space="preserve"><value>잘못된 이름</value></data>
   <data name="Fence_Invisible0" xml:space="preserve"><value>투명(0%)</value></data>

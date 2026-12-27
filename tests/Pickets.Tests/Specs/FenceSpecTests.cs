@@ -209,7 +209,7 @@ namespace Pickets.Tests.Specs.Fences
             var menu = ShippedXaml.Named(doc, "FenceMenu");
             var headers = menu.Elements(ShippedXaml.Wpf + "MenuItem").Select(m => (string)m.Attribute("Header")!).ToList();
             foreach (var entry in new[] { "Rename…", "Add tab…", "Lock position and size", "Fit to contents", "Keep fitted to contents",
-                                          "View", "Icon size", "Color", "Title size", "Background", "Transparency",
+                                          "View", "Icon size", "Alignment", "Color", "Title size", "Background", "Transparency",
                                           "Delete Fence…", "Close Fence" })
                 Assert.True(headers.Contains(entry), $"FENCE-020 the fence menu has “{entry}”");
             // FENCE-020 it's the title bar's right-click menu

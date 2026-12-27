@@ -129,6 +129,9 @@ Os itens dela vão para a guia “{1}”. Nada é excluído da sua área de trab
   <data name="Fence_GrowAndShrinkWithTheItems" xml:space="preserve"><value>Aumenta e diminui conforme os itens que contém. Escolher uma altura manualmente desativa esta opção</value></data>
   <data name="Fence_High60" xml:space="preserve"><value>Alta (60%)</value></data>
   <data name="Fence_IconSize" xml:space="preserve"><value>Tamanho dos ícones</value></data>
+  <data name="Fence_Alignment" xml:space="preserve"><value>Alinhamento</value></data>
+  <data name="Fence_AlignLeft" xml:space="preserve"><value>À esquerda</value></data>
+  <data name="Fence_AlignCentered" xml:space="preserve"><value>Centralizado</value></data>
   <data name="Fence_Icons" xml:space="preserve"><value>Ícones</value></data>
   <data name="Fence_InvalidName" xml:space="preserve"><value>Nome inválido</value></data>
   <data name="Fence_Invisible0" xml:space="preserve"><value>Invisível (0%)</value></data>

@@ -129,6 +129,9 @@ Ses éléments passent dans l’onglet « {1} ». Rien n’est supprimé de vo
   <data name="Fence_GrowAndShrinkWithTheItems" xml:space="preserve"><value>La hauteur suit le nombre d’éléments. La modifier à la main désactive cette option</value></data>
   <data name="Fence_High60" xml:space="preserve"><value>Élevée (60 %)</value></data>
   <data name="Fence_IconSize" xml:space="preserve"><value>Taille des icônes</value></data>
+  <data name="Fence_Alignment" xml:space="preserve"><value>Alignement</value></data>
+  <data name="Fence_AlignLeft" xml:space="preserve"><value>À gauche</value></data>
+  <data name="Fence_AlignCentered" xml:space="preserve"><value>Centré</value></data>
   <data name="Fence_Icons" xml:space="preserve"><value>Icônes</value></data>
   <data name="Fence_InvalidName" xml:space="preserve"><value>Nom non valide</value></data>
   <data name="Fence_Invisible0" xml:space="preserve"><value>Invisible (0 %)</value></data>

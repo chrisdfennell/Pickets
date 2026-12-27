@@ -8,6 +8,9 @@ namespace Pickets
     // Tiles in rows, or one compact row per item (name, size, date).
     public enum FenceView { Icons, List }
 
+    // Where the block of tiles sits across the fence (Icons view).
+    public enum FenceAlignment { Left, Centered }
+
     // How a background image/video fills the fence: crop to cover, show all, or stretch.
     public enum FenceBackgroundFit { Fill, Fit, Stretch }
 
@@ -89,6 +92,7 @@ namespace Pickets
         public FenceSort Sort { get; set; } = FenceSort.Name;
         public FenceIconSize IconSize { get; set; } = FenceIconSize.Medium;
         public FenceView View { get; set; } = FenceView.Icons;
+        public FenceAlignment Alignment { get; set; } = FenceAlignment.Left;
 
         // Accent color ("#RRGGBB") that tints the title bar and body; null = default graphite.
         public string? AccentColor { get; set; }

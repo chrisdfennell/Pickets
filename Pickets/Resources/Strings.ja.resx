@@ -129,6 +129,9 @@
   <data name="Fence_GrowAndShrinkWithTheItems" xml:space="preserve"><value>中の項目に合わせて高さが変わります。高さを手動で変更するとオフになります</value></data>
   <data name="Fence_High60" xml:space="preserve"><value>高（60%）</value></data>
   <data name="Fence_IconSize" xml:space="preserve"><value>アイコンのサイズ</value></data>
+  <data name="Fence_Alignment" xml:space="preserve"><value>配置</value></data>
+  <data name="Fence_AlignLeft" xml:space="preserve"><value>左揃え</value></data>
+  <data name="Fence_AlignCentered" xml:space="preserve"><value>中央揃え</value></data>
   <data name="Fence_Icons" xml:space="preserve"><value>アイコン</value></data>
   <data name="Fence_InvalidName" xml:space="preserve"><value>無効な名前</value></data>
   <data name="Fence_Invisible0" xml:space="preserve"><value>透明（0%）</value></data>

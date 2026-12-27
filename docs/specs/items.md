@@ -38,6 +38,8 @@ folder portal (PORTAL) or a system monitor (MON); the lasso across fences on the
   rearranging a fence sorted another way keeps what the user saw.
 - **ITEM-022** Dropping dragged tiles onto one of themselves changes nothing.
 - **ITEM-023** A rearrange is one undo step named "Rearrange items", and the moved tiles stay selected.
+- **ITEM-024** In a fence whose tiles are centered (STYLE-064), tiles dropped in the empty room to the left of a row
+  move to just before that row's first tile; dropped on any other empty space they go to the end (ITEM-020).
 
 ## Selection
 - **ITEM-030** A click on a tile selects only that tile and clears the selection in every other fence.

@@ -129,6 +129,9 @@
   <data name="Fence_GrowAndShrinkWithTheItems" xml:space="preserve"><value>Высота меняется вместе с содержимым. Если задать высоту вручную, эта функция отключится</value></data>
   <data name="Fence_High60" xml:space="preserve"><value>Высокая (60%)</value></data>
   <data name="Fence_IconSize" xml:space="preserve"><value>Размер значков</value></data>
+  <data name="Fence_Alignment" xml:space="preserve"><value>Выравнивание</value></data>
+  <data name="Fence_AlignLeft" xml:space="preserve"><value>По левому краю</value></data>
+  <data name="Fence_AlignCentered" xml:space="preserve"><value>По центру</value></data>
   <data name="Fence_Icons" xml:space="preserve"><value>Значки</value></data>
   <data name="Fence_InvalidName" xml:space="preserve"><value>Недопустимое имя</value></data>
   <data name="Fence_Invisible0" xml:space="preserve"><value>Невидимый фон (0%)</value></data>

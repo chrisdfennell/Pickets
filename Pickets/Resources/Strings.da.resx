@@ -129,6 +129,9 @@ Dens elementer flyttes til fanen “{1}”. Intet slettes fra skrivebordet.</val
   <data name="Fence_GrowAndShrinkWithTheItems" xml:space="preserve"><value>Bliver større og mindre i takt med indholdet. Hvis du selv vælger en højde, slås dette fra</value></data>
   <data name="Fence_High60" xml:space="preserve"><value>Høj (60 %)</value></data>
   <data name="Fence_IconSize" xml:space="preserve"><value>Ikonstørrelse</value></data>
+  <data name="Fence_Alignment" xml:space="preserve"><value>Justering</value></data>
+  <data name="Fence_AlignLeft" xml:space="preserve"><value>Venstre</value></data>
+  <data name="Fence_AlignCentered" xml:space="preserve"><value>Centreret</value></data>
   <data name="Fence_Icons" xml:space="preserve"><value>Ikoner</value></data>
   <data name="Fence_InvalidName" xml:space="preserve"><value>Ugyldigt navn</value></data>
   <data name="Fence_Invisible0" xml:space="preserve"><value>Usynlig (0 %)</value></data>
