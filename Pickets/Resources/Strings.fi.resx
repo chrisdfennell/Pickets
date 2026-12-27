@@ -239,7 +239,7 @@ Jos haluat vain ottaa kohteita pois kehyksestä, napsauta niitä hiiren oikealla
   <data name="Home_RightDragOnEmptyDesktopTo" xml:space="preserve"><value>piirrä kehys vetämällä hiiren oikealla painikkeella työpöydän tyhjässä kohdassa · kutista kehys kaksoisnapsauttamalla sen otsikkoa · napsauta otsikkoa hiiren oikealla painikkeella, niin löydät värit, taustat ja muuta.</value></data>
   <data name="Home_ShowDesktopIcons" xml:space="preserve"><value>Näytä työpöydän kuvakkeet</value></data>
   <data name="Home_ShowOrHideWindowsOwnDesktop" xml:space="preserve"><value>Näytä tai piilota Windowsin omat työpöytäkuvakkeet kehysten takana</value></data>
-  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Lajittele kehyksiin Apps, Documents ja System</value></data>
+  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Lajittele kehyksiin Sovellukset, Asiakirjat ja Järjestelmä</value></data>
   <data name="Home_Tips" xml:space="preserve"><value>Vihjeitä:</value></data>
   <data name="Home_YourFences" xml:space="preserve"><value>Omat kehykset</value></data>
   <data name="Hotkey_IsAlreadyUsedFor" xml:space="preserve"><value>{0} on jo käytössä: ”{1}”.</value></data>
@@ -287,11 +287,14 @@ Kehykset ovat työpöydällä vain, kun Pickets on käynnissä.</value></data>
 Niiden avaaminen muodostaa yhteyden näihin tietokoneisiin. Säilytä portaalit vain, jos tunnet tietokoneet.
 
 Säilytetäänkö portaalit?</value></data>
+  <data name="Import_Apps" xml:space="preserve"><value>Sovellukset</value></data>
+  <data name="Import_Documents" xml:space="preserve"><value>Asiakirjat</value></data>
+  <data name="Import_System" xml:space="preserve"><value>Järjestelmä</value></data>
   <data name="Import_Summary" xml:space="preserve"><value>Tuonti on valmis.
 
-Apps: {0}
-Documents: {1}
-System: {2}</value></data>
+Sovellukset: {0}
+Asiakirjat: {1}
+Järjestelmä: {2}</value></data>
   <data name="Input_Input" xml:space="preserve"><value>Syöte</value></data>
   <data name="Item_1Byte" xml:space="preserve"><value>1 tavu</value></data>
   <data name="Item_Bytes" xml:space="preserve"><value>{0:N0} tavua</value></data>
@@ -741,7 +744,7 @@ Saat tavallisen työpöydän takaisin lopettamalla Picketsin ilmaisinalueen kuva
   <data name="Welcome_Title" xml:space="preserve"><value>Tervetuloa Picketsiin</value></data>
   <data name="Welcome_ToDrawANewFenceThen" xml:space="preserve"><value>niin piirrät uuden kehyksen, johon voit sitten vetää kohteita. Vasemmalla painikkeella vetämällä valitset kohteita useista kehyksistä.</value></data>
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>niin kehys kutistuu. Kurkista sen sisään pitämällä osoitinta sen päällä. Napsauta otsikkoa hiiren oikealla painikkeella, niin löydät värin, lajittelun ja muuta.</value></data>
-  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Haluatko nopean alun? Pickets voi lajitella työpöydän kehyksiin Apps, Documents ja System. Voit järjestellä kaiken uudelleen jälkeenpäin.</value></data>
+  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Haluatko nopean alun? Pickets voi lajitella työpöydän kehyksiin Sovellukset, Asiakirjat ja Järjestelmä. Voit järjestellä kaiken uudelleen jälkeenpäin.</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Työpöytäsi kehyksiin järjestettynä.</value></data>
   <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Työpöytä pysyy ennallaan, kunnes laitat kohteita kehykseen tai annat Picketsin lajitella sen. Siitä lähtien työpöydän kohteet näkyvät kehyksissä (ne, jotka eivät ole muussa kehyksessä, näkyvät {0}-kehyksessä). Mitään ei siirretä eikä kopioida, ja tavalliset työpöytäkuvakkeet palaavat, kun lopetat.</value></data>
 </root>

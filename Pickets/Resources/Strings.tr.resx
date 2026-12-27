@@ -239,7 +239,7 @@ Sürücü bağlandığında (veya klasör geri geldiğinde) kendiliğinden yenid
   <data name="Home_RightDragOnEmptyDesktopTo" xml:space="preserve"><value>çerçeve çizmek için boş masaüstünde sağ düğmeyle sürükleyin · daraltmak için başlığa çift tıklayın · renkler, arka planlar ve diğer seçenekler için başlığa sağ tıklayın.</value></data>
   <data name="Home_ShowDesktopIcons" xml:space="preserve"><value>Masaüstü simgelerini göster</value></data>
   <data name="Home_ShowOrHideWindowsOwnDesktop" xml:space="preserve"><value>Çerçevelerin arkasındaki Windows masaüstü simgelerini göster veya gizle</value></data>
-  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Apps, Documents ve System çerçevelerine ayırır</value></data>
+  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Uygulamalar, Belgeler ve Sistem çerçevelerine ayırır</value></data>
   <data name="Home_Tips" xml:space="preserve"><value>İpuçları:</value></data>
   <data name="Home_YourFences" xml:space="preserve"><value>Çerçeveleriniz</value></data>
   <data name="Hotkey_IsAlreadyUsedFor" xml:space="preserve"><value>{0} zaten “{1}” için kullanılıyor.</value></data>
@@ -287,11 +287,14 @@ Kullanıcı ve bilgisayar adınız değiştirildi, çerçeve ve dosya adları da
 Bunları açmak o bilgisayarlara bağlanır. Yalnızca bu bilgisayarları tanıyorsanız tutun.
 
 Bu portallar tutulsun mu?</value></data>
+  <data name="Import_Apps" xml:space="preserve"><value>Uygulamalar</value></data>
+  <data name="Import_Documents" xml:space="preserve"><value>Belgeler</value></data>
+  <data name="Import_System" xml:space="preserve"><value>Sistem</value></data>
   <data name="Import_Summary" xml:space="preserve"><value>Masaüstü düzenlendi.
 
-Apps: {0}
-Documents: {1}
-System: {2}</value></data>
+Uygulamalar: {0}
+Belgeler: {1}
+Sistem: {2}</value></data>
   <data name="Input_Input" xml:space="preserve"><value>Giriş</value></data>
   <data name="Item_1Byte" xml:space="preserve"><value>1 bayt</value></data>
   <data name="Item_Bytes" xml:space="preserve"><value>{0:N0} bayt</value></data>
@@ -741,7 +744,7 @@ Normal masaüstünüze dönmek için tepsi simgesinden Pickets’ten çıkın.</
   <data name="Welcome_Title" xml:space="preserve"><value>Pickets’e hoş geldiniz</value></data>
   <data name="Welcome_ToDrawANewFenceThen" xml:space="preserve"><value>yeni bir çerçeve çizilir; ardından öğeleri içine sürükleyin. Sol düğmeyle sürüklemek farklı çerçevelerdeki öğeleri seçer.</value></data>
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>çerçeve daralır; içine göz atmak için fareyle üzerine gelin. Renk, sıralama ve diğer seçenekler için başlığa sağ tıklayın.</value></data>
-  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Hızlı başlamak ister misiniz? Pickets masaüstünüzü Apps, Documents ve System çerçevelerine ayırabilir. Sonra her şeyin yerini değiştirebilirsiniz.</value></data>
+  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Hızlı başlamak ister misiniz? Pickets masaüstünüzü Uygulamalar, Belgeler ve Sistem çerçevelerine ayırabilir. Sonra her şeyin yerini değiştirebilirsiniz.</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Çerçevelere ayrılmış masaüstünüz.</value></data>
   <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Siz bir çerçeveye öğe koyana veya Pickets’in düzenlemesine izin verene kadar masaüstünüz olduğu gibi kalır. Ondan sonra masaüstü öğeleriniz çerçevelerin içinde görünür (başka bir çerçevede olmayanlar {0} çerçevesinde gösterilir). Hiçbir şey taşınmaz veya kopyalanmaz; çıktığınızda normal masaüstü simgeleriniz geri gelir.</value></data>
 </root>

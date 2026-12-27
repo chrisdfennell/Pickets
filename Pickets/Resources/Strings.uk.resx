@@ -239,7 +239,7 @@
   <data name="Home_RightDragOnEmptyDesktopTo" xml:space="preserve"><value>проведіть правою кнопкою миші по вільному місцю робочого стола, щоб намалювати рамку · двічі клацніть заголовок, щоб згорнути її · клацніть заголовок правою кнопкою, щоб вибрати колір, тло та інше.</value></data>
   <data name="Home_ShowDesktopIcons" xml:space="preserve"><value>Піктограми стола</value></data>
   <data name="Home_ShowOrHideWindowsOwnDesktop" xml:space="preserve"><value>Показати або сховати звичайні піктограми Windows позаду рамок</value></data>
-  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>По рамках Apps, Documents і System</value></data>
+  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>По рамках Програми, Документи і Система</value></data>
   <data name="Home_Tips" xml:space="preserve"><value>Поради:</value></data>
   <data name="Home_YourFences" xml:space="preserve"><value>Ваші рамки</value></data>
   <data name="Hotkey_IsAlreadyUsedFor" xml:space="preserve"><value>Сполучення {0} вже зайняте: «{1}».</value></data>
@@ -287,11 +287,14 @@
 Якщо їх відкрити, буде встановлено з’єднання із цими комп’ютерами. Залишайте портали, лише якщо комп’ютери вам знайомі.
 
 Залишити ці портали?</value></data>
+  <data name="Import_Apps" xml:space="preserve"><value>Програми</value></data>
+  <data name="Import_Documents" xml:space="preserve"><value>Документи</value></data>
+  <data name="Import_System" xml:space="preserve"><value>Система</value></data>
   <data name="Import_Summary" xml:space="preserve"><value>Робочий стіл розкладено.
 
-Apps: {0}
-Documents: {1}
-System: {2}</value></data>
+Програми: {0}
+Документи: {1}
+Система: {2}</value></data>
   <data name="Input_Input" xml:space="preserve"><value>Введення</value></data>
   <data name="Item_1Byte" xml:space="preserve"><value>1 байт</value></data>
   <data name="Item_Bytes" xml:space="preserve"><value>Байтів: {0:N0}</value></data>
@@ -741,7 +744,7 @@ System: {2}</value></data>
   <data name="Welcome_Title" xml:space="preserve"><value>Вітаємо в Pickets</value></data>
   <data name="Welcome_ToDrawANewFenceThen" xml:space="preserve"><value>щоб намалювати рамку, а потім перетягніть до неї елементи. Лівою кнопкою можна виділяти елементи в кількох рамках.</value></data>
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>щоб згорнути її; наведіть вказівник, щоб зазирнути всередину. Клацніть заголовок правою кнопкою, щоб вибрати колір, сортування та інше.</value></data>
-  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Хочете почати швидше? Pickets може розкласти робочий стіл по рамках Apps, Documents і System. Потім усе можна переставити.</value></data>
+  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Хочете почати швидше? Pickets може розкласти робочий стіл по рамках Програми, Документи і Система. Потім усе можна переставити.</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Ваш робочий стіл, розкладений по рамках.</value></data>
   <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Робочий стіл залишиться таким, як є, доки ви не покладете елементи в рамку або не доручите це Pickets. Відтоді елементи робочого стола показуються в рамках (усе, чого немає в інших рамках, — у рамці «{0}»). Нічого не переміщується й не копіюється, а після виходу повертаються звичайні піктограми.</value></data>
 </root>

@@ -255,6 +255,9 @@
   <data name="Hub_TheDiagnosticsCouldntBeCopied" xml:space="preserve"><value>无法复制诊断信息：&#xA;</value></data>
   <data name="Hub_TheLayoutCouldntBeExported" xml:space="preserve"><value>无法导出布局：&#xA;</value></data>
   <data name="Hub_KeepNetworkPortals" xml:space="preserve"><value>此布局中的文件夹窗口指向其他电脑上的以下文件夹：&#xA;&#xA;{0}&#xA;&#xA;打开这些窗口会连接到相应的电脑。请仅保留指向可信电脑的窗口。&#xA;&#xA;要保留这些文件夹窗口吗？</value></data>
+  <data name="Import_Apps" xml:space="preserve"><value>应用</value></data>
+  <data name="Import_Documents" xml:space="preserve"><value>文档</value></data>
+  <data name="Import_System" xml:space="preserve"><value>系统</value></data>
   <data name="Import_Summary" xml:space="preserve"><value>自动导入完成。&#xA;&#xA;应用：{0}&#xA;文档：{1}&#xA;系统：{2}</value></data>
   <data name="Input_Input" xml:space="preserve"><value>输入</value></data>
   <data name="Item_1Byte" xml:space="preserve"><value>1 字节</value></data>

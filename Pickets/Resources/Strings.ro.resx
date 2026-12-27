@@ -239,7 +239,7 @@ Dacă doriți doar să scoateți elementele din casetă, faceți clic dreapta pe
   <data name="Home_RightDragOnEmptyDesktopTo" xml:space="preserve"><value>glisați cu butonul din dreapta pe o zonă goală a desktopului pentru a desena o casetă · faceți dublu clic pe un titlu pentru a o restrânge · faceți clic dreapta pe un titlu pentru culori, fundaluri și altele.</value></data>
   <data name="Home_ShowDesktopIcons" xml:space="preserve"><value>Afișare pictograme desktop</value></data>
   <data name="Home_ShowOrHideWindowsOwnDesktop" xml:space="preserve"><value>Afișați sau ascundeți pictogramele de desktop ale sistemului Windows, din spatele casetelor</value></data>
-  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Sortare în Apps, Documents și System</value></data>
+  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Sortare în Aplicații, Documente și Sistem</value></data>
   <data name="Home_Tips" xml:space="preserve"><value>Sfaturi:</value></data>
   <data name="Home_YourFences" xml:space="preserve"><value>Casetele dvs.</value></data>
   <data name="Hotkey_IsAlreadyUsedFor" xml:space="preserve"><value>{0} se utilizează deja pentru „{1}”.</value></data>
@@ -287,11 +287,14 @@ Casetele rămân pe desktop numai cât timp Pickets este în execuție.</value><
 Când le deschideți, vă conectați la acele computere. Păstrați-le numai dacă le cunoașteți.
 
 Păstrați aceste portaluri?</value></data>
+  <data name="Import_Apps" xml:space="preserve"><value>Aplicații</value></data>
+  <data name="Import_Documents" xml:space="preserve"><value>Documente</value></data>
+  <data name="Import_System" xml:space="preserve"><value>Sistem</value></data>
   <data name="Import_Summary" xml:space="preserve"><value>Importul automat s-a încheiat.
 
-Apps: {0}
-Documents: {1}
-System: {2}</value></data>
+Aplicații: {0}
+Documente: {1}
+Sistem: {2}</value></data>
   <data name="Input_Input" xml:space="preserve"><value>Introducere</value></data>
   <data name="Item_1Byte" xml:space="preserve"><value>1 octet</value></data>
   <data name="Item_Bytes" xml:space="preserve"><value>{0:N0} B</value></data>
@@ -741,7 +744,7 @@ Pentru a reveni la desktopul obișnuit, ieșiți din Pickets de la pictograma di
   <data name="Welcome_Title" xml:space="preserve"><value>Bun venit la Pickets</value></data>
   <data name="Welcome_ToDrawANewFenceThen" xml:space="preserve"><value>pentru a desena o casetă nouă, apoi glisați elemente în ea. Glisarea cu butonul din stânga selectează elemente din mai multe casete.</value></data>
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>pentru a o restrânge; țineți mouse-ul pe ea pentru a arunca o privire înăuntru. Faceți clic dreapta pe titlu pentru culoare, sortare și altele.</value></data>
-  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Doriți un punct de plecare? Pickets vă poate sorta desktopul în casetele Apps, Documents și System. Puteți rearanja totul după aceea.</value></data>
+  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Doriți un punct de plecare? Pickets vă poate sorta desktopul în casetele Aplicații, Documente și Sistem. Puteți rearanja totul după aceea.</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Desktopul dvs., sortat în casete.</value></data>
   <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Desktopul rămâne așa cum este până când puneți elemente într-o casetă sau lăsați Pickets să îl sorteze. De atunci, elementele de pe desktop apar în casete (ce nu este în altă casetă apare în caseta {0}). Nu se mută și nu se copiază nimic, iar pictogramele obișnuite reapar când ieșiți din Pickets.</value></data>
 </root>

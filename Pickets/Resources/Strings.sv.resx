@@ -239,7 +239,7 @@ Om du bara vill ta ut objekt ur en ruta högerklickar du och väljer ”Ta bort 
   <data name="Home_RightDragOnEmptyDesktopTo" xml:space="preserve"><value>dra med höger musknapp på en tom yta på skrivbordet för att rita en ruta · dubbelklicka på en rubrik för att fälla ihop rutan · högerklicka på en rubrik för färger, bakgrunder med mera.</value></data>
   <data name="Home_ShowDesktopIcons" xml:space="preserve"><value>Visa skrivbordsikoner</value></data>
   <data name="Home_ShowOrHideWindowsOwnDesktop" xml:space="preserve"><value>Visa eller dölj Windows egna skrivbordsikoner bakom rutorna</value></data>
-  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Sortera i Apps, Documents och System</value></data>
+  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Sortera i Appar, Dokument och System</value></data>
   <data name="Home_Tips" xml:space="preserve"><value>Tips:</value></data>
   <data name="Home_YourFences" xml:space="preserve"><value>Dina rutor</value></data>
   <data name="Hotkey_IsAlreadyUsedFor" xml:space="preserve"><value>{0} används redan för ”{1}”.</value></data>
@@ -287,10 +287,13 @@ Rutorna finns bara på skrivbordet medan Pickets körs.</value></data>
 När de öppnas ansluter din dator till de andra datorerna. Behåll dem bara om du känner till datorerna.
 
 Vill du behålla portalerna?</value></data>
+  <data name="Import_Apps" xml:space="preserve"><value>Appar</value></data>
+  <data name="Import_Documents" xml:space="preserve"><value>Dokument</value></data>
+  <data name="Import_System" xml:space="preserve"><value>System</value></data>
   <data name="Import_Summary" xml:space="preserve"><value>Importen är klar.
 
-Apps: {0}
-Documents: {1}
+Appar: {0}
+Dokument: {1}
 System: {2}</value></data>
   <data name="Input_Input" xml:space="preserve"><value>Inmatning</value></data>
   <data name="Item_1Byte" xml:space="preserve"><value>1 byte</value></data>
@@ -741,7 +744,7 @@ Avsluta Pickets från ikonen i systemfältet för att få tillbaka ditt vanliga 
   <data name="Welcome_Title" xml:space="preserve"><value>Välkommen till Pickets</value></data>
   <data name="Welcome_ToDrawANewFenceThen" xml:space="preserve"><value>för att rita en ny ruta och dra sedan objekt till den. Dra med vänster musknapp för att markera objekt i flera rutor.</value></data>
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>för att fälla ihop den; håll muspekaren över den för att kika i den. Högerklicka på rubriken för färg, sortering med mera.</value></data>
-  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Vill du ha en snabb start? Pickets kan sortera skrivbordet i rutorna Apps, Documents och System. Du kan ändra allt efteråt.</value></data>
+  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Vill du ha en snabb start? Pickets kan sortera skrivbordet i rutorna Appar, Dokument och System. Du kan ändra allt efteråt.</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Ditt skrivbord, sorterat i rutor.</value></data>
   <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Skrivbordet förblir som det är tills du lägger objekt i en ruta eller låter Pickets sortera det. Därefter visas dina skrivbordsobjekt i rutor (det som inte finns i någon annan ruta visas i rutan {0}). Inget flyttas eller kopieras, och dina vanliga skrivbordsikoner kommer tillbaka när du avslutar.</value></data>
 </root>

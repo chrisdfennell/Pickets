@@ -239,7 +239,7 @@ Hvis du kun vil tage elementer ud af en boks, skal du højreklikke og vælge “
   <data name="Home_RightDragOnEmptyDesktopTo" xml:space="preserve"><value>træk med højre museknap på et tomt sted på skrivebordet for at tegne en boks · dobbeltklik på en titel for at folde boksen sammen · højreklik på en titel for at vælge farver, baggrunde og mere.</value></data>
   <data name="Home_ShowDesktopIcons" xml:space="preserve"><value>Vis skrivebordsikoner</value></data>
   <data name="Home_ShowOrHideWindowsOwnDesktop" xml:space="preserve"><value>Vis eller skjul Windows’ egne skrivebordsikoner bag boksene</value></data>
-  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Sortér i Apps, Documents og System</value></data>
+  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Sortér i Apps, Dokumenter og System</value></data>
   <data name="Home_Tips" xml:space="preserve"><value>Tip:</value></data>
   <data name="Home_YourFences" xml:space="preserve"><value>Dine bokse</value></data>
   <data name="Hotkey_IsAlreadyUsedFor" xml:space="preserve"><value>{0} bruges allerede til “{1}”.</value></data>
@@ -287,10 +287,13 @@ Dine bokse bliver kun på skrivebordet, mens Pickets kører.</value></data>
 Når de åbnes, oprettes der forbindelse til disse computere. Behold dem kun, hvis du kender computerne.
 
 Vil du beholde disse portaler?</value></data>
+  <data name="Import_Apps" xml:space="preserve"><value>Apps</value></data>
+  <data name="Import_Documents" xml:space="preserve"><value>Dokumenter</value></data>
+  <data name="Import_System" xml:space="preserve"><value>System</value></data>
   <data name="Import_Summary" xml:space="preserve"><value>Den automatiske import er færdig.
 
 Apps: {0}
-Documents: {1}
+Dokumenter: {1}
 System: {2}</value></data>
   <data name="Input_Input" xml:space="preserve"><value>Indtastning</value></data>
   <data name="Item_1Byte" xml:space="preserve"><value>1 byte</value></data>
@@ -741,7 +744,7 @@ Vil du have dit almindelige skrivebord tilbage, skal du afslutte Pickets fra iko
   <data name="Welcome_Title" xml:space="preserve"><value>Velkommen til Pickets</value></data>
   <data name="Welcome_ToDrawANewFenceThen" xml:space="preserve"><value>for at tegne en ny boks, og træk så elementer ind i den. Med venstre museknap markerer du elementer på tværs af bokse.</value></data>
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>for at folde boksen sammen. Peg på den for at kigge i den. Højreklik på titlen for at vælge farve, sortering og mere.</value></data>
-  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Vil du hurtigt i gang? Pickets kan sortere dit skrivebord i boksene Apps, Documents og System. Du kan flytte rundt på det hele bagefter.</value></data>
+  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Vil du hurtigt i gang? Pickets kan sortere dit skrivebord i boksene Apps, Dokumenter og System. Du kan flytte rundt på det hele bagefter.</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Dit skrivebord, sorteret i bokse.</value></data>
   <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Dit skrivebord forbliver, som det er, indtil du lægger elementer i en boks eller lader Pickets sortere det. Derefter vises dine skrivebordselementer i bokse (det, der ikke ligger i en anden boks, vises i boksen {0}). Intet flyttes eller kopieres, og dine almindelige skrivebordsikoner kommer tilbage, når du afslutter Pickets.</value></data>
 </root>

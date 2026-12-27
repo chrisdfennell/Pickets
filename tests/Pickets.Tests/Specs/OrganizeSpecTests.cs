@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Text.Json;
 using System.Windows;
 using Pickets;
 using Pickets.Services;
@@ -28,6 +29,33 @@ namespace Pickets.Tests.Specs
         }
 
         private string NewFolder(string name) => Directory.CreateDirectory(Path.Combine(_dir, name)).FullName;
+
+        [Fact]
+        public void Auto_import_ids_survive_layout_and_profile_copies_without_marking_older_fences()
+        {
+            var fences = JsonSerializer.Deserialize<List<FenceModel>>(
+                """[{"Name":"Apps","AutoImportId":"Apps"},{"Name":"Documents"}]""")!;
+            var copy = JsonSerializer.SerializeToElement(LayoutSnapshots.Clone(fences));
+            // ORG-068 an explicit ID survives copying, an old name is not evidence of one
+            Assert.Equal("Apps", copy[0].GetProperty("AutoImportId").GetString());
+            Assert.False(copy[1].TryGetProperty("AutoImportId", out _));
+        }
+
+        [Fact]
+        public void Auto_import_labels_require_a_known_id_on_its_original_ordinary_fence()
+        {
+            var apps = new FenceModel { Name = "Apps", AutoImportId = "Apps" };
+            // ORG-069 a name alone, another group's ID or a different fence kind never opts in
+            Assert.Equal(Loc.Get("Import_Apps"), DesktopRules.ImportLabel(apps));
+            Assert.Null(DesktopRules.ImportLabel(new FenceModel { Name = "Apps" }));
+            Assert.Null(DesktopRules.ImportLabel(new FenceModel { Name = "Apps", AutoImportId = "System" }));
+            Assert.Null(DesktopRules.ImportLabel(new FenceModel { Name = "Work", AutoImportId = "Work" }));
+            apps.IsPortal = true;
+            Assert.Null(DesktopRules.ImportLabel(apps));
+            apps.IsPortal = false;
+            apps.IsMonitor = true;
+            Assert.Null(DesktopRules.ImportLabel(apps));
+        }
 
         [Fact]
         public void Auto_import_puts_apps_in_Apps_and_every_folder_in_Documents()

@@ -255,6 +255,9 @@
   <data name="Hub_TheDiagnosticsCouldntBeCopied" xml:space="preserve"><value>The diagnostics couldn't be copied:&#xA;</value></data>
   <data name="Hub_TheLayoutCouldntBeExported" xml:space="preserve"><value>The layout couldn't be exported:&#xA;</value></data>
   <data name="Hub_KeepNetworkPortals" xml:space="preserve"><value>This layout has folder portals that show folders on other computers:&#xA;&#xA;{0}&#xA;&#xA;Opening them connects to those computers. Only keep them if you know them.&#xA;&#xA;Keep these portals?</value><comment>{0} = list of network paths</comment></data>
+  <data name="Import_Apps" xml:space="preserve"><value>Apps</value><comment>Display name of a fence created by Auto-Import.</comment></data>
+  <data name="Import_Documents" xml:space="preserve"><value>Documents</value><comment>Display name of a fence created by Auto-Import.</comment></data>
+  <data name="Import_System" xml:space="preserve"><value>System</value><comment>Display name of a fence created by Auto-Import.</comment></data>
   <data name="Import_Summary" xml:space="preserve"><value>Auto-import complete.&#xA;&#xA;Apps: {0}&#xA;Documents: {1}&#xA;System: {2}</value><comment>{0} = apps, {1} = docs, {2} = sys</comment></data>
   <data name="Input_Input" xml:space="preserve"><value>Input</value></data>
   <data name="Item_1Byte" xml:space="preserve"><value>1 byte</value></data>

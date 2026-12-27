@@ -239,7 +239,7 @@ Ha csak a keretből szeretné kivenni az elemeket, kattintson rájuk a jobb gomb
   <data name="Home_RightDragOnEmptyDesktopTo" xml:space="preserve"><value>húzza az egeret jobb gombbal az üres asztalon egy keret rajzolásához · kattintson duplán a címre a keret összecsukásához · kattintson a címre jobb gombbal a színekért, a hátterekért és egyebekért.</value></data>
   <data name="Home_ShowDesktopIcons" xml:space="preserve"><value>Asztali ikonok megjelenítése</value></data>
   <data name="Home_ShowOrHideWindowsOwnDesktop" xml:space="preserve"><value>A Windows saját asztali ikonjainak megjelenítése vagy elrejtése a keretek mögött</value></data>
-  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Rendezés az Apps, Documents és System keretbe</value></data>
+  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Rendezés az Alkalmazások, Dokumentumok és Rendszer keretbe</value></data>
   <data name="Home_Tips" xml:space="preserve"><value>Tippek:</value></data>
   <data name="Home_YourFences" xml:space="preserve"><value>Saját keretek</value></data>
   <data name="Hotkey_IsAlreadyUsedFor" xml:space="preserve"><value>Ez a billentyűparancs már foglalt: {0} („{1}”).</value></data>
@@ -287,11 +287,14 @@ A keretek csak addig maradnak az asztalon, amíg a Pickets fut.</value></data>
 Megnyitásukkal a gép ezekhez a számítógépekhez kapcsolódik. Csak akkor tartsa meg őket, ha ismeri ezeket a gépeket.
 
 Megtartja ezeket a portálokat?</value></data>
+  <data name="Import_Apps" xml:space="preserve"><value>Alkalmazások</value></data>
+  <data name="Import_Documents" xml:space="preserve"><value>Dokumentumok</value></data>
+  <data name="Import_System" xml:space="preserve"><value>Rendszer</value></data>
   <data name="Import_Summary" xml:space="preserve"><value>Az automatikus importálás kész.
 
-Apps: {0}
-Documents: {1}
-System: {2}</value></data>
+Alkalmazások: {0}
+Dokumentumok: {1}
+Rendszer: {2}</value></data>
   <data name="Input_Input" xml:space="preserve"><value>Bevitel</value></data>
   <data name="Item_1Byte" xml:space="preserve"><value>1 bájt</value></data>
   <data name="Item_Bytes" xml:space="preserve"><value>{0:N0} bájt</value></data>
@@ -741,7 +744,7 @@ Ha vissza szeretné kapni a megszokott asztalt, lépjen ki a Picketsből az ért
   <data name="Welcome_Title" xml:space="preserve"><value>Üdvözli a Pickets</value></data>
   <data name="Welcome_ToDrawANewFenceThen" xml:space="preserve"><value>új keret rajzolásához, majd húzzon bele elemeket. Bal gombbal húzva több keretben is kijelölhet elemeket.</value></data>
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>az összecsukásához; ha rámutat, belenézhet. A címre jobb gombbal kattintva színt, rendezést és egyebeket állíthat be.</value></data>
-  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Gyorsan kezdene? A Pickets az Apps, Documents és System keretbe rendezheti az asztalt. Utána bármit átrendezhet.</value></data>
+  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Gyorsan kezdene? A Pickets az Alkalmazások, Dokumentumok és Rendszer keretbe rendezheti az asztalt. Utána bármit átrendezhet.</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Az asztala, keretekbe rendezve.</value></data>
   <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Az asztal változatlan marad, amíg elemeket nem tesz egy keretbe, vagy nem engedi, hogy a Pickets rendezze. Onnantól az asztal elemei keretekben jelennek meg (ami nincs másik keretben, az a(z) {0} keretben látható). A fájlok nem kerülnek máshová, és másolat sem készül róluk; kilépéskor pedig visszatérnek a megszokott asztali ikonok.</value></data>
 </root>

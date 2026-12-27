@@ -115,6 +115,39 @@ namespace Pickets.UiTests.Specs
         }
 
         [Fact]
+        public void Auto_import_labels_preserve_rule_targets_and_literal_input()
+        {
+            Ui.Run(() =>
+            {
+                var previous = Loc.LanguageTag;
+                try
+                {
+                    Loc.Initialize("zh-Hans");
+                    var rules = SampleRules();
+                    rules[0].TargetFence = "aPpS";
+                    var dlg = new RulesDialog(rules, true, new[] { "Apps", "Documents", "Work" },
+                        labelFor: name => string.Equals(name, "Apps", StringComparison.OrdinalIgnoreCase) ? "应用" : null);
+                    Run(dlg, d =>
+                    {
+                        var inputs = OrgPortalUi.Descendants<TextBox>(d)
+                            .Where(t => Equals(t.ToolTip, "选择接收匹配项目的分区")).ToList();
+                        // ORG-029 a mixed-case stored name resolves to the marked fence's label
+                        Assert.Equal("应用", inputs[0].Text);
+                        OrgPortalUi.Click(RowButton(d, 1, "选择现有分区"));
+                        var menu = OrgPortalUi.WaitForMenu("应用");
+                        Assert.Contains(menu, i => Equals(i.Header, "Documents"));
+                        OrgPortalUi.Click(menu.Single(i => Equals(i.Header, "应用")));
+                        OrgPortalUi.CloseMenus();
+                        inputs[2].Text = " 应用 ";
+                        OrgPortalUi.Click(DialogButton(d, "保存"));
+                    });
+                    Assert.Equal(new[] { "aPpS", "Apps", "应用" }, dlg.Rules.Take(3).Select(r => r.TargetFence));
+                }
+                finally { Loc.Initialize(previous); }
+            });
+        }
+
+        [Fact]
         public void Desktop_label_distinguishes_picked_and_typed_rule_targets()
         {
             Ui.Run(() =>
@@ -406,6 +439,7 @@ namespace Pickets.UiTests.Specs
                 var saved = OrgPortalUi.QuitAndReadConfig(app, data);
                 var fences = saved.GetProperty("Fences").EnumerateArray().ToList();
                 var made2 = fences.Single(f => f.GetProperty("Name").GetString() == "Pictures" && !f.GetProperty("IsPortal").GetBoolean());
+                Assert.False(made2.TryGetProperty("AutoImportId", out _));
                 Assert.True(OrgPortalUi.Near(made2, 80, 80, 420, 260), "ORG-042 a missing fence is made at 80, 80, 420 × 260: " + made2);
                 Assert.True(made2.GetProperty("ItemPaths").EnumerateArray().Any(p => p.GetString()!.EndsWith("Photo.PNG")), "ORG-042 and saved");
                 Assert.True(fences.Count(f => string.Equals(f.GetProperty("Name").GetString(), "work", StringComparison.OrdinalIgnoreCase)) == 1,
@@ -602,6 +636,9 @@ namespace Pickets.UiTests.Specs
 
                 var saved = OrgPortalUi.QuitAndReadConfig(app, data);
                 var fences = saved.GetProperty("Fences").EnumerateArray().ToDictionary(f => f.GetProperty("Name").GetString()!, f => f);
+                // ORG-068 only the fence Auto-Import actually created gets an ID
+                Assert.Equal("Documents", fences["Documents"].GetProperty("AutoImportId").GetString());
+                Assert.False(fences["APPS"].TryGetProperty("AutoImportId", out _));
                 string[] Items(string fence) => fences[fence].GetProperty("ItemPaths").EnumerateArray().Select(p => Path.GetFileName(p.GetString()!)).OrderBy(n => n).ToArray();
                 Assert.True(Items("APPS").SequenceEqual(new[] { "Setup.exe", "Site.url" }),
                             "ORG-060 programs and web links are apps, a folder named like a program isn't: " + string.Join(", ", Items("APPS")));

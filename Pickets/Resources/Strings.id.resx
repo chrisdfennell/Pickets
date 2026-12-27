@@ -239,7 +239,7 @@ Jika hanya ingin mengeluarkan item dari kotak, klik kanan lalu pilih “Keluarka
   <data name="Home_RightDragOnEmptyDesktopTo" xml:space="preserve"><value>seret dengan tombol kanan di area kosong desktop untuk menggambar kotak · klik dua kali judul untuk menciutkannya · klik kanan judul untuk warna, latar belakang, dan lainnya.</value></data>
   <data name="Home_ShowDesktopIcons" xml:space="preserve"><value>Tampilkan ikon desktop</value></data>
   <data name="Home_ShowOrHideWindowsOwnDesktop" xml:space="preserve"><value>Tampilkan atau sembunyikan ikon desktop Windows di belakang kotak</value></data>
-  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Kelompokkan ke Apps, Documents, dan System</value></data>
+  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Kelompokkan ke Aplikasi, Dokumen, dan Sistem</value></data>
   <data name="Home_Tips" xml:space="preserve"><value>Tips:</value></data>
   <data name="Home_YourFences" xml:space="preserve"><value>Kotak Anda</value></data>
   <data name="Hotkey_IsAlreadyUsedFor" xml:space="preserve"><value>{0} sudah digunakan untuk “{1}”.</value></data>
@@ -287,11 +287,14 @@ Kotak Anda hanya tetap ada di desktop selama Pickets berjalan.</value></data>
 Membukanya akan menyambungkan Anda ke komputer tersebut. Pertahankan hanya jika Anda mengenalinya.
 
 Pertahankan portal ini?</value></data>
+  <data name="Import_Apps" xml:space="preserve"><value>Aplikasi</value></data>
+  <data name="Import_Documents" xml:space="preserve"><value>Dokumen</value></data>
+  <data name="Import_System" xml:space="preserve"><value>Sistem</value></data>
   <data name="Import_Summary" xml:space="preserve"><value>Impor otomatis selesai.
 
-Apps: {0}
-Documents: {1}
-System: {2}</value></data>
+Aplikasi: {0}
+Dokumen: {1}
+Sistem: {2}</value></data>
   <data name="Input_Input" xml:space="preserve"><value>Input</value></data>
   <data name="Item_1Byte" xml:space="preserve"><value>1 byte</value></data>
   <data name="Item_Bytes" xml:space="preserve"><value>{0:N0} byte</value></data>
@@ -741,7 +744,7 @@ Untuk mengembalikan desktop biasa, keluar dari Pickets lewat ikonnya di baki sis
   <data name="Welcome_Title" xml:space="preserve"><value>Selamat datang di Pickets</value></data>
   <data name="Welcome_ToDrawANewFenceThen" xml:space="preserve"><value>untuk menggambar kotak baru, lalu seret item ke dalamnya. Menyeret dengan tombol kiri memilih item di beberapa kotak.</value></data>
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>untuk menciutkannya; arahkan mouse ke atasnya untuk mengintip isinya. Klik kanan judul untuk warna, pengurutan, dan lainnya.</value></data>
-  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Ingin mulai lebih cepat? Pickets bisa mengelompokkan isi desktop Anda ke kotak Apps, Documents, dan System. Semuanya bisa disusun ulang setelahnya.</value></data>
+  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Ingin mulai lebih cepat? Pickets bisa mengelompokkan isi desktop Anda ke kotak Aplikasi, Dokumen, dan Sistem. Semuanya bisa disusun ulang setelahnya.</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Desktop Anda, tertata dalam kotak.</value></data>
   <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Desktop Anda tetap seperti semula sampai Anda memasukkan item ke kotak atau membiarkan Pickets menatanya. Setelah itu, item desktop ditampilkan di dalam kotak (yang tidak ada di kotak lain muncul di kotak {0}). Tidak ada yang dipindahkan atau disalin, dan ikon desktop biasa akan kembali saat Anda keluar.</value></data>
 </root>

@@ -239,7 +239,7 @@ Hvis du bare vil ta elementer ut av en ramme, høyreklikker du og velger «Fjern
   <data name="Home_RightDragOnEmptyDesktopTo" xml:space="preserve"><value>dra med høyre museknapp på et tomt sted på skrivebordet for å tegne en ramme · dobbeltklikk på en tittel for å folde sammen rammen · høyreklikk på en tittel for farger, bakgrunner og mer.</value></data>
   <data name="Home_ShowDesktopIcons" xml:space="preserve"><value>Vis skrivebordsikoner</value></data>
   <data name="Home_ShowOrHideWindowsOwnDesktop" xml:space="preserve"><value>Vis eller skjul Windows’ egne skrivebordsikoner bak rammene</value></data>
-  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Sorter i Apps, Documents og System</value></data>
+  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Sorter i Apper, Dokumenter og System</value></data>
   <data name="Home_Tips" xml:space="preserve"><value>Tips:</value></data>
   <data name="Home_YourFences" xml:space="preserve"><value>Rammene dine</value></data>
   <data name="Hotkey_IsAlreadyUsedFor" xml:space="preserve"><value>{0} brukes allerede til «{1}».</value></data>
@@ -287,10 +287,13 @@ Rammene er bare på skrivebordet mens Pickets kjører.</value></data>
 Når de åpnes, kobler PC-en din seg til disse datamaskinene. Behold dem bare hvis du kjenner til datamaskinene.
 
 Vil du beholde portalene?</value></data>
+  <data name="Import_Apps" xml:space="preserve"><value>Apper</value></data>
+  <data name="Import_Documents" xml:space="preserve"><value>Dokumenter</value></data>
+  <data name="Import_System" xml:space="preserve"><value>System</value></data>
   <data name="Import_Summary" xml:space="preserve"><value>Importen er fullført.
 
-Apps: {0}
-Documents: {1}
+Apper: {0}
+Dokumenter: {1}
 System: {2}</value></data>
   <data name="Input_Input" xml:space="preserve"><value>Inndata</value></data>
   <data name="Item_1Byte" xml:space="preserve"><value>1 byte</value></data>
@@ -741,7 +744,7 @@ Avslutt Pickets fra ikonet i systemstatusfeltet for å få tilbake det vanlige s
   <data name="Welcome_Title" xml:space="preserve"><value>Velkommen til Pickets</value></data>
   <data name="Welcome_ToDrawANewFenceThen" xml:space="preserve"><value>for å tegne en ny ramme, og dra deretter elementer inn i den. Dra med venstre museknapp for å merke elementer i flere rammer.</value></data>
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>for å folde den sammen. Hold musepekeren over den for å kikke inn. Høyreklikk på tittelen for farge, sortering og mer.</value></data>
-  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Vil du ha en rask start? Pickets kan sortere skrivebordet i rammene Apps, Documents og System. Du kan flytte på alt etterpå.</value></data>
+  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Vil du ha en rask start? Pickets kan sortere skrivebordet i rammene Apper, Dokumenter og System. Du kan flytte på alt etterpå.</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Skrivebordet ditt, sortert i rammer.</value></data>
   <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Skrivebordet forblir som det er til du legger elementer i en ramme eller lar Pickets sortere det. Fra da av vises skrivebordselementene i rammer (det som ikke er i en annen ramme, vises i rammen {0}). Ingenting flyttes eller kopieres, og de vanlige skrivebordsikonene kommer tilbake når du avslutter.</value></data>
 </root>
