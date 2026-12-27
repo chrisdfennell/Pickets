@@ -583,6 +583,10 @@ namespace Pickets.Tests.Specs
         private static string Resolve(string page, string address) =>
             Uri.UnescapeDataString(new Uri(new Uri("https://site/" + page), address).AbsolutePath.TrimStart('/'));
 
+        /// <summary>The addresses in every srcset, without their widths.</summary>
+        private static IEnumerable<string> Sources(string html) =>
+            Attributes(html, "srcset").SelectMany(set => set.Split(',')).Select(entry => entry.Trim().Split(' ')[0]);
+
         private static string LanguageList(string html, string start) =>
             Regex.Match(html, Regex.Escape(start) + ".*?<ul[^>]*>(.*?)</ul>", RegexOptions.Singleline).Groups[1].Value;
 
@@ -637,7 +641,7 @@ namespace Pickets.Tests.Specs
 
             // Everything but the addresses of the pages themselves, which REL-071 and REL-072 look at.
             static string[] Links(string page, string html) =>
-                Attributes(html, "href").Concat(Attributes(html, "src")).Concat(Attributes(html, "poster"))
+                Attributes(html, "href").Concat(Attributes(html, "src")).Concat(Attributes(html, "poster")).Concat(Sources(html))
                     .Where(a => !a.StartsWith(SiteAddress, StringComparison.Ordinal))
                     .Select(a => a.StartsWith("http", StringComparison.Ordinal) || a.StartsWith("#", StringComparison.Ordinal) ? a : Resolve(page, a))
                     .Where(a => a != "" && !a.EndsWith("/", StringComparison.Ordinal)).OrderBy(a => a, StringComparer.Ordinal).ToArray();
@@ -810,7 +814,7 @@ namespace Pickets.Tests.Specs
             foreach (var (page, html) in BuiltSite.Value)
             {
                 Assert.True(!Regex.IsMatch(html, @"<script|<iframe|javascript:|document\.cookie|\son[a-z]+=""", RegexOptions.IgnoreCase), $"REL-075 {page} has no script");
-                var loaded = Attributes(html, "src").Concat(Attributes(html, "poster")).Concat(Attributes(html, "srcset"))
+                var loaded = Attributes(html, "src").Concat(Attributes(html, "poster")).Concat(Sources(html))
                     .Concat(Regex.Matches(html, "<link rel=\"(?:stylesheet|icon|preload|preconnect)\"[^>]*>").SelectMany(m => Attributes(m.Value, "href")));
                 Assert.True(loaded.All(a => !a.Contains("//")), $"REL-075 {page} loads only its own files: " + string.Join(", ", loaded));
 
@@ -823,14 +827,16 @@ namespace Pickets.Tests.Specs
                     var file = Path.GetFileName(target);
                     bool exists = target.StartsWith("assets/", StringComparison.Ordinal)
                         ? File.Exists(Path.Combine(CfgSpecKit.RepoRoot(), "Pickets", "Docs", file)) || file == "open-fence.png"
-                        : BuiltSite.Value.ContainsKey(target) || target == "styles.css";
+                        : BuiltSite.Value.ContainsKey(target) || File.Exists(Path.Combine(CfgSpecKit.RepoRoot(), "site", target));
                     Assert.True(exists, $"REL-070 {page} links to {address}, which isn't there");
                     if (parts.Length > 1)
                         Assert.True(BuiltSite.Value[target].Contains($" id=\"{parts[1]}\""), $"REL-070 {page} links to {address}, which isn't there");
                 }
             }
             var css = CfgSpecKit.ReadRepoFile(@"site\styles.css");
-            Assert.True(!Regex.IsMatch(css, @"@import|url\(", RegexOptions.IgnoreCase), "REL-075 the stylesheet loads nothing");
+            Assert.True(!css.Contains("@import"), "REL-075 the stylesheet loads no other stylesheet");
+            foreach (Match url in Regex.Matches(css, @"url\(""?([^)""]*)""?\)", RegexOptions.IgnoreCase))
+                Assert.True(File.Exists(Path.Combine(CfgSpecKit.RepoRoot(), "site", url.Groups[1].Value)), "REL-075 the stylesheet loads only the site's own files: " + url.Value);
         }
 
         [Fact]
@@ -846,6 +852,124 @@ namespace Pickets.Tests.Specs
                 var rule = Regex.Match(css, $@":lang\({culture}\) \{{([^}}]*--font:[^}}]*)\}}").Groups[1].Value;
                 Assert.True(fonts.All(rule.Contains), $"REL-076 {culture} has its own fonts on Windows, Apple devices and Linux: {rule}");
             }
+        }
+
+        // ---- The website's look ----
+
+        private static string SiteCss => CfgSpecKit.ReadRepoFile(@"site\styles.css").Replace("\r\n", "\n");
+
+        [Fact]
+        public void The_pens_of_the_first_picture_are_labeled_in_the_pages_language()
+        {
+            foreach (var (page, html) in BuiltSite.Value.Where(p => p.Key != "privacy.html"))
+            {
+                var hero = Regex.Match(html, "<div class=\"hero\">.*?<h1", RegexOptions.Singleline).Value;
+                var labels = Regex.Matches(hero, "<span class=\"sign [^\"]*\"><b>([^<]*)</b>").Select(m => System.Net.WebUtility.HtmlDecode(m.Groups[1].Value)).ToArray();
+                var expected = new[] { "Documents", "Pictures", "Folders" };
+                if (page != "index.html")
+                {
+                    var text = SiteText(page.Split('/')[0]);
+                    expected = new[] { text["pen_documents"], text["pen_pictures"], text["pen_folders"] };
+                }
+                else labels = Regex.Matches(hero, "<b data-t=\"pen_\\w+\">([^<]*)</b>").Select(m => m.Groups[1].Value).ToArray();
+                Assert.True(labels.SequenceEqual(expected), $"REL-080 {page} labels its pens: " + string.Join(", ", labels));
+                Assert.True(Regex.IsMatch(hero, "<source media=\"\\(max-width: 1179px\\)\" srcset=\"[^\"]*hero-phone-day"), $"REL-080 {page} has an upright picture below 1180 px");
+            }
+        }
+
+        [Fact]
+        public void The_orange_document_is_in_four_places_and_home_at_the_end()
+        {
+            foreach (var (page, html) in BuiltSite.Value)
+            {
+                var found = Regex.Matches(html, "<img class=\"stray stray-(\\d)\" src=\"[^\"]*yard/runaway-(\\d)\\.webp\"[^>]* alt=\"([^\"]*)\"").ToList();
+                if (page == "privacy.html") { Assert.True(found.Count == 0, "REL-081 not on the privacy policy"); continue; }
+                Assert.True(string.Concat(found.Select(m => m.Groups[2].Value)) == "1234" && Regex.Matches(html, "runaway-").Count == 4, $"REL-081 {page} shows it four times, in order");
+                Assert.True(found.Select(m => m.Groups[3].Value).Where(a => a.Length > 5).Distinct().Count() == 4, $"REL-081 {page} says what is seen each time");
+                var sections = found.Select(m => Regex.Matches(html.Substring(0, m.Index), "<section id=\"(\\w+)\"").Last().Groups[1].Value);
+                Assert.True(sections.SequenceEqual(new[] { "features", "more", "languages", "download" }), $"REL-081 {page}: " + string.Join(", ", sections));
+            }
+        }
+
+        [Fact]
+        public void The_smaller_features_are_a_list_in_four_groups()
+        {
+            var list = Regex.Match(SiteHtml, "<section id=\"more\".*?</section>", RegexOptions.Singleline).Value;
+            var groups = Regex.Matches(list, "<h3 [^>]*>([^<]*)</h3>\\s*<dl>(.*?)</dl>", RegexOptions.Singleline)
+                .Select(g => g.Groups[1].Value + ": " + string.Join(", ", Regex.Matches(g.Groups[2].Value, "<dt data-t=\"(\\w+)_h\"").Select(m => m.Groups[1].Value)));
+            Assert.Equal("Where fences stay: snap, stacks, screens | While you work: front, showdesktop, openall | " +
+                         "Keeping and undoing: layouts, profiles, undo | Looks and accessibility: theme, access, windows", string.Join(" | ", groups)); // REL-082
+            Assert.True(!Regex.IsMatch(list, "<svg|aria-hidden"), "REL-082 a plain list, without icons");
+        }
+
+        [Fact]
+        public void The_website_has_a_day_and_a_dusk_version()
+        {
+            const string dark = "(prefers-color-scheme: dark)";
+            foreach (var name in new[] { "hero-dusk-1440.webp", "hero-phone-dusk.webp", "screenshot-app.webp" })
+                Assert.True(Regex.IsMatch(SiteHtml, "<source media=\"[^\"]*" + Regex.Escape(dark) + "\" srcset=\"[^\"]*" + Regex.Escape(name)), "REL-083 at dusk: " + name);
+            foreach (var name in new[] { "hero-day-1440.webp", "screenshot-app-light.webp" })
+                Assert.True(Regex.IsMatch(SiteHtml, "<img [^>]*src=\"[^\"]*" + Regex.Escape(name)), "REL-083 by day: " + name);
+            foreach (Match day in Regex.Matches(SiteCss, @"url\(""(yard/[\w-]+)-day\.webp""\)"))
+                Assert.True(SiteCss.Contains($"url(\"{day.Groups[1].Value}-dusk.webp\")"), "REL-083 has a dusk version: " + day.Value);
+            Assert.True(SiteCss.Contains("@media " + dark), "REL-083 the colors follow the setting");
+        }
+
+        [Fact]
+        public void Text_on_the_website_has_enough_contrast_by_day_and_at_dusk()
+        {
+            var roots = Regex.Matches(SiteCss, @":root \{(?<vars>[^}]*--ink:[^}]*)\}").Select(m =>
+                Regex.Matches(m.Groups["vars"].Value, @"--([\w-]+): (#[0-9a-f]{6});").ToDictionary(v => v.Groups[1].Value, v => v.Groups[2].Value)).ToList();
+            Assert.True(roots.Count == 2, "REL-084 colors by day and at dusk");
+            foreach (var colors in roots)
+                foreach (var (text, ground) in new[] { ("ink", "paint"), ("ink", "lawn"), ("ink", "key"), ("soft", "paint"), ("hedge", "paint"), ("hedge", "lawn"), ("hedge-ink", "hedge") })
+                {
+                    double a = Light(colors[text]), b = Light(colors[ground]);
+                    double contrast = (Math.Max(a, b) + 0.05) / (Math.Min(a, b) + 0.05);
+                    Assert.True(contrast >= 4.5, $"REL-084 {text} {colors[text]} on {ground} {colors[ground]}: {contrast:0.0}");
+                }
+
+            static double Light(string hex)
+            {
+                double Part(int at)
+                {
+                    double c = Convert.ToInt32(hex.Substring(at, 2), 16) / 255.0;
+                    return c <= 0.04045 ? c / 12.92 : Math.Pow((c + 0.055) / 1.055, 2.4);
+                }
+                return 0.2126 * Part(1) + 0.7152 * Part(3) + 0.0722 * Part(5);
+            }
+        }
+
+        [Fact]
+        public void Nothing_on_the_website_moves_by_itself()
+        {
+            var videos = Regex.Matches(SiteHtml, "<video [^>]*>").Select(m => m.Value).ToList();
+            Assert.True(videos.Count == 2 && videos.All(v => v.Contains(" controls ") && !v.Contains("autoplay") && v.Contains(" poster=\"")), "REL-085 both videos wait for the visitor: " + string.Join(" ", videos));
+            Assert.True(!Regex.IsMatch(SiteCss, @"@keyframes|animation"), "REL-085 no animation");
+            Assert.True(Regex.IsMatch(SiteCss, @"@media \(prefers-reduced-motion: reduce\) \{ html \{ scroll-behavior: auto;"), "REL-085 links jump when less motion is asked for");
+        }
+
+        [Fact]
+        public void The_websites_fonts_are_its_own_and_come_with_their_license()
+        {
+            var faces = Regex.Matches(SiteCss, @"@font-face \{ font-family: ""([^""]+)"";[^}]*url\(""(fonts/[^""]+)""\)").Select(m => (Family: m.Groups[1].Value, File: m.Groups[2].Value)).ToList();
+            Assert.True(faces.Count(f => f.Family == "National Park") == 2 && faces.Any(f => f.Family == "Nunito Cyrillic"), "REL-086 National Park, and Nunito for Cyrillic");
+            var folder = Path.Combine(CfgSpecKit.RepoRoot(), "site");
+            Assert.True(faces.All(f => File.Exists(Path.Combine(folder, f.File))), "REL-086 the files are there");
+            foreach (var name in new[] { "NationalPark", "Nunito" })
+                Assert.Contains("SIL OPEN FONT LICENSE Version 1.1", File.ReadAllText(Path.Combine(folder, "fonts", $"OFL-{name}.txt"))); // REL-086
+        }
+
+        [Fact]
+        public void The_pictures_of_the_app_stand_on_the_websites_lawn()
+        {
+            foreach (var tool in new[] { "Screenshots", "DemoVideo" })
+            {
+                var code = CfgSpecKit.ReadRepoFile($@"tools\{tool}\Program.cs");
+                Assert.True(code.Contains("Path.Combine(\"site\", \"yard\", \"wallpaper-day.webp\")"), $"REL-087 {tool} uses the website's lawn");
+                Assert.True(!Regex.IsMatch(code, "gdigrab|CopyFromScreen|ddagrab"), $"REL-087 {tool} doesn't record the screen");
+            }
+            Assert.True(File.Exists(Path.Combine(CfgSpecKit.RepoRoot(), "site", "yard", "wallpaper-day.webp")), "REL-087 the lawn is there");
         }
     }
 }

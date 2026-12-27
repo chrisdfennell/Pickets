@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title data-t="title">Pickets: your desktop, sorted into fences</title>
   <meta name="description" content="Pickets (formerly OpenFences) is a free, open-source alternative to Stardock Fences that organizes your Windows desktop into movable, resizable fences, with live system monitor fences for CPU, GPU, memory, disk and network." data-t-content="description">
   <link rel="canonical" href="https://chrisdfennell.github.io/Pickets/">
@@ -35,6 +36,7 @@
   <link rel="alternate" hreflang="ko" href="https://chrisdfennell.github.io/Pickets/ko/">
   <link rel="alternate" hreflang="x-default" href="https://chrisdfennell.github.io/Pickets/">
   <link rel="icon" href="assets/open-fence.png">
+  <link rel="preload" href="fonts/national-park-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -86,169 +88,224 @@
 
 <main>
   <div class="hero">
+    <div class="stage">
+      <picture>
+        <source media="(max-width: 1179px) and (prefers-color-scheme: dark)" srcset="yard/hero-phone-dusk.webp" width="1000" height="1100">
+        <source media="(max-width: 1179px)" srcset="yard/hero-phone-day.webp" width="1000" height="1100">
+        <source media="(prefers-color-scheme: dark)" srcset="yard/hero-dusk-1440.webp 1440w, yard/hero-dusk-2880.webp 2880w" sizes="(max-width: 2100px) 100vw, 2100px">
+        <img src="yard/hero-day-1440.webp" srcset="yard/hero-day-1440.webp 1440w, yard/hero-day-2880.webp 2880w" sizes="(max-width: 2100px) 100vw, 2100px" width="2880" height="1500" fetchpriority="high"
+             alt="A lawn seen from above: papers, pictures and folders lie in neat rows inside white picket fences, and a few stray files are scattered on the grass" data-t-alt="hero_alt">
+      </picture>
+      <span class="sign sign-documents"><b data-t="pen_documents">Documents</b></span>
+      <span class="sign sign-pictures"><b data-t="pen_pictures">Pictures</b></span>
+      <span class="sign sign-folders"><b data-t="pen_folders">Folders</b></span>
+    </div>
     <div class="wrap">
-      <img class="hero-icon" src="assets/open-fence.png" alt="Pickets icon" data-t-alt="icon_alt">
-      <h1 data-t="h1">Your desktop, sorted into fences</h1>
-      <p class="lead" data-t="lead">Pickets is a free, open-source app for Windows 10 and 11 that groups your desktop icons into movable, resizable fences, so the clutter turns into something you can actually find things in.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://github.com/chrisdfennell/Pickets/releases/latest" data-t="cta_download">Download for Windows</a>
-        <a class="btn btn-ghost" href="https://github.com/chrisdfennell/Pickets" data-t="cta_source">View the source</a>
+      <div class="hero-text">
+        <h1 data-t="h1">Your desktop, sorted into fences</h1>
+        <p class="lead" data-t="lead">Pickets is a free, open-source app for Windows 10 and&nbsp;11 that groups your desktop icons into movable, resizable fences, so the clutter turns into something you can actually find things in.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/chrisdfennell/Pickets/releases/latest" data-t="cta_download">Download for Windows</a>
+          <a class="btn btn-quiet" href="https://github.com/chrisdfennell/Pickets" data-t="cta_source">View the source</a>
+        </div>
       </div>
-      <p class="install" data-t="install">Or from a terminal: <code>winget install chrisdfennell.Pickets</code></p>
-      <p class="meta" data-t="meta">Formerly OpenFences · Free and open source (MIT) · x64 and ARM64 · Updates itself</p>
-      <img class="hero-shot" src="assets/screenshot-desktop.png"
-           alt="Fences on a Windows desktop: Apps, Documents and System fences, a Projects folder portal, a rolled-up Archive fence, a Recent files list and a PC system monitor" data-t-alt="desktop_alt">
+    </div>
+  </div>
+  <div class="rail">
+    <div class="wrap">
+      <p data-t="install">Or from a terminal: <code>winget install chrisdfennell.Pickets</code></p>
+      <p data-t="meta">Formerly OpenFences · Free and open source (MIT) · x64 and ARM64 · Updates itself</p>
     </div>
   </div>
 
   <section id="tour">
-    <div class="wrap">
-      <h2 data-t="tour_h">See it in action</h2>
-      <p class="section-lead" data-t="tour_p">Tabs, rolling fences up, search, Quick Look, the system monitor, backgrounds, and light and dark, in half a minute.</p>
-      <video src="assets/pickets-tour.mp4" poster="assets/screenshot-desktop.png" autoplay muted loop playsinline controls
-             aria-label="A tour of Pickets: fences with tabs, rolling a fence up, searching every fence, Quick Look, a live system monitor, picture and video backgrounds, and switching between light and dark" data-t-aria-label="tour_aria"
-             style="width:100%;border-radius:12px;border:1px solid var(--border)"></video>
+    <div class="wrap tour">
+      <div class="tour-text">
+        <h2 data-t="tour_h">See it in action</h2>
+        <p data-t="tour_p">Tabs, rolling fences up, search, Quick Look, the system monitor, backgrounds, and light and dark, in half a minute.</p>
+      </div>
+      <video class="shot" src="assets/pickets-tour.mp4" poster="assets/screenshot-tour.webp" width="1280" height="720" preload="none" controls muted playsinline
+             aria-label="A tour of Pickets: fences with tabs, rolling a fence up, searching every fence, Quick Look, a live system monitor, picture and video backgrounds, and switching between light and dark" data-t-aria-label="tour_aria"></video>
     </div>
   </section>
 
   <section id="features">
     <div class="wrap">
-      <h2 data-t="features_h">What it does</h2>
-      <p class="section-lead" data-t="features_p">Your files stay exactly where they are on your desktop. A fence only decides where each item is shown, and quitting Pickets brings your normal desktop icons back.</p>
+      <div class="opening">
+        <div>
+          <h2 data-t="features_h">What it does</h2>
+          <p class="large" data-t="features_p">Your files stay exactly where they are on your desktop. A fence only decides where each item is shown, and quitting Pickets brings your normal desktop icons back.</p>
+        </div>
+        <img class="stray stray-1" src="yard/runaway-1.webp" width="600" height="600" loading="lazy" alt="An orange document squeezes through a gap in a white picket fence" data-t-alt="stray1_alt">
+      </div>
 
-      <div class="features">
-        <div class="feature"><span class="glyph" aria-hidden="true">▦</span>
+      <figure class="f-items">
+        <img class="shot" src="assets/screenshot-desktop.webp" width="2160" height="1080" loading="lazy" alt="Fences on a Windows desktop: Apps, Documents and System fences, a Projects folder portal, a rolled-up Archive fence, a Recent files list and a PC system monitor" data-t-alt="desktop_alt">
+        <figcaption>
           <h3 data-t="items_h">Fences for your real desktop items</h3>
-          <p data-t="items_p">Every desktop item lives in exactly one fence. Drag tiles between fences, into Explorer or into any app.</p></div>
-        <div class="feature"><span class="glyph" aria-hidden="true">⚡</span>
+          <p data-t="items_p">Every desktop item lives in exactly one fence. Drag tiles between fences, into Explorer or into any app.</p>
+        </figcaption>
+      </figure>
+
+      <div class="f-sort">
+        <div>
           <h3 data-t="sort_h">Sorts itself</h3>
-          <p data-t="sort_p">One click sorts your desktop into Apps, Documents and System. Rules send new files to the right fence automatically.</p></div>
-        <div class="feature"><span class="glyph" aria-hidden="true">🗁</span>
+          <p data-t="sort_p">One click sorts your desktop into Apps, Documents and System. Rules send new files to the right fence automatically.</p>
+        </div>
+        <img class="shot" src="assets/screenshot-sort.webp" width="1620" height="870" loading="lazy" alt="Three fences after sorting: Apps, Documents and System" data-t-alt="sort_alt">
+      </div>
+
+      <div class="f-pair">
+        <div class="f-portal">
+          <img class="shot" src="assets/screenshot-portal.webp" width="930" height="540" loading="lazy" alt="A folder portal named Projects with subfolders and files" data-t-alt="portal_alt">
           <h3 data-t="portals_h">Folder portals</h3>
-          <p data-t="portals_p">Show any folder as a live fence and browse into its subfolders without opening Explorer.</p></div>
-        <div class="feature"><span class="glyph" aria-hidden="true">📈</span>
-          <h3 data-t="monitor_h">System monitor</h3>
-          <p data-t="monitor_p">Live CPU, GPU, memory, disk, network and battery readings with graphs, in a fence you arrange tile by tile.</p></div>
-        <div class="feature"><span class="glyph" aria-hidden="true">⌕</span>
-          <h3 data-t="search_h">Search everything</h3>
-          <p data-t="search_p">Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd> to find any item in any fence. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>H</kbd> hides or shows them all. Every shortcut can be changed in Settings.</p></div>
-        <div class="feature"><span class="glyph" aria-hidden="true">▤</span>
+          <p data-t="portals_p">Show any folder as a live fence and browse into its subfolders without opening Explorer.</p>
+        </div>
+        <div class="f-tabs">
           <h3 data-t="tabs_h">Tabs inside fences</h3>
-          <p data-t="tabs_p">Split a busy fence into tabs. Drag tiles onto a tab to move them; <kbd>Ctrl</kbd>+<kbd>Tab</kbd> switches.</p></div>
-        <div class="feature"><span class="glyph" aria-hidden="true">◉</span>
-          <h3 data-t="quicklook_h">Quick Look</h3>
-          <p data-t="quicklook_p">Press <kbd>Space</kbd> on a tile for a big preview of pictures, videos, audio and text, then use the arrow keys to flip through.</p></div>
-        <div class="feature"><span class="glyph" aria-hidden="true">⇕</span>
+          <p data-t="tabs_p">Split a busy fence into tabs. Drag tiles onto a tab to move them; <kbd>Ctrl</kbd>+<kbd>Tab</kbd> switches.</p>
+          <img class="shot" src="assets/screenshot-tabs.webp" width="930" height="720" loading="lazy" alt="A rolled-up Archive fence above a Documents fence with the tabs Work and Personal" data-t-alt="tabs_alt">
           <h3 data-t="rollup_h">Roll up and peek</h3>
-          <p data-t="rollup_p">Double-click a title to roll a fence up; rest the mouse on it to peek inside.</p></div>
-        <div class="feature"><span class="glyph" aria-hidden="true">☷</span>
-          <h3 data-t="stacks_h">Stacks</h3>
-          <p data-t="stacks_p">Fences snapped one under another stay together: roll one up and the ones below move up with it. Drag a title bar to move one fence, <kbd>Alt</kbd>-drag to move the whole stack, or keep just one fence open per stack.</p></div>
-        <div class="feature"><span class="glyph" aria-hidden="true">◧</span>
-          <h3 data-t="snap_h">Snap, style, lock</h3>
-          <p data-t="snap_p">Fences snap to screen edges and each other. Pick colors, frosted glass and title sizes, or lock a fence in place.</p></div>
-        <div class="feature"><span class="glyph" aria-hidden="true">⤒</span>
-          <h3 data-t="front_h">Fences in front</h3>
-          <p data-t="front_p"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> brings every fence above your open apps, so you can use them without minimizing anything. Press it again, or switch to another app, and they go back.</p></div>
-        <div class="feature"><span class="glyph" aria-hidden="true">▭</span>
-          <h3 data-t="showdesktop_h">Still there on Show desktop</h3>
-          <p data-t="showdesktop_p">Press <kbd>Win</kbd>+<kbd>D</kbd> (or click the far corner of the taskbar) and your fences stay on the desktop instead of disappearing with your windows.</p></div>
-        <div class="feature"><span class="glyph" aria-hidden="true">▶</span>
-          <h3 data-t="openall_h">Open all, Close all</h3>
-          <p data-t="openall_p">Open everything in a fence at once, like a Work fence that starts your work apps. Close all closes those apps the way their own close button does, so they still ask to save your work.</p></div>
-        <div class="feature"><span class="glyph" aria-hidden="true">⇄</span>
-          <h3 data-t="profiles_h">Desktop profiles</h3>
-          <p data-t="profiles_p">Keep separate arrangements, such as Work and Home, and switch from the tray, with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd>, or automatically at a time of day.</p></div>
-        <div class="feature"><span class="glyph" aria-hidden="true">↶</span>
-          <h3 data-t="undo_h">Undo</h3>
-          <p data-t="undo_p"><kbd>Ctrl</kbd>+<kbd>Z</kbd> in a fence undoes moving tiles, removing them, tab changes, a deleted fence or Auto-Import: up to 30 steps.</p></div>
-        <div class="feature"><span class="glyph" aria-hidden="true">↺</span>
-          <h3 data-t="layouts_h">Saved layouts</h3>
-          <p data-t="layouts_p">Save and restore whole layouts, or export them to another PC. One is saved automatically before big changes.</p></div>
-        <div class="feature"><span class="glyph" aria-hidden="true">▣</span>
-          <h3 data-t="screens_h">Multi-monitor aware</h3>
-          <p data-t="screens_p">Each fence remembers where it goes for every monitor setup, and is never left off-screen when you undock.</p></div>
-        <div class="feature"><span class="glyph" aria-hidden="true">◐</span>
-          <h3 data-t="theme_h">Light or dark</h3>
-          <p data-t="theme_p">Follows Windows' light or dark mode, or pick one in Settings. Windows, menus and fences all switch; fences keep the colors you gave them.</p></div>
-        <div class="feature"><span class="glyph" aria-hidden="true">◎</span>
-          <h3 data-t="access_h">Accessible</h3>
-          <p data-t="access_p">Narrator reads every fence and tile, <kbd>F6</kbd> moves between fences, <kbd>F1</kbd> lists every shortcut, and Windows high-contrast themes are used throughout.</p></div>
-        <div class="feature"><span class="glyph" aria-hidden="true">☰</span>
-          <h3 data-t="windows_h">Feels like Windows</h3>
-          <p data-t="windows_p">Windows' own right-click menu, picture and video thumbnails, rename in place and full keyboard support.</p></div>
+          <p data-t="rollup_p">Double-click a title to roll a fence up; rest the mouse on it to peek inside.</p>
+        </div>
+      </div>
+
+      <div class="f-search">
+        <h3 data-t="find_h">Find anything in a keystroke</h3>
+        <div>
+          <p data-t="search_p">Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd> to find any item in any fence. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>H</kbd> hides or shows them all. Every shortcut can be changed in Settings.</p>
+          <p data-t="find_p">Search lists matches from every fence, brings the fences to the front and fades out everything that doesn't match. Press <kbd>Enter</kbd> to open.</p>
+        </div>
+        <img class="shot" src="assets/screenshot-search.webp" width="2160" height="1080" loading="lazy" alt="The Pickets search box listing matching items while non-matching tiles fade out" data-t-alt="find_alt">
+      </div>
+
+      <div class="f-look">
+        <img class="shot" src="assets/screenshot-quicklook.webp" width="2160" height="1080" loading="lazy" alt="Quick Look previewing a picture from a fence" data-t-alt="peek_alt">
+        <div>
+          <h3 data-t="peek_h">Peek without opening</h3>
+          <p data-t="peek_p">Select a tile and press <kbd>Space</kbd>. Quick Look shows pictures, plays video and audio, and displays text and code, right over your desktop. The arrow keys flip through the rest.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section>
-    <div class="wrap split">
-      <video src="assets/backgrounds-demo.mp4" autoplay muted loop playsinline
-             aria-label="A fence gets a picture background, another a looping video; both fade with the fence's transparency" data-t-aria-label="bg_aria"
-             style="width:100%;border-radius:12px;border:1px solid var(--border)"></video>
-      <div>
-        <h2 data-t="bg_h">Pictures and videos behind your icons</h2>
-        <p class="section-lead" data-t="bg_p">Give any fence a picture or a looping video background. It fades with the fence's transparency, can be darkened so labels stay readable, and pauses while the fence is hidden or rolled up.</p>
-      </div>
+  <section id="backgrounds">
+    <div class="wrap bg">
+      <h2 data-t="bg_h">Pictures and videos behind your icons</h2>
+      <p data-t="bg_p">Give any fence a picture or a looping video background. It fades with the fence's transparency, can be darkened so labels stay readable, and pauses while the fence is hidden or rolled up.</p>
+      <video class="shot" src="assets/backgrounds-demo.mp4" poster="assets/screenshot-backgrounds.webp" width="1280" height="720" preload="none" controls muted loop playsinline
+             aria-label="A fence gets a picture background, another a looping video; both fade with the fence's transparency" data-t-aria-label="bg_aria"></video>
     </div>
   </section>
 
   <section id="monitor">
-    <div class="wrap split">
-      <div>
+    <div class="wrap monitor">
+      <div class="monitor-main">
         <h2 data-t="pc_h">Keep an eye on your PC</h2>
-        <p class="section-lead" data-t="pc_p">A system monitor fence shows live readings right on your desktop: CPU and each of its cores, memory, GPU, free space on every drive, disk and network speed, your connection's local address (and public one, if you turn it on), battery and the time. Add, remove, rename and reorder tiles, turn graphs off, and let warning colors tell you when something's busy, nearly full or running low. Double-click a reading for Task Manager or the matching Windows settings.</p>
+        <img class="shot" src="assets/screenshot-monitor.webp" width="1590" height="738" loading="lazy" alt="A system monitor fence with CPU, memory, GPU, per-core, network, disk activity, drive space and battery tiles, next to a compact list-view monitor" data-t-alt="monitor_alt">
+        <p data-t="pc_p">A system monitor fence shows live readings right on your desktop: CPU and each of its cores, memory, GPU, free space on every drive, disk and network speed, your connection's local address (and public one, if you turn it on), battery and the time. Add, remove, rename and reorder tiles, turn graphs off, and let warning colors tell you when something's busy, nearly full or running low. Double-click a reading for Task Manager or the matching Windows settings.</p>
         <p data-t="pc_p2">It reads only what its tiles show, straight from Windows: just what its graphs need while it's rolled up, and nothing at all while it's hidden or the PC is locked.</p>
       </div>
-      <img src="assets/screenshot-monitor.png" alt="A system monitor fence with CPU, memory, GPU, per-core, network, disk activity, drive space and battery tiles, next to a compact list-view monitor" data-t-alt="monitor_alt">
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap split">
-      <img src="assets/screenshot-monitor-settings.png" alt="Settings, System monitor: update interval, graph length, units, warning colors and the tile editor" data-t-alt="settings_alt">
-      <div>
-        <h2 data-t="settings_h">Tuned in Settings</h2>
-        <p class="section-lead" data-t="settings_p">Settings has a System monitor section: choose how often monitors update and how much history the graphs show, switch speeds to Mbps, turn warning colors on or off, and edit any monitor's tiles in one list.</p>
+      <div class="monitor-settings">
+        <img class="shot" src="assets/screenshot-monitor-settings.webp" width="1620" height="2010" loading="lazy" alt="Settings, System monitor: update interval, graph length, units, warning colors and the tile editor" data-t-alt="settings_alt">
+        <h3 data-t="settings_h">Tuned in Settings</h3>
+        <p data-t="settings_p">Settings has a System monitor section: choose how often monitors update and how much history the graphs show, switch speeds to Mbps, turn warning colors on or off, and edit any monitor's tiles in one list.</p>
       </div>
     </div>
   </section>
 
-  <section>
-    <div class="wrap split">
+  <section id="app">
+    <div class="wrap app">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshot-app.webp">
+        <img class="shot" src="assets/screenshot-app-light.webp" width="1620" height="1080" loading="lazy" alt="The Pickets window: quick actions and a list of fences with their state" data-t-alt="app_alt">
+      </picture>
       <div>
         <h2 data-t="app_h">Everything in one place</h2>
-        <p class="section-lead" data-t="app_p">The Pickets window lists every fence and what it's doing, with one-click actions to open, close, locate or delete it, plus simple switches for every setting.</p>
-      </div>
-      <img src="assets/screenshot-app.png" alt="The Pickets window: quick actions and a list of fences with their state" data-t-alt="app_alt">
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap split">
-      <img src="assets/screenshot-quicklook.png" alt="Quick Look previewing a picture from a fence" data-t-alt="peek_alt">
-      <div>
-        <h2 data-t="peek_h">Peek without opening</h2>
-        <p class="section-lead" data-t="peek_p">Select a tile and press <kbd>Space</kbd>. Quick Look shows pictures, plays video and audio, and displays text and code, right over your desktop.</p>
+        <p data-t="app_p">The Pickets window lists every fence and what it's doing, with one-click actions to open, close, locate or delete it, plus simple switches for every setting.</p>
       </div>
     </div>
   </section>
 
-  <section>
-    <div class="wrap split">
-      <div>
-        <h2 data-t="find_h">Find anything in a keystroke</h2>
-        <p class="section-lead" data-t="find_p">Search lists matches from every fence, brings the fences to the front and fades out everything that doesn't match. Press <kbd>Enter</kbd> to open.</p>
+  <section id="more" class="lawn">
+    <div class="wrap">
+      <div class="opening">
+        <h2 data-t="more_h">Everything else it does</h2>
+        <img class="stray stray-2" src="yard/runaway-2.webp" width="600" height="500" loading="lazy" alt="The orange document lies in the grass" data-t-alt="stray2_alt">
       </div>
-      <img src="assets/screenshot-search.png" alt="The Pickets search box listing matching items while non-matching tiles fade out" data-t-alt="find_alt">
+      <div class="more">
+      <h3 data-t="group_place">Where fences stay</h3>
+      <dl>
+        <div>
+          <dt data-t="snap_h">Snap, style, lock</dt>
+          <dd data-t="snap_p">Fences snap to screen edges and each other. Pick colors, frosted glass and title sizes, or lock a fence in place.</dd>
+        </div>
+        <div>
+          <dt data-t="stacks_h">Stacks</dt>
+          <dd data-t="stacks_p">Fences snapped one under another stay together: roll one up and the ones below move up with it. Drag a title bar to move one fence, <kbd>Alt</kbd>-drag to move the whole stack, or keep just one fence open per stack.</dd>
+        </div>
+        <div>
+          <dt data-t="screens_h">Multi-monitor aware</dt>
+          <dd data-t="screens_p">Each fence remembers where it goes for every monitor setup, and is never left off-screen when you undock.</dd>
+        </div>
+      </dl>
+      <h3 data-t="group_work">While you work</h3>
+      <dl>
+        <div>
+          <dt data-t="front_h">Fences in front</dt>
+          <dd data-t="front_p"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> brings every fence above your open apps, so you can use them without minimizing anything. Press it again, or switch to another app, and they go back.</dd>
+        </div>
+        <div>
+          <dt data-t="showdesktop_h">Still there on Show desktop</dt>
+          <dd data-t="showdesktop_p">Press <kbd>Win</kbd>+<kbd>D</kbd> (or click the far corner of the taskbar) and your fences stay on the desktop instead of disappearing with your windows.</dd>
+        </div>
+        <div>
+          <dt data-t="openall_h">Open all, Close all</dt>
+          <dd data-t="openall_p">Open everything in a fence at once, like a Work fence that starts your work apps. Close all closes those apps the way their own close button does, so they still ask to save your work.</dd>
+        </div>
+      </dl>
+      <h3 data-t="group_keep">Keeping and undoing</h3>
+      <dl>
+        <div>
+          <dt data-t="layouts_h">Saved layouts</dt>
+          <dd data-t="layouts_p">Save and restore whole layouts, or export them to another PC. One is saved automatically before big changes.</dd>
+        </div>
+        <div>
+          <dt data-t="profiles_h">Desktop profiles</dt>
+          <dd data-t="profiles_p">Keep separate arrangements, such as Work and Home, and switch from the tray, with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd>, or automatically at a time of day.</dd>
+        </div>
+        <div>
+          <dt data-t="undo_h">Undo</dt>
+          <dd data-t="undo_p"><kbd>Ctrl</kbd>+<kbd>Z</kbd> in a fence undoes moving tiles, removing them, tab changes, a deleted fence or Auto-Import: up to 30 steps.</dd>
+        </div>
+      </dl>
+      <h3 data-t="group_look">Looks and accessibility</h3>
+      <dl>
+        <div>
+          <dt data-t="theme_h">Light or dark</dt>
+          <dd data-t="theme_p">Follows Windows' light or dark mode, or pick one in Settings. Windows, menus and fences all switch; fences keep the colors you gave them.</dd>
+        </div>
+        <div>
+          <dt data-t="access_h">Accessible</dt>
+          <dd data-t="access_p">Narrator reads every fence and tile, <kbd>F6</kbd> moves between fences, <kbd>F1</kbd> lists every shortcut, and Windows high-contrast themes are used throughout.</dd>
+        </div>
+        <div>
+          <dt data-t="windows_h">Feels like Windows</dt>
+          <dd data-t="windows_p">Windows' own right-click menu, picture and video thumbnails, rename in place and full keyboard support.</dd>
+        </div>
+      </dl>
+      </div>
     </div>
   </section>
 
   <section id="languages">
-    <div class="wrap">
-      <h2 data-t="lang_h">Speaks your language</h2>
-      <p class="section-lead" data-t="lang_p">Pickets speaks 27 languages. A new installation starts in your Windows display language when it's one of them. To switch, choose <strong>Settings → General → Language</strong>, then quit and reopen Pickets.</p>
-      <p data-t="lang_page">This page comes in all of them too:</p>
+    <div class="wrap languages">
+      <div>
+        <h2 data-t="lang_h">Speaks your language</h2>
+        <p data-t="lang_p">Pickets speaks 27 languages. A new installation starts in your Windows display language when it's one of them. To switch, choose <strong>Settings → General → Language</strong>, then quit and reopen Pickets.</p>
+        <p data-t="lang_page">This page comes in all of them too:</p>
+        <img class="stray stray-3" src="yard/runaway-3.webp" width="600" height="600" loading="lazy" alt="The orange document leans against a fence post" data-t-alt="stray3_alt">
+      </div>
       <ul class="lang-list">
         <li><a href="./" lang="en" hreflang="en" aria-current="page">English (US)</a></li>
         <li><a href="id/" lang="id" hreflang="id">Bahasa Indonesia</a></li>
@@ -283,8 +340,14 @@
 
   <section id="download">
     <div class="wrap">
-      <h2 data-t="dl_h">Download</h2>
-      <p class="section-lead" data-t="dl_p">Get the latest version from the <a href="https://github.com/chrisdfennell/Pickets/releases/latest">releases page</a> or with winget. After that, Pickets checks for new versions itself and installs them on request.</p>
+      <div class="opening">
+        <div>
+          <h2 data-t="dl_h">Download</h2>
+          <p data-t="dl_p">Get the latest version from the <a href="https://github.com/chrisdfennell/Pickets/releases/latest">releases page</a> or with winget. After that, Pickets checks for new versions itself and installs them on request.</p>
+          <a class="btn btn-primary" href="https://github.com/chrisdfennell/Pickets/releases/latest" data-t="cta_download">Download for Windows</a>
+        </div>
+        <img class="stray stray-4" src="yard/runaway-4.webp" width="600" height="500" loading="lazy" alt="The orange document is back in its pen, and the gate is shut" data-t-alt="stray4_alt">
+      </div>
       <div class="steps">
         <div class="step">
           <h3 data-t="dl_inst_h">Installer (recommended)</h3>
@@ -319,10 +382,10 @@
     </div>
   </section>
 
-  <section>
+  <section id="source" class="fine">
     <div class="wrap">
       <h2 data-t="os_h">Open source</h2>
-      <p class="section-lead" data-t="os_p">Pickets is developed in the open on GitHub under the MIT license. Every release is built from a tagged commit in that repository by GitHub Actions, after the automated tests pass.</p>
+      <p data-t="os_p">Pickets is developed in the open on GitHub under the MIT license. Every release is built from a tagged commit in that repository by GitHub Actions, after the automated tests pass.</p>
       <div class="steps">
         <div class="step"><h3 data-t="os_src_h">Source code</h3><p><a href="https://github.com/chrisdfennell/Pickets">github.com/chrisdfennell/Pickets</a></p></div>
         <div class="step"><h3 data-t="os_spec_h">Spec-driven</h3><p data-t="os_spec_p">What Pickets does is written down as <a href="https://github.com/chrisdfennell/Pickets/blob/master/docs/specs/README.md">numbered requirements</a>. Every change starts with a requirement and a test that names it (with <a href="https://github.com/github/spec-kit">GitHub Spec Kit</a>), and CI checks that the two agree.</p></div>
@@ -332,12 +395,12 @@
     </div>
   </section>
 
-  <section id="signing">
+  <section id="signing" class="fine">
     <div class="wrap">
       <h2 data-t="sign_h">Code signing policy</h2>
       <!-- After SignPath approval, add above the paragraph below:
            <p>Free code signing provided by <a href="https://about.signpath.io">SignPath.io</a>, certificate by <a href="https://signpath.org">SignPath Foundation</a>.</p> -->
-      <p class="section-lead" data-t="sign_p">Only official releases of Pickets are signed. A release is signed only when it is built by the project's GitHub Actions workflow from a tagged commit in the <a href="https://github.com/chrisdfennell/Pickets">official repository</a>, after the automated tests pass. Locally built copies and forks are not signed with the project's certificate.</p>
+      <p data-t="sign_p">Only official releases of Pickets are signed. A release is signed only when it is built by the project's GitHub Actions workflow from a tagged commit in the <a href="https://github.com/chrisdfennell/Pickets">official repository</a>, after the automated tests pass. Locally built copies and forks are not signed with the project's certificate.</p>
       <div class="steps">
         <div class="step"><h3 data-t="sign_c_h">Committers and reviewers</h3><p data-t="sign_c_p"><a href="https://github.com/chrisdfennell">Christopher Fennell</a> (maintainer). Outside contributions arrive as pull requests and are reviewed by the maintainer before merging.</p></div>
         <div class="step"><h3 data-t="sign_a_h">Approvers</h3><p data-t="sign_a_p"><a href="https://github.com/chrisdfennell">Christopher Fennell</a> approves each release before it is signed.</p></div>
@@ -349,6 +412,7 @@
 </main>
 
 <footer class="site-footer">
+  <div class="fence-run" aria-hidden="true"></div>
   <div class="wrap">
     <span data-t="foot">© Christopher Fennell · MIT license · Not affiliated with or endorsed by Stardock. “Fences” is a trademark of its respective owner.</span>
     <nav aria-label="Footer" data-t-aria-label="nav_footer">

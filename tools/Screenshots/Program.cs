@@ -1,6 +1,7 @@
 // Renders the README screenshots from the real Pickets UI, filled with neutral demo content
 // (built-in Windows apps and made-up documents in a temp folder), so nobody's own desktop ends
-// up in the docs. Usage: dotnet run --project tools/Screenshots -- Pickets/Docs
+// up in the docs. Usage: dotnet run --project tools/Screenshots -- Pickets/Docs [path to ffmpeg.exe]
+// The pictures are written as WebP by ffmpeg: grass in a PNG takes megabytes.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -20,12 +21,14 @@ internal static class Program
     private const double Dpi = 144; // render at 1.5x for crisp images
     private static string _outDir = ".";
     private static string _demo = "";
+    private static string _ffmpeg = "ffmpeg";
 
     [STAThread]
     private static void Main(string[] args)
     {
         _outDir = Path.GetFullPath(args.Length > 0 ? args[0] : ".");
         Directory.CreateDirectory(_outDir);
+        if (args.Length > 1) _ffmpeg = args[1];
 
         var app = new System.Windows.Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
         // Same order as App.xaml: the color palette first, then the menu styles that use it.
@@ -55,16 +58,20 @@ internal static class Program
             // Icons load on a background thread; give them time to arrive.
             After(TimeSpan.FromSeconds(4), () =>
             {
-                SaveDesktop(fences, "screenshot-desktop.png", search: null);
-                SaveDesktop(fences, "screenshot-search.png", search: "no");
-                SaveWelcome("screenshot-welcome.png");
-                SaveAppWindow(fences, "screenshot-app.png");
+                SaveDesktop(fences, "screenshot-desktop.webp", search: null);
+                SaveDesktop(fences, "screenshot-search.webp", search: "no");
+                FenceWindow Fence(string name) => fences.First(f => f.FenceName == name);
+                SaveCloseUp("screenshot-sort.webp", 1080, 580, (Fence("Apps"), 50, 145), (Fence("Documents"), 510, 50), (Fence("System"), 510, 360));
+                SaveCloseUp("screenshot-portal.webp", 620, 360, (Fence("Projects"), 50, 50));
+                SaveCloseUp("screenshot-tabs.webp", 620, 480, (Fence("Archive"), 50, 40), (Fence("Documents"), 50, 130));
+                SaveWelcome("screenshot-welcome.webp");
+                SaveAppWindow(fences, "screenshot-app.webp");
                 UsePalette("Light");
-                SaveAppWindow(fences, "screenshot-app-light.png");
+                SaveAppWindow(fences, "screenshot-app-light.webp");
                 UsePalette("Dark");
-                SaveQuickLook(fences, "screenshot-quicklook.png");
-                SaveMonitors(monitors, "screenshot-monitor.png");
-                SaveMonitorSettings(monitors[0], "screenshot-monitor-settings.png");
+                SaveQuickLook(fences, "screenshot-quicklook.webp");
+                SaveMonitors(monitors, "screenshot-monitor.webp");
+                SaveMonitorSettings(monitors[0], "screenshot-monitor-settings.webp");
                 foreach (var f in fences.Concat(monitors)) f.Close();
                 Console.WriteLine("Saved screenshots to " + _outDir);
                 System.Windows.Application.Current.Shutdown();
@@ -91,11 +98,11 @@ internal static class Program
         var now = DateTime.Now;
         foreach (var (name, kb, ago) in new[]
                  {
-                     ("Quarterly Report.docx", 48, TimeSpan.FromMinutes(12)),
-                     ("Budget 2026.xlsx", 126, TimeSpan.FromHours(2)),
+                     ("Quarterly Report.pdf", 48, TimeSpan.FromMinutes(12)),
+                     ("Site Tour.mp4", 126, TimeSpan.FromHours(2)),
                      ("Meeting Notes.txt", 3, TimeSpan.FromHours(5)),
-                     ("Roadmap.pptx", 2310, TimeSpan.FromDays(2)),
-                     ("Invoice-1042.pdf", 214, TimeSpan.FromDays(6)),
+                     ("Interview.mp3", 2310, TimeSpan.FromDays(2)),
+                     ("Lease.pdf", 214, TimeSpan.FromDays(6)),
                      ("Team Photo.jpg", 3480, TimeSpan.FromDays(19)),
                      ("Design Assets.zip", 18200, TimeSpan.FromDays(41)),
                  })
@@ -109,7 +116,7 @@ internal static class Program
         var projects = Directory.CreateDirectory(Path.Combine(root, "Projects")).FullName;
         foreach (var dir in new[] { "Website Redesign", "Mobile App", "Annual Review" })
             Directory.CreateDirectory(Path.Combine(projects, dir));
-        foreach (var file in new[] { "Kickoff Agenda.docx", "Timeline.xlsx", "Notes.md" })
+        foreach (var file in new[] { "Agenda.pdf", "Timeline.txt", "Notes.txt" })
             File.WriteAllText(Path.Combine(projects, file), "");
 
         // Shortcuts to apps every Windows PC has.
@@ -146,8 +153,8 @@ internal static class Program
             new FenceModel
             {
                 Name = "Documents", AccentColor = "#3B82F6", Left = 530, Top = 60, Width = 520, Height = 290,
-                ItemPaths = new[] { "Quarterly Report.docx", "Budget 2026.xlsx", "Roadmap.pptx", "Meeting Notes.txt",
-                                    "Invoice-1042.pdf", "Design Assets.zip", "Team Photo.jpg", "Mountains.png" }.Select(D).ToList(),
+                ItemPaths = new[] { "Quarterly Report.pdf", "Site Tour.mp4", "Interview.mp3", "Meeting Notes.txt",
+                                    "Lease.pdf", "Design Assets.zip", "Team Photo.jpg", "Mountains.png" }.Select(D).ToList(),
                 // Tabs: work files on the first tab, personal ones on the second.
                 Tabs = new List<FenceTab>
                 {
@@ -167,7 +174,7 @@ internal static class Program
             },
             new FenceModel
             {
-                Name = "Projects", IsPortal = true, FolderPath = D("Projects"), AccentColor = "#8B5CF6",
+                Name = "Projects", IsPortal = true, FolderPath = D("Projects"), AccentColor = "#A16207",
                 Left = 530, Top = 390, Width = 520, Height = 260
             },
             new FenceModel { Name = "Archive", Collapsed = true, Left = 1090, Top = 60, Width = 300, Height = 200 },
@@ -175,7 +182,7 @@ internal static class Program
             new FenceModel
             {
                 Name = "Recent files", IsPortal = true, FolderPath = _demo, View = FenceView.List,
-                Sort = FenceSort.DateModified, PortalFilter = ".docx .xlsx .pptx .pdf .txt .jpg .png .zip",
+                Sort = FenceSort.DateModified, PortalFilter = ".pdf .txt .mp3 .mp4 .jpg .png .zip",
                 Left = 1090, Top = 130, Width = 300, Height = 330
             },
             // A system monitor in list view.
@@ -273,32 +280,36 @@ internal static class Program
 
     private const double SceneW = 1440, SceneH = 720;
 
-    private static Canvas Scene()
+    // The website's backyard, so the pictures of the app match the page they stand on.
+    private static readonly Lazy<BitmapSource> Wallpaper = new(() =>
     {
-        var canvas = new Canvas
-        {
-            Width = SceneW,
-            Height = SceneH,
-            Background = new LinearGradientBrush(
-                new GradientStopCollection
-                {
-                    new GradientStop(Color.FromRgb(0x1E, 0x3A, 0x8A), 0.0),
-                    new GradientStop(Color.FromRgb(0x4C, 0x1D, 0x95), 0.55),
-                    new GradientStop(Color.FromRgb(0x0F, 0x17, 0x2A), 1.0),
-                },
-                new Point(0, 0), new Point(1, 1))
-        };
-        // A soft glow so the wallpaper isn't a flat gradient.
-        var glow = new System.Windows.Shapes.Ellipse
-        {
-            Width = 900,
-            Height = 900,
-            Fill = new RadialGradientBrush(Color.FromArgb(70, 0x60, 0xA5, 0xFA), Color.FromArgb(0, 0x60, 0xA5, 0xFA))
-        };
-        Canvas.SetLeft(glow, 700);
-        Canvas.SetTop(glow, -300);
-        canvas.Children.Add(glow);
-        return canvas;
+        var picture = new BitmapImage(); // WebP: Windows' own codec
+        picture.BeginInit();
+        picture.UriSource = new Uri(FindRepoFile(Path.Combine("site", "yard", "wallpaper-day.webp")));
+        picture.CacheOption = BitmapCacheOption.OnLoad;
+        picture.EndInit();
+        return picture;
+    });
+
+    private static Canvas Scene() => new()
+    {
+        Width = SceneW,
+        Height = SceneH,
+        Background = new ImageBrush(Wallpaper.Value) { Stretch = Stretch.UniformToFill, AlignmentY = AlignmentY.Bottom }
+    };
+
+    // A few of the fences by themselves, closer up, each where it is told to stand.
+    private static void SaveCloseUp(string file, double width, double height, params (FenceWindow Fence, double X, double Y)[] fences)
+    {
+        // A focused tile would show its keyboard outline.
+        System.Windows.Input.Keyboard.ClearFocus();
+        Flush();
+        var scene = Scene();
+        scene.Width = width;
+        scene.Height = height;
+        foreach (var (fence, x, y) in fences)
+            Place(scene, Snapshot(fence), new Point(x, y), fence.ActualWidth, fence.ActualHeight);
+        Save(scene, file);
     }
 
     private static void SaveDesktop(List<FenceWindow> fences, string file, string? search)
@@ -329,6 +340,8 @@ internal static class Program
     {
         var xamlPath = FindRepoFile(Path.Combine("Pickets", "MainWindow.xaml"));
         var xaml = File.ReadAllText(xamlPath).Replace("x:Class=\"Pickets.MainWindow\"", "");
+        // The app's own namespaces need its assembly named outside of it.
+        xaml = Regex.Replace(xaml, @"""(clr-namespace:Pickets[\w.]*)""", "\"$1;assembly=Pickets\"");
         xaml = Regex.Replace(xaml, @"\s(Click|Checked|PreviewKeyDown|GotKeyboardFocus|LostKeyboardFocus)=""[^""]*""", "");
         xaml = xaml.Replace("Source=\"Themes/HubStyles.xaml\"", "Source=\"pack://application:,,,/Pickets;component/Themes/HubStyles.xaml\"");
         var w = (Window)XamlReader.Parse(xaml);
@@ -470,13 +483,10 @@ internal static class Program
     {
         var bmp = new RenderTargetBitmap((int)(element.ActualWidth * Dpi / 96), (int)(element.ActualHeight * Dpi / 96), Dpi, Dpi, PixelFormats.Pbgra32);
         bmp.Render(element);
-        var enc = new PngBitmapEncoder();
-        enc.Frames.Add(BitmapFrame.Create(bmp));
-        using var fs = File.Create(Path.Combine(_outDir, file));
-        enc.Save(fs);
+        Write(bmp, file);
     }
 
-    // A simple sunset landscape, drawn here so the demo has a real picture that's free to publish.
+    // A simple summer landscape, drawn here so the demo has a real picture that's free to publish.
     private static void DrawLandscape(string path)
     {
         const int w = 1600, h = 1000;
@@ -485,13 +495,13 @@ internal static class Program
         {
             dc.DrawRectangle(new LinearGradientBrush(new GradientStopCollection
             {
-                new(Color.FromRgb(0x1E, 0x1B, 0x4B), 0.0), new(Color.FromRgb(0x7C, 0x3A, 0xED), 0.45),
-                new(Color.FromRgb(0xF9, 0x73, 0x16), 0.8), new(Color.FromRgb(0xFD, 0xE0, 0x47), 1.0),
+                new(Color.FromRgb(0x6F, 0xA8, 0xC4), 0.0), new(Color.FromRgb(0xB9, 0xD9, 0xE0), 0.45),
+                new(Color.FromRgb(0xF7, 0xE3, 0xA8), 0.8), new(Color.FromRgb(0xF6, 0xC9, 0x6B), 1.0),
             }, 90), null, new Rect(0, 0, w, h));
-            dc.DrawEllipse(new RadialGradientBrush(Color.FromRgb(0xFF, 0xF7, 0xC2), Color.FromArgb(0, 0xFD, 0xBA, 0x74)),
+            dc.DrawEllipse(new RadialGradientBrush(Color.FromRgb(0xFF, 0xF7, 0xC2), Color.FromArgb(0, 0xFF, 0xF0, 0xB0)),
                            null, new Point(w * 0.62, h * 0.66), 280, 280);
             var rnd = new Random(7);
-            foreach (var (baseline, color) in new[] { (0.62, "#4C1D95"), (0.72, "#312E81"), (0.82, "#1E1B4B"), (0.9, "#0F0A2E") })
+            foreach (var (baseline, color) in new[] { (0.62, "#8DAE9B"), (0.72, "#5E8F62"), (0.82, "#3E7336"), (0.9, "#234A24") })
             {
                 var g = new StreamGeometry();
                 using (var ctx = g.Open())
@@ -574,10 +584,24 @@ internal static class Program
 
         var bmp = new RenderTargetBitmap((int)(scene.Width * Dpi / 96), (int)(scene.Height * Dpi / 96), Dpi, Dpi, PixelFormats.Pbgra32);
         bmp.Render(scene);
+        Write(bmp, file);
+    }
+
+    private static void Write(BitmapSource picture, string file)
+    {
         var enc = new PngBitmapEncoder();
-        enc.Frames.Add(BitmapFrame.Create(bmp));
-        using var fs = File.Create(Path.Combine(_outDir, file));
-        enc.Save(fs);
+        enc.Frames.Add(BitmapFrame.Create(picture));
+        using var p = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(_ffmpeg,
+            $"-y -hide_banner -loglevel error -f png_pipe -i - -c:v libwebp -quality 86 -compression_level 6 \"{Path.Combine(_outDir, file)}\"")
+        { UseShellExecute = false, CreateNoWindow = true, RedirectStandardInput = true })!;
+        using (var png = new MemoryStream())
+        {
+            enc.Save(png);
+            p.StandardInput.BaseStream.Write(png.GetBuffer(), 0, (int)png.Length);
+        }
+        p.StandardInput.Close();
+        p.WaitForExit();
+        if (p.ExitCode != 0) throw new InvalidOperationException("ffmpeg couldn't write " + file);
     }
 
     // Let pending layout/render/binding work run.

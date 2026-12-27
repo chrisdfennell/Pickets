@@ -86,6 +86,7 @@ foreach ($file in Get-ChildItem -LiteralPath $TextFolder -Filter '*.json' | Sort
 
     # The page sits one folder down, and the language lists mark it instead of the English page.
     $page = [regex]::Replace($page, '(?<= (?:href|src|poster)=")(?!https?:|#|\./)', '../')
+    $page = [regex]::Replace($page, '(?<= srcset=")[^"]*', { param($m) [regex]::Replace($m.Value, '(?<=^|,\s*)(?=\S)', '../') })
     $page = $page.Replace('<a href="./" lang="en" hreflang="en" aria-current="page">', '<a href="../" lang="en" hreflang="en">')
     $link = "<a href=""../$culture/"" lang=""$culture"" hreflang=""$culture"">"
     $name = [regex]::Match($page, [regex]::Escape($link) + '([^<]+)</a>')

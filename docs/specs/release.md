@@ -126,3 +126,30 @@ Releasing by hand is described in `docs/RELEASING.md`.
 - **REL-075** No page of the website has a script or sets a cookie, and none loads anything from another host.
 - **REL-076** The pages fit from 360 px wide to a desktop window without scrolling sideways, whatever the length
   of the words. Japanese, Korean and Chinese pages use fonts made for that language.
+
+## Website look
+- **REL-080** The website's first picture is a lawn with fenced pens, edge to edge, in a wide version from 1180 px
+  and an upright one below. The boards on the pens of the wide version are labeled Documents, Pictures and Folders
+  with text of the page, in the page's language, not with letters in the picture.
+- **REL-081** One orange document got out of its pen. It appears in four places down the page: squeezing through a
+  fence at "What it does", lying in the grass at "Everything else it does", leaning on a post at "Speaks your
+  language", and back in its pen in the Download section. Its alternative text says what is seen, in the page's
+  language.
+- **REL-082** The features without a picture of their own stand in a plain list of twelve entries in four groups:
+  "Where fences stay" (snap, stacks, several monitors), "While you work" (fences in front, Show desktop, open and
+  close all), "Keeping and undoing" (layouts, profiles, undo) and "Looks and accessibility" (light or dark,
+  accessibility, Windows' own menus).
+- **REL-083** The website follows the visitor's light or dark setting: the yard by day, or the same yard at dusk with
+  a lamp. The pictures of the yard behind text come in both versions, and the picture of the Pickets window is in the
+  light or dark theme to match.
+- **REL-084** Text on the website's plain grounds, links and the main button included, has a contrast of at least
+  4.5:1, by day and at dusk.
+- **REL-085** Nothing on the website moves by itself: videos start when the visitor plays them and have controls, and
+  a link within the page jumps instead of gliding when Windows' animation effects are off.
+- **REL-086** The website's lettering is National Park, with Nunito for Cyrillic letters. The font files are in
+  `site/fonts/`, each with the text of its SIL Open Font License.
+- **REL-087** The screenshots and videos in `Pickets/Docs/` show made-up files and readings in front of the website's
+  lawn (`site/yard/wallpaper-day.webp`). `tools/Screenshots` and `tools/DemoVideo` draw them from the app's own
+  windows and never record the screen.
+- **REL-088** Keyboard focus is outlined on every link, button, video and list of the website, and Windows
+  high-contrast themes keep every text readable, the text on the first picture included. [manual]

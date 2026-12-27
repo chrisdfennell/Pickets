@@ -65,7 +65,7 @@ After that, Pickets checks GitHub for new versions and installs them when you sa
 
 ### Watch your PC
 
-![A system monitor fence with CPU, memory, GPU, per-core, network, disk activity, drive space and battery tiles, next to a compact list-view monitor](Pickets/Docs/screenshot-monitor.png "System monitor fences")
+![A system monitor fence with CPU, memory, GPU, per-core, network, disk activity, drive space and battery tiles, next to a compact list-view monitor](Pickets/Docs/screenshot-monitor.webp "System monitor fences")
 
 - **System monitor fences.** Live readings on your desktop, as tiles with a graph of the last few minutes: **CPU**, **CPU cores** (a bar for each core), **memory**, **GPU**, **disk space** for any drive, **disk activity** (read and write speed), **network** speed, **network info** (connection name and IP address), **battery** and a **clock**.
 - **Make it yours.** Add, remove, rename and reorder tiles, and turn any tile's graph off: from the fence menu (**Add tile**, **Edit tiles…**), by right-clicking a tile, or in **Settings → System monitor**. Switch a monitor to a compact list with **View → List**, change the tile size, or give it a color, glass or a background like any fence.
@@ -104,19 +104,19 @@ After that, Pickets checks GitHub for new versions and installs them when you sa
 
 ## 📷 Screenshots
 
-![Fences on the desktop: Apps, a Documents fence with Work and Personal tabs, System, a Projects folder portal, a rolled-up Archive fence, a Recent files fence in list view and a PC system monitor](Pickets/Docs/screenshot-desktop.png "Fences on the desktop")
+![Fences on the desktop: Apps, a Documents fence with Work and Personal tabs, System, a Projects folder portal, a rolled-up Archive fence, a Recent files fence in list view and a PC system monitor](Pickets/Docs/screenshot-desktop.webp "Fences on the desktop")
 
-![The Pickets window: quick actions, desktop profiles and every fence with its state](Pickets/Docs/screenshot-app.png "The Pickets window")
+![The Pickets window: quick actions, desktop profiles and every fence with its state](Pickets/Docs/screenshot-app.webp "The Pickets window")
 
-![The Pickets window in the light theme](Pickets/Docs/screenshot-app-light.png "Light theme")
+![The Pickets window in the light theme](Pickets/Docs/screenshot-app-light.webp "Light theme")
 
-![Settings → System monitor: update interval, graph length, units, warning colors and the tile editor](Pickets/Docs/screenshot-monitor-settings.png "Settings: System monitor")
+![Settings → System monitor: update interval, graph length, units, warning colors and the tile editor](Pickets/Docs/screenshot-monitor-settings.webp "Settings: System monitor")
 
-![Quick Look previewing a picture from a fence](Pickets/Docs/screenshot-quicklook.png "Quick Look")
+![Quick Look previewing a picture from a fence](Pickets/Docs/screenshot-quicklook.webp "Quick Look")
 
-![Ctrl+Alt+F search: matching items are listed and everything else fades out](Pickets/Docs/screenshot-search.png "Search every fence")
+![Ctrl+Alt+F search: matching items are listed and everything else fades out](Pickets/Docs/screenshot-search.webp "Search every fence")
 
-![The first-run welcome](Pickets/Docs/screenshot-welcome.png "Welcome")
+![The first-run welcome](Pickets/Docs/screenshot-welcome.webp "Welcome")
 
 <sub>Screenshots are rendered from the real UI with demo content by `tools/Screenshots` (`dotnet run --project tools/Screenshots -- Pickets/Docs`); the tour and the backgrounds clip are recorded by `tools/DemoVideo` (`dotnet run --project tools/DemoVideo -- Pickets/Docs`, needs ffmpeg).</sub>
 
