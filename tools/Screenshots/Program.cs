@@ -66,13 +66,13 @@ internal static class Program
                 SaveCloseUp("screenshot-tabs.webp", 620, 480, (Fence("Archive"), 50, 40), (Fence("Documents"), 50, 130));
                 SaveWelcome("screenshot-welcome.webp");
                 SaveAppWindow(fences, "screenshot-app.webp");
-                SaveAlone(fences, "dark");
+                SaveAlone(fences, monitors, "dark");
                 UsePalette("Light");
                 SaveAppWindow(fences, "screenshot-app-light.webp");
-                foreach (var f in fences) f.ApplyTheme();
-                SaveAlone(fences, "light");
+                foreach (var f in fences.Concat(monitors)) f.ApplyTheme();
+                SaveAlone(fences, monitors, "light");
                 UsePalette("Dark");
-                foreach (var f in fences) f.ApplyTheme();
+                foreach (var f in fences.Concat(monitors)) f.ApplyTheme();
                 SaveQuickLook(fences, "screenshot-quicklook.webp");
                 SaveMonitors(monitors, "screenshot-monitor.webp");
                 SaveMonitorSettings(monitors[0], "screenshot-monitor-settings.webp");
@@ -340,12 +340,48 @@ internal static class Program
     }
 
     // Every fence by itself on nothing, for the website: there the page's own lawn shows through it.
-    private static void SaveAlone(List<FenceWindow> fences, string theme)
+    private static void SaveAlone(List<FenceWindow> fences, List<FenceWindow> monitors, string theme)
     {
         System.Windows.Input.Keyboard.ClearFocus();
         Flush();
-        foreach (var f in fences)
-            Write((BitmapSource)Snapshot(f, 2).Source, $"fence-{f.FenceName.ToLowerInvariant().Replace(' ', '-')}-{theme}.webp");
+        void Alone(FenceWindow f, string name) => Write((BitmapSource)Snapshot(f, 2).Source, $"fence-{name}-{theme}.webp");
+        foreach (var f in fences) Alone(f, f.FenceName.ToLowerInvariant().Replace(' ', '-'));
+        Alone(monitors[0], "monitor");
+        Alone(monitors[1], "at-a-glance");
+
+        // The search box, and the two fences it leaves something standing in.
+        foreach (var f in fences) f.ApplySearch("no");
+        Flush();
+        foreach (var name in new[] { "Apps", "Documents" }) Alone(fences.First(f => f.FenceName == name), name.ToLowerInvariant() + "-search");
+        var search = OpenSearch(fences, "no");
+        SaveCard(Detach(search), 560, $"fence-searchbox-{theme}.webp");
+        search.Close();
+        foreach (var f in fences) f.ApplySearch(null);
+
+        var look = OpenQuickLook(fences);
+        SaveCard(Detach(look), 860, $"fence-quicklook-{theme}.webp", 560);
+        look.Close();
+    }
+
+    // A dialog's content by itself, 2x, on nothing.
+    private static void SaveCard(FrameworkElement card, double width, string file, double height = double.NaN)
+    {
+        var scene = new Canvas { Width = width };
+        Place(scene, card, new Point(0, 0), width, height);
+        scene.Measure(new Size(width, 2000));
+        scene.Arrange(new Rect(0, 0, width, 2000));
+        scene.UpdateLayout();
+        Flush();
+        var bmp = new RenderTargetBitmap((int)(width * 2), (int)Math.Ceiling(card.ActualHeight * 2), 192, 192, PixelFormats.Pbgra32);
+        bmp.Render(scene);
+        Write(bmp, file);
+    }
+
+    private static SearchWindow OpenSearch(List<FenceWindow> fences, string text)
+    {
+        var dlg = new SearchWindow(fences);
+        if (dlg.FindName("QueryBox") is TextBox q) { q.Text = text; q.CaretIndex = text.Length; }
+        return dlg;
     }
 
     private static void SaveDesktop(List<FenceWindow> fences, string file, string? search)
@@ -359,8 +395,7 @@ internal static class Program
 
         if (search != null)
         {
-            var dlg = new SearchWindow(fences);
-            if (dlg.FindName("QueryBox") is TextBox q) { q.Text = search; q.CaretIndex = search.Length; }
+            var dlg = OpenSearch(fences, search);
             var card = Detach(dlg);
             Place(scene, card, new Point((SceneW - 560) / 2, 150), 560, double.NaN);
             dlg.Close();
@@ -466,8 +501,8 @@ internal static class Program
         w.Close();
     }
 
-    // Quick Look previewing the landscape, over the desktop scene.
-    private static void SaveQuickLook(List<FenceWindow> fences, string file)
+    // Quick Look previewing the landscape.
+    private static QuickLookWindow OpenQuickLook(List<FenceWindow> fences)
     {
         var docs = fences.First(f => f.FenceName == "Documents");
         var items = docs.SearchableItems().Select(x => x.Item).ToList();
@@ -481,7 +516,13 @@ internal static class Program
         if (ql.FindName("DetailsText") is TextBlock details)
             details.Text = Regex.Replace(details.Text, @" · [A-Za-z]:\\.*$", " · Pictures");
         Flush();
+        return ql;
+    }
 
+    // Quick Look over the desktop scene.
+    private static void SaveQuickLook(List<FenceWindow> fences, string file)
+    {
+        var ql = OpenQuickLook(fences);
         var scene = Scene();
         foreach (var f in fences)
             Place(scene, Snapshot(f), (Point)f.Tag, f.ActualWidth, f.ActualHeight);
