@@ -1,5 +1,5 @@
-// Records the README and website demos: real fence windows play a scripted sequence on screen
-// (top-left of the main monitor) while ffmpeg records that area.
+// Records the README and website demos: real fence windows play a scripted sequence in front of the
+// website's backyard, and every frame is drawn from those windows and piped to ffmpeg.
 //  - pickets-tour: fences, tabs, roll-up, search, Quick Look, the system monitor, backgrounds,
 //    light and dark (Tour.cs)
 //  - backgrounds-demo: fence picture and video backgrounds (below)
@@ -7,8 +7,8 @@
 // readings), so nothing personal or copyrighted ends up in the docs.
 //
 // Usage: dotnet run --project tools/DemoVideo -- <output dir> [path to ffmpeg.exe] [--tour | --backgrounds]
-// Writes <name>.mp4 and <name>.gif for both clips (or just the one asked for). Leave the top-left
-// of the main screen visible and don't touch the mouse or keyboard while it records (about a minute).
+// Writes <name>.mp4 and <name>.gif for both clips (or just the one asked for). The windows show at the
+// top left of the main screen for about a minute; they may be covered, or on a desktop of their own.
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -22,13 +22,13 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using Path = System.IO.Path;
-using Rectangle = System.Windows.Shapes.Rectangle;
 using System.Windows.Threading;
 using Pickets;
 
 internal static class Program
 {
-    internal const int SceneX = 40, SceneY = 40, SceneW = 1280, SceneH = 720;
+    internal const int SceneX = 40, SceneY = 40, SceneW = 1280;
+    internal static int SceneH = 720;
     private const double Seconds = 17;
 
     internal static string _out = ".";
@@ -36,6 +36,7 @@ internal static class Program
     internal static string _work = "";
     private static Window? _scene;
     private static TextBlock? _caption;
+    private static Border? _pill;
     internal static readonly List<FenceWindow> _fences = new();
     // Windows shown over the fences (search, Quick Look): kept above them while recording.
     internal static readonly List<Window> _overlays = new();
@@ -73,14 +74,15 @@ internal static class Program
     {
         var picture = DrawLandscape(Path.Combine(_work, "landscape.png"));
         var video = Path.Combine(_work, "aurora.mp4");
-        Ffmpeg($"-y -f lavfi -i \"gradients=s=960x540:c0=0x1e3a8a:c1=0x7c3aed:c2=0xdb2777:c3=0x0ea5e9:n=4:speed=0.015:duration=20:rate=30\" " +
+        Ffmpeg($"-y -f lavfi -i \"gradients=s=960x540:c0=0x1f4d2b:c1=0x7fae3f:c2=0xf0b429:c3=0x4f97b3:n=4:speed=0.015:duration=20:rate=30\" " +
                $"-c:v libx264 -pix_fmt yuv420p \"{video}\"");
 
+        // Two fences side by side fill the clip: on the website it lies on the lawn like a fence.
+        SceneH = 560;
         ShowScene();
         var items = DemoItems();
-        var apps = AddFence(new FenceModel { Name = "Apps", ItemPaths = items.apps, Width = 400, Height = 250 }, 220, 70);
-        var photos = AddFence(new FenceModel { Name = "Photos", ItemPaths = items.photos, Width = 400, Height = 250 }, 660, 70);
-        var media = AddFence(new FenceModel { Name = "Media", ItemPaths = items.media, Width = 400, Height = 250, AccentColor = "#8B5CF6" }, 660, 370);
+        var photos = AddFence(new FenceModel { Name = "Photos", ItemPaths = items.photos, Width = SceneW / 2, Height = SceneH }, 0, 0);
+        var media = AddFence(new FenceModel { Name = "Media", ItemPaths = items.media, Width = SceneW / 2, Height = SceneH, AccentColor = "#A16207" }, SceneW / 2, 0);
         Pin();
 
         // Scripted timeline (seconds from the start of recording).
@@ -110,7 +112,7 @@ internal static class Program
         // Let the video and icons load before recording starts.
         After(2.5, () =>
         {
-            var rec = StartRecording("backgrounds-demo", Seconds);
+            var rec = StartRecording("backgrounds-demo");
             var clock = Stopwatch.StartNew();
             var pending = steps.OrderBy(s => s.at).ToList();
             var tick = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(15) };
@@ -119,12 +121,14 @@ internal static class Program
                 double now = clock.Elapsed.TotalSeconds;
                 while (pending.Count > 0 && pending[0].at <= now) { pending[0].act(); pending.RemoveAt(0); }
                 Pin();
-                if (now < Seconds + 0.8) return;
+                if (now < Seconds) { rec.Frame(now); return; }
 
                 tick.Stop();
-                rec.WaitForExit(15000);
+                rec.Finish();
                 CloseScene();
+                SceneH = 720;
                 MakeGif("backgrounds-demo", width: 800, fps: 12);
+                MakePoster("backgrounds-demo", "screenshot-backgrounds.webp", at: 6.4);
                 Console.WriteLine("Saved " + Path.Combine(_out, "backgrounds-demo.mp4") + " and .gif");
                 then();
             };
@@ -163,20 +167,15 @@ internal static class Program
             Margin = new Thickness(0, 0, 0, 28)
         };
 
-        // Bright, busy wallpaper so transparency is easy to see.
+        _pill = pill;
+
+        // The website's backyard: grass and boards behind a fence make its transparency easy to see.
+        var yard = Path.Combine(_work, "wallpaper.png");
+        if (!File.Exists(yard)) Ffmpeg($"-y -i \"{FindRepoFile(Path.Combine("art", "yard", "wallpaper-day.webp"))}\" \"{yard}\"");
         var wallpaper = new Grid
         {
-            Background = new LinearGradientBrush(Color.FromRgb(0xF5, 0x9E, 0x0B), Color.FromRgb(0x06, 0xB6, 0xD4), 30)
+            Background = new ImageBrush(new BitmapImage(new Uri(yard))) { Stretch = Stretch.UniformToFill, AlignmentY = AlignmentY.Bottom }
         };
-        var stripes = new Canvas();
-        for (int i = 0; i < 30; i++)
-        {
-            var r = new Rectangle { Width = 28, Height = SceneH * 2, Fill = new SolidColorBrush(Color.FromArgb(70, 255, 255, 255)) };
-            Canvas.SetLeft(r, i * 70 - 200);
-            r.RenderTransform = new RotateTransform(20);
-            stripes.Children.Add(r);
-        }
-        wallpaper.Children.Add(stripes);
         wallpaper.Children.Add(pill);
 
         _scene = new Window
@@ -242,6 +241,16 @@ internal static class Program
         ApplyBackground.Invoke(w, null);
     }
 
+    private static string FindRepoFile(string relative)
+    {
+        for (var dir = new DirectoryInfo(Directory.GetCurrentDirectory()); dir != null; dir = dir.Parent)
+        {
+            var candidate = Path.Combine(dir.FullName, relative);
+            if (File.Exists(candidate)) return candidate;
+        }
+        throw new FileNotFoundException("Run this from the repository: couldn't find " + relative);
+    }
+
     internal static void Caption(string text) { if (_caption != null) _caption.Text = text; }
 
     // ---------- Demo content ----------
@@ -281,7 +290,7 @@ internal static class Program
                 Files("Vacation.mp4", "Playlist.m3u", "Podcast.mp3", "Trailer.mp4"));
     }
 
-    // A simple sunset landscape (sky, sun, layered hills) drawn here, so it's free to publish.
+    // A simple summer landscape (sky, sun, layered hills) drawn here, so it's free to publish.
     internal static string DrawLandscape(string path)
     {
         const int w = 1600, h = 900;
@@ -291,15 +300,15 @@ internal static class Program
             dc.DrawRectangle(new LinearGradientBrush(
                 new GradientStopCollection
                 {
-                    new(Color.FromRgb(0x1E, 0x1B, 0x4B), 0.0),
-                    new(Color.FromRgb(0x7C, 0x3A, 0xED), 0.45),
-                    new(Color.FromRgb(0xF9, 0x73, 0x16), 0.8),
-                    new(Color.FromRgb(0xFD, 0xE0, 0x47), 1.0),
+                    new(Color.FromRgb(0x6F, 0xA8, 0xC4), 0.0),
+                    new(Color.FromRgb(0xB9, 0xD9, 0xE0), 0.45),
+                    new(Color.FromRgb(0xF7, 0xE3, 0xA8), 0.8),
+                    new(Color.FromRgb(0xF6, 0xC9, 0x6B), 1.0),
                 }, 90), null, new Rect(0, 0, w, h));
-            dc.DrawEllipse(new RadialGradientBrush(Color.FromRgb(0xFF, 0xF7, 0xC2), Color.FromArgb(0, 0xFD, 0xBA, 0x74)),
+            dc.DrawEllipse(new RadialGradientBrush(Color.FromRgb(0xFF, 0xF7, 0xC2), Color.FromArgb(0, 0xFF, 0xF0, 0xB0)),
                            null, new Point(w * 0.62, h * 0.66), 260, 260);
 
-            var hills = new[] { (0.62, "#4C1D95"), (0.72, "#312E81"), (0.82, "#1E1B4B"), (0.9, "#0F0A2E") };
+            var hills = new[] { (0.62, "#8DAE9B"), (0.72, "#5E8F62"), (0.82, "#3E7336"), (0.9, "#234A24") };
             var rnd = new Random(7);
             foreach (var (baseline, color) in hills)
             {
@@ -324,23 +333,58 @@ internal static class Program
 
     // ---------- Recording ----------
 
-    internal static Process StartRecording(string name, double seconds)
+    internal static Recording StartRecording(string name) => new(name);
+
+    /// <summary>Draws the scene, its fences and what is over them into pictures, and pipes those to ffmpeg. Nothing is
+    /// taken from the screen, so the windows may be covered or on a desktop nobody sees.</summary>
+    internal sealed class Recording
     {
-        var mp4 = Path.Combine(_out, name + ".mp4");
-        // The scene is laid out in WPF units; on a scaled display (125%, 150%) it covers more screen
-        // pixels, so record that area and scale it back, and every PC makes the same 1280x720 clip.
-        static int Px(double units, bool even = false)
+        private const int Fps = 30;
+        private readonly Process _process;
+        private readonly byte[] _pixels = new byte[SceneW * SceneH * 4];
+        private int _written;
+
+        public Recording(string name)
         {
-            int px = (int)Math.Round(units * Scale);
-            return even ? px / 2 * 2 : px; // x264 needs an even size
+            var mp4 = Path.Combine(_out, name + ".mp4");
+            _process = Process.Start(new ProcessStartInfo(_ffmpeg,
+                $"-y -hide_banner -loglevel error -f rawvideo -pix_fmt bgra -video_size {SceneW}x{SceneH} -framerate {Fps} -i - " +
+                $"-c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -movflags +faststart \"{mp4}\"")
+            { UseShellExecute = false, CreateNoWindow = true, RedirectStandardInput = true })!;
         }
-        // gdigrab captures layered (transparent) windows like the fences; no mouse pointer.
-        return Process.Start(new ProcessStartInfo(_ffmpeg,
-            $"-y -hide_banner -loglevel error -f gdigrab -framerate 30 -draw_mouse 0 " +
-            $"-offset_x {Px(SceneX)} -offset_y {Px(SceneY)} -video_size {Px(SceneW, true)}x{Px(SceneH, true)} -t {seconds} -i desktop " +
-            $"-vf scale={SceneW}:{SceneH}:flags=lanczos " +
-            $"-c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -movflags +faststart \"{mp4}\"")
-        { UseShellExecute = false, CreateNoWindow = true })!;
+
+        /// <summary>The scene as it is at this time (seconds), as often as the clip's frame rate needs it.</summary>
+        public void Frame(double now)
+        {
+            int due = (int)(now * Fps) + 1 - _written;
+            if (due <= 0) return;
+            DrawingVisual drawing = new(), caption = new();
+            using (var dc = drawing.RenderOpen())
+                foreach (var w in new[] { _scene! }.Concat(_fences).Concat(_overlays).Where(w => w.IsVisible))
+                {
+                    var root = (FrameworkElement)w.Content;
+                    if (root.ActualWidth < 1 || root.ActualHeight < 1) continue;
+                    var picture = new RenderTargetBitmap((int)Math.Ceiling(root.ActualWidth), (int)Math.Ceiling(root.ActualHeight), 96, 96, PixelFormats.Pbgra32);
+                    picture.Render(root);
+                    dc.DrawImage(picture, new Rect(w.Left - SceneX, w.Top - SceneY, picture.PixelWidth, picture.PixelHeight));
+                }
+            // The caption again, over fences that reach down to it.
+            if (_pill is { ActualWidth: > 0 })
+                using (var dc = caption.RenderOpen())
+                    dc.DrawRectangle(new VisualBrush(_pill), null, new Rect(_pill.TranslatePoint(new Point(0, 0), (UIElement)_scene!.Content), _pill.RenderSize));
+            var frame = new RenderTargetBitmap(SceneW, SceneH, 96, 96, PixelFormats.Pbgra32);
+            frame.Render(drawing);
+            if (SceneH < 720) frame.Render(caption); // elsewhere the scene shows it already
+            frame.CopyPixels(_pixels, SceneW * 4, 0);
+            for (; due > 0; due--, _written++) _process.StandardInput.BaseStream.Write(_pixels, 0, _pixels.Length);
+        }
+
+        public void Finish()
+        {
+            _process.StandardInput.Close();
+            _process.WaitForExit();
+            if (_process.ExitCode != 0) throw new InvalidOperationException("ffmpeg couldn't write the clip");
+        }
     }
 
     // README-friendly GIF with a palette made for the clip.
@@ -351,23 +395,16 @@ internal static class Program
         Ffmpeg($"-y -i \"{mp4}\" -vf \"fps={fps},scale={width}:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle\" \"{gif}\"");
     }
 
+    // The picture the website shows until the clip is played: one of its frames.
+    internal static void MakePoster(string name, string file, double at) =>
+        Ffmpeg(FormattableString.Invariant($"-y -ss {at} -i \"{Path.Combine(_out, name + ".mp4")}\" -frames:v 1 -c:v libwebp -quality 86 \"{Path.Combine(_out, file)}\""));
+
     internal static void Ffmpeg(string args)
     {
         using var p = Process.Start(new ProcessStartInfo(_ffmpeg, "-hide_banner -loglevel error " + args)
         { UseShellExecute = false, CreateNoWindow = true })!;
         p.WaitForExit();
         if (p.ExitCode != 0) throw new InvalidOperationException("ffmpeg failed: " + args);
-    }
-
-    // Screen pixels per WPF unit. Everything in the scene (windows, fences, offsets) is in WPF units;
-    // only the recording works in screen pixels.
-    internal static double Scale
-    {
-        get
-        {
-            using var g = System.Drawing.Graphics.FromHwnd(IntPtr.Zero);
-            return g.DpiX / 96.0;
-        }
     }
 
     internal static void After(double seconds, Action action)

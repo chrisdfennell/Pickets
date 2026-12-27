@@ -1,5 +1,5 @@
 // The README / website tour: a quick run through what Pickets does, played by real fence windows
-// and recorded by ffmpeg (see Program.cs for the scene, pinning and recording).
+// and recorded (see Program.cs for the scene, pinning and recording).
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -26,14 +26,14 @@ internal static class Tour
         File.Copy(picture, Path.Combine(_work, "Sunset.png"), true);
         var video = Path.Combine(_work, "aurora.mp4");
         if (!File.Exists(video))
-            Ffmpeg($"-y -f lavfi -i \"gradients=s=960x540:c0=0x1e3a8a:c1=0x7c3aed:c2=0xdb2777:c3=0x0ea5e9:n=4:speed=0.015:duration=20:rate=30\" " +
+            Ffmpeg($"-y -f lavfi -i \"gradients=s=960x540:c0=0x1f4d2b:c1=0x7fae3f:c2=0xf0b429:c3=0x4f97b3:n=4:speed=0.015:duration=20:rate=30\" " +
                    $"-c:v libx264 -pix_fmt yuv420p \"{video}\"");
         var projects = Directory.CreateDirectory(Path.Combine(_work, "Projects")).FullName;
         foreach (var d in new[] { "Website Redesign", "Mobile App", "Annual Review" }) Directory.CreateDirectory(Path.Combine(projects, d));
-        foreach (var f in new[] { "Kickoff Agenda.docx", "Timeline.xlsx" }) File.WriteAllText(Path.Combine(projects, f), "");
+        foreach (var f in new[] { "Agenda.pdf", "Timeline.txt" }) File.WriteAllText(Path.Combine(projects, f), "");
 
-        var work = new[] { "Quarterly Report.docx", "Budget 2026.xlsx", "Roadmap.pptx", "Meeting Notes.txt", "Invoice-1042.pdf" }.Select(F).ToList();
-        var personal = new[] { "Recipes.docx", "Travel Plans.pdf" }.Select(F).ToList();
+        var work = new[] { "Quarterly Report.pdf", "Site Tour.mp4", "Interview.mp3", "Meeting Notes.txt", "Lease.pdf" }.Select(F).ToList();
+        var personal = new[] { "Recipes.txt", "Travel Plans.pdf" }.Select(F).ToList();
 
         // Monitors show made-up readings, never this PC's own.
         SystemMonitor.ShowFixed(History(60, memory: 62));
@@ -54,7 +54,7 @@ internal static class Tour
             Name = "Projects",
             IsPortal = true,
             FolderPath = projects,
-            AccentColor = "#8B5CF6",
+            AccentColor = "#A16207",
             Width = 360,
             Height = 236
         }, 40, 296);
@@ -138,7 +138,7 @@ internal static class Tour
         // Let icons, the video and the first readings load before recording starts.
         After(3.0, () =>
         {
-            var rec = StartRecording("pickets-tour", Seconds);
+            var rec = StartRecording("pickets-tour");
             var clock = Stopwatch.StartNew();
             var pending = steps.OrderBy(s => s.at).ToList();
             var tick = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(15) };
@@ -158,13 +158,14 @@ internal static class Tour
                 // sends itself back to the desktop layer a moment later.
                 if (stepped) { Pin(); repinAt = now + 0.4; }
                 else if (now >= repinAt) { Pin(); repinAt = double.MaxValue; }
-                if (now < Seconds + 0.8) return;
+                if (now < Seconds) { rec.Frame(now); return; }
 
                 tick.Stop();
-                rec.WaitForExit(20000);
+                rec.Finish();
                 Theme.Changed -= RepaintAll;
                 CloseScene();
                 MakeGif("pickets-tour", width: 800, fps: 10);
+                MakePoster("pickets-tour", "screenshot-tour.webp", at: 28.5);
                 Console.WriteLine("Saved " + Path.Combine(_out, "pickets-tour.mp4") + " and .gif");
                 then();
             };
