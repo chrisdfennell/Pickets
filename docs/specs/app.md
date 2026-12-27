@@ -3,7 +3,7 @@ The Pickets window is the one home for everything: Home (quick actions and every
 hides to the system tray, only one copy of Pickets runs at a time, and it can be light, dark or follow Windows. What
 a setting does once switched belongs to its own area (stacks are FENCE, thumbnails ITEM...); this area specs that
 the switch exists, its default and that it is saved in `config.json`.
-UI captions in this spec use US English. Bundled translations can change the captions (APP-120 to APP-123).
+UI captions in this spec use US English. Bundled translations can change the captions (APP-120 to APP-129).
 
 ## The window
 - **APP-001** The Pickets window is titled `Pickets` and its sidebar has three pages, `Home`, `Settings` and
@@ -188,10 +188,22 @@ UI captions in this spec use US English. Bundled translations can change the cap
   date formatting.
 - **APP-122** In Simplified Chinese, the sidebar, Settings heading and General section, tray Restore Pickets
   command and version label use Chinese. Page IDs, user names for fences and profiles, paths and rules are
-  unchanged. Other sections can still appear in English.
+  unchanged.
 - **APP-123** A translation can omit strings. Each supplied string must have a unique key from the English
   catalog, nonempty text and the same numbered placeholders as the English text, in any order. Each
   translation includes its language name.
 - **APP-124** The main window uses the active catalog's language for WPF font fallback. Simplified Chinese
   descriptions in General use 14 device-independent units. English descriptions keep their original size of
   12.5. The choice takes effect on restart.
+- **APP-125** Simplified Chinese covers Home, all Settings sections, About, title bar controls, profiles,
+  layouts, tray commands and notifications. Settings descriptions use the same sizes as General (APP-124).
+- **APP-126** Welcome, keyboard help, search, preview, rules, folder filters, input, confirmation and update
+  dialogs use localized controls, messages and accessible names. The update prompt describes the same
+  installation steps in each language.
+- **APP-127** Fence windows, tabs, item actions, view and appearance menus, tooltips, confirmations and screen
+  reader feedback use the selected language. File names and custom labels remain verbatim.
+- **APP-128** System monitor settings, metric names, readings, status and screen reader text use the selected
+  language. Metric identifiers, drive letters, protocol names, shortcuts and file filters keep their meaning.
+- **APP-129** The Simplified Chinese catalog supplies every English key. Other translations may be partial
+  (APP-123). Windows shell text, external errors, release notes and user content can keep their original
+  language.

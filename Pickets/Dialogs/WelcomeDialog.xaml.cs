@@ -1,4 +1,5 @@
 using System.Windows;
+using Pickets.Services;
 
 namespace Pickets
 {
@@ -23,10 +24,10 @@ namespace Pickets
                 ToggleKeys.Text = o.ToggleFencesHotkey;
                 return;
             }
-            SearchKeys.Text = "Search fences";
-            SearchWhat.Text = "on the Home page searches every fence. ";
-            ToggleKeys.Text = "Hide all fences";
-            ToggleWhat.Text = "on the Home page hides or shows them.";
+            SearchKeys.Text = Loc.Get("Search_Title");
+            SearchWhat.Text = Loc.Get("Welcome_OnTheHomePageSearchesEvery");
+            ToggleKeys.Text = Loc.Get("Welcome_HideAllFences");
+            ToggleWhat.Text = Loc.Get("Welcome_OnTheHomePageHidesOr");
         }
 
         private void Organize_Click(object sender, RoutedEventArgs e)

@@ -51,7 +51,7 @@ namespace Pickets.Services
         {
             if (!string.IsNullOrWhiteSpace(t.Label)) return t.Label!.Trim();
             if (t.Kind == MonitorMetrics.Disk && !string.IsNullOrEmpty(t.Drive))
-                return string.IsNullOrWhiteSpace(volumeLabel) ? $"Disk {t.Drive}" : $"{volumeLabel} ({t.Drive})";
+                return string.IsNullOrWhiteSpace(volumeLabel) ? Loc.Format("Monitor_Disk", t.Drive) : $"{volumeLabel} ({t.Drive})";
             return MonitorMetrics.Title(t.Kind);
         }
 

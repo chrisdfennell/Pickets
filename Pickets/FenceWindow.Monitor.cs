@@ -116,7 +116,7 @@ namespace Pickets
             get
             {
                 var names = MonitorConfig.Select(t => MonitorLayout.Label(t)).ToList();
-                return names.Count == 0 ? "no tiles" : string.Join(", ", names);
+                return names.Count == 0 ? Loc.Get("Monitor_NoTiles") : string.Join(", ", names);
             }
         }
 
@@ -192,8 +192,8 @@ namespace Pickets
             {
                 case MonitorMetrics.Cpu:
                     tile.Value = $"{s.CpuPercent:0}%";
-                    tile.Detail = "Up " + Uptime();
-                    tile.Spoken = $"{tile.Label}, {s.CpuPercent:0} percent";
+                    tile.Detail = Loc.Format("Monitor_Up", Uptime());
+                    tile.Spoken = Loc.Format("Monitor_PercentLabel", tile.Label, s.CpuPercent);
                     tile.Push(s.CpuPercent, 100);
                     level = MonitorLayout.Level(tile.Metric, s.CpuPercent);
                     break;
@@ -203,8 +203,8 @@ namespace Pickets
                         if (s.CoreLoads.Count == 0) break;
                         double avg = s.CoreLoads.Average();
                         tile.Value = $"{avg:0}%";
-                        tile.Detail = s.CoreLoads.Count == 1 ? "1 core" : $"{s.CoreLoads.Count} logical cores";
-                        tile.Spoken = $"{tile.Label}, {avg:0} percent across {s.CoreLoads.Count} cores, busiest {s.CoreLoads.Max():0} percent";
+                        tile.Detail = s.CoreLoads.Count == 1 ? Loc.Get("Monitor_1Core") : Loc.Format("Monitor_LogicalCores", s.CoreLoads.Count);
+                        tile.Spoken = Loc.Format("Monitor_PercentAcrossCoresBusiestPercent", tile.Label, avg, s.CoreLoads.Count, s.CoreLoads.Max());
                         tile.Bars = s.CoreLoads.Select(v => v / 100).ToList();
                         level = MonitorLayout.Level(tile.Metric, avg);
                         break;
@@ -214,8 +214,8 @@ namespace Pickets
                     {
                         double pct = s.MemoryTotal > 0 ? 100.0 * s.MemoryUsed / s.MemoryTotal : 0;
                         tile.Value = $"{pct:0}%";
-                        tile.Detail = $"{SystemMonitor.FormatBytes(s.MemoryUsed)} of {SystemMonitor.FormatBytes(s.MemoryTotal)}";
-                        tile.Spoken = $"{tile.Label}, {pct:0} percent used, {tile.Detail}";
+                        tile.Detail = Loc.Format("Monitor_Of", SystemMonitor.FormatBytes(s.MemoryUsed), SystemMonitor.FormatBytes(s.MemoryTotal));
+                        tile.Spoken = Loc.Format("Monitor_PercentUsed", tile.Label, pct, tile.Detail);
                         tile.Push(pct, 100);
                         level = MonitorLayout.Level(tile.Metric, pct);
                         break;
@@ -225,8 +225,8 @@ namespace Pickets
                     {
                         if (s.GpuPercent is not double gpu) break;
                         tile.Value = $"{gpu:0}%";
-                        tile.Detail = "Graphics";
-                        tile.Spoken = $"{tile.Label}, {gpu:0} percent";
+                        tile.Detail = Loc.Get("Monitor_Graphics");
+                        tile.Spoken = Loc.Format("Monitor_PercentLabel", tile.Label, gpu);
                         tile.Push(gpu, 100);
                         level = MonitorLayout.Level(tile.Metric, gpu);
                         break;
@@ -237,9 +237,9 @@ namespace Pickets
                         var d = s.Drives.FirstOrDefault(x => x.Name == tile.Config.Drive);
                         if (d == null) break;
                         double used = d.TotalBytes > 0 ? 1.0 - (double)d.FreeBytes / d.TotalBytes : 0;
-                        tile.Value = $"{SystemMonitor.FormatBytes(d.FreeBytes)} free";
-                        tile.Detail = $"{used * 100:0}% of {SystemMonitor.FormatBytes(d.TotalBytes)} used";
-                        tile.Spoken = $"{tile.Label}, {SystemMonitor.FormatBytes(d.FreeBytes)} free of {SystemMonitor.FormatBytes(d.TotalBytes)}";
+                        tile.Value = Loc.Format("Monitor_Free", SystemMonitor.FormatBytes(d.FreeBytes));
+                        tile.Detail = Loc.Format("Monitor_OfUsed", used * 100, SystemMonitor.FormatBytes(d.TotalBytes));
+                        tile.Spoken = Loc.Format("Monitor_FreeOf", tile.Label, SystemMonitor.FormatBytes(d.FreeBytes), SystemMonitor.FormatBytes(d.TotalBytes));
                         tile.Fraction = used;
                         level = MonitorLayout.Level(tile.Metric, used * 100);
                         break;
@@ -250,8 +250,8 @@ namespace Pickets
                         if (s.DiskReadBytesPerSec is not double read || s.DiskWriteBytesPerSec is not double write) break;
                         bool bits = o.MonitorNetworkBits;
                         tile.Value = SystemMonitor.FormatRate(read + write, bits);
-                        tile.Detail = $"R {SystemMonitor.FormatRate(read, bits)} · W {SystemMonitor.FormatRate(write, bits)}";
-                        tile.Spoken = $"{tile.Label}, reading {SystemMonitor.FormatRate(read, bits)}, writing {SystemMonitor.FormatRate(write, bits)}";
+                        tile.Detail = Loc.Format("Monitor_RW", SystemMonitor.FormatRate(read, bits), SystemMonitor.FormatRate(write, bits));
+                        tile.Spoken = Loc.Format("Monitor_ReadingWriting", tile.Label, SystemMonitor.FormatRate(read, bits), SystemMonitor.FormatRate(write, bits));
                         tile.Push(read + write, null);
                         break;
                     }
@@ -262,32 +262,32 @@ namespace Pickets
                         tile.Value = "↓ " + SystemMonitor.FormatRate(s.NetDownBytesPerSec, bits);
                         tile.Detail = "↑ " + SystemMonitor.FormatRate(s.NetUpBytesPerSec, bits);
                         tile.Compact = tile.Value + "  " + tile.Detail; // list rows: both directions
-                        tile.Spoken = $"{tile.Label}, receiving {SystemMonitor.FormatRate(s.NetDownBytesPerSec, bits)}, " +
-                                      $"sending {SystemMonitor.FormatRate(s.NetUpBytesPerSec, bits)}";
+                        tile.Spoken = Loc.Format("Monitor_TransferRate", tile.Label,
+                            SystemMonitor.FormatRate(s.NetDownBytesPerSec, bits), SystemMonitor.FormatRate(s.NetUpBytesPerSec, bits));
                         tile.Push(s.NetDownBytesPerSec + s.NetUpBytesPerSec, null);
                         break;
                     }
 
                 case MonitorMetrics.NetInfo:
                     {
-                        tile.Value = s.NetAddress ?? "Offline";
+                        tile.Value = s.NetAddress ?? Loc.Get("Monitor_OfflineLabel");
                         if (s.NetAddress == null)
                         {
-                            tile.Detail = "No internet connection";
+                            tile.Detail = Loc.Get("Monitor_NoInternetConnection");
                             tile.Compact = tile.Value;
-                            tile.Spoken = $"{tile.Label}, offline";
+                            tile.Spoken = Loc.Format("Monitor_Offline", tile.Label);
                             break;
                         }
                         // With Show public IP on, the line under the local address is the public one
                         // (the connection's name is still read out and in the list row's tooltip).
                         string? pub = !o.MonitorPublicIp ? null
-                                    : s.PublicAddress ?? (s.PublicAddressFailed ? "unavailable" : "looking up…");
-                        tile.Detail = pub == null ? s.NetName ?? "" : "Public " + pub;
+                                    : s.PublicAddress ?? (s.PublicAddressFailed ? Loc.Get("Monitor_Unavailable") : Loc.Get("Monitor_LookingUp"));
+                        tile.Detail = pub == null ? s.NetName ?? "" : Loc.Format("Monitor_Public", pub);
                         // Gated on the setting too: turning it off redraws from the last reading,
                         // which may still carry the public address.
                         tile.Compact = o.MonitorPublicIp && s.PublicAddress != null ? $"{tile.Value} · {s.PublicAddress}" : tile.Value;
-                        tile.Spoken = $"{tile.Label}, {s.NetName}, local address {s.NetAddress}" +
-                                      (pub == null ? "" : $", public address {pub}");
+                        tile.Spoken = Loc.Format("Monitor_LocalAddress", tile.Label, s.NetName, s.NetAddress) +
+                                      (pub == null ? "" : Loc.Format("Monitor_PublicAddress", pub));
                         break;
                     }
 
@@ -295,11 +295,11 @@ namespace Pickets
                     {
                         if (s.Battery is not { } b) break;
                         tile.Value = $"{b.Percent:0}%";
-                        tile.Detail = b.Charging ? "Charging"
-                                    : b.PluggedIn ? "Plugged in"
-                                    : b.SecondsLeft is int left ? SystemMonitor.FormatDuration(left) + " left"
-                                    : "On battery";
-                        tile.Spoken = $"{tile.Label}, {b.Percent:0} percent, {tile.Detail}";
+                        tile.Detail = b.Charging ? Loc.Get("Monitor_Charging")
+                                    : b.PluggedIn ? Loc.Get("Monitor_PluggedIn")
+                                    : b.SecondsLeft is int left ? Loc.Format("Monitor_Left", SystemMonitor.FormatDuration(left))
+                                    : Loc.Get("Monitor_OnBattery");
+                        tile.Spoken = Loc.Format("Monitor_Percent", tile.Label, b.Percent, tile.Detail);
                         tile.Fraction = b.Percent / 100;
                         level = MonitorLayout.Level(tile.Metric, b.Percent, charging: b.PluggedIn);
                         break;
@@ -319,18 +319,18 @@ namespace Pickets
             if (level > 0)
                 tile.Spoken += tile.Metric switch
                 {
-                    MonitorMetrics.Battery => level == 2 ? ", very low" : ", low",
-                    MonitorMetrics.Disk => level == 2 ? ", almost full" : ", nearly full",
-                    _ => level == 2 ? ", very high" : ", high"
+                    MonitorMetrics.Battery => level == 2 ? Loc.Get("Monitor_VeryLow") : Loc.Get("Monitor_Low"),
+                    MonitorMetrics.Disk => level == 2 ? Loc.Get("Monitor_AlmostFull") : Loc.Get("Monitor_NearlyFull"),
+                    _ => level == 2 ? Loc.Get("Monitor_VeryHigh") : Loc.Get("Monitor_High")
                 };
         }
 
         internal static string Uptime()
         {
             var t = TimeSpan.FromMilliseconds(Environment.TickCount64);
-            return t.TotalDays >= 1 ? $"{(int)t.TotalDays} d {t.Hours} h"
-                 : t.TotalHours >= 1 ? $"{t.Hours} h {t.Minutes} min"
-                 : $"{t.Minutes} min";
+            return t.TotalDays >= 1 ? Loc.Format("Monitor_DH", (int)t.TotalDays, t.Hours)
+                 : t.TotalHours >= 1 ? Loc.Format("Monitor_HMin", t.Hours, t.Minutes)
+                 : Loc.Format("Monitor_Min", t.Minutes);
         }
 
         // ---------- Adding, removing and changing tiles ----------
@@ -366,7 +366,7 @@ namespace Pickets
                 }
                 else if (!SystemMonitor.IsAvailable(kind))
                 {
-                    mi.Header += " (not on this PC)";
+                    mi.Header += Loc.Get("Monitor_NotOnThisPC");
                     mi.IsEnabled = false;
                 }
                 else
@@ -382,14 +382,14 @@ namespace Pickets
         {
             MonitorConfig.Add(config);
             ApplyMonitorChanges();
-            Announce($"Added {MonitorLayout.Label(config)}");
+            Announce(Loc.Format("Monitor_Added", MonitorLayout.Label(config)));
         }
 
         internal void RemoveTile(MonitorTile tile)
         {
             if (!MonitorConfig.Remove(tile.Config)) return;
             ApplyMonitorChanges();
-            Announce($"Removed {tile.Label}");
+            Announce(Loc.Format("Monitor_Removed", tile.Label));
         }
 
         internal void MoveTile(MonitorTile tile, int direction)
@@ -403,9 +403,10 @@ namespace Pickets
 
         private void RenameTile(MonitorTile tile)
         {
-            var prompt = new InputDialog("Rename Tile", "Name (leave empty for the usual name):", tile.Label) { Owner = this };
+            var prompt = new InputDialog(Loc.Get("Monitor_RenameTileLabel"), Loc.Get("Monitor_NameLeaveEmptyForTheUsual"), tile.Label) { Owner = this };
             if (prompt.ShowDialog() != true) return;
             var name = prompt.Value.Trim();
+            if (name == tile.Label) return;
             tile.Config.Label = name.Length == 0 ? null : name;
             ApplyMonitorChanges();
         }
@@ -439,14 +440,14 @@ namespace Pickets
                 menu.Items.Add(mi);
             }
 
-            Add("Open details", () => OpenMonitorTool(tile));
-            Add("Rename tile…", () => RenameTile(tile));
+            Add(Loc.Get("Monitor_OpenDetails"), () => OpenMonitorTool(tile));
+            Add(Loc.Get("Monitor_RenameTile"), () => RenameTile(tile));
             var visual = MonitorMetrics.Visual(tile.Metric);
             if (visual != MonitorVisual.None)
             {
                 var graph = new MenuItem
                 {
-                    Header = visual == MonitorVisual.Bar ? "Show bar" : "Show graph",
+                    Header = visual == MonitorVisual.Bar ? Loc.Get("Monitor_ShowBar") : Loc.Get("Monitor_ShowGraph"),
                     IsCheckable = true,
                     IsChecked = tile.Config.Graph
                 };
@@ -458,25 +459,25 @@ namespace Pickets
                 // The same switch as Settings → System monitor → Show public IP.
                 var pub = new MenuItem
                 {
-                    Header = "Show public IP",
+                    Header = Loc.Get("Monitor_ShowPublicIP"),
                     IsCheckable = true,
                     IsChecked = options.MonitorPublicIp,
-                    ToolTip = "Asks Cloudflare's icanhazip.com for the address the internet sees (it sees your address too)"
+                    ToolTip = Loc.Get("Monitor_AsksCloudflaresIcanhazipComForThe")
                 };
                 pub.Click += (_, __) => RequestPublicIp?.Invoke(!options.MonitorPublicIp);
                 menu.Items.Add(pub);
             }
             menu.Items.Add(new Separator());
             int index = MonitorConfig.IndexOf(tile.Config);
-            Add("Move earlier", () => MoveTile(tile, -1), index > 0);
-            Add("Move later", () => MoveTile(tile, +1), index >= 0 && index < MonitorConfig.Count - 1);
+            Add(Loc.Get("Monitor_MoveEarlier"), () => MoveTile(tile, -1), index > 0);
+            Add(Loc.Get("Monitor_MoveLater"), () => MoveTile(tile, +1), index >= 0 && index < MonitorConfig.Count - 1);
             menu.Items.Add(new Separator());
-            var addTile = new MenuItem { Header = "Add tile" };
+            var addTile = new MenuItem { Header = Loc.Get("Monitor_AddTile") };
             FillAddTileMenu(addTile);
             menu.Items.Add(addTile);
-            Add("Edit tiles…", () => RequestEditMonitorTiles?.Invoke(this));
+            Add(Loc.Get("Monitor_EditTiles"), () => RequestEditMonitorTiles?.Invoke(this));
             menu.Items.Add(new Separator());
-            var remove = new MenuItem { Header = "Remove tile", InputGestureText = "Delete" };
+            var remove = new MenuItem { Header = Loc.Get("Monitor_RemoveTile"), InputGestureText = "Delete" };
             remove.SetResourceReference(ForegroundProperty, "Menu.Danger");
             remove.Click += (_, __) => RemoveTile(tile);
             menu.Items.Add(remove);

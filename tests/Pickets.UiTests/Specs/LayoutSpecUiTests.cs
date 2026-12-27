@@ -101,7 +101,7 @@ namespace Pickets.UiTests.Specs
             {
                 var restores = e.FindAll(TreeScope.Descendants, new AndCondition(
                     new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Button),
-                    new PropertyCondition(AutomationElement.NameProperty, "Restore")));
+                    new PropertyCondition(AutomationElement.NameProperty, FirstRun.Text("Command_Restore"))));
                 if (restores.Count == 1) return e;
                 if (restores.Count > 1) break;
             }
@@ -144,12 +144,12 @@ namespace Pickets.UiTests.Specs
             var app = K.Start(sandbox);
             try
             {
-                K.Click(K.WaitForWindow(app.Id, "Welcome to Pickets"), "Organize my desktop for me");
-                K.Click(K.WaitForMessage(app.Id, "Pickets", "Auto-import complete."), "OK");
-                K.WaitForWindow(app.Id, "Apps fence");
+                K.Click(K.WaitForWindow(app.Id, FirstRun.Text("Welcome_Title")), FirstRun.Text("Welcome_Organize"));
+                K.Click(K.WaitForMessage(app.Id, "Pickets", FirstRun.ImportDone), FirstRun.Text("Dialog_OK"));
+                K.WaitForWindow(app.Id, FirstRun.Fence("Apps"));
 
                 // LAYOUT-006 a layout was saved before Auto-Import
-                var auto = LayoutFile(layouts, "Before Auto-Import");
+                var auto = LayoutFile(layouts, FirstRun.Text("Main_BeforeAutoImport"));
                 Assert.NotNull(auto);
                 Assert.Matches(@"\\\d{8}-\d{6}-\d{3}-auto\.json$", auto); // LAYOUT-001 an automatic layout's file name
                 var all = Layouts(layouts);
@@ -160,70 +160,72 @@ namespace Pickets.UiTests.Specs
                 var main = K.Main(app);
                 K.Select(main, "Settings");
                 // LAYOUT-004 newest first
-                Assert.True(TopOf(main, "Before Auto-Import") < TopOf(main, "Old auto 10") && TopOf(main, "Old auto 10") < TopOf(main, "From my old PC"),
+                Assert.True(TopOf(main, FirstRun.Text("Main_BeforeAutoImport")) < TopOf(main, "Old auto 10") && TopOf(main, "Old auto 10") < TopOf(main, "From my old PC"),
                             "LAYOUT-004 the list is newest first");
                 // LAYOUT-004 APP-121 the date follows regional settings, independently of the UI language
-                K.Find(main, ControlType.Text, $"Saved automatically · {new DateTime(2020, 1, 10):MMM d, yyyy h:mm tt} · 1 fence");
-                K.Find(main, ControlType.Text, $"{new DateTime(2019, 6, 1):MMM d, yyyy h:mm tt} · 2 fences");
+                K.Find(main, ControlType.Text, FirstRun.Text("Layout_Automatic") +
+                    $"{new DateTime(2020, 1, 10):MMM d, yyyy h:mm tt} · " + FirstRun.Text("Count_OneFence"));
+                K.Find(main, ControlType.Text, $"{new DateTime(2019, 6, 1):MMM d, yyyy h:mm tt} · " + FirstRun.Format("Count_Fences", 2));
                 Assert.Null(K.TryFind(main, ControlType.Text, "(unreadable)"));
                 var restoreButtons = main.FindAll(TreeScope.Descendants, new AndCondition(
                     new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Button),
-                    new PropertyCondition(AutomationElement.NameProperty, "Restore")));
+                    new PropertyCondition(AutomationElement.NameProperty, FirstRun.Text("Command_Restore"))));
                 Assert.Equal(11, restoreButtons.Count); // LAYOUT-005 the unreadable file is left out of the list
 
                 // Save current layout…
-                K.Click(main, "Save current layout…");
-                Assert.Equal("Layout " + DateTime.Now.ToString("MMM d"), K.Answer(app.Id, "Save Layout", "   ")); // LAYOUT-003 the suggestion
+                K.Click(main, FirstRun.Text("Settings_SaveCurrentLayout"));
+                Assert.Equal(FirstRun.Format("Main_Layout", DateTime.Now), K.Answer(app.Id, FirstRun.Text("Main_SaveLayout"), "   ", FirstRun.Text("Dialog_OK"))); // LAYOUT-003 the suggestion
                 Assert.Null(LayoutFile(layouts, "   ")); // LAYOUT-003 an empty name saves nothing
                 Assert.Equal(12, Directory.GetFiles(layouts, "*.json").Length); // LAYOUT-003
-                K.Click(main, "Save current layout…");
-                K.Answer(app.Id, "Save Layout", "Mine");
+                K.Click(main, FirstRun.Text("Settings_SaveCurrentLayout"));
+                K.Answer(app.Id, FirstRun.Text("Main_SaveLayout"), "Mine", FirstRun.Text("Dialog_OK"));
                 var mine = K.Retry(() => LayoutFile(layouts, "Mine"));
                 Assert.Matches(@"\\\d{8}-\d{6}-\d{3}\.json$", mine); // LAYOUT-001 LAYOUT-003 saved under the name given
                 using (var doc = JsonDocument.Parse(File.ReadAllText(mine)))
                     Assert.Equal(new[] { "Apps", "Documents" }, doc.RootElement.GetProperty("Fences").EnumerateArray().Select(f => f.GetProperty("Name").GetString()).OrderBy(n => n)); // LAYOUT-002 every fence
 
                 // Delete it again.
-                var delete = K.Retry(() => Row(main, "Mine").FindFirst(TreeScope.Descendants, new PropertyCondition(AutomationElement.HelpTextProperty, "Delete this layout")));
+                var delete = K.Retry(() => Row(main, "Mine").FindFirst(TreeScope.Descendants, new PropertyCondition(AutomationElement.HelpTextProperty, FirstRun.Text("Settings_DeleteThisLayout"))));
                 K.Invoke(delete);
-                K.Click(K.WaitForMessage(app.Id, "Layouts", "Delete the saved layout “Mine”?"), "OK");
+                K.Click(K.WaitForMessage(app.Id, FirstRun.Text("Settings_Layouts"), FirstRun.Format("Hub_DeleteTheSavedLayout", "Mine")), FirstRun.Text("Dialog_OK"));
                 Assert.True(K.WaitFor(() => !File.Exists(mine)), "LAYOUT-012 OK deletes the layout's file");
 
                 // Restore the exported one: Cancel first, then OK.
-                K.Invoke(Row(main, "From my old PC").FindFirst(TreeScope.Descendants, new PropertyCondition(AutomationElement.NameProperty, "Restore")));
-                var ask = K.WaitForMessage(app.Id, "Restore Layout", "Restore the layout “From my old PC”?");
-                Assert.Contains("and your auto-organize rules by its rules", ask.Current.HelpText); // LAYOUT-029 the question says so
-                Assert.Contains("Nothing on your desktop is deleted, and the current layout is saved first", ask.Current.HelpText); // LAYOUT-010
-                K.Click(ask, "Cancel");
-                Assert.Null(LayoutFile(layouts, "Before restoring “From my old PC”")); // LAYOUT-010 Cancel changes nothing
-                Assert.NotNull(K.FindWindow(app.Id, "Apps fence")); // LAYOUT-010
+                K.Invoke(Row(main, "From my old PC").FindFirst(TreeScope.Descendants, new PropertyCondition(AutomationElement.NameProperty, FirstRun.Text("Command_Restore"))));
+                var prompt = FirstRun.Format("Main_RestoreFencesAndRules", "From my old PC");
+                var ask = K.WaitForMessage(app.Id, FirstRun.Text("Main_RestoreLayout"), prompt);
+                // LAYOUT-010 LAYOUT-029 the whole question, including the rules and automatic backup
+                Assert.Equal(prompt, ask.Current.HelpText);
+                K.Click(ask, FirstRun.Text("Dialog_Cancel"));
+                Assert.Null(LayoutFile(layouts, FirstRun.Format("Main_BeforeRestoring", "From my old PC"))); // LAYOUT-010 Cancel changes nothing
+                Assert.NotNull(K.FindWindow(app.Id, FirstRun.Fence("Apps"))); // LAYOUT-010
 
-                K.Invoke(Row(main, "From my old PC").FindFirst(TreeScope.Descendants, new PropertyCondition(AutomationElement.NameProperty, "Restore")));
-                K.Click(K.WaitForMessage(app.Id, "Restore Layout", "Restore the layout “From my old PC”?"), "OK");
+                K.Invoke(Row(main, "From my old PC").FindFirst(TreeScope.Descendants, new PropertyCondition(AutomationElement.NameProperty, FirstRun.Text("Command_Restore"))));
+                K.Click(K.WaitForMessage(app.Id, FirstRun.Text("Main_RestoreLayout"), prompt), FirstRun.Text("Dialog_OK"));
                 // LAYOUT-010 OK replaces the fences; LAYOUT-011 an item that no longer exists is dropped
-                Assert.Equal(new[] { "Notes.txt" }, K.TileNames(K.WaitForWindow(app.Id, "Imported fence"), "Imported"));
-                Assert.True(K.WaitFor(() => K.FindWindow(app.Id, "Apps fence") == null), "LAYOUT-010 instead of the fences that were on screen");
+                Assert.Equal(new[] { "Notes.txt" }, K.TileNames(K.WaitForWindow(app.Id, FirstRun.Fence("Imported")), "Imported"));
+                Assert.True(K.WaitFor(() => K.FindWindow(app.Id, FirstRun.Fence("Apps")) == null), "LAYOUT-010 instead of the fences that were on screen");
                 // LAYOUT-011 desktop items the layout doesn't place go to the Desktop fence
-                Assert.Equal(new[] { "Setup.exe" }, K.TileNames(K.WaitForWindow(app.Id, "Desktop fence"), "Desktop"));
-                Assert.NotNull(K.Retry(() => LayoutFile(layouts, "Before restoring “From my old PC”"))); // LAYOUT-006
+                Assert.Equal(new[] { "Setup.exe" }, K.TileNames(K.WaitForWindow(app.Id, FirstRun.Fence("Desktop")), "Desktop"));
+                Assert.NotNull(K.Retry(() => LayoutFile(layouts, FirstRun.Format("Main_BeforeRestoring", "From my old PC")))); // LAYOUT-006
 
                 // Edit rules… → Save & sort Desktop fence now.
-                K.Click(main, "Edit rules…");
-                K.Click(K.WaitForWindow(app.Id, "Auto-organize rules"), "Save & sort Desktop fence now");
-                K.Click(K.WaitForMessage(app.Id, "Pickets", "Moved 1 item(s) out of the Desktop fence"), "OK");
-                Assert.NotNull(K.Retry(() => LayoutFile(layouts, "Before sorting the Desktop fence"))); // LAYOUT-007
+                K.Click(main, FirstRun.Text("Settings_EditRules"));
+                K.Click(K.WaitForWindow(app.Id, FirstRun.Text("Rules_AutoOrganizeRules")), FirstRun.Text("Rules_SaveSortDesktopFenceNow"));
+                K.Click(K.WaitForMessage(app.Id, "Pickets", FirstRun.Format("Main_MovedItemSOutOfThe", 1, 1)), FirstRun.Text("Dialog_OK"));
+                Assert.NotNull(K.Retry(() => LayoutFile(layouts, FirstRun.Text("Main_BeforeSortingTheDesktopFence")))); // LAYOUT-007
 
                 // Start over.
-                K.Click(main, "Delete all fences…");
-                K.Click(K.WaitForMessage(app.Id, "Delete All Fences", "Delete all fences and portals?"), "OK");
-                Assert.NotNull(K.Retry(() => LayoutFile(layouts, "Before deleting all fences"))); // LAYOUT-006
+                K.Click(main, FirstRun.Text("Settings_DeleteAllFencesEllipsis"));
+                K.Click(K.WaitForMessage(app.Id, FirstRun.Text("Main_DeleteAllFences"), FirstRun.Text("Main_DeleteAllFencesAndPortalsNothing")), FirstRun.Text("Dialog_OK"));
+                Assert.NotNull(K.Retry(() => LayoutFile(layouts, FirstRun.Text("Main_BeforeDeletingAllFences")))); // LAYOUT-006
 
                 K.CloseMain(app);
                 var cfg = K.ReadConfig(data);
                 // LAYOUT-029 the exported layout's rules replaced the rules
                 Assert.Equal(new[] { ("Any", "Imported") },
                              cfg.GetProperty("Rules").EnumerateArray().Select(r => (r.GetProperty("Kind").GetString(), r.GetProperty("TargetFence").GetString())));
-                using var before = JsonDocument.Parse(File.ReadAllText(LayoutFile(layouts, "Before deleting all fences")!));
+                using var before = JsonDocument.Parse(File.ReadAllText(LayoutFile(layouts, FirstRun.Text("Main_BeforeDeletingAllFences"))!));
                 var kept = before.RootElement.GetProperty("Fences").EnumerateArray().ToDictionary(f => f.GetProperty("Name").GetString()!, f => f.GetProperty("ItemPaths").EnumerateArray().Select(p => p.GetString()).ToArray());
                 Assert.Equal(new[] { notes, setup }, kept["Imported"].OrderBy(p => p)); // LAYOUT-011 the item claimed twice stays in the first fence
                 Assert.Empty(kept["Second"]); // LAYOUT-011 and leaves the second

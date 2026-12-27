@@ -8,6 +8,7 @@ using System.Windows;
 using System.Windows.Controls;
 
 using MessageBox = Pickets.ThemedMessageBox;
+using Pickets.Services;
 
 namespace Pickets
 {
@@ -39,10 +40,10 @@ namespace Pickets
             public Visibility ValueVisibility => HasValue ? Visibility.Visible : Visibility.Hidden;
             public string ValueHint => Kind switch
             {
-                RuleKind.Extensions => "File types, e.g. .png .jpg .gif",
-                RuleKind.NamePattern => "Names, e.g. invoice* screenshot* (* = anything)",
-                RuleKind.OlderThan => "Days, e.g. 30 (tip: use “Save & sort Desktop fence now” to apply it to what's already there)",
-                RuleKind.LargerThan => "Size in MB, e.g. 100",
+                RuleKind.Extensions => Loc.Get("Rules_FileTypesEGPngJpg"),
+                RuleKind.NamePattern => Loc.Get("Rules_NamesEGInvoiceScreenshotAnything"),
+                RuleKind.OlderThan => Loc.Get("Rules_DaysEG30TipUse"),
+                RuleKind.LargerThan => Loc.Get("Rules_SizeInMBEG100"),
                 _ => ""
             };
             // File types, name patterns, or a number of days / MB, depending on Kind.
@@ -57,13 +58,13 @@ namespace Pickets
 
         internal static string LabelFor(RuleKind kind) => kind switch
         {
-            RuleKind.Executable => "Apps and app shortcuts",
-            RuleKind.Folder => "Folders",
-            RuleKind.Extensions => "Files of type…",
-            RuleKind.NamePattern => "Names like…",
-            RuleKind.OlderThan => "Not changed in (days)…",
-            RuleKind.LargerThan => "Larger than (MB)…",
-            _ => "Anything else"
+            RuleKind.Executable => Loc.Get("Rules_AppsAndAppShortcuts"),
+            RuleKind.Folder => Loc.Get("Rules_Folders"),
+            RuleKind.Extensions => Loc.Get("Rules_FilesOfType"),
+            RuleKind.NamePattern => Loc.Get("Rules_NamesLike"),
+            RuleKind.OlderThan => Loc.Get("Rules_NotChangedInDays"),
+            RuleKind.LargerThan => Loc.Get("Rules_LargerThanMB"),
+            _ => Loc.Get("Rules_AnythingElse")
         };
 
         private static readonly RuleKind[] KindOrder =
@@ -135,7 +136,7 @@ namespace Pickets
             if (sender is not FrameworkElement fe || RowOf(sender) is not RuleRow row) return;
             var menu = new ContextMenu { PlacementTarget = fe, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
             if (_fenceNames.Count == 0)
-                menu.Items.Add(new MenuItem { Header = "(no fences yet — type a name)", IsEnabled = false });
+                menu.Items.Add(new MenuItem { Header = Loc.Get("Rules_NoFencesYetTypeAName"), IsEnabled = false });
             foreach (var name in _fenceNames)
             {
                 var mi = new MenuItem { Header = name };
@@ -187,7 +188,7 @@ namespace Pickets
                 var target = row.Target.Trim();
                 if (target.Length == 0)
                 {
-                    MessageBox.Show($"Rule {row.Number} needs a fence to put items in.", "Auto-organize rules",
+                    MessageBox.Show(Loc.Format("Rules_RuleNeedsAFenceToPut", row.Number), Loc.Get("Rules_AutoOrganizeRules"),
                                     MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
@@ -198,12 +199,12 @@ namespace Pickets
                 {
                     case RuleKind.Extensions:
                         rule.Extensions = ParseExtensions(row.ValueText);
-                        if (rule.Extensions.Count == 0) problem = "needs at least one file type, like .png or .pdf";
+                        if (rule.Extensions.Count == 0) problem = Loc.Get("Rules_NeedsAtLeastOneFileType");
                         break;
                     case RuleKind.NamePattern:
                         rule.Pattern = row.ValueText.Trim();
                         if (Pickets.Services.PortalFilter.ParsePatterns(rule.Pattern).Count == 0)
-                            problem = "needs at least one name, like invoice* or screenshot*";
+                            problem = Loc.Get("Rules_NeedsAtLeastOneNameLike");
                         break;
                     case RuleKind.OlderThan:
                     case RuleKind.LargerThan:
@@ -213,7 +214,7 @@ namespace Pickets
                 }
                 if (problem != null)
                 {
-                    MessageBox.Show($"Rule {row.Number} {problem}.", "Auto-organize rules",
+                    MessageBox.Show(Loc.Format("Rules_Rule", row.Number, problem), Loc.Get("Rules_AutoOrganizeRules"),
                                     MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
@@ -232,9 +233,9 @@ namespace Pickets
         {
             bool days = kind == RuleKind.OlderThan;
             if (!double.TryParse(text.Trim(), System.Globalization.NumberStyles.Float, culture, out amount) || !(amount > 0))
-                return days ? "needs a number of days, like 30" : "needs a size in MB, like 100";
+                return days ? Loc.Get("Rules_NeedsANumberOfDaysLike") : Loc.Get("Rules_NeedsASizeInMBLike");
             if (amount > MaxAmount) // infinity too
-                return days ? $"needs a number of days up to {MaxAmount}" : $"needs a size in MB up to {MaxAmount}";
+                return days ? Loc.Format("Rules_NeedsANumberOfDaysUp", MaxAmount) : Loc.Format("Rules_NeedsASizeInMBUp", MaxAmount);
             return null;
         }
 

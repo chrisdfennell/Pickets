@@ -1,7 +1,9 @@
-<Window x:Class="Pickets.SearchWindow"
+<Window Language="{x:Static controls:TrExtension.Language}"
+        x:Class="Pickets.SearchWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Search fences"
+        xmlns:controls="clr-namespace:Pickets.Controls"
+        Title="{controls:Tr Search_Title}"
         Width="560"
         SizeToContent="Height"
         WindowStyle="None"
@@ -54,7 +56,7 @@
                          CaretBrush="{DynamicResource Dlg.InputFg}"
                          TextChanged="QueryBox_TextChanged"/>
                 <TextBlock x:Name="Placeholder"
-                           Text="Search fences…"
+                           Text="{controls:Tr Command_Search}"
                            FontSize="18"
                            Margin="13,9,0,0"
                            Foreground="{DynamicResource Search.Hint}"
@@ -86,7 +88,7 @@
                        Margin="4,8,0,0"
                        FontSize="11"
                        Foreground="{DynamicResource Search.Hint}"
-                       Text="↑↓ choose · Enter open · Esc close"/>
+                       Text="{controls:Tr Search_ChooseEnterOpenEscClose}"/>
         </StackPanel>
     </Border>
 </Window>

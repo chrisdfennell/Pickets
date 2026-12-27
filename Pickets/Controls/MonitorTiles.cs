@@ -7,6 +7,7 @@ using Brush = System.Windows.Media.Brush;
 using Brushes = System.Windows.Media.Brushes;
 using Pen = System.Windows.Media.Pen;
 using Point = System.Windows.Point;
+using Pickets.Services;
 
 namespace Pickets.Controls
 {
@@ -51,7 +52,7 @@ namespace Pickets.Controls
             protected override AutomationControlType GetAutomationControlTypeCore() => AutomationControlType.ListItem;
             protected override string GetClassNameCore() => "MonitorTile";
             protected override string GetNameCore() => View.Tile?.Spoken ?? "";
-            protected override string GetHelpTextCore() => "Press Enter to open more details";
+            protected override string GetHelpTextCore() => Loc.Get("Monitor_PressEnterToOpenMoreDetails");
             protected override bool IsKeyboardFocusableCore() => true;
             protected override List<AutomationPeer>? GetChildrenCore() => null; // the name says it all
 

@@ -12,6 +12,7 @@ using Button = System.Windows.Controls.Button;
 using Clipboard = System.Windows.Clipboard;
 using Color = System.Windows.Media.Color;
 using KeyEventArgs = System.Windows.Input.KeyEventArgs;
+using Pickets.Services;
 
 namespace Pickets
 {
@@ -96,7 +97,7 @@ namespace Pickets
             {
                 var b = new Button
                 {
-                    Content = labels != null && labels.TryGetValue(r, out var label) ? label : r.ToString(),
+                    Content = labels != null && labels.TryGetValue(r, out var label) ? label : Loc.Get("Dialog_" + r),
                     MinWidth = 96,
                     Margin = new Thickness(8, 0, 0, 0),
                     IsDefault = r == preferred,

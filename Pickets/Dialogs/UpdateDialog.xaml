@@ -1,9 +1,10 @@
 <Window x:Class="Pickets.UpdateDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:Pickets.Controls"
         Style="{DynamicResource Dlg.Window}"
         Background="{DynamicResource Dlg.Card}"
-        Title="Pickets Update"
+        Title="{controls:Tr Updates_PicketsUpdate}"
         Width="520"
         SizeToContent="Height"
         WindowStartupLocation="CenterScreen"
@@ -65,7 +66,7 @@
             <TextBlock x:Name="TitleText" FontSize="18" FontWeight="SemiBold" Margin="0,0,36,6"/>
             <TextBlock x:Name="SubtitleText" Foreground="{DynamicResource Dlg.Body}" TextWrapping="Wrap" Margin="0,0,0,10"/>
 
-            <TextBlock Text="What's new" Foreground="{DynamicResource Dlg.Subtle}" Margin="0,0,0,4"/>
+            <TextBlock Text="{controls:Tr Updates_WhatsNew}" Foreground="{DynamicResource Dlg.Subtle}" Margin="0,0,0,4"/>
             <TextBox x:Name="NotesBox"
                      IsReadOnly="True"
                      VerticalContentAlignment="Top"
@@ -83,9 +84,9 @@
             <TextBlock x:Name="StatusText" Foreground="{DynamicResource Dlg.Body}" TextWrapping="Wrap" Visibility="Collapsed" Margin="0,0,0,10"/>
 
             <DockPanel LastChildFill="False">
-                <Button x:Name="SkipButton" DockPanel.Dock="Left" Content="Skip this version" Click="Skip_Click"/>
-                <Button x:Name="InstallButton" DockPanel.Dock="Right" Content="Install now" Width="130" IsDefault="True" Click="Install_Click"/>
-                <Button x:Name="LaterButton" DockPanel.Dock="Right" Content="Later" Width="100" Margin="0,0,8,0" IsCancel="True" Click="Later_Click"/>
+                <Button x:Name="SkipButton" DockPanel.Dock="Left" Content="{controls:Tr Updates_SkipThisVersion}" Click="Skip_Click"/>
+                <Button x:Name="InstallButton" DockPanel.Dock="Right" Content="{controls:Tr Updates_InstallNow}" Width="130" IsDefault="True" Click="Install_Click"/>
+                <Button x:Name="LaterButton" DockPanel.Dock="Right" Content="{controls:Tr Updates_Later}" Width="100" Margin="0,0,8,0" IsCancel="True" Click="Later_Click"/>
             </DockPanel>
         </StackPanel>
     </Border>

@@ -6,6 +6,7 @@ using System.Windows.Input;
 
 using WinForms = System.Windows.Forms;
 using KeyEventArgs = System.Windows.Input.KeyEventArgs;
+using Pickets.Services;
 
 namespace Pickets
 {
@@ -85,8 +86,8 @@ namespace Pickets
             if (ordered.Count > 0) Results.SelectedIndex = 0;
 
             Hint.Text = q.Length > 0 && ordered.Count == 0
-                ? "No matches"
-                : "↑↓ choose · Enter open · Esc close";
+                ? Loc.Get("Search_NoMatches")
+                : Loc.Get("Search_ChooseEnterOpenEscClose");
         }
 
         private void SearchWindow_PreviewKeyDown(object sender, KeyEventArgs e)

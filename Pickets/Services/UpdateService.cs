@@ -134,12 +134,12 @@ namespace Pickets.Services
         /// file, before it fails (UPD-025). Tests make it shorter.</summary>
         internal static TimeSpan StallTimeout = TimeSpan.FromSeconds(60);
 
-        internal const string StalledMessage = "Nothing arrived from the server for 60 seconds.";
+        internal static string StalledMessage => Loc.Get("Updates_NothingArrivedFromTheServerFor");
 
         /// <summary>Downloads and verifies the MSI. Returns its local path.</summary>
         public static async Task<string> DownloadAsync(UpdateInfo update, IProgress<double>? progress, CancellationToken ct = default)
         {
-            if (update.MsiUrl == null) throw new InvalidOperationException("This release has no installer for this PC.");
+            if (update.MsiUrl == null) throw new InvalidOperationException(Loc.Get("Updates_ThisReleaseHasNoInstallerForThisPC"));
 
             var dir = Path.Combine(Path.GetTempPath(), "Pickets-Update");
             Directory.CreateDirectory(dir);
@@ -182,7 +182,7 @@ namespace Pickets.Services
                 if (!actual.Equals(update.MsiSha256, StringComparison.OrdinalIgnoreCase))
                 {
                     try { File.Delete(path); } catch { /* ignore */ }
-                    throw new InvalidDataException("The downloaded update didn't match its published checksum, so it wasn't installed.");
+                    throw new InvalidDataException(Loc.Get("Updates_TheDownloadedUpdateDidntMatchIts"));
                 }
             }
 

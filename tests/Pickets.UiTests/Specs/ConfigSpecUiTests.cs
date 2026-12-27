@@ -94,14 +94,14 @@ namespace Pickets.UiTests.Specs
                 new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Edit))).GetCurrentPattern(ValuePattern.Pattern);
 
         /// <summary>Answers an input dialog: returns what it suggested, types <paramref name="answer"/>, then OK (or Cancel when null).</summary>
-        public static string Answer(int processId, string title, string? answer)
+        public static string Answer(int processId, string title, string? answer, string ok = "OK")
         {
             var dialog = WaitForWindow(processId, title, timeoutMs: 15000);
             var box = Input(dialog);
             var suggested = box.Current.Value;
             if (answer == null) { Click(dialog, "Cancel"); return suggested; }
             box.SetValue(answer);
-            Click(dialog, "OK");
+            Click(dialog, ok);
             return suggested;
         }
 
@@ -404,7 +404,7 @@ namespace Pickets.UiTests.Specs
                 if (wait > TimeSpan.Zero) Thread.Sleep(wait);
                 Assert.True(proxy.Connections == 0, "CFG-034 UPD-002 a sandbox never checks for updates");
 
-                CfgUiKit.Click(CfgUiKit.WaitForWindow(b.Id, "Welcome to Pickets"), "I'll set it up myself"); // a first start there
+                CfgUiKit.Click(CfgUiKit.WaitForWindow(b.Id, FirstRun.Text("Welcome_Title")), FirstRun.Text("Welcome_Manual")); // a first start there
                 CfgUiKit.CloseMain(b);
                 Assert.True(File.Exists(Path.Combine(second, "AppData", "config.json")), "CFG-030 the settings are kept in <folder>\\AppData");
             }

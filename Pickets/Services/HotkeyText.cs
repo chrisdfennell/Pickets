@@ -84,7 +84,7 @@ namespace Pickets.Services
         }
 
         /// <summary>"Ctrl+Alt+F is already used for “Search fences”." (KEY-024).</summary>
-        internal static string RepeatMessage(string text, string usedFor) => $"{text} is already used for “{usedFor}”.";
+        internal static string RepeatMessage(string text, string usedFor) => Loc.Format("Hotkey_IsAlreadyUsedFor", text, usedFor);
 
         public static string NoBreak(string shortcut) => shortcut.Replace("+", "⁠+⁠");
 

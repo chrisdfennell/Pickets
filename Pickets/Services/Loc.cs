@@ -34,10 +34,12 @@ namespace Pickets.Services
             return CultureInfo.GetCultureInfo(English);
         }
 
+        public static string LanguageTag => _culture.IetfLanguageTag;
+
         public static string Get(string key, CultureInfo? culture = null) => Strings.GetString(key, culture ?? _culture)
             ?? throw new MissingManifestResourceException("Missing English string: " + key);
 
-        public static string Format(string key, params object[] args) => string.Format(Get(key), args);
+        public static string Format(string key, params object?[] args) => string.Format(Get(key), args);
 
         public static string LanguageName(string language) => language == SystemDefault
             ? Get("Language_System")

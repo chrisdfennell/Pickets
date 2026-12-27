@@ -29,4 +29,641 @@
   <data name="Icons_Hint" xml:space="preserve"><value>Also toggles Windows' own desktop icons behind the fences.</value></data>
   <data name="Tray_Restore" xml:space="preserve"><value>Restore Pickets</value></data>
   <data name="App_Version" xml:space="preserve"><value>Version {0}</value><comment>{0} is the version number.</comment></data>
+  <data name="About_AFreeOpenSourceAppThat" xml:space="preserve"><value>A free, open-source app that organizes your Windows desktop into movable, resizable fences. Your files stay where they are; fences only decide where each item is shown.</value></data>
+  <data name="About_ChristopherFennellMITLicenseNotAffiliated" xml:space="preserve"><value>© Christopher Fennell · MIT license · Not affiliated with or endorsed by Stardock. “Fences” is a trademark of its respective owner.</value></data>
+  <data name="About_CopyASummaryForABug" xml:space="preserve"><value>Copy a summary for a bug report: version, Windows, monitors, settings and recent errors. Your name and fence names are left out.</value></data>
+  <data name="About_CopyDiagnostics" xml:space="preserve"><value>Copy diagnostics</value></data>
+  <data name="About_PrivacyPolicy" xml:space="preserve"><value>Privacy policy</value></data>
+  <data name="About_ReportAProblem" xml:space="preserve"><value>Report a problem</value></data>
+  <data name="About_SourceCodeOnGitHub" xml:space="preserve"><value>Source code on GitHub</value></data>
+  <data name="About_Website" xml:space="preserve"><value>Website</value></data>
+  <data name="About_WelcomeTour" xml:space="preserve"><value>Welcome tour</value></data>
+  <data name="Command_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Command_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Command_DeleteFence" xml:space="preserve"><value>Delete Fence</value></data>
+  <data name="Command_NewFence" xml:space="preserve"><value>New Fence</value></data>
+  <data name="Command_Rename" xml:space="preserve"><value>Rename</value></data>
+  <data name="Command_Restore" xml:space="preserve"><value>Restore</value></data>
+  <data name="Command_Search" xml:space="preserve"><value>Search fences…</value></data>
+  <data name="Command_Undo" xml:space="preserve"><value>Undo</value></data>
+  <data name="Count_Fences" xml:space="preserve"><value>{0} fences</value><comment>{0} = fences</comment></data>
+  <data name="Count_Files" xml:space="preserve"><value>{0} files</value><comment>{0} = files.Count</comment></data>
+  <data name="Count_Items" xml:space="preserve"><value>{0} items</value><comment>{0} = n</comment></data>
+  <data name="Count_OneFence" xml:space="preserve"><value>1 fence</value></data>
+  <data name="Count_OneItem" xml:space="preserve"><value>1 item</value></data>
+  <data name="Count_Selected" xml:space="preserve"><value>{0} selected items</value><comment>{0} = count</comment></data>
+  <data name="Desktop_ControlPanel" xml:space="preserve"><value>Control Panel</value></data>
+  <data name="Desktop_CreateFenceHere" xml:space="preserve"><value>Create fence here</value></data>
+  <data name="Desktop_CreateFolderPortalHere" xml:space="preserve"><value>Create folder portal here…</value></data>
+  <data name="Desktop_CreateSystemMonitorHere" xml:space="preserve"><value>Create system monitor here</value></data>
+  <data name="Desktop_Network" xml:space="preserve"><value>Network</value></data>
+  <data name="Desktop_RecycleBin" xml:space="preserve"><value>Recycle Bin</value></data>
+  <data name="Desktop_ThisPC" xml:space="preserve"><value>This PC</value></data>
+  <data name="Desktop_UsersFiles" xml:space="preserve"><value>User's Files</value></data>
+  <data name="Dialog_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Dialog_No" xml:space="preserve"><value>No</value></data>
+  <data name="Dialog_OK" xml:space="preserve"><value>OK</value></data>
+  <data name="Dialog_Yes" xml:space="preserve"><value>Yes</value></data>
+  <data name="Fence_ANameCantContainAnyOf" xml:space="preserve"><value>A name can't contain any of these characters:&#xA;\ / : * ? " &lt; &gt; |</value></data>
+  <data name="Fence_AddRemoveRenameAndReorderTiles" xml:space="preserve"><value>Add, remove, rename and reorder tiles in Settings</value></data>
+  <data name="Fence_AddSystemShortcuts" xml:space="preserve"><value>Add System Shortcuts</value></data>
+  <data name="Fence_AddTab" xml:space="preserve"><value>Add tab</value></data>
+  <data name="Fence_AddTabEllipsis" xml:space="preserve"><value>Add tab…</value></data>
+  <data name="Fence_AddTabLabel" xml:space="preserve"><value>Add Tab</value></data>
+  <data name="Fence_AddedSystemItemsToThisFence" xml:space="preserve"><value>Added system items to this fence.</value></data>
+  <data name="Fence_Amber" xml:space="preserve"><value>Amber</value></data>
+  <data name="Fence_AndMore" xml:space="preserve"><value>&#xA;…and {0} more</value><comment>{0} = failed.Count - 10</comment></data>
+  <data name="Fence_Back" xml:space="preserve"><value>Back</value></data>
+  <data name="Fence_BackBackspace" xml:space="preserve"><value>Back (Backspace)</value></data>
+  <data name="Fence_Background" xml:space="preserve"><value>Background</value></data>
+  <data name="Fence_Blue" xml:space="preserve"><value>Blue</value></data>
+  <data name="Fence_ChangeFolder" xml:space="preserve"><value>Change folder…</value></data>
+  <data name="Fence_ChooseABackgroundPictureOrVideo" xml:space="preserve"><value>Choose a background picture or video</value></data>
+  <data name="Fence_ChooseImageOrVideo" xml:space="preserve"><value>Choose image or video…</value></data>
+  <data name="Fence_ChooseTheFolderThisPortalShows" xml:space="preserve"><value>Choose the folder this portal shows</value></data>
+  <data name="Fence_ClickToShowDropTilesHere" xml:space="preserve"><value>Click to show · drop tiles here to move them to this tab · right-click for options</value></data>
+  <data name="Fence_Close" xml:space="preserve"><value>Close fence</value></data>
+  <data name="Fence_CloseAll" xml:space="preserve"><value>Close all</value></data>
+  <data name="Fence_CloseAllIn" xml:space="preserve"><value>Close all in “{0}”</value><comment>{0} = model.Tabs[_model.ActiveTab].Name</comment></data>
+  <data name="Fence_CloseApps" xml:space="preserve"><value>Close {0}?&#xD;&#xA;&#xD;&#xA;{1}&#xD;&#xA;&#xD;&#xA;Apps with unsaved work will ask you to save it first.</value><comment>{0} = app name or count, {1} = list of apps</comment></data>
+  <data name="Fence_CloseFence" xml:space="preserve"><value>Close Fence</value></data>
+  <data name="Fence_CloseFenceReopenItFromThe" xml:space="preserve"><value>Close fence (reopen it from the Pickets window)</value></data>
+  <data name="Fence_CloseTheRunningAppsThisFence" xml:space="preserve"><value>Close the running apps this fence (or this tab) starts. Each app still asks to save your work</value></data>
+  <data name="Fence_Closed" xml:space="preserve"><value> (closed)</value></data>
+  <data name="Fence_CollapseExpand" xml:space="preserve"><value>Collapse / Expand</value></data>
+  <data name="Fence_Color" xml:space="preserve"><value>Color</value></data>
+  <data name="Fence_CreateAShortcutOnTheDesktop" xml:space="preserve"><value>Create a shortcut on the desktop</value></data>
+  <data name="Fence_Custom" xml:space="preserve"><value>Custom…</value></data>
+  <data name="Fence_Darken" xml:space="preserve"><value>Darken</value></data>
+  <data name="Fence_DateModified" xml:space="preserve"><value>Date modified</value></data>
+  <data name="Fence_Default" xml:space="preserve"><value>Default</value></data>
+  <data name="Fence_DeleteFence" xml:space="preserve"><value>Delete Fence…</value></data>
+  <data name="Fence_DeleteRecycleBin" xml:space="preserve"><value>Delete (Recycle Bin)</value></data>
+  <data name="Fence_DeleteTab" xml:space="preserve"><value>Delete tab “{0}”</value><comment>{0} = name</comment></data>
+  <data name="Fence_DeleteTabItemsMoveToThe" xml:space="preserve"><value>Delete tab (items move to the first tab)</value></data>
+  <data name="Fence_DeleteTabLabel" xml:space="preserve"><value>Delete Tab</value></data>
+  <data name="Fence_DeleteTheTabItsItemsMove" xml:space="preserve"><value>Delete the tab “{0}”?&#xA;&#xA;Its items move to the “{1}” tab. Nothing is deleted from your desktop.</value><comment>{0} = name, {1} = model.Tabs[0].Name</comment></data>
+  <data name="Fence_DragItemsHere" xml:space="preserve"><value>Drag items here</value></data>
+  <data name="Fence_EditManageFenceRenameSortDelete" xml:space="preserve"><value>Edit / manage fence (rename, sort, delete…)</value></data>
+  <data name="Fence_EnterANewNameForThis" xml:space="preserve"><value>Enter a new name for this fence:</value></data>
+  <data name="Fence_ExtraLarge" xml:space="preserve"><value>Extra large</value></data>
+  <data name="Fence_FillCropToCover" xml:space="preserve"><value>Fill (crop to cover)</value></data>
+  <data name="Fence_Filter" xml:space="preserve"><value>Filter…</value></data>
+  <data name="Fence_Fit" xml:space="preserve"><value>Fit</value></data>
+  <data name="Fence_FitShowAll" xml:space="preserve"><value>Fit (show all)</value></data>
+  <data name="Fence_FitToContents" xml:space="preserve"><value>Fit to contents</value></data>
+  <data name="Fence_FoldersCantBeMovedOntoThe" xml:space="preserve"><value>Folders can't be moved onto the desktop: use Create a shortcut</value></data>
+  <data name="Fence_FrostedGlass" xml:space="preserve"><value>Frosted glass</value></data>
+  <data name="Fence_Glass20" xml:space="preserve"><value>Glass (20%)</value></data>
+  <data name="Fence_Green" xml:space="preserve"><value>Green</value></data>
+  <data name="Fence_GrowAndShrinkWithTheItems" xml:space="preserve"><value>Grow and shrink with the items inside. Choosing a height by hand turns this off</value></data>
+  <data name="Fence_High60" xml:space="preserve"><value>High (60%)</value></data>
+  <data name="Fence_IconSize" xml:space="preserve"><value>Icon size</value></data>
+  <data name="Fence_Icons" xml:space="preserve"><value>Icons</value></data>
+  <data name="Fence_InvalidName" xml:space="preserve"><value>Invalid Name</value></data>
+  <data name="Fence_Invisible0" xml:space="preserve"><value>Invisible (0%)</value></data>
+  <data name="Fence_KeepFittedToContents" xml:space="preserve"><value>Keep fitted to contents</value></data>
+  <data name="Fence_Large" xml:space="preserve"><value>Large</value></data>
+  <data name="Fence_List" xml:space="preserve"><value>List</value></data>
+  <data name="Fence_LockPositionAndSize" xml:space="preserve"><value>Lock position and size</value></data>
+  <data name="Fence_LockedCantBeMovedOrResized" xml:space="preserve"><value>Locked: can't be moved or resized</value></data>
+  <data name="Fence_Manual" xml:space="preserve"><value>Manual</value></data>
+  <data name="Fence_Medium" xml:space="preserve"><value>Medium</value></data>
+  <data name="Fence_Medium75" xml:space="preserve"><value>Medium (75%)</value></data>
+  <data name="Fence_Menu" xml:space="preserve"><value>Fence menu</value></data>
+  <data name="Fence_MoveOneTo" xml:space="preserve"><value>Move 1 item to {0}</value><comment>{0} = destination</comment></data>
+  <data name="Fence_MoveItemsTo" xml:space="preserve"><value>Move {0} items to {1}</value><comment>{0} = number of items, {1} = destination</comment></data>
+  <data name="Fence_MoveToFence" xml:space="preserve"><value>Move to fence…</value></data>
+  <data name="Fence_MoveToNewFence" xml:space="preserve"><value>Move to new fence</value></data>
+  <data name="Fence_MoveToTheDesktop" xml:space="preserve"><value>Move {0} to the desktop</value><comment>{0} = what</comment></data>
+  <data name="Fence_MoveToTheRecycleBinThis" xml:space="preserve"><value>Move {0} to the Recycle Bin?&#xA;&#xA;This deletes the actual file(s) or folder(s) from your computer, not just from the fence.</value><comment>{0} = what</comment></data>
+  <data name="Fence_MuteVideoSound" xml:space="preserve"><value>Mute video sound</value></data>
+  <data name="Fence_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Fence_NameForTheNewTab" xml:space="preserve"><value>Name for the new tab:</value></data>
+  <data name="Fence_NewFence" xml:space="preserve"><value>New fence…</value></data>
+  <data name="Fence_NewName" xml:space="preserve"><value>New name:</value></data>
+  <data name="Fence_NewNameForThisTab" xml:space="preserve"><value>New name for this tab:</value></data>
+  <data name="Fence_None" xml:space="preserve"><value>None</value></data>
+  <data name="Fence_NoneOfTheAppsInThis" xml:space="preserve"><value>None of the apps in this fence are running.</value></data>
+  <data name="Fence_Normal" xml:space="preserve"><value>Normal</value></data>
+  <data name="Fence_NothingMatchesTheFilter" xml:space="preserve"><value>Nothing matches the filter</value></data>
+  <data name="Fence_OneRowPerItemWithIts" xml:space="preserve"><value>One row per item with its size and date</value></data>
+  <data name="Fence_Opaque" xml:space="preserve"><value>Opaque</value></data>
+  <data name="Fence_OpenAll" xml:space="preserve"><value>Open all</value></data>
+  <data name="Fence_OpenAllIn" xml:space="preserve"><value>Open all in “{0}”</value><comment>{0} = model.Tabs[_model.ActiveTab].Name</comment></data>
+  <data name="Fence_OpenAllItems" xml:space="preserve"><value>Open all {0} items?</value><comment>{0} = paths.Count</comment></data>
+  <data name="Fence_OpenEveryItemInThisFence" xml:space="preserve"><value>Open every item in this fence (or this tab) at once</value></data>
+  <data name="Fence_OpenFileLocation" xml:space="preserve"><value>Open file location</value></data>
+  <data name="Fence_OpenFolder" xml:space="preserve"><value>Open Folder</value></data>
+  <data name="Fence_Opened" xml:space="preserve"><value>Opened</value></data>
+  <data name="Fence_PickWhatToShowFenceMenu" xml:space="preserve"><value>Pick what to show: fence menu → Add tile</value></data>
+  <data name="Fence_PicturesAndVideosJpgJpegPng" xml:space="preserve"><value>Pictures and videos|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.webp;*.tif;*.tiff;*.mp4;*.m4v;*.mov;*.wmv;*.avi;*.mkv;*.webm|Pictures|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.webp;*.tif;*.tiff|Videos|*.mp4;*.m4v;*.mov;*.wmv;*.avi;*.mkv;*.webm</value></data>
+  <data name="Fence_Pink" xml:space="preserve"><value>Pink</value></data>
+  <data name="Fence_Purple" xml:space="preserve"><value>Purple</value></data>
+  <data name="Fence_QuickLookSpace" xml:space="preserve"><value>Quick Look	Space</value></data>
+  <data name="Fence_RearrangeItems" xml:space="preserve"><value>Rearrange items</value></data>
+  <data name="Fence_Red" xml:space="preserve"><value>Red</value></data>
+  <data name="Fence_RemoveBackground" xml:space="preserve"><value>Remove background</value></data>
+  <data name="Fence_RemoveFromFence" xml:space="preserve"><value>Remove from fence</value></data>
+  <data name="Fence_Rename" xml:space="preserve"><value>Rename Fence</value></data>
+  <data name="Fence_RenameEllipsis" xml:space="preserve"><value>Rename…</value></data>
+  <data name="Fence_RenameTab" xml:space="preserve"><value>Rename tab</value></data>
+  <data name="Fence_RenameTabEllipsis" xml:space="preserve"><value>Rename tab…</value></data>
+  <data name="Fence_RenameTabLabel" xml:space="preserve"><value>Rename Tab</value></data>
+  <data name="Fence_ResizeTheFenceSoAllIts" xml:space="preserve"><value>Resize the fence so all its tiles fit without scrolling</value></data>
+  <data name="Fence_RollUpOrOpen" xml:space="preserve"><value>Roll up or open</value></data>
+  <data name="Fence_RolledUp" xml:space="preserve"><value>Rolled up, {0}</value><comment>{0} = CountBadge.Text</comment></data>
+  <data name="Fence_ShowInThisPortal" xml:space="preserve"><value>Show “{0}” in this portal</value><comment>{0} = new DirectoryInfo(folder).Name</comment></data>
+  <data name="Fence_Showing" xml:space="preserve"><value>{0}&#xA;Showing: {1}</value><comment>{0} = model.FolderPath, {1} = filter</comment></data>
+  <data name="Fence_Size" xml:space="preserve"><value>Size</value></data>
+  <data name="Fence_Slight90" xml:space="preserve"><value>Slight (90%)</value></data>
+  <data name="Fence_Small" xml:space="preserve"><value>Small</value></data>
+  <data name="Fence_SortBy" xml:space="preserve"><value>Sort by</value></data>
+  <data name="Fence_Stretch" xml:space="preserve"><value>Stretch</value></data>
+  <data name="Fence_Strong" xml:space="preserve"><value>Strong</value></data>
+  <data name="Fence_Tab" xml:space="preserve"><value>Tab {0}</value><comment>{0} = Math.Max(2, _model.Tabs.Count + 1)</comment></data>
+  <data name="Fence_TabOf" xml:space="preserve"><value>Tab {0}, {1} of {2}, </value><comment>{0} = model.Tabs[index].Name, {1} = index + 1, {2} = model.Tabs.Count</comment></data>
+  <data name="Fence_Teal" xml:space="preserve"><value>Teal</value></data>
+  <data name="Fence_ThatFileCouldntBeUsedAs" xml:space="preserve"><value>That file couldn't be used as a background.</value></data>
+  <data name="Fence_ThatNameContainsInvalidCharactersFor" xml:space="preserve"><value>That name contains invalid characters for a folder. Please choose a different name.</value></data>
+  <data name="Fence_TheItemCouldntBeRenamed" xml:space="preserve"><value>The item couldn't be renamed:&#xA;</value></data>
+  <data name="Fence_TheSelectedItem" xml:space="preserve"><value>the selected item</value></data>
+  <data name="Fence_TheresAlreadyAnItemCalledThere" xml:space="preserve"><value>There's already an item called “{0}” there.</value><comment>{0} = Path.GetFileName(newPath)</comment></data>
+  <data name="Fence_TheseApps" xml:space="preserve"><value>these {0} apps</value><comment>{0} = apps.Count</comment></data>
+  <data name="Fence_DeleteFailed" xml:space="preserve"><value>These items couldn't be deleted (they may be in use, need admin rights, or the delete was canceled):&#xA;&#xA;{0}</value><comment>{0} = file names</comment></data>
+  <data name="Fence_ThisFence" xml:space="preserve"><value>This fence › {0}</value><comment>{0} = model.Tabs[i].Name</comment></data>
+  <data name="Fence_ThisFolderCantBeReachedIt" xml:space="preserve"><value>This folder can't be reached:&#xA;{0}&#xA;&#xA;It shows up again by itself once the drive is connected (or the folder is back).</value><comment>{0} = folder</comment></data>
+  <data name="Fence_ThisFolderIsEmpty" xml:space="preserve"><value>This folder is empty</value></data>
+  <data name="Fence_TileSize" xml:space="preserve"><value>Tile size</value></data>
+  <data name="Fence_TitleSize" xml:space="preserve"><value>Title size</value></data>
+  <data name="Fence_ToOnlyTakeItemsOutOf" xml:space="preserve"><value>&#xA;&#xA;To only take items out of a fence, right-click and choose “Remove from fence” instead.</value></data>
+  <data name="Fence_Transparency" xml:space="preserve"><value>Transparency</value></data>
+  <data name="Fence_Type" xml:space="preserve"><value>Type</value></data>
+  <data name="Fence_Unavailable" xml:space="preserve"><value> (unavailable)</value></data>
+  <data name="Fence_VeryHigh40" xml:space="preserve"><value>Very High (40%)</value></data>
+  <data name="Fence_View" xml:space="preserve"><value>View</value></data>
+  <data name="Fence_WindowTitle" xml:space="preserve"><value>{0} fence</value><comment>{0} = model.Name</comment></data>
+  <data name="Home_AFenceOfWhatYouOpened" xml:space="preserve"><value>A fence of what you opened lately</value></data>
+  <data name="Home_ALiveViewOfAnyFolder" xml:space="preserve"><value>A live view of any folder</value></data>
+  <data name="Home_AnEmptyFenceAtYourMouse" xml:space="preserve"><value>An empty fence at your mouse pointer</value></data>
+  <data name="Home_AutoImportDesktop" xml:space="preserve"><value>Auto-import desktop</value></data>
+  <data name="Home_DeleteFence" xml:space="preserve"><value>Delete fence…</value></data>
+  <data name="Home_FindAnyItem" xml:space="preserve"><value>Find any item</value></data>
+  <data name="Home_LiveCPUGPUMemoryNetworkAnd" xml:space="preserve"><value>Live CPU, GPU, memory, network and more</value></data>
+  <data name="Home_LocateOnScreen" xml:space="preserve"><value>Locate on screen</value></data>
+  <data name="Home_NewFence" xml:space="preserve"><value>New fence</value></data>
+  <data name="Home_NewFolderPortal" xml:space="preserve"><value>New folder portal</value></data>
+  <data name="Home_QuitPickets" xml:space="preserve"><value>Quit Pickets</value></data>
+  <data name="Home_RecentFiles" xml:space="preserve"><value>Recent files</value></data>
+  <data name="Home_RightDragOnEmptyDesktopTo" xml:space="preserve"><value>right-drag on empty desktop to draw a fence · double-click a title to roll it up · right-click a title for colors, backgrounds and more.</value></data>
+  <data name="Home_ShowDesktopIcons" xml:space="preserve"><value>Show desktop icons</value></data>
+  <data name="Home_ShowOrHideWindowsOwnDesktop" xml:space="preserve"><value>Show or hide Windows' own desktop icons behind the fences</value></data>
+  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Sort into Apps, Documents and System</value></data>
+  <data name="Home_Tips" xml:space="preserve"><value>Tips:</value></data>
+  <data name="Home_YourFences" xml:space="preserve"><value>Your fences</value></data>
+  <data name="Hotkey_IsAlreadyUsedFor" xml:space="preserve"><value>{0} is already used for “{1}”.</value><comment>{0} = text, {1} = usedFor</comment></data>
+  <data name="Hub_ClosePickets" xml:space="preserve"><value>Close Pickets</value></data>
+  <data name="Hub_Closed" xml:space="preserve"><value> · {0} closed</value><comment>{0} = closed</comment></data>
+  <data name="Hub_ClosedLabel" xml:space="preserve"><value>Closed</value></data>
+  <data name="Hub_DeleteTheSavedLayout" xml:space="preserve"><value>Delete the saved layout “{0}”?</value><comment>{0} = snap.Name</comment></data>
+  <data name="Hub_DesktopItems" xml:space="preserve"><value> · {0} desktop items</value><comment>{0} = totalItems</comment></data>
+  <data name="Hub_DiagnosticsCopiedPasteThemIntoYour" xml:space="preserve"><value>Diagnostics copied. Paste them into your bug report.&#xA;&#xA;Your user name and PC name are replaced, and fence and file names aren't included, but have a quick look before you share it.</value></data>
+  <data name="Hub_ExportYourPicketsLayout" xml:space="preserve"><value>Export your Pickets layout</value></data>
+  <data name="Hub_FindAnyItem" xml:space="preserve"><value>Find any item ({0})</value></data>
+  <data name="Hub_FindAnyItemInAnyFence" xml:space="preserve"><value>Find any item in any fence</value></data>
+  <data name="Hub_FolderPortal" xml:space="preserve"><value>Folder portal · {0} · {1}</value><comment>{0} = items, {1} = w.FolderPath</comment></data>
+  <data name="Hub_Hidden" xml:space="preserve"><value>Hidden</value></data>
+  <data name="Hub_ImportAPicketsLayout" xml:space="preserve"><value>Import a Pickets layout</value></data>
+  <data name="Hub_ImportLayout" xml:space="preserve"><value>Import Layout</value></data>
+  <data name="Hub_Maximize" xml:space="preserve"><value>Maximize</value></data>
+  <data name="Hub_MinimizePicketsToTheTrayOr" xml:space="preserve"><value>Minimize Pickets to the tray, or exit?&#xA;&#xA;Your fences only stay on the desktop while Pickets is running.</value></data>
+  <data name="Hub_MinimizeToTray" xml:space="preserve"><value>Minimize to tray</value></data>
+  <data name="Hub_PickADifferentShortcut" xml:space="preserve"><value> Pick a different shortcut.</value></data>
+  <data name="Hub_PicketsLayout" xml:space="preserve"><value>Pickets layout {0:yyyy-MM-dd}</value><comment>{0} = DateTime.Now</comment></data>
+  <data name="Hub_PicketsLayoutJson" xml:space="preserve"><value>Pickets layout|*.json</value></data>
+  <data name="Hub_PicketsLayoutJsonAllFiles" xml:space="preserve"><value>Pickets layout|*.json|All files|*.*</value></data>
+  <data name="Hub_PressAShortcut" xml:space="preserve"><value>Press a shortcut…</value></data>
+  <data name="Hub_RolledUp" xml:space="preserve"><value>Rolled up</value></data>
+  <data name="Hub_Sandbox" xml:space="preserve"><value> · sandbox</value></data>
+  <data name="Hub_ShowAllFences" xml:space="preserve"><value>Show all fences</value></data>
+  <data name="Hub_Shown" xml:space="preserve"><value>Shown</value></data>
+  <data name="Hub_SystemMonitor" xml:space="preserve"><value>System monitor · </value></data>
+  <data name="Hub_Tabs" xml:space="preserve"><value>{0} · {1} tabs</value><comment>{0} = items, {1} = w.TabCount</comment></data>
+  <data name="Hub_ThatFileCouldntBeImported" xml:space="preserve"><value>That file couldn't be imported:&#xA;</value></data>
+  <data name="Hub_TheDiagnosticsCouldntBeCopied" xml:space="preserve"><value>The diagnostics couldn't be copied:&#xA;</value></data>
+  <data name="Hub_TheLayoutCouldntBeExported" xml:space="preserve"><value>The layout couldn't be exported:&#xA;</value></data>
+  <data name="Hub_KeepNetworkPortals" xml:space="preserve"><value>This layout has folder portals that show folders on other computers:&#xA;&#xA;{0}&#xA;&#xA;Opening them connects to those computers. Only keep them if you know them.&#xA;&#xA;Keep these portals?</value><comment>{0} = list of network paths</comment></data>
+  <data name="Import_Summary" xml:space="preserve"><value>Auto-import complete.&#xA;&#xA;Apps: {0}&#xA;Documents: {1}&#xA;System: {2}</value><comment>{0} = apps, {1} = docs, {2} = sys</comment></data>
+  <data name="Input_Input" xml:space="preserve"><value>Input</value></data>
+  <data name="Item_1Byte" xml:space="preserve"><value>1 byte</value></data>
+  <data name="Item_Bytes" xml:space="preserve"><value>{0:N0} bytes</value><comment>{0} = bytes</comment></data>
+  <data name="Keyboard_ALetterOrNumber" xml:space="preserve"><value>A letter or number</value></data>
+  <data name="Keyboard_AltWhileDragging" xml:space="preserve"><value>Alt while dragging</value></data>
+  <data name="Keyboard_Anywhere" xml:space="preserve"><value>Anywhere</value></data>
+  <data name="Keyboard_ArrowKeysHomeEnd" xml:space="preserve"><value>Arrow keys, Home, End</value></data>
+  <data name="Keyboard_BackspaceAltLeft" xml:space="preserve"><value>Backspace, Alt+Left</value></data>
+  <data name="Keyboard_BiggerOrSmallerIcons" xml:space="preserve"><value>Bigger or smaller icons</value></data>
+  <data name="Keyboard_BringFencesInFrontOfYour" xml:space="preserve"><value>Bring fences in front of your windows (Esc or a click elsewhere sends them back)</value></data>
+  <data name="Keyboard_ClearTheSelection" xml:space="preserve"><value>Clear the selection</value></data>
+  <data name="Keyboard_CloseThePreview" xml:space="preserve"><value>Close the preview</value></data>
+  <data name="Keyboard_CtrlDoubleClick" xml:space="preserve"><value>Ctrl+double-click</value></data>
+  <data name="Keyboard_CtrlMouseWheel" xml:space="preserve"><value>Ctrl + mouse wheel</value></data>
+  <data name="Keyboard_DoubleClickAMonitorTile" xml:space="preserve"><value>Double-click a monitor tile</value></data>
+  <data name="Keyboard_DoubleClickATitle" xml:space="preserve"><value>Double-click a title</value></data>
+  <data name="Keyboard_DragATitle" xml:space="preserve"><value>Drag a title</value></data>
+  <data name="Keyboard_DragOnTheDesktop" xml:space="preserve"><value>Drag on the desktop</value></data>
+  <data name="Keyboard_EscSpace" xml:space="preserve"><value>Esc, Space</value></data>
+  <data name="Keyboard_F6ShiftF6" xml:space="preserve"><value>F6, Shift+F6</value></data>
+  <data name="Keyboard_HideOrShowAllFences" xml:space="preserve"><value>Hide or show all fences</value></data>
+  <data name="Keyboard_InAFence" xml:space="preserve"><value>In a fence</value></data>
+  <data name="Keyboard_InASystemMonitor" xml:space="preserve"><value>In a system monitor</value></data>
+  <data name="Keyboard_JumpToTheNextItemStarting" xml:space="preserve"><value>Jump to the next item starting with it</value></data>
+  <data name="Keyboard_LeftRightUpDown" xml:space="preserve"><value>Left, Right, Up, Down</value></data>
+  <data name="Keyboard_MenuKey" xml:space="preserve"><value>Menu key</value></data>
+  <data name="Keyboard_MoveBetweenItems" xml:space="preserve"><value>Move between items</value></data>
+  <data name="Keyboard_MoveBetweenTiles" xml:space="preserve"><value>Move between tiles</value></data>
+  <data name="Keyboard_MoveFreelyNoSnappingAndOut" xml:space="preserve"><value>Move freely: no snapping, and out of its stack</value></data>
+  <data name="Keyboard_MoveTheFenceAndTheFences" xml:space="preserve"><value>Move the fence (and the fences stacked with it)</value></data>
+  <data name="Keyboard_MoveTheSelectedItemsToThe" xml:space="preserve"><value>Move the selected items to the Recycle Bin</value></data>
+  <data name="Keyboard_NextOrPreviousFence" xml:space="preserve"><value>Next or previous fence</value></data>
+  <data name="Keyboard_NextOrPreviousTab" xml:space="preserve"><value>Next or previous tab</value></data>
+  <data name="Keyboard_OpenAFolderInAPortal" xml:space="preserve"><value>Open a folder in a portal in File Explorer instead</value></data>
+  <data name="Keyboard_OpenDetailsForThatReading" xml:space="preserve"><value>Open details for that reading</value></data>
+  <data name="Keyboard_OpenDetailsTaskManagerTheDrive" xml:space="preserve"><value>Open details: Task Manager, the drive, or Windows settings</value></data>
+  <data name="Keyboard_OpenTheItem" xml:space="preserve"><value>Open the item</value></data>
+  <data name="Keyboard_OpenTheSelectedItems" xml:space="preserve"><value>Open the selected items</value></data>
+  <data name="Keyboard_PressF1InAFenceOr" xml:space="preserve"><value>Press F1 in a fence or in the Pickets window to see this list. The shortcuts that work everywhere can be changed in Settings.</value></data>
+  <data name="Keyboard_PreviousOrNextItemInThe" xml:space="preserve"><value>Previous or next item in the fence</value></data>
+  <data name="Keyboard_QuickLookALargePreview" xml:space="preserve"><value>Quick Look: a large preview</value></data>
+  <data name="Keyboard_RemoveTheTile" xml:space="preserve"><value>Remove the tile</value></data>
+  <data name="Keyboard_RenameGraphOnOrOffMove" xml:space="preserve"><value>Rename, graph on or off, move, remove or add tiles</value></data>
+  <data name="Keyboard_RenameTheSelectedItemOrThe" xml:space="preserve"><value>Rename the selected item (or the fence, with nothing selected)</value></data>
+  <data name="Keyboard_RightClickAMonitorTile" xml:space="preserve"><value>Right-click a monitor tile</value></data>
+  <data name="Keyboard_RollTheFenceUpOrOpen" xml:space="preserve"><value>Roll the fence up, or open it again</value></data>
+  <data name="Keyboard_SearchEveryFence" xml:space="preserve"><value>Search every fence</value></data>
+  <data name="Keyboard_SelectEverythingInTheFence" xml:space="preserve"><value>Select everything in the fence</value></data>
+  <data name="Keyboard_SelectItemsAcrossFencesRightDrag" xml:space="preserve"><value>Select items across fences (right-drag draws a new fence)</value></data>
+  <data name="Keyboard_SelectMoreItems" xml:space="preserve"><value>Select more items</value></data>
+  <data name="Keyboard_ShiftArrowKeys" xml:space="preserve"><value>Shift + arrow keys</value></data>
+  <data name="Keyboard_SwitchToTheNextDesktopProfile" xml:space="preserve"><value>Switch to the next desktop profile</value></data>
+  <data name="Keyboard_TheTilesMenuRenameGraphOn" xml:space="preserve"><value>The tile's menu: rename, graph on or off, move, add a tile</value></data>
+  <data name="Keyboard_ThisList" xml:space="preserve"><value>This list</value></data>
+  <data name="Keyboard_Title" xml:space="preserve"><value>Keyboard shortcuts</value></data>
+  <data name="Keyboard_TurnedOffInSettings" xml:space="preserve"><value> (turned off in Settings)</value></data>
+  <data name="Keyboard_UndoTheLastMoveRemovalTab" xml:space="preserve"><value>Undo the last move, removal, tab change or deleted fence</value></data>
+  <data name="Keyboard_UpOneFolderInAFolder" xml:space="preserve"><value>Up one folder in a folder portal</value></data>
+  <data name="Keyboard_WithTheMouse" xml:space="preserve"><value>With the mouse</value></data>
+  <data name="Layout_Automatic" xml:space="preserve"><value>Saved automatically · </value></data>
+  <data name="Layout_ThisFileDoesntContainAPickets" xml:space="preserve"><value>This file doesn't contain a Pickets layout.</value></data>
+  <data name="Main_AutoImport" xml:space="preserve"><value>Auto-Import</value></data>
+  <data name="Main_AutoImportFailed" xml:space="preserve"><value>Auto-import failed:&#xA;</value></data>
+  <data name="Main_BeforeAutoImport" xml:space="preserve"><value>Before Auto-Import</value></data>
+  <data name="Main_BeforeDeletingAllFences" xml:space="preserve"><value>Before deleting all fences</value></data>
+  <data name="Main_BeforeRestoring" xml:space="preserve"><value>Before restoring “{0}”</value><comment>{0} = snap.Name</comment></data>
+  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>Before sorting the Desktop fence</value></data>
+  <data name="Main_ChooseAFolderToMirrorAs" xml:space="preserve"><value>Choose a folder to mirror as a Portal</value></data>
+  <data name="Main_CouldntCheckForUpdates" xml:space="preserve"><value>Couldn't check for updates:&#xA;</value></data>
+  <data name="Main_DeleteAllFences" xml:space="preserve"><value>Delete All Fences</value></data>
+  <data name="Main_DeleteAllFencesAndPortalsNothing" xml:space="preserve"><value>Delete all fences and portals?&#xA;&#xA;Nothing on your desktop is deleted: your normal desktop icons come back. Portals are removed but their folders are left alone.&#xA;&#xA;The current layout is saved first, so you can bring it back from Settings → Layouts.</value></data>
+  <data name="Main_DeleteFence" xml:space="preserve"><value>Delete fence “{0}”</value><comment>{0} = model.Name</comment></data>
+  <data name="Main_DeleteFenceLabel" xml:space="preserve"><value>Delete fence “{0}”?&#xA;&#xA;Nothing is deleted from your desktop — its items move to the “{1}” fence.</value><comment>{0} = fence to delete, {1} = destination</comment></data>
+  <data name="Main_DeleteSystemMonitor" xml:space="preserve"><value>Delete system monitor “{0}”</value><comment>{0} = model.Name</comment></data>
+  <data name="Main_DeleteTheSystemMonitor" xml:space="preserve"><value>Delete the system monitor “{0}”?</value><comment>{0} = model.Name</comment></data>
+  <data name="Main_Fence" xml:space="preserve"><value>Fence</value></data>
+  <data name="Main_IsAlreadyUsedByAnotherApp" xml:space="preserve"><value>{0} is already used by another app.</value><comment>{0} = text</comment></data>
+  <data name="Main_IsntAValidShortcut" xml:space="preserve"><value>“{0}” isn't a valid shortcut.</value><comment>{0} = text</comment></data>
+  <data name="Main_Layout" xml:space="preserve"><value>Layout {0:MMM d}</value><comment>{0} = DateTime.Now</comment></data>
+  <data name="Main_Move1ItemToANew" xml:space="preserve"><value>Move 1 item to a new fence</value></data>
+  <data name="Main_MoveItemsToANewFence" xml:space="preserve"><value>Move {0} items to a new fence</value><comment>{0} = paths.Count</comment></data>
+  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>Moved {0} item(s) out of the Desktop fence into {1} fence(s).</value><comment>{0} = moved, {1} = groups.Count</comment></data>
+  <data name="Main_NameThisLayout" xml:space="preserve"><value>Name this layout:</value></data>
+  <data name="Main_NoDesktopItemsWereFoundTo" xml:space="preserve"><value>No desktop items were found to organize.</value></data>
+  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>Nothing in the Desktop fence matched a rule.</value></data>
+  <data name="Main_Portal" xml:space="preserve"><value>Portal</value></data>
+  <data name="Main_RemovePortal" xml:space="preserve"><value>Remove portal “{0}”</value><comment>{0} = model.Name</comment></data>
+  <data name="Main_RemovePortalLabel" xml:space="preserve"><value>Remove Portal</value></data>
+  <data name="Main_RemoveThePortalThisOnlyRemoves" xml:space="preserve"><value>Remove the portal “{0}”?&#xA;&#xA;This only removes the fence. Your folder is not deleted:&#xA;{1}</value><comment>{0} = model.Name, {1} = model.FolderPath</comment></data>
+  <data name="Main_RestoreLayout" xml:space="preserve"><value>Restore Layout</value></data>
+  <data name="Main_RestoreFences" xml:space="preserve"><value>Restore the layout “{0}”?&#xA;&#xA;Your current fences are replaced by the ones in this layout. Nothing on your desktop is deleted, and the current layout is saved first so you can go back.</value><comment>{0} = saved layout name</comment></data>
+  <data name="Main_RestoreFencesAndRules" xml:space="preserve"><value>Restore the layout “{0}”?&#xA;&#xA;Your current fences are replaced by the ones in this layout, and your auto-organize rules by its rules. Nothing on your desktop is deleted, and the current layout is saved first so you can go back.</value><comment>{0} = saved layout name</comment></data>
+  <data name="Main_SaveLayout" xml:space="preserve"><value>Save Layout</value></data>
+  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Sort the Desktop fence</value></data>
+  <data name="Main_MonitorName" xml:space="preserve"><value>System</value></data>
+  <data name="Main_System" xml:space="preserve"><value>System ({0})</value><comment>{0} = monitor number</comment></data>
+  <data name="Main_TheDamagedFileWasKeptAs" xml:space="preserve"><value>&#xA;&#xA;The damaged file was kept as:&#xA;{0}</value><comment>{0} = damagedCopy</comment></data>
+  <data name="Main_TheFenceHoldsTheDesktopItem" xml:space="preserve"><value>The “{0}” fence holds the {1} desktop item(s) that aren't in any other fence, so it can't be removed, but it can be hidden.&#xA;&#xA;Hide it? It stays hidden after restarts. Its items stay on your desktop: Ctrl+Alt+F still finds them, and the Pickets window (Home) brings the fence back.</value><comment>{0} = CatchAllFenceName, {1} = model.ItemPaths.Count</comment></data>
+  <data name="Main_TheLayoutCouldntBeSaved" xml:space="preserve"><value>The layout couldn't be saved:&#xA;</value></data>
+  <data name="Main_TheUpdateCouldntBeStarted" xml:space="preserve"><value>The update couldn't be started:&#xA;</value></data>
+  <data name="Main_YourPicketsSettingsFileCouldntBe" xml:space="preserve"><value>Your Pickets settings file couldn't be read and no backup was available, so Pickets is starting with a fresh layout.</value></data>
+  <data name="Main_YourPicketsSettingsFileWasDamaged" xml:space="preserve"><value>Your Pickets settings file was damaged, so your fences were restored from the last backup.</value></data>
+  <data name="Main_YoureUpToDateVersion" xml:space="preserve"><value>You're up to date (version {0}).</value><comment>{0} = UpdateService.CurrentVersion</comment></data>
+  <data name="Monitor_1Core" xml:space="preserve"><value>1 core</value></data>
+  <data name="Monitor_1Minute" xml:space="preserve"><value>1 minute</value></data>
+  <data name="Monitor_1Second" xml:space="preserve"><value>1 second</value></data>
+  <data name="Monitor_AddRemoveRenameAndReorderThis" xml:space="preserve"><value>Add, remove, rename and reorder this monitor's tiles.</value></data>
+  <data name="Monitor_AddTile" xml:space="preserve"><value>Add tile</value></data>
+  <data name="Monitor_Added" xml:space="preserve"><value>Added {0}</value><comment>{0} = MonitorLayout.Label(config)</comment></data>
+  <data name="Monitor_AlmostFull" xml:space="preserve"><value>, almost full</value></data>
+  <data name="Monitor_AsksCloudflaresIcanhazipComForThe" xml:space="preserve"><value>Asks Cloudflare's icanhazip.com for the address the internet sees (it sees your address too)</value></data>
+  <data name="Monitor_Bar" xml:space="preserve"><value>Bar</value></data>
+  <data name="Monitor_Battery" xml:space="preserve"><value>Battery</value></data>
+  <data name="Monitor_CPUCores" xml:space="preserve"><value>CPU cores</value></data>
+  <data name="Monitor_ChargeAndTimeLeft" xml:space="preserve"><value>Charge and time left</value></data>
+  <data name="Monitor_Charging" xml:space="preserve"><value>Charging</value></data>
+  <data name="Monitor_ChooseAMonitorThenAddRemove" xml:space="preserve"><value>Choose a monitor, then add, remove, rename and reorder its tiles.</value></data>
+  <data name="Monitor_Clock" xml:space="preserve"><value>Clock</value></data>
+  <data name="Monitor_ConnectionNameAndIPAddress" xml:space="preserve"><value>Connection name and IP address</value></data>
+  <data name="Monitor_DH" xml:space="preserve"><value>{0} d {1} h</value><comment>{0} = (int)t.TotalDays, {1} = t.Hours</comment></data>
+  <data name="Monitor_Disk" xml:space="preserve"><value>Disk {0}</value><comment>{0} = t.Drive</comment></data>
+  <data name="Monitor_DiskActivity" xml:space="preserve"><value>Disk activity</value></data>
+  <data name="Monitor_DiskSpace" xml:space="preserve"><value>Disk space</value></data>
+  <data name="Monitor_DoubleClickForMoreDetails" xml:space="preserve"><value>Double-click for more details</value></data>
+  <data name="Monitor_DownloadAndUploadSpeed" xml:space="preserve"><value>Download and upload speed</value></data>
+  <data name="Monitor_EditTiles" xml:space="preserve"><value>Edit tiles…</value></data>
+  <data name="Monitor_Free" xml:space="preserve"><value>{0} free</value></data>
+  <data name="Monitor_FreeOf" xml:space="preserve"><value>{0}, {1} free of {2}</value><comment>{0} = tile.Label</comment></data>
+  <data name="Monitor_FreeSpaceOnADrive" xml:space="preserve"><value>Free space on a drive</value></data>
+  <data name="Monitor_Graph" xml:space="preserve"><value>Graph</value></data>
+  <data name="Monitor_Graphics" xml:space="preserve"><value>Graphics</value></data>
+  <data name="Monitor_GraphicsProcessorUsage" xml:space="preserve"><value>Graphics processor usage</value></data>
+  <data name="Monitor_H" xml:space="preserve"><value>{0} h</value><comment>{0} = h</comment></data>
+  <data name="Monitor_HMin" xml:space="preserve"><value>{0} h {1} min</value><comment>{0} = t.Hours, {1} = t.Minutes</comment></data>
+  <data name="Monitor_High" xml:space="preserve"><value>, high</value></data>
+  <data name="Monitor_Left" xml:space="preserve"><value>{0} left</value><comment>{0} = estimated battery life</comment></data>
+  <data name="Monitor_LessThanAMinute" xml:space="preserve"><value>less than a minute</value></data>
+  <data name="Monitor_LocalAddress" xml:space="preserve"><value>{0}, {1}, local address {2}</value><comment>{0} = tile.Label, {1} = s.NetName, {2} = s.NetAddress</comment></data>
+  <data name="Monitor_LogicalCores" xml:space="preserve"><value>{0} logical cores</value><comment>{0} = s.CoreLoads.Count</comment></data>
+  <data name="Monitor_LookingUp" xml:space="preserve"><value>looking up…</value></data>
+  <data name="Monitor_Low" xml:space="preserve"><value>, low</value></data>
+  <data name="Monitor_Memory" xml:space="preserve"><value>Memory</value></data>
+  <data name="Monitor_MemoryInUse" xml:space="preserve"><value>Memory in use</value></data>
+  <data name="Monitor_Min" xml:space="preserve"><value>{0} min</value><comment>{0} = t.Minutes</comment></data>
+  <data name="Monitor_Minutes" xml:space="preserve"><value>{0} minutes</value><comment>{0} = m</comment></data>
+  <data name="Monitor_MoveDown" xml:space="preserve"><value>Move {0} down</value><comment>{0} is the tile title.</comment></data>
+  <data name="Monitor_MoveEarlier" xml:space="preserve"><value>Move earlier</value></data>
+  <data name="Monitor_MoveLater" xml:space="preserve"><value>Move later</value></data>
+  <data name="Monitor_MoveUp" xml:space="preserve"><value>Move {0} up</value><comment>{0} is the tile title.</comment></data>
+  <data name="Monitor_NameLeaveEmptyForTheUsual" xml:space="preserve"><value>Name (leave empty for the usual name):</value></data>
+  <data name="Monitor_NearlyFull" xml:space="preserve"><value>, nearly full</value></data>
+  <data name="Monitor_NetworkInfo" xml:space="preserve"><value>Network info</value></data>
+  <data name="Monitor_NoInternetConnection" xml:space="preserve"><value>No internet connection</value></data>
+  <data name="Monitor_NoTiles" xml:space="preserve"><value>no tiles</value></data>
+  <data name="Monitor_NotAvailableOnThisPC" xml:space="preserve"><value>not available on this PC</value></data>
+  <data name="Monitor_NotOnThisPC" xml:space="preserve"><value> (not on this PC)</value></data>
+  <data name="Monitor_Of" xml:space="preserve"><value>{0} of {1}</value></data>
+  <data name="Monitor_OfUsed" xml:space="preserve"><value>{0:0}% of {1} used</value><comment>{0} = used * 100</comment></data>
+  <data name="Monitor_Offline" xml:space="preserve"><value>{0}, offline</value><comment>{0} = tile.Label</comment></data>
+  <data name="Monitor_OfflineLabel" xml:space="preserve"><value>Offline</value></data>
+  <data name="Monitor_OnBattery" xml:space="preserve"><value>On battery</value></data>
+  <data name="Monitor_OpenDetails" xml:space="preserve"><value>Open details</value></data>
+  <data name="Monitor_Percent" xml:space="preserve"><value>{0}, {1:0} percent, {2}</value><comment>{0} = tile.Label, {1} = b.Percent, {2} = tile.Detail</comment></data>
+  <data name="Monitor_PercentAcrossCoresBusiestPercent" xml:space="preserve"><value>{0}, {1:0} percent across {2} cores, busiest {3:0} percent</value><comment>{0} = tile.Label, {1} = avg, {2} = s.CoreLoads.Count, {3} = s.CoreLoads.Max()</comment></data>
+  <data name="Monitor_PercentLabel" xml:space="preserve"><value>{0}, {1:0} percent</value><comment>{0} = tile.Label, {1} = gpu</comment></data>
+  <data name="Monitor_PercentUsed" xml:space="preserve"><value>{0}, {1:0} percent used, {2}</value><comment>{0} = tile.Label, {1} = pct, {2} = tile.Detail</comment></data>
+  <data name="Monitor_PluggedIn" xml:space="preserve"><value>Plugged in</value></data>
+  <data name="Monitor_PressEnterToOpenMoreDetails" xml:space="preserve"><value>Press Enter to open more details</value></data>
+  <data name="Monitor_ProcessorUsage" xml:space="preserve"><value>Processor usage</value></data>
+  <data name="Monitor_Public" xml:space="preserve"><value>Public {0}</value><comment>{0} = public address or lookup status</comment></data>
+  <data name="Monitor_PublicAddress" xml:space="preserve"><value>, public address {0}</value><comment>{0} = pub</comment></data>
+  <data name="Monitor_PutTheUsualTilesBackOn" xml:space="preserve"><value>Put the usual tiles back on “{0}”?&#xA;&#xA;Your own tile names and choices for this monitor are lost.</value><comment>{0} = w.FenceName</comment></data>
+  <data name="Monitor_RW" xml:space="preserve"><value>R {0} · W {1}</value><comment>{0} = SystemMonitor.FormatRate(read, bits), {1} = SystemMonitor.FormatRate(write, bits)</comment></data>
+  <data name="Monitor_ReadAndWriteSpeedOfYour" xml:space="preserve"><value>Read and write speed of your drives</value></data>
+  <data name="Monitor_ReadingWriting" xml:space="preserve"><value>{0}, reading {1}, writing {2}</value><comment>{0} = tile.Label, {1} = SystemMonitor.FormatRate(read, bits), {2} = SystemMonitor.FormatRate(write, bits)</comment></data>
+  <data name="Monitor_TransferRate" xml:space="preserve"><value>{0}, receiving {1}, sending {2}</value><comment>{0} = tile name, {1} = download speed, {2} = upload speed</comment></data>
+  <data name="Monitor_Remove" xml:space="preserve"><value>Remove {0}</value><comment>{0} is the tile title.</comment></data>
+  <data name="Monitor_RemoveTile" xml:space="preserve"><value>Remove tile</value></data>
+  <data name="Monitor_Removed" xml:space="preserve"><value>Removed {0}</value><comment>{0} = tile.Label</comment></data>
+  <data name="Monitor_Rename" xml:space="preserve"><value>Rename {0}</value><comment>{0} is the tile title.</comment></data>
+  <data name="Monitor_RenameTile" xml:space="preserve"><value>Rename tile…</value></data>
+  <data name="Monitor_RenameTileLabel" xml:space="preserve"><value>Rename Tile</value></data>
+  <data name="Monitor_ResetTiles" xml:space="preserve"><value>Reset tiles</value></data>
+  <data name="Monitor_Seconds" xml:space="preserve"><value>{0} seconds</value><comment>{0} = s</comment></data>
+  <data name="Monitor_ShowBar" xml:space="preserve"><value>Show bar</value></data>
+  <data name="Monitor_ShowFor" xml:space="preserve"><value>Show {0} for {1}</value><comment>{0} = GraphWord.ToLowerInvariant(), {1} = Title</comment></data>
+  <data name="Monitor_ShowGraph" xml:space="preserve"><value>Show graph</value></data>
+  <data name="Monitor_ShowPublicIP" xml:space="preserve"><value>Show public IP</value></data>
+  <data name="Monitor_ShowSpeedsInBits" xml:space="preserve"><value>Show speeds in bits</value></data>
+  <data name="Monitor_TimeAndDate" xml:space="preserve"><value>Time and date</value></data>
+  <data name="Monitor_Unavailable" xml:space="preserve"><value>unavailable</value></data>
+  <data name="Monitor_Up" xml:space="preserve"><value>Up {0}</value><comment>{0} = uptime</comment></data>
+  <data name="Monitor_UsageOfEachProcessorCore" xml:space="preserve"><value>Usage of each processor core</value></data>
+  <data name="Monitor_VeryHigh" xml:space="preserve"><value>, very high</value></data>
+  <data name="Monitor_VeryLow" xml:space="preserve"><value>, very low</value></data>
+  <data name="Monitor_WindowTitle" xml:space="preserve"><value>{0} system monitor</value><comment>{0} = model.Name</comment></data>
+  <data name="Monitor_YouDontHaveASystemMonitor" xml:space="preserve"><value>You don't have a system monitor yet. Add one with New system monitor.</value></data>
+  <data name="Portal_AnyTime" xml:space="preserve"><value>Any time</value></data>
+  <data name="Portal_ChangedWithin" xml:space="preserve"><value>Changed within</value></data>
+  <data name="Portal_FileNames" xml:space="preserve"><value>File names</value></data>
+  <data name="Portal_FilterPortal" xml:space="preserve"><value>Filter portal</value></data>
+  <data name="Portal_FilterThisPortal" xml:space="preserve"><value>Filter this portal</value></data>
+  <data name="Portal_ForExamplePdfDocxOrScreenshot" xml:space="preserve"><value>For example: .pdf .docx  or  screenshot*  or  invoice. Subfolders are hidden while a name filter is set.</value></data>
+  <data name="Portal_Last24Hours" xml:space="preserve"><value>Last 24 hours</value></data>
+  <data name="Portal_Last30Days" xml:space="preserve"><value>Last 30 days</value></data>
+  <data name="Portal_Last7Days" xml:space="preserve"><value>Last 7 days</value></data>
+  <data name="Portal_Last90Days" xml:space="preserve"><value>Last 90 days</value></data>
+  <data name="Portal_LastDays" xml:space="preserve"><value>Last {0} days</value><comment>{0} = days</comment></data>
+  <data name="Portal_LastYear" xml:space="preserve"><value>Last year</value></data>
+  <data name="Portal_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Portal_ShowEverything" xml:space="preserve"><value>Show everything</value></data>
+  <data name="Portal_ShowOnlySomeOfTheFolders" xml:space="preserve"><value>Show only some of the folder's contents, e.g. just PDFs, or only what's new. Leave both as they are to show everything.</value></data>
+  <data name="Portal_WindowTitle" xml:space="preserve"><value>{0} folder portal</value><comment>{0} = model.Name</comment></data>
+  <data name="Preview_CloseSpaceOrEsc" xml:space="preserve"><value>Close (Space or Esc)</value></data>
+  <data name="Preview_File" xml:space="preserve"><value>{0} file</value><comment>{0} = file extension</comment></data>
+  <data name="Preview_FileLabel" xml:space="preserve"><value>File</value></data>
+  <data name="Preview_FolderModified" xml:space="preserve"><value>Folder · modified {0:MMM d, yyyy h:mm tt} · {1}</value><comment>{0} = d.LastWriteTime, {1} = d.Parent.FullName</comment></data>
+  <data name="Preview_Modified" xml:space="preserve"><value>{0} · {1} · modified {2:MMM d, yyyy h:mm tt} · {3}</value><comment>{0} = TypeName(f.Extension), {1} = Size(f.Length), {2} = f.LastWriteTime, {3} = f.DirectoryName</comment></data>
+  <data name="Preview_Next" xml:space="preserve"><value>Next (→)</value></data>
+  <data name="Preview_NoPreviewForThisKindOf" xml:space="preserve"><value>No preview for this kind of file. Press Enter to open it.</value></data>
+  <data name="Preview_Open" xml:space="preserve"><value>Open</value></data>
+  <data name="Preview_OpenEnter" xml:space="preserve"><value>Open (Enter)</value></data>
+  <data name="Preview_PlayPause" xml:space="preserve"><value>Play / pause</value></data>
+  <data name="Preview_PressEnterToOpenIt" xml:space="preserve"><value>Press Enter to open it.</value></data>
+  <data name="Preview_PreviewShowsTheFirst256KB" xml:space="preserve"><value>&#xA;&#xA;… (preview shows the first 256 KB)</value></data>
+  <data name="Preview_Previous" xml:space="preserve"><value>Previous (←)</value></data>
+  <data name="Preview_Title" xml:space="preserve"><value>Quick Look</value></data>
+  <data name="Preview_WindowsItem" xml:space="preserve"><value>Windows item</value></data>
+  <data name="Profile_At" xml:space="preserve"><value>at {0}</value><comment>{0} is the scheduled time.</comment></data>
+  <data name="Profile_AtOnWeekdays" xml:space="preserve"><value>at {0} on weekdays</value><comment>{0} is the scheduled time.</comment></data>
+  <data name="Profile_DeleteTheProfileAndItsFence" xml:space="preserve"><value>Delete the profile “{0}” and its fence arrangement?&#xA;&#xA;Nothing on your desktop is deleted.</value><comment>{0} = p.Name</comment></data>
+  <data name="Profile_GoesToTheNextOne" xml:space="preserve"><value> ({0} goes to the next one)</value><comment>{0} = config.Options.ProfileHotkey</comment></data>
+  <data name="Profile_IsntATimeUse24Hour" xml:space="preserve"><value>“{0}” isn't a time. Use 24-hour time like 9:00 or 17:30.</value><comment>{0} = time</comment></data>
+  <data name="Profile_KeepSeveralFenceArrangementsLikeWork" xml:space="preserve"><value>Keep several fence arrangements, like Work and Home, and switch between them</value></data>
+  <data name="Profile_Main" xml:space="preserve"><value>Main</value></data>
+  <data name="Profile_MakeAProfile" xml:space="preserve"><value>Make a profile…</value></data>
+  <data name="Profile_Name" xml:space="preserve"><value>Name:</value></data>
+  <data name="Profile_NameYourCurrentFences" xml:space="preserve"><value>Name your current fences</value></data>
+  <data name="Profile_NewProfile" xml:space="preserve"><value>New profile…</value></data>
+  <data name="Profile_NewProfileLabel" xml:space="preserve"><value>New profile</value></data>
+  <data name="Profile_Profile" xml:space="preserve"><value>Profile {0}</value><comment>{0} = config.Profiles.Count + 1</comment></data>
+  <data name="Profile_Profiles" xml:space="preserve"><value>Profiles</value></data>
+  <data name="Profile_Rename" xml:space="preserve"><value>Rename “{0}”…</value><comment>{0} = active.Name</comment></data>
+  <data name="Profile_RenameProfile" xml:space="preserve"><value>Rename profile</value></data>
+  <data name="Profile_StartsAsACopyOfYour" xml:space="preserve"><value>“{0}” starts as a copy of your current fences. Arrange it the way you want; switching profiles keeps each one's fences.</value><comment>{0} = name</comment></data>
+  <data name="Profile_SwitchAutomatically" xml:space="preserve"><value>Switch automatically</value></data>
+  <data name="Profile_SwitchBetweenYourFenceArrangements" xml:space="preserve"><value>Switch between your fence arrangements</value></data>
+  <data name="Profile_SwitchToAutomatically" xml:space="preserve"><value>Switch to “{0}” automatically</value><comment>{0} = p.Name</comment></data>
+  <data name="Profile_SwitchedToYourFences" xml:space="preserve"><value>Switched to your “{0}” fences.</value><comment>{0} = target.Name</comment></data>
+  <data name="Profile_Switches" xml:space="preserve"><value>switches {0}</value><comment>{0} is the scheduled time.</comment></data>
+  <data name="Profile_TheresAlreadyAProfileCalled" xml:space="preserve"><value>There's already a profile called “{0}”.</value><comment>{0} = name</comment></data>
+  <data name="Profile_TimeOfDayEG9" xml:space="preserve"><value>Time of day, e.g. 9:00 or 17:30 (empty = never).&#xA;To skip weekends: 9:00 weekdays</value></data>
+  <data name="Profile_Work" xml:space="preserve"><value>Work</value></data>
+  <data name="Rules_AddRule" xml:space="preserve"><value>＋  Add rule</value></data>
+  <data name="Rules_AnythingElse" xml:space="preserve"><value>Anything else</value></data>
+  <data name="Rules_AppsAndAppShortcuts" xml:space="preserve"><value>Apps and app shortcuts</value></data>
+  <data name="Rules_AutoOrganizeNewDesktopItemsUsing" xml:space="preserve"><value>Auto-organize new desktop items using these rules</value></data>
+  <data name="Rules_AutoOrganizeRules" xml:space="preserve"><value>Auto-organize rules</value></data>
+  <data name="Rules_ChooseAnExistingFence" xml:space="preserve"><value>Choose an existing fence</value></data>
+  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Days, e.g. 30 (tip: use “Save &amp; sort Desktop fence now” to apply it to what's already there)</value></data>
+  <data name="Rules_DeleteRule" xml:space="preserve"><value>Delete rule</value></data>
+  <data name="Rules_FenceToPutMatchingItemsIn" xml:space="preserve"><value>Fence to put matching items in</value></data>
+  <data name="Rules_FileTypesEGPngJpg" xml:space="preserve"><value>File types, e.g. .png .jpg .gif</value></data>
+  <data name="Rules_FilesOfType" xml:space="preserve"><value>Files of type…</value></data>
+  <data name="Rules_Folders" xml:space="preserve"><value>Folders</value></data>
+  <data name="Rules_LargerThanMB" xml:space="preserve"><value>Larger than (MB)…</value></data>
+  <data name="Rules_MoveDown" xml:space="preserve"><value>Move down</value></data>
+  <data name="Rules_MoveUp" xml:space="preserve"><value>Move up</value></data>
+  <data name="Rules_NamesEGInvoiceScreenshotAnything" xml:space="preserve"><value>Names, e.g. invoice* screenshot* (* = anything)</value></data>
+  <data name="Rules_NamesLike" xml:space="preserve"><value>Names like…</value></data>
+  <data name="Rules_NeedsANumberOfDaysLike" xml:space="preserve"><value>needs a number of days, like 30</value></data>
+  <data name="Rules_NeedsANumberOfDaysUp" xml:space="preserve"><value>needs a number of days up to {0}</value><comment>{0} = MaxAmount</comment></data>
+  <data name="Rules_NeedsASizeInMBLike" xml:space="preserve"><value>needs a size in MB, like 100</value></data>
+  <data name="Rules_NeedsASizeInMBUp" xml:space="preserve"><value>needs a size in MB up to {0}</value><comment>{0} = MaxAmount</comment></data>
+  <data name="Rules_NeedsAtLeastOneFileType" xml:space="preserve"><value>needs at least one file type, like .png or .pdf</value></data>
+  <data name="Rules_NeedsAtLeastOneNameLike" xml:space="preserve"><value>needs at least one name, like invoice* or screenshot*</value></data>
+  <data name="Rules_NoFencesYetTypeAName" xml:space="preserve"><value>(no fences yet — type a name)</value></data>
+  <data name="Rules_NotChangedInDays" xml:space="preserve"><value>Not changed in (days)…</value></data>
+  <data name="Rules_ResetToDefaults" xml:space="preserve"><value>Reset to defaults</value></data>
+  <data name="Rules_Rule" xml:space="preserve"><value>Rule {0} {1}.</value><comment>{0} = row.Number, {1} = problem</comment></data>
+  <data name="Rules_RuleNeedsAFenceToPut" xml:space="preserve"><value>Rule {0} needs a fence to put items in.</value><comment>{0} = row.Number</comment></data>
+  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Save &amp; sort Desktop fence now</value></data>
+  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Save, then move items already in the Desktop fence to wherever these rules send them</value></data>
+  <data name="Rules_SizeInMBEG100" xml:space="preserve"><value>Size in MB, e.g. 100</value></data>
+  <data name="Rules_WhatThisRuleMatches" xml:space="preserve"><value>What this rule matches</value></data>
+  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>When something new appears on your desktop, these rules decide which fence it goes into. They're checked top to bottom and the first match wins; anything no rule matches goes to the Desktop fence. A fence that doesn't exist yet is created.</value></data>
+  <data name="Search_ChooseEnterOpenEscClose" xml:space="preserve"><value>↑↓ choose · Enter open · Esc close</value></data>
+  <data name="Search_NoMatches" xml:space="preserve"><value>No matches</value></data>
+  <data name="Search_Title" xml:space="preserve"><value>Search fences</value></data>
+  <data name="Settings_AddATile" xml:space="preserve"><value>Add a tile</value></data>
+  <data name="Settings_AddTile" xml:space="preserve"><value>Add tile  ▾</value></data>
+  <data name="Settings_AsksGitHubForNewVersionsAt" xml:space="preserve"><value>Asks GitHub for new versions at startup and once a day.</value></data>
+  <data name="Settings_AutoOrganizeNewDesktopItems" xml:space="preserve"><value>Auto-organize new desktop items</value></data>
+  <data name="Settings_BringFencesInFrontOfWindows" xml:space="preserve"><value>Bring fences in front of windows</value></data>
+  <data name="Settings_CheckForUpdatesAutomatically" xml:space="preserve"><value>Check for updates automatically</value></data>
+  <data name="Settings_ChooseWhichFenceAppsFoldersAnd" xml:space="preserve"><value>Choose which fence apps, folders and file types go to.</value></data>
+  <data name="Settings_ClickTheBoxThenPressThe" xml:space="preserve"><value>Click the box, then press the new shortcut.</value></data>
+  <data name="Settings_CurrentVersion" xml:space="preserve"><value>Current version</value></data>
+  <data name="Settings_DeleteAllFences" xml:space="preserve"><value>Delete all fences</value></data>
+  <data name="Settings_DeleteAllFencesEllipsis" xml:space="preserve"><value>Delete all fences…</value></data>
+  <data name="Settings_DeleteThisLayout" xml:space="preserve"><value>Delete this layout</value></data>
+  <data name="Settings_DragTheWholeStack" xml:space="preserve"><value>Drag the whole stack</value></data>
+  <data name="Settings_DraggingATitleBarMovesEvery" xml:space="preserve"><value>Dragging a title bar moves every fence in its stack; hold Alt to move just that one. Works with Keep stacked fences together.</value></data>
+  <data name="Settings_EditRules" xml:space="preserve"><value>Edit rules…</value></data>
+  <data name="Settings_Export" xml:space="preserve"><value>Export…</value></data>
+  <data name="Settings_ExportYourFencesAndRulesTo" xml:space="preserve"><value>Export your fences and rules to a file, then import it on the other PC. Items in your desktop and user folders are found there too.</value></data>
+  <data name="Settings_Fences" xml:space="preserve"><value>Fences</value></data>
+  <data name="Settings_FencesSnappedOneUnderAnotherForm" xml:space="preserve"><value>Fences snapped one under another form a stack: rolling one up pulls the ones below it up. Hold Alt while dragging a title bar to move the whole stack.</value></data>
+  <data name="Settings_GoBackToTheUsualTiles" xml:space="preserve"><value>Go back to the usual tiles</value></data>
+  <data name="Settings_GraphLength" xml:space="preserve"><value>Graph length</value></data>
+  <data name="Settings_HideFileExtensions" xml:space="preserve"><value>Hide file extensions</value></data>
+  <data name="Settings_HoldAltWhileDraggingToMove" xml:space="preserve"><value>Hold Alt while dragging to move freely.</value></data>
+  <data name="Settings_HowMuchRecentHistoryTheGraphs" xml:space="preserve"><value>How much recent history the graphs show.</value></data>
+  <data name="Settings_HowOftenMonitorsTakeNewReadings" xml:space="preserve"><value>How often monitors take new readings. Less often uses a little less power.</value></data>
+  <data name="Settings_Import" xml:space="preserve"><value>Import…</value></data>
+  <data name="Settings_KeepStackedFencesTogether" xml:space="preserve"><value>Keep stacked fences together</value></data>
+  <data name="Settings_Layouts" xml:space="preserve"><value>Layouts</value></data>
+  <data name="Settings_LineFencesUpOnA20" xml:space="preserve"><value>Line fences up on a 20-pixel grid.</value></data>
+  <data name="Settings_MonitorToEdit" xml:space="preserve"><value>Monitor to edit</value></data>
+  <data name="Settings_MoveToAnotherPC" xml:space="preserve"><value>Move to another PC</value></data>
+  <data name="Settings_NetworkAndDiskSpeedsInMbps" xml:space="preserve"><value>Network and disk speeds in Mbps, like internet plans, instead of MB/s.</value></data>
+  <data name="Settings_NetworkInfoTilesAlsoShowThe" xml:space="preserve"><value>Network info tiles also show the address the internet sees. To find it, Pickets asks Cloudflare's icanhazip.com, which sees your address too: when you turn this on, when your connection changes, and at most every 15 minutes.</value></data>
+  <data name="Settings_NewFilesGoToAFence" xml:space="preserve"><value>New files go to a fence chosen by your rules.</value></data>
+  <data name="Settings_NewSystemMonitor" xml:space="preserve"><value>New system monitor</value></data>
+  <data name="Settings_NextDesktopProfile" xml:space="preserve"><value>Next desktop profile</value></data>
+  <data name="Settings_NoSavedLayoutsYetPicketsAlso" xml:space="preserve"><value>No saved layouts yet. Pickets also saves one automatically before big changes.</value></data>
+  <data name="Settings_OneOpenFencePerStack" xml:space="preserve"><value>One open fence per stack</value></data>
+  <data name="Settings_OpenFolder" xml:space="preserve"><value>Open folder</value></data>
+  <data name="Settings_OpenRolledUpFencesOnHover" xml:space="preserve"><value>Open rolled-up fences on hover</value></data>
+  <data name="Settings_OpeningAFenceInAStack" xml:space="preserve"><value>Opening a fence in a stack rolls the others up. Works with Keep stacked fences together.</value></data>
+  <data name="Settings_Organizing" xml:space="preserve"><value>Organizing</value></data>
+  <data name="Settings_PreviewsInsteadOfGenericFileIcons" xml:space="preserve"><value>Previews instead of generic file icons.</value></data>
+  <data name="Settings_ReadingsThisPCCantGiveAre" xml:space="preserve"><value>Readings this PC can't give are grayed out. You can also right-click a tile on the monitor.</value></data>
+  <data name="Settings_ReadingsTurnAmberThenRedWhen" xml:space="preserve"><value>Readings turn amber, then red, when the CPU, GPU or memory is busy, a drive is nearly full or the battery is low.</value></data>
+  <data name="Settings_Reset" xml:space="preserve"><value>Reset</value></data>
+  <data name="Settings_RestTheMouseOnARolled" xml:space="preserve"><value>Rest the mouse on a rolled-up fence to peek inside.</value></data>
+  <data name="Settings_Rules" xml:space="preserve"><value>Rules</value></data>
+  <data name="Settings_SaveCurrentLayout" xml:space="preserve"><value>Save current layout…</value></data>
+  <data name="Settings_ShowBudgetInsteadOfBudgetXlsx" xml:space="preserve"><value>Show “Budget” instead of “Budget.xlsx”.</value></data>
+  <data name="Settings_ShowPictureAndVideoThumbnails" xml:space="preserve"><value>Show picture and video thumbnails</value></data>
+  <data name="Settings_SnapToAGrid" xml:space="preserve"><value>Snap to a grid</value></data>
+  <data name="Settings_SnapToScreenEdgesAndOther" xml:space="preserve"><value>Snap to screen edges and other fences</value></data>
+  <data name="Settings_StartOver" xml:space="preserve"><value>Start over</value></data>
+  <data name="Settings_SwitchToYourNextSetOf" xml:space="preserve"><value>Switch to your next set of fences (profiles are on the Home page).</value></data>
+  <data name="Settings_SystemMonitor" xml:space="preserve"><value>System monitor</value></data>
+  <data name="Settings_TheyWorkFromAnyAppEven" xml:space="preserve"><value>They work from any app, even while Pickets is in the tray.</value></data>
+  <data name="Settings_Tiles" xml:space="preserve"><value>Tiles</value></data>
+  <data name="Settings_UpdateEvery" xml:space="preserve"><value>Update every</value></data>
+  <data name="Settings_Updates" xml:space="preserve"><value>Updates</value></data>
+  <data name="Settings_UseCtrlAltShiftOrWin" xml:space="preserve"><value>Use Ctrl, Alt, Shift or Win plus a key.</value></data>
+  <data name="Settings_UseGlobalShortcuts" xml:space="preserve"><value>Use global shortcuts</value></data>
+  <data name="Settings_UseYourFencesWithoutMinimizingAnything" xml:space="preserve"><value>Use your fences without minimizing anything. Click another window or press Esc to put them back.</value></data>
+  <data name="Settings_WarningColors" xml:space="preserve"><value>Warning colors</value></data>
+  <data name="Settings_YourNormalDesktopIconsComeBack" xml:space="preserve"><value>Your normal desktop icons come back. The current layout is saved first.</value></data>
+  <data name="Shortcuts_AddedSystemShortcutS" xml:space="preserve"><value>Added {0} system shortcut(s).</value><comment>{0} = count</comment></data>
+  <data name="Shortcuts_CouldNotFindTheFolder" xml:space="preserve"><value>Could not find the folder '{0}'.</value><comment>{0} = folder</comment></data>
+  <data name="Shortcuts_TheSystemShortcutsCouldntBeAdded" xml:space="preserve"><value>The system shortcuts couldn't be added.&#xA;&#xA;</value></data>
+  <data name="Shortcuts_ThisFolderCantBeReachedSo" xml:space="preserve"><value>This folder can't be reached, so no shortcuts were added.</value></data>
+  <data name="Startup_AnotherCopyOfPicketsIsStuck" xml:space="preserve"><value>Another copy of Pickets is stuck and isn't responding. If Task Manager can't end it either, restart Windows before starting Pickets again.</value></data>
+  <data name="Startup_PicketsCouldntBringYourDesktopIcons" xml:space="preserve"><value>Pickets couldn't bring your desktop icons back by itself.&#xA;&#xA;Right-click an empty spot on the desktop and choose View → Show desktop icons.</value></data>
+  <data name="Startup_PicketsCouldntStartTheDetailsAre" xml:space="preserve"><value>Pickets couldn't start: {0}&#xA;&#xA;The details are in the error log:&#xA;{1}</value><comment>{0} = ex.Message, {1} = logPath</comment></data>
+  <data name="Startup_PicketsIsRunningWhileItRuns" xml:space="preserve"><value>Pickets is running. While it runs, your desktop items show inside fences instead of as desktop icons.&#xA;&#xA;To get your normal desktop back, exit Pickets from its tray icon.</value></data>
+  <data name="Startup_UnexpectedErrorUIThreadDetailsWere" xml:space="preserve"><value>Unexpected error (UI thread). Details were logged.&#xA;</value></data>
+  <data name="Startup_YourDesktopIconsAreBack" xml:space="preserve"><value>Your desktop icons are back.</value></data>
+  <data name="Tray_CheckForUpdates" xml:space="preserve"><value>Check for Updates…</value></data>
+  <data name="Tray_DeleteAllFences" xml:space="preserve"><value>Delete All Fences…</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Exit</value></data>
+  <data name="Tray_HideAllFences" xml:space="preserve"><value>Hide All Fences</value></data>
+  <data name="Tray_NewFolderPortal" xml:space="preserve"><value>New Folder Portal…</value></data>
+  <data name="Tray_NewSystemMonitor" xml:space="preserve"><value>New System Monitor</value></data>
+  <data name="Tray_SearchFences" xml:space="preserve"><value>Search Fences…</value></data>
+  <data name="Tray_ShowAllFences" xml:space="preserve"><value>Show All Fences</value></data>
+  <data name="Tray_StillRunningDoubleClickTheTray" xml:space="preserve"><value>Still running. Double-click the tray icon to restore.</value></data>
+  <data name="Tray_ToggleDesktopIcons" xml:space="preserve"><value>Toggle Desktop Icons</value></data>
+  <data name="Undo_NothingToUndo" xml:space="preserve"><value>Nothing to undo</value></data>
+  <data name="Undo_Undo" xml:space="preserve"><value>Undo: {0}</value><comment>{0} = d</comment></data>
+  <data name="Undo_Undone" xml:space="preserve"><value>Undone: {0}</value><comment>{0} = action</comment></data>
+  <data name="Updates_CheckNow" xml:space="preserve"><value>Check now</value></data>
+  <data name="Updates_DownloadingUpdate" xml:space="preserve"><value>Downloading update…</value></data>
+  <data name="Updates_InstallNow" xml:space="preserve"><value>Install now</value></data>
+  <data name="Updates_Install" xml:space="preserve"><value>Installing closes Pickets, updates it, and starts it again. Your fences are kept.</value></data>
+  <data name="Updates_InstallForEveryone" xml:space="preserve"><value>Installing closes Pickets, updates it (Windows will ask for permission), and starts it again. Your fences are kept.</value></data>
+  <data name="Updates_Later" xml:space="preserve"><value>Later</value></data>
+  <data name="Updates_NoReleaseNotes" xml:space="preserve"><value>No release notes.</value></data>
+  <data name="Updates_NothingArrivedFromTheServerFor" xml:space="preserve"><value>Nothing arrived from the server for 60 seconds.</value></data>
+  <data name="Updates_OpenDownloadPage" xml:space="preserve"><value>Open download page</value></data>
+  <data name="Updates_PicketsIsAvailable" xml:space="preserve"><value>Pickets {0} is available</value><comment>{0} = update.Version</comment></data>
+  <data name="Updates_PicketsUpdate" xml:space="preserve"><value>Pickets Update</value></data>
+  <data name="Updates_SkipThisVersion" xml:space="preserve"><value>Skip this version</value></data>
+  <data name="Updates_TheDownloadedUpdateDidntMatchIts" xml:space="preserve"><value>The downloaded update didn't match its published checksum, so it wasn't installed.</value></data>
+  <data name="Updates_TheUpdateCouldntBeDownloaded" xml:space="preserve"><value>The update couldn't be downloaded: </value></data>
+  <data name="Updates_Portable" xml:space="preserve"><value>This copy wasn't installed with the installer, so download the new version from the release page.</value></data>
+  <data name="Updates_NoInstaller" xml:space="preserve"><value>This release has no installer for this copy, so download the new version from the release page.</value></data>
+  <data name="Updates_ThisReleaseHasNoInstallerForThisPC" xml:space="preserve"><value>This release has no installer for this PC.</value></data>
+  <data name="Updates_WhatsNew" xml:space="preserve"><value>What's new</value></data>
+  <data name="Updates_YouHave" xml:space="preserve"><value>You have {0}. </value><comment>{0} = current</comment></data>
+  <data name="Welcome_DoubleClickAFencesTitle" xml:space="preserve"><value>Double-click a fence's title</value></data>
+  <data name="Welcome_HideAllFences" xml:space="preserve"><value>Hide all fences</value></data>
+  <data name="Welcome_HidesOrShowsAllFences" xml:space="preserve"><value>hides or shows all fences.</value></data>
+  <data name="Welcome_Manual" xml:space="preserve"><value>I'll set it up myself</value></data>
+  <data name="Welcome_NothingChangesUntilYouSaySo" xml:space="preserve"><value>Nothing changes until you say so.</value></data>
+  <data name="Welcome_OnTheHomePageHidesOr" xml:space="preserve"><value>on the Home page hides or shows them.</value></data>
+  <data name="Welcome_OnTheHomePageSearchesEvery" xml:space="preserve"><value>on the Home page searches every fence. </value></data>
+  <data name="Welcome_Organize" xml:space="preserve"><value>Organize my desktop for me</value></data>
+  <data name="Welcome_RightDragOnEmptyDesktop" xml:space="preserve"><value>Right-drag on empty desktop</value></data>
+  <data name="Welcome_SearchesEveryFence" xml:space="preserve"><value>searches every fence. </value></data>
+  <data name="Welcome_Title" xml:space="preserve"><value>Welcome to Pickets</value></data>
+  <data name="Welcome_ToDrawANewFenceThen" xml:space="preserve"><value>to draw a new fence, then drag items into it. Left-drag selects items across fences.</value></data>
+  <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>to roll it up; hover over it to peek inside. Right-click the title for color, sorting and more.</value></data>
+  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Want a head start? Pickets can sort your desktop into Apps, Documents and System fences. You can rearrange everything afterwards.</value></data>
+  <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Your desktop, sorted into fences.</value></data>
+  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Your desktop stays as it is until you put items in a fence or let Pickets sort it. From then on your desktop items show inside fences (anything not in another fence shows in the Desktop fence). Nothing is moved or copied, and your normal desktop icons come back when you quit.</value></data>
 </root>

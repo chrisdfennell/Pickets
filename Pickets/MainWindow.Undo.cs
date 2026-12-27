@@ -30,7 +30,7 @@ namespace Pickets
             if (result == null)
             {
                 System.Media.SystemSounds.Beep.Play();
-                active?.Announce("Nothing to undo");
+                active?.Announce(Loc.Get("Undo_NothingToUndo"));
                 return;
             }
 
@@ -52,11 +52,11 @@ namespace Pickets
             if (active != null && _openWindows.Contains(active))
             {
                 active.FocusCurrentTile();
-                active.Announce("Undone: " + result.Description);
+                active.Announce(Loc.Format("Undo_Undone", result.Description));
             }
         }
 
         /// <summary>Tray menu text for the next undo.</summary>
-        private string UndoMenuText => _undo.NextDescription is string d ? $"Undo: {d}" : "Undo";
+        private string UndoMenuText => _undo.NextDescription is string d ? Loc.Format("Undo_Undo", d) : Loc.Get("Command_Undo");
     }
 }

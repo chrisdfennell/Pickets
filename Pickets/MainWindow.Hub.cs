@@ -50,7 +50,7 @@ namespace Pickets
             _startupSwitchShown = _config.Options.RunAtStartup;
             SettingsPage.DataContext = _config.Options;
 
-            var version = Loc.Format("App_Version", UpdateService.CurrentVersion.ToString(3)) + (Sandbox.IsActive ? " · sandbox" : "");
+            var version = Loc.Format("App_Version", UpdateService.CurrentVersion.ToString(3)) + (Sandbox.IsActive ? Loc.Get("Hub_Sandbox") : "");
             SidebarVersion.Text = version;
             VersionText.Text = version;
             AboutVersion.Text = version;
@@ -132,12 +132,12 @@ namespace Pickets
         private void CloseButton_Click(object sender, RoutedEventArgs e)
         {
             var choice = MessageBox.Show(this,
-                "Minimize Pickets to the tray, or exit?\n\nYour fences only stay on the desktop while Pickets is running.",
-                "Close Pickets", MessageBoxButton.YesNoCancel, MessageBoxImage.Question, MessageBoxResult.Yes,
+                Loc.Get("Hub_MinimizePicketsToTheTrayOr"),
+                Loc.Get("Hub_ClosePickets"), MessageBoxButton.YesNoCancel, MessageBoxImage.Question, MessageBoxResult.Yes,
                 new Dictionary<MessageBoxResult, string>
                 {
-                    [MessageBoxResult.Yes] = "Minimize to tray",
-                    [MessageBoxResult.No] = "Exit",
+                    [MessageBoxResult.Yes] = Loc.Get("Hub_MinimizeToTray"),
+                    [MessageBoxResult.No] = Loc.Get("Tray_Exit"),
                 });
             if (choice == MessageBoxResult.Yes) WindowState = WindowState.Minimized; // → tray
             else if (choice == MessageBoxResult.No) Close();
@@ -181,13 +181,11 @@ namespace Pickets
             }
             catch (Exception ex)
             {
-                MessageBox.Show(this, "The diagnostics couldn't be copied:\n" + ex.Message, "Pickets",
+                MessageBox.Show(this, Loc.Get("Hub_TheDiagnosticsCouldntBeCopied") + ex.Message, "Pickets",
                                 MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
-            MessageBox.Show(this, "Diagnostics copied. Paste them into your bug report.\n\n" +
-                                  "Your user name and PC name are replaced, and fence and file names aren't included, " +
-                                  "but have a quick look before you share it.",
+            MessageBox.Show(this, Loc.Get("Hub_DiagnosticsCopiedPasteThemIntoYour"),
                             "Pickets", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
@@ -225,10 +223,10 @@ namespace Pickets
                 .Select(w =>
                 {
                     string state; Brush stateBrush;
-                    if (w.IsClosedByUser) { state = "Closed"; stateBrush = closedBrush; }
-                    else if (_peeked) { state = "Hidden"; stateBrush = closedBrush; }
-                    else if (w.IsCollapsed) { state = "Rolled up"; stateBrush = rolledBrush; }
-                    else { state = "Shown"; stateBrush = shownBrush; }
+                    if (w.IsClosedByUser) { state = Loc.Get("Hub_ClosedLabel"); stateBrush = closedBrush; }
+                    else if (_peeked) { state = Loc.Get("Hub_Hidden"); stateBrush = closedBrush; }
+                    else if (w.IsCollapsed) { state = Loc.Get("Hub_RolledUp"); stateBrush = rolledBrush; }
+                    else { state = Loc.Get("Hub_Shown"); stateBrush = shownBrush; }
 
                     Brush swatch = defaultSwatch;
                     if (!string.IsNullOrEmpty(w.AccentColor))
@@ -237,17 +235,17 @@ namespace Pickets
                     }
 
                     int n = w.ItemCount;
-                    string items = n == 1 ? "1 item" : $"{n} items";
+                    string items = n == 1 ? Loc.Get("Count_OneItem") : Loc.Format("Count_Items", n);
                     return new FenceRow(w)
                     {
                         Name = w.FenceName,
-                        Details = w.IsPortal ? $"Folder portal · {items} · {w.FolderPath}"
-                                : w.IsMonitor ? "System monitor · " + w.MonitorSummary
-                                : w.TabCount > 0 ? $"{items} · {w.TabCount} tabs" : items,
+                        Details = w.IsPortal ? Loc.Format("Hub_FolderPortal", items, w.FolderPath)
+                                : w.IsMonitor ? Loc.Get("Hub_SystemMonitor") + w.MonitorSummary
+                                : w.TabCount > 0 ? Loc.Format("Hub_Tabs", items, w.TabCount) : items,
                         Swatch = swatch,
                         State = state,
                         StateBrush = stateBrush,
-                        ShowLabel = w.IsClosedByUser ? "Open" : "Close"
+                        ShowLabel = w.IsClosedByUser ? Loc.Get("Preview_Open") : Loc.Get("Command_Close")
                     };
                 })
                 .ToList();
@@ -256,15 +254,15 @@ namespace Pickets
             int fences = rows.Count;
             int totalItems = RealFences.Sum(w => w.ItemCount);
             int closed = _openWindows.Count(w => w.IsClosedByUser);
-            SummaryText.Text = (fences == 1 ? "1 fence" : $"{fences} fences") +
-                               $" · {totalItems} desktop items" +
-                               (closed > 0 ? $" · {closed} closed" : "");
+            SummaryText.Text = (fences == 1 ? Loc.Get("Count_OneFence") : Loc.Format("Count_Fences", fences)) +
+                               Loc.Format("Hub_DesktopItems", totalItems) +
+                               (closed > 0 ? Loc.Format("Hub_Closed", closed) : "");
 
-            ToggleAllButton.Content = _peeked ? "Show all fences" : "Hide all fences";
+            ToggleAllButton.Content = _peeked ? Loc.Get("Hub_ShowAllFences") : Loc.Get("Welcome_HideAllFences");
             RefreshProfileButton();
             SearchTileHint.Text = _config.Options.GlobalHotkeys
-                ? $"Find any item ({HotkeyText.NoBreak(_config.Options.SearchHotkey)})"
-                : "Find any item in any fence";
+                ? Loc.Format("Hub_FindAnyItem", HotkeyText.NoBreak(_config.Options.SearchHotkey))
+                : Loc.Get("Hub_FindAnyItemInAnyFence");
             Pickets.Services.Accessibility.NameFromWords(SearchTile); // its name follows the hint (A11Y-036)
         }
 
@@ -336,7 +334,7 @@ namespace Pickets
             });
 
         private static string ThemeLabel(AppTheme theme) =>
-            Loc.Get("Theme_" + (Enum.GetName(theme) ?? nameof(AppTheme.System)));
+            Loc.Get("Theme_" + (Enum.IsDefined(theme) ? theme : AppTheme.System));
 
         private void ThemeButton_Click(object sender, RoutedEventArgs e) =>
             ShowChoices(ThemeButton, Enum.GetValues<AppTheme>(), _config.Options.Theme, ThemeLabel, theme =>
@@ -356,7 +354,7 @@ namespace Pickets
             if (Content is FrameworkElement root)
                 root.Margin = WindowState == WindowState.Maximized ? new Thickness(7) : new Thickness(0);
             MaxButton.Content = WindowState == WindowState.Maximized ? "" : "";
-            MaxButton.ToolTip = WindowState == WindowState.Maximized ? "Restore" : "Maximize";
+            MaxButton.ToolTip = WindowState == WindowState.Maximized ? Loc.Get("Command_Restore") : Loc.Get("Hub_Maximize");
         }
 
         // What the Start with Windows switch showed before the last Settings change (CFG-042).
@@ -390,7 +388,7 @@ namespace Pickets
         private void UpdateHotkeyStatus()
         {
             bool problem = _config.Options.GlobalHotkeys && _hotkeyProblems.Count > 0;
-            HotkeyStatus.Text = string.Join("  ", _hotkeyProblems) + (problem ? " Pick a different shortcut." : "");
+            HotkeyStatus.Text = string.Join("  ", _hotkeyProblems) + (problem ? Loc.Get("Hub_PickADifferentShortcut") : "");
             HotkeyStatus.Visibility = problem ? Visibility.Visible : Visibility.Collapsed;
             SearchHotkeyBox.IsEnabled = ToggleHotkeyBox.IsEnabled = FrontHotkeyBox.IsEnabled =
                 ProfileHotkeyBox.IsEnabled = _config.Options.GlobalHotkeys;
@@ -408,7 +406,7 @@ namespace Pickets
         // ---- Shortcut recorder: click the box, press the new combination (Esc cancels) ----
         private void HotkeyBox_GotFocus(object sender, KeyboardFocusChangedEventArgs e)
         {
-            if (sender is TextBox box) box.Text = "Press a shortcut…";
+            if (sender is TextBox box) box.Text = Loc.Get("Hub_PressAShortcut");
             // Windows would hand Pickets' own shortcuts to Pickets instead of the box (KEY-025).
             _hotkeys?.Suspend();
         }
@@ -452,7 +450,7 @@ namespace Pickets
             var rows = LayoutSnapshots.List().Select(s => new LayoutRow
             {
                 Title = s.Name,
-                Details = (s.Automatic ? "Saved automatically · " : "") +
+                Details = (s.Automatic ? Loc.Get("Layout_Automatic") : "") +
                           $"{s.Created:MMM d, yyyy h:mm tt} · {LayoutSnapshots.FenceCount(s.Fences.Count)}",
                 Snapshot = s
             }).ToList();
@@ -478,7 +476,7 @@ namespace Pickets
         private void LayoutDelete_Click(object sender, RoutedEventArgs e)
         {
             if ((sender as FrameworkElement)?.Tag is not LayoutSnapshots.Snapshot snap) return;
-            if (MessageBox.Show($"Delete the saved layout “{snap.Name}”?", "Layouts",
+            if (MessageBox.Show(Loc.Format("Hub_DeleteTheSavedLayout", snap.Name), Loc.Get("Settings_Layouts"),
                                 MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK) return;
             LayoutSnapshots.Delete(snap);
             RefreshLayouts();
@@ -488,16 +486,16 @@ namespace Pickets
         {
             var dlg = new Microsoft.Win32.SaveFileDialog
             {
-                Title = "Export your Pickets layout",
-                FileName = $"Pickets layout {DateTime.Now:yyyy-MM-dd}",
+                Title = Loc.Get("Hub_ExportYourPicketsLayout"),
+                FileName = Loc.Format("Hub_PicketsLayout", DateTime.Now),
                 DefaultExt = ".json",
-                Filter = "Pickets layout|*.json"
+                Filter = Loc.Get("Hub_PicketsLayoutJson")
             };
             if (dlg.ShowDialog(this) != true) return;
             try { LayoutSnapshots.Export(dlg.FileName, _fences, _config.Rules); }
             catch (Exception ex)
             {
-                MessageBox.Show("The layout couldn't be exported:\n" + ex.Message, "Pickets",
+                MessageBox.Show(Loc.Get("Hub_TheLayoutCouldntBeExported") + ex.Message, "Pickets",
                                 MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
@@ -506,8 +504,8 @@ namespace Pickets
         {
             var dlg = new Microsoft.Win32.OpenFileDialog
             {
-                Title = "Import a Pickets layout",
-                Filter = "Pickets layout|*.json|All files|*.*"
+                Title = Loc.Get("Hub_ImportAPicketsLayout"),
+                Filter = Loc.Get("Hub_PicketsLayoutJsonAllFiles")
             };
             if (dlg.ShowDialog(this) != true) return;
 
@@ -515,17 +513,16 @@ namespace Pickets
             try { snap = LayoutSnapshots.Import(dlg.FileName); }
             catch (Exception ex)
             {
-                MessageBox.Show("That file couldn't be imported:\n" + ex.Message, "Pickets",
+                MessageBox.Show(Loc.Get("Hub_ThatFileCouldntBeImported") + ex.Message, "Pickets",
                                 MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
             if (snap.NetworkFolders.Count > 0)
             {
                 var keep = MessageBox.Show(
-                    "This layout has folder portals that show folders on other computers:\n\n" +
-                    string.Join("\n", snap.NetworkFolders.Distinct(StringComparer.OrdinalIgnoreCase).Take(8)) +
-                    "\n\nOpening them connects to those computers. Only keep them if you know them.\n\nKeep these portals?",
-                    "Import Layout", MessageBoxButton.YesNoCancel, MessageBoxImage.Warning, MessageBoxResult.No);
+                    Loc.Format("Hub_KeepNetworkPortals",
+                        string.Join("\n", snap.NetworkFolders.Distinct(StringComparer.OrdinalIgnoreCase).Take(8))),
+                    Loc.Get("Hub_ImportLayout"), MessageBoxButton.YesNoCancel, MessageBoxImage.Warning, MessageBoxResult.No);
                 if (keep == MessageBoxResult.Cancel) return;
                 if (keep == MessageBoxResult.No) LayoutSnapshots.RemoveNetworkPortals(snap);
             }

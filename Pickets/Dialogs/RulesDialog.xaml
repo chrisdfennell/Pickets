@@ -1,8 +1,9 @@
 <Window x:Class="Pickets.RulesDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:Pickets.Controls"
         Style="{DynamicResource Dlg.Window}"
-        Title="Auto-organize rules"
+        Title="{controls:Tr Rules_AutoOrganizeRules}"
         Width="680" Height="560"
         MinWidth="560" MinHeight="380"
         WindowStartupLocation="CenterOwner"
@@ -27,11 +28,11 @@
         </Grid.RowDefinitions>
 
         <StackPanel>
-            <TextBlock Text="Auto-organize rules" FontSize="18" FontWeight="SemiBold"/>
+            <TextBlock Text="{controls:Tr Rules_AutoOrganizeRules}" FontSize="18" FontWeight="SemiBold"/>
             <TextBlock Margin="0,6,0,12" TextWrapping="Wrap" Foreground="{DynamicResource Dlg.Subtle}"
-                       Text="When something new appears on your desktop, these rules decide which fence it goes into. They're checked top to bottom and the first match wins; anything no rule matches goes to the Desktop fence. A fence that doesn't exist yet is created."/>
+                       Text="{controls:Tr Rules_WhenSomethingNewAppearsOnYour}"/>
             <CheckBox x:Name="ChkAutoOrganize" Margin="0,0,0,12"
-                      Content="Auto-organize new desktop items using these rules"/>
+                      Content="{controls:Tr Rules_AutoOrganizeNewDesktopItemsUsing}"/>
         </StackPanel>
 
         <Border Grid.Row="1" Background="{DynamicResource Dlg.Card}" BorderBrush="{DynamicResource Dlg.CardEdge}"
@@ -55,7 +56,7 @@
 
                                 <!-- What the rule matches (dropdown menu) -->
                                 <Button Grid.Column="1" HorizontalContentAlignment="Stretch" Padding="10,6"
-                                        FontWeight="Normal" Click="Kind_Click" ToolTip="What this rule matches">
+                                        FontWeight="Normal" Click="Kind_Click" ToolTip="{controls:Tr Rules_WhatThisRuleMatches}">
                                     <DockPanel Width="160">
                                         <TextBlock DockPanel.Dock="Right" Text="▾" Foreground="{DynamicResource Dlg.Subtle}"/>
                                         <TextBlock Text="{Binding KindLabel}"/>
@@ -75,16 +76,16 @@
                                 <Grid Grid.Column="4">
                                     <TextBox Height="32" Padding="6,6,30,6"
                                              Text="{Binding Target, UpdateSourceTrigger=PropertyChanged}"
-                                             ToolTip="Fence to put matching items in"/>
+                                             ToolTip="{controls:Tr Rules_FenceToPutMatchingItemsIn}"/>
                                     <Button Style="{StaticResource IconButton}" BorderThickness="0"
                                             HorizontalAlignment="Right" Width="28" Height="28" Margin="0,0,2,0"
-                                            Content="▾" Click="PickFence_Click" ToolTip="Choose an existing fence"/>
+                                            Content="▾" Click="PickFence_Click" ToolTip="{controls:Tr Rules_ChooseAnExistingFence}"/>
                                 </Grid>
 
                                 <StackPanel Grid.Column="5" Orientation="Horizontal" Margin="8,0,0,0">
-                                    <Button Style="{StaticResource IconButton}" Content="↑" Click="Up_Click" ToolTip="Move up"/>
-                                    <Button Style="{StaticResource IconButton}" Content="↓" Margin="4,0" Click="Down_Click" ToolTip="Move down"/>
-                                    <Button Style="{StaticResource IconButton}" Content="✕" Click="Remove_Click" ToolTip="Delete rule"/>
+                                    <Button Style="{StaticResource IconButton}" Content="↑" Click="Up_Click" ToolTip="{controls:Tr Rules_MoveUp}"/>
+                                    <Button Style="{StaticResource IconButton}" Content="↓" Margin="4,0" Click="Down_Click" ToolTip="{controls:Tr Rules_MoveDown}"/>
+                                    <Button Style="{StaticResource IconButton}" Content="✕" Click="Remove_Click" ToolTip="{controls:Tr Rules_DeleteRule}"/>
                                 </StackPanel>
                             </Grid>
                         </DataTemplate>
@@ -94,16 +95,16 @@
         </Border>
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,10,0,0">
-            <Button Content="＋  Add rule" Click="Add_Click"/>
-            <Button Content="Reset to defaults" Margin="8,0,0,0" Click="Reset_Click"/>
+            <Button Content="{controls:Tr Rules_AddRule}" Click="Add_Click"/>
+            <Button Content="{controls:Tr Rules_ResetToDefaults}" Margin="8,0,0,0" Click="Reset_Click"/>
         </StackPanel>
 
         <DockPanel Grid.Row="3" Margin="0,16,0,0" LastChildFill="False">
-            <Button DockPanel.Dock="Left" Content="Save &amp; sort Desktop fence now" Click="SaveAndApply_Click"
-                    ToolTip="Save, then move items already in the Desktop fence to wherever these rules send them"/>
-            <Button DockPanel.Dock="Right" Content="Save" Width="100" Style="{StaticResource PrimaryButton}"
+            <Button DockPanel.Dock="Left" Content="{controls:Tr Rules_SaveSortDesktopFenceNow}" Click="SaveAndApply_Click"
+                    ToolTip="{controls:Tr Rules_SaveThenMoveItemsAlreadyIn}"/>
+            <Button DockPanel.Dock="Right" Content="{controls:Tr Portal_Save}" Width="100" Style="{StaticResource PrimaryButton}"
                     IsDefault="True" Click="Save_Click"/>
-            <Button DockPanel.Dock="Right" Content="Cancel" Width="100" Margin="0,0,8,0"
+            <Button DockPanel.Dock="Right" Content="{controls:Tr Dialog_Cancel}" Width="100" Margin="0,0,8,0"
                     IsCancel="True"/>
         </DockPanel>
     </Grid>

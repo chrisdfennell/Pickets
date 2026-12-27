@@ -59,7 +59,7 @@ namespace Pickets.Services
             var snap = JsonSerializer.Deserialize<Snapshot>(File.ReadAllText(file), JsonOpts);
             snap?.Fences?.RemoveAll(f => f == null);
             if (snap?.Fences == null || snap.Fences.Count == 0)
-                throw new InvalidDataException("This file doesn't contain a Pickets layout.");
+                throw new InvalidDataException(Loc.Get("Layout_ThisFileDoesntContainAPickets"));
             if (string.IsNullOrWhiteSpace(snap.Name)) snap.Name = Path.GetFileNameWithoutExtension(file);
             FillGaps(snap);
 
@@ -213,7 +213,7 @@ namespace Pickets.Services
         }
 
         /// <summary>"1 fence", "2 fences": the count in a layout's details (LAYOUT-004).</summary>
-        public static string FenceCount(int n) => n == 1 ? "1 fence" : $"{n} fences";
+        public static string FenceCount(int n) => n == 1 ? Loc.Get("Count_OneFence") : Loc.Format("Count_Fences", n);
 
         public static void Delete(Snapshot snap)
         {

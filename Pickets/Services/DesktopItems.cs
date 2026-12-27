@@ -23,16 +23,16 @@ namespace Pickets.Services
         /// and whether it's a special (non-file) shell object.</summary>
         internal readonly record struct Entry(string DisplayName, string Path, bool IsSpecial);
 
-        // Well-known desktop icons. Display names are English (matches the rest of the app).
+        // Well-known desktop icons. Keep the English names for older settings.
         // The Clsid is used both for the icon (via IconHelper) and to gate visibility against
         // the HideDesktopIcons\NewStartPanel registry flags.
-        private static readonly (string Name, string Clsid)[] SpecialItems =
+        private static readonly (string Name, string Clsid, string LabelKey)[] SpecialItems =
         {
-            ("This PC",       "{20D04FE0-3AEA-1069-A2D8-08002B30309D}"),
-            ("User's Files",  "{59031A47-3F72-44A7-89C5-5595FE6B30EE}"),
-            ("Network",       "{F02C1A0D-BE21-4350-88B0-7367FC96EF3C}"),
-            ("Recycle Bin",   "{645FF040-5081-101B-9F08-00AA002F954E}"),
-            ("Control Panel", "{5399E694-6CE5-4D6C-8FCE-1D8870FDCBA0}"),
+            ("This PC",       "{20D04FE0-3AEA-1069-A2D8-08002B30309D}", "Desktop_ThisPC"),
+            ("User's Files",  "{59031A47-3F72-44A7-89C5-5595FE6B30EE}", "Desktop_UsersFiles"),
+            ("Network",       "{F02C1A0D-BE21-4350-88B0-7367FC96EF3C}", "Desktop_Network"),
+            ("Recycle Bin",   "{645FF040-5081-101B-9F08-00AA002F954E}", "Desktop_RecycleBin"),
+            ("Control Panel", "{5399E694-6CE5-4D6C-8FCE-1D8870FDCBA0}", "Desktop_ControlPanel"),
         };
 
         private const string HideIconsKey =
@@ -57,12 +57,12 @@ namespace Pickets.Services
                 }
             }
 
-            foreach (var (name, clsid) in SpecialItems)
+            foreach (var (_, clsid, key) in SpecialItems)
             {
                 if (Sandbox.IsActive || !IsSpecialShown(clsid)) continue; // a sandbox desktop is just its folder
                 string shell = "shell:::" + clsid;
                 if (seen.Add(shell))
-                    result.Add(new Entry(name, shell, true));
+                    result.Add(new Entry(Loc.Get(key), shell, true));
             }
 
             return result;
@@ -74,7 +74,7 @@ namespace Pickets.Services
         {
             if (string.IsNullOrWhiteSpace(displayName)) return null;
 
-            foreach (var (name, clsid) in SpecialItems)
+            foreach (var (name, clsid, _) in SpecialItems)
                 if (string.Equals(name, displayName, StringComparison.OrdinalIgnoreCase))
                     return "shell:::" + clsid;
 
@@ -125,7 +125,7 @@ namespace Pickets.Services
             {
                 var match = SpecialItems.FirstOrDefault(
                     s => path.IndexOf(s.Clsid, StringComparison.OrdinalIgnoreCase) >= 0);
-                if (!string.IsNullOrEmpty(match.Name)) return match.Name;
+                if (match.LabelKey != null) return Loc.Get(match.LabelKey);
             }
             if (Directory.Exists(path)) return System.IO.Path.GetFileName(path);
             string ext = System.IO.Path.GetExtension(path);

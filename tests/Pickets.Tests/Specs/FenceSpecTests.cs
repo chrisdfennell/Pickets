@@ -23,7 +23,16 @@ namespace Pickets.Tests.Specs.Fences
             return dir?.FullName ?? throw new FileNotFoundException("Couldn't find the repository root.");
         }
 
-        public static XDocument Load(string relative) => XDocument.Load(Path.Combine(RepoRoot(), relative));
+        public static XDocument Load(string relative)
+        {
+            var doc = XDocument.Load(Path.Combine(RepoRoot(), relative));
+            // Inspect the shipped English captions, whether literal or supplied by Tr.
+            const string prefix = "{controls:Tr ";
+            foreach (var attr in doc.Descendants().Attributes())
+                if (attr.Value.StartsWith(prefix, StringComparison.Ordinal) && attr.Value.EndsWith('}'))
+                    attr.Value = Loc.Get(attr.Value[prefix.Length..^1], System.Globalization.CultureInfo.InvariantCulture);
+            return doc;
+        }
 
         public static XDocument FenceWindow() => Load(Path.Combine("Pickets", "FenceWindow.xaml"));
 

@@ -1,7 +1,9 @@
-<Window x:Class="Pickets.QuickLookWindow"
+<Window Language="{x:Static controls:TrExtension.Language}"
+        x:Class="Pickets.QuickLookWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Quick Look"
+        xmlns:controls="clr-namespace:Pickets.Controls"
+        Title="{controls:Tr Preview_Title}"
         WindowStyle="None"
         AllowsTransparency="True"
         Background="Transparent"
@@ -28,10 +30,10 @@
             <!-- Header: icon, name, details, actions -->
             <DockPanel DockPanel.Dock="Top" Margin="18,14,10,10">
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button x:Name="PrevButton" Style="{StaticResource Hub.IconButton}" Content="&#xE76B;" ToolTip="Previous (←)" Click="Prev_Click"/>
-                    <Button x:Name="NextButton" Style="{StaticResource Hub.IconButton}" Content="&#xE76C;" ToolTip="Next (→)" Click="Next_Click"/>
-                    <Button Style="{StaticResource Hub.SecondaryButton}" Margin="8,0,6,0" Content="Open" ToolTip="Open (Enter)" Click="Open_Click"/>
-                    <Button Style="{StaticResource Hub.IconButton}" Content="&#xE8BB;" ToolTip="Close (Space or Esc)" Click="Close_Click"/>
+                    <Button x:Name="PrevButton" Style="{StaticResource Hub.IconButton}" Content="&#xE76B;" ToolTip="{controls:Tr Preview_Previous}" Click="Prev_Click"/>
+                    <Button x:Name="NextButton" Style="{StaticResource Hub.IconButton}" Content="&#xE76C;" ToolTip="{controls:Tr Preview_Next}" Click="Next_Click"/>
+                    <Button Style="{StaticResource Hub.SecondaryButton}" Margin="8,0,6,0" Content="{controls:Tr Preview_Open}" ToolTip="{controls:Tr Preview_OpenEnter}" Click="Open_Click"/>
+                    <Button Style="{StaticResource Hub.IconButton}" Content="&#xE8BB;" ToolTip="{controls:Tr Preview_CloseSpaceOrEsc}" Click="Close_Click"/>
                 </StackPanel>
                 <Image x:Name="HeaderIcon" Width="32" Height="32" Margin="0,0,12,0" VerticalAlignment="Center"/>
                 <StackPanel VerticalAlignment="Center">
@@ -52,7 +54,7 @@
                     <TextBlock x:Name="AudioGlyph" Style="{StaticResource Hub.Glyph}" Text="&#xE8D6;" FontSize="96"
                                Foreground="{DynamicResource Hub.Accent}" HorizontalAlignment="Center" Visibility="Collapsed"/>
                     <Button x:Name="PlayPause" Style="{StaticResource Hub.SecondaryButton}" HorizontalAlignment="Center" VerticalAlignment="Bottom"
-                            Margin="0,0,0,8" Click="PlayPause_Click" FontFamily="{StaticResource Hub.IconFont}" Content="&#xE769;" ToolTip="Play / pause"/>
+                            Margin="0,0,0,8" Click="PlayPause_Click" FontFamily="{StaticResource Hub.IconFont}" Content="&#xE769;" ToolTip="{controls:Tr Preview_PlayPause}"/>
                 </Grid>
 
                 <TextBox x:Name="TextView" Visibility="Collapsed" IsReadOnly="True" BorderThickness="0" Background="Transparent"

@@ -111,7 +111,7 @@ namespace Pickets.Tests.Specs
         [Fact]
         public void About_links_open_the_website_source_issues_and_privacy_policy()
         {
-            var main = XDocument.Load(Path.Combine(RepoRoot(), "Pickets", "MainWindow.xaml"));
+            var main = Fences.ShippedXaml.Load(Path.Combine("Pickets", "MainWindow.xaml"));
             var links = main.Descendants().Where(e => e.Name.LocalName == "Button" && (string?)e.Attribute("Click") == "Link_Click")
                             .ToDictionary(e => (string)e.Attribute("Content")!, e => (string?)e.Attribute("Tag"));
             // APP-007 each link button and the page it opens

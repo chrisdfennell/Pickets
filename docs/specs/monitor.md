@@ -47,9 +47,10 @@ is in STYLE; the right-drag gesture that can draw a monitor is in DESK.
 ## Tile names
 - **MON-030** A tile's name is the name the user gave it, trimmed. Without one, a Disk space tile is called
   "<volume label> (C:)", or "Disk C:" when the drive has no label, and any other tile by its kind's title.
-- **MON-031** Renaming a tile (Rename tile… on the tile, or the rename button in Settings) asks for a name in a
-  "Rename Tile" dialog that holds the current name. The name is trimmed; an empty name goes back to the usual
-  name (`Label` null).
+- **MON-031** Renaming a tile (Rename tile… on the tile, or the rename button in Settings) asks for a name in
+  a "Rename Tile" dialog that holds the current name. The name is trimmed. An empty name goes back to the
+  usual name (`Label` null). Accepting an unchanged default name keeps it automatic so it follows the
+  language.
 - **MON-032** The Pickets window describes a monitor by its tile names joined with ", " ("CPU, Memory, Network"),
   or "no tiles".
 

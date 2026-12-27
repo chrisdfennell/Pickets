@@ -1,4 +1,5 @@
-﻿<Window x:Class="Pickets.FenceWindow"
+﻿<Window Language="{x:Static controls:TrExtension.Language}"
+        x:Class="Pickets.FenceWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
@@ -87,14 +88,14 @@
         <!-- Fallback item menu when Windows' own menu isn't available (special items).
              Not shared: each tile/row gets its own copy. -->
         <ContextMenu x:Key="ItemMenu" x:Shared="False" Opened="ItemMenu_Opened">
-            <MenuItem Header="Open" Click="Item_Open_Click"/>
-            <MenuItem Header="Quick Look" InputGestureText="Space" Click="Item_QuickLook_Click"/>
-            <MenuItem Header="Open file location" Click="Item_OpenFolder_Click"/>
+            <MenuItem Header="{controls:Tr Preview_Open}" Click="Item_Open_Click"/>
+            <MenuItem Header="{controls:Tr Preview_Title}" InputGestureText="Space" Click="Item_QuickLook_Click"/>
+            <MenuItem Header="{controls:Tr Fence_OpenFileLocation}" Click="Item_OpenFolder_Click"/>
             <Separator/>
-            <MenuItem Header="Move to fence…" Tag="MoveToFence" Click="Item_MoveToFence_Click"/>
-            <MenuItem Header="Move to new fence" Tag="MoveToNewFence" Click="Item_MoveToNewFence_Click"/>
-            <MenuItem Header="Remove from fence" Tag="RemoveFromFence" Click="Item_RemoveFromFence_Click"/>
-            <MenuItem Header="Delete (Recycle Bin)" Click="Item_Delete_Click"/>
+            <MenuItem Header="{controls:Tr Fence_MoveToFence}" Tag="MoveToFence" Click="Item_MoveToFence_Click"/>
+            <MenuItem Header="{controls:Tr Fence_MoveToNewFence}" Tag="MoveToNewFence" Click="Item_MoveToNewFence_Click"/>
+            <MenuItem Header="{controls:Tr Fence_RemoveFromFence}" Tag="RemoveFromFence" Click="Item_RemoveFromFence_Click"/>
+            <MenuItem Header="{controls:Tr Fence_DeleteRecycleBin}" Click="Item_Delete_Click"/>
         </ContextMenu>
 
         <!-- Icon view: tiles in rows, sized by the fence's icon size -->
@@ -203,7 +204,7 @@
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="BorderBrush" Value="Transparent"/>
             <Setter Property="CornerRadius" Value="6"/>
-            <Setter Property="ToolTip" Value="Double-click for more details"/>
+            <Setter Property="ToolTip" Value="{controls:Tr Monitor_DoubleClickForMoreDetails}"/>
             <Style.Triggers>
                 <Trigger Property="IsMouseOver" Value="True">
                     <Setter Property="BorderBrush" Value="{DynamicResource Fence.Edge}"/>
@@ -349,7 +350,7 @@
                                Margin="6,0,0,0"
                                Opacity="0.7"
                                VerticalAlignment="Center"
-                               ToolTip="Locked: can't be moved or resized"
+                               ToolTip="{controls:Tr Fence_LockedCantBeMovedOrResized}"
                                Visibility="Collapsed"/>
                     <TextBlock x:Name="TitleText"
                                VerticalAlignment="Center"
@@ -363,132 +364,132 @@
                             Margin="0,0,6,0"
                             VerticalAlignment="Center">
                     <Button Content="✎"
-                            AutomationProperties.Name="Fence menu"
+                            AutomationProperties.Name="{controls:Tr Fence_Menu}"
                             Style="{StaticResource FenceTitleButton}"
                             Width="28" Height="24" Margin="0,0,4,0"
-                            ToolTip="Edit / manage fence (rename, sort, delete…)"
+                            ToolTip="{controls:Tr Fence_EditManageFenceRenameSortDelete}"
                             Click="Edit_Click"/>
                     <Button Content="–"
-                            AutomationProperties.Name="Roll up or open"
+                            AutomationProperties.Name="{controls:Tr Fence_RollUpOrOpen}"
                             Style="{StaticResource FenceTitleButton}"
                             Width="28" Height="24" Margin="0,0,4,0"
                             Click="Collapse_Click"
-                            ToolTip="Collapse / Expand"/>
+                            ToolTip="{controls:Tr Fence_CollapseExpand}"/>
                     <Button Content="✕"
-                            AutomationProperties.Name="Close fence"
+                            AutomationProperties.Name="{controls:Tr Fence_Close}"
                             Style="{StaticResource FenceCloseButton}"
                             Width="28" Height="24"
                             Click="Close_Click"
-                            ToolTip="Close fence (reopen it from the Pickets window)"/>
+                            ToolTip="{controls:Tr Fence_CloseFenceReopenItFromThe}"/>
                 </StackPanel>
 
                 <!-- Right-click menu on the title bar -->
                 <Grid.ContextMenu>
                     <ContextMenu x:Name="FenceMenu">
-                        <MenuItem Header="Rename…" Click="Rename_Click"/>
+                        <MenuItem Header="{controls:Tr Fence_RenameEllipsis}" Click="Rename_Click"/>
                         <!-- System monitors: filled in by FenceWindow.Monitor.cs when the menu opens -->
-                        <MenuItem x:Name="MiMonitorAdd" Header="Add tile"/>
-                        <MenuItem x:Name="MiMonitorEdit" Header="Edit tiles…" Click="MonitorEditTiles_Click"
-                                  ToolTip="Add, remove, rename and reorder tiles in Settings"/>
-                        <MenuItem x:Name="MiOpenFolder" Header="Open Folder" Click="OpenFolder_Click"/>
-                        <MenuItem x:Name="MiChangeFolder" Header="Change folder…" Click="ChangePortalFolder_Click"/>
-                        <MenuItem x:Name="MiPortalFilter" Header="Filter…" Click="PortalFilter_Click"/>
-                        <MenuItem x:Name="MiOpenAll" Header="Open all" Click="OpenAll_Click"
-                                  ToolTip="Open every item in this fence (or this tab) at once"/>
-                        <MenuItem x:Name="MiCloseAll" Header="Close all" Click="CloseAll_Click"
-                                  ToolTip="Close the running apps this fence (or this tab) starts. Each app still asks to save your work"/>
-                        <MenuItem x:Name="MiAddTab" Header="Add tab…" Click="AddTab_Click"/>
-                        <MenuItem x:Name="MiLock" Header="Lock position and size" IsCheckable="True" Click="Lock_Click"/>
-                        <MenuItem Header="Fit to contents" Click="FitToContents_Click"
-                                  ToolTip="Resize the fence so all its tiles fit without scrolling"/>
-                        <MenuItem x:Name="MiAutoHeight" Header="Keep fitted to contents" IsCheckable="True" Click="AutoHeight_Click"
-                                  ToolTip="Grow and shrink with the items inside. Choosing a height by hand turns this off"/>
+                        <MenuItem x:Name="MiMonitorAdd" Header="{controls:Tr Monitor_AddTile}"/>
+                        <MenuItem x:Name="MiMonitorEdit" Header="{controls:Tr Monitor_EditTiles}" Click="MonitorEditTiles_Click"
+                                  ToolTip="{controls:Tr Fence_AddRemoveRenameAndReorderTiles}"/>
+                        <MenuItem x:Name="MiOpenFolder" Header="{controls:Tr Fence_OpenFolder}" Click="OpenFolder_Click"/>
+                        <MenuItem x:Name="MiChangeFolder" Header="{controls:Tr Fence_ChangeFolder}" Click="ChangePortalFolder_Click"/>
+                        <MenuItem x:Name="MiPortalFilter" Header="{controls:Tr Fence_Filter}" Click="PortalFilter_Click"/>
+                        <MenuItem x:Name="MiOpenAll" Header="{controls:Tr Fence_OpenAll}" Click="OpenAll_Click"
+                                  ToolTip="{controls:Tr Fence_OpenEveryItemInThisFence}"/>
+                        <MenuItem x:Name="MiCloseAll" Header="{controls:Tr Fence_CloseAll}" Click="CloseAll_Click"
+                                  ToolTip="{controls:Tr Fence_CloseTheRunningAppsThisFence}"/>
+                        <MenuItem x:Name="MiAddTab" Header="{controls:Tr Fence_AddTabEllipsis}" Click="AddTab_Click"/>
+                        <MenuItem x:Name="MiLock" Header="{controls:Tr Fence_LockPositionAndSize}" IsCheckable="True" Click="Lock_Click"/>
+                        <MenuItem Header="{controls:Tr Fence_FitToContents}" Click="FitToContents_Click"
+                                  ToolTip="{controls:Tr Fence_ResizeTheFenceSoAllIts}"/>
+                        <MenuItem x:Name="MiAutoHeight" Header="{controls:Tr Fence_KeepFittedToContents}" IsCheckable="True" Click="AutoHeight_Click"
+                                  ToolTip="{controls:Tr Fence_GrowAndShrinkWithTheItems}"/>
                         <Separator/>
-                        <MenuItem x:Name="SortMenu" Header="Sort by">
-                            <MenuItem Header="Name"          Tag="Name"         IsCheckable="True" Click="Sort_Click"/>
-                            <MenuItem Header="Type"          Tag="Type"         IsCheckable="True" Click="Sort_Click"/>
-                            <MenuItem Header="Date modified" Tag="DateModified" IsCheckable="True" Click="Sort_Click"/>
-                            <MenuItem Header="Size"          Tag="Size"         IsCheckable="True" Click="Sort_Click"/>
-                            <MenuItem Header="Manual"        Tag="Manual"       IsCheckable="True" Click="Sort_Click"/>
+                        <MenuItem x:Name="SortMenu" Header="{controls:Tr Fence_SortBy}">
+                            <MenuItem Header="{controls:Tr Fence_Name}"          Tag="Name"         IsCheckable="True" Click="Sort_Click"/>
+                            <MenuItem Header="{controls:Tr Fence_Type}"          Tag="Type"         IsCheckable="True" Click="Sort_Click"/>
+                            <MenuItem Header="{controls:Tr Fence_DateModified}" Tag="DateModified" IsCheckable="True" Click="Sort_Click"/>
+                            <MenuItem Header="{controls:Tr Fence_Size}"          Tag="Size"         IsCheckable="True" Click="Sort_Click"/>
+                            <MenuItem Header="{controls:Tr Fence_Manual}"        Tag="Manual"       IsCheckable="True" Click="Sort_Click"/>
                         </MenuItem>
-                        <MenuItem x:Name="ViewMenu" Header="View">
-                            <MenuItem Header="Icons" Tag="Icons" IsCheckable="True" Click="View_Click"/>
-                            <MenuItem Header="List"  Tag="List"  IsCheckable="True" Click="View_Click"
-                                      ToolTip="One row per item with its size and date"/>
+                        <MenuItem x:Name="ViewMenu" Header="{controls:Tr Fence_View}">
+                            <MenuItem Header="{controls:Tr Fence_Icons}" Tag="Icons" IsCheckable="True" Click="View_Click"/>
+                            <MenuItem Header="{controls:Tr Fence_List}"  Tag="List"  IsCheckable="True" Click="View_Click"
+                                      ToolTip="{controls:Tr Fence_OneRowPerItemWithIts}"/>
                         </MenuItem>
-                        <MenuItem x:Name="IconSizeMenu" Header="Icon size">
-                            <MenuItem Header="Small"  Tag="Small"  IsCheckable="True" Click="IconSize_Click"/>
-                            <MenuItem Header="Medium" Tag="Medium" IsCheckable="True" Click="IconSize_Click"/>
-                            <MenuItem Header="Large"  Tag="Large"  IsCheckable="True" Click="IconSize_Click"/>
+                        <MenuItem x:Name="IconSizeMenu" Header="{controls:Tr Fence_IconSize}">
+                            <MenuItem Header="{controls:Tr Fence_Small}"  Tag="Small"  IsCheckable="True" Click="IconSize_Click"/>
+                            <MenuItem Header="{controls:Tr Fence_Medium}" Tag="Medium" IsCheckable="True" Click="IconSize_Click"/>
+                            <MenuItem Header="{controls:Tr Fence_Large}"  Tag="Large"  IsCheckable="True" Click="IconSize_Click"/>
                         </MenuItem>
                         <Separator/>
-                        <MenuItem x:Name="MiSystemShortcuts" Header="Add System Shortcuts" Click="AddSystemShortcuts_Click"/>
-                        <MenuItem x:Name="ColorMenu" Header="Color">
-                            <MenuItem Header="Default" Tag="" IsCheckable="True" Click="Color_Click">
+                        <MenuItem x:Name="MiSystemShortcuts" Header="{controls:Tr Fence_AddSystemShortcuts}" Click="AddSystemShortcuts_Click"/>
+                        <MenuItem x:Name="ColorMenu" Header="{controls:Tr Fence_Color}">
+                            <MenuItem Header="{controls:Tr Fence_Default}" Tag="" IsCheckable="True" Click="Color_Click">
                                 <MenuItem.Icon><Rectangle Width="12" Height="12" RadiusX="3" RadiusY="3" Fill="{DynamicResource Fence.DefaultSwatch}" Stroke="#55607A" StrokeThickness="1"/></MenuItem.Icon>
                             </MenuItem>
-                            <MenuItem Header="Blue" Tag="#3B82F6" IsCheckable="True" Click="Color_Click">
+                            <MenuItem Header="{controls:Tr Fence_Blue}" Tag="#3B82F6" IsCheckable="True" Click="Color_Click">
                                 <MenuItem.Icon><Rectangle Width="12" Height="12" RadiusX="3" RadiusY="3" Fill="#3B82F6" Stroke="#55607A" StrokeThickness="1"/></MenuItem.Icon>
                             </MenuItem>
-                            <MenuItem Header="Teal" Tag="#14B8A6" IsCheckable="True" Click="Color_Click">
+                            <MenuItem Header="{controls:Tr Fence_Teal}" Tag="#14B8A6" IsCheckable="True" Click="Color_Click">
                                 <MenuItem.Icon><Rectangle Width="12" Height="12" RadiusX="3" RadiusY="3" Fill="#14B8A6" Stroke="#55607A" StrokeThickness="1"/></MenuItem.Icon>
                             </MenuItem>
-                            <MenuItem Header="Green" Tag="#22C55E" IsCheckable="True" Click="Color_Click">
+                            <MenuItem Header="{controls:Tr Fence_Green}" Tag="#22C55E" IsCheckable="True" Click="Color_Click">
                                 <MenuItem.Icon><Rectangle Width="12" Height="12" RadiusX="3" RadiusY="3" Fill="#22C55E" Stroke="#55607A" StrokeThickness="1"/></MenuItem.Icon>
                             </MenuItem>
-                            <MenuItem Header="Amber" Tag="#F59E0B" IsCheckable="True" Click="Color_Click">
+                            <MenuItem Header="{controls:Tr Fence_Amber}" Tag="#F59E0B" IsCheckable="True" Click="Color_Click">
                                 <MenuItem.Icon><Rectangle Width="12" Height="12" RadiusX="3" RadiusY="3" Fill="#F59E0B" Stroke="#55607A" StrokeThickness="1"/></MenuItem.Icon>
                             </MenuItem>
-                            <MenuItem Header="Red" Tag="#EF4444" IsCheckable="True" Click="Color_Click">
+                            <MenuItem Header="{controls:Tr Fence_Red}" Tag="#EF4444" IsCheckable="True" Click="Color_Click">
                                 <MenuItem.Icon><Rectangle Width="12" Height="12" RadiusX="3" RadiusY="3" Fill="#EF4444" Stroke="#55607A" StrokeThickness="1"/></MenuItem.Icon>
                             </MenuItem>
-                            <MenuItem Header="Pink" Tag="#EC4899" IsCheckable="True" Click="Color_Click">
+                            <MenuItem Header="{controls:Tr Fence_Pink}" Tag="#EC4899" IsCheckable="True" Click="Color_Click">
                                 <MenuItem.Icon><Rectangle Width="12" Height="12" RadiusX="3" RadiusY="3" Fill="#EC4899" Stroke="#55607A" StrokeThickness="1"/></MenuItem.Icon>
                             </MenuItem>
-                            <MenuItem Header="Purple" Tag="#8B5CF6" IsCheckable="True" Click="Color_Click">
+                            <MenuItem Header="{controls:Tr Fence_Purple}" Tag="#8B5CF6" IsCheckable="True" Click="Color_Click">
                                 <MenuItem.Icon><Rectangle Width="12" Height="12" RadiusX="3" RadiusY="3" Fill="#8B5CF6" Stroke="#55607A" StrokeThickness="1"/></MenuItem.Icon>
                             </MenuItem>
                             <Separator/>
-                            <MenuItem Header="Custom…" Click="CustomColor_Click"/>
+                            <MenuItem Header="{controls:Tr Fence_Custom}" Click="CustomColor_Click"/>
                         </MenuItem>
-                        <MenuItem x:Name="TitleSizeMenu" Header="Title size">
-                            <MenuItem Header="Small"       Tag="11" IsCheckable="True" Click="TitleSize_Click"/>
-                            <MenuItem Header="Normal"      Tag="12" IsCheckable="True" Click="TitleSize_Click"/>
-                            <MenuItem Header="Large"       Tag="14" IsCheckable="True" Click="TitleSize_Click"/>
-                            <MenuItem Header="Extra large" Tag="16" IsCheckable="True" Click="TitleSize_Click"/>
+                        <MenuItem x:Name="TitleSizeMenu" Header="{controls:Tr Fence_TitleSize}">
+                            <MenuItem Header="{controls:Tr Fence_Small}"       Tag="11" IsCheckable="True" Click="TitleSize_Click"/>
+                            <MenuItem Header="{controls:Tr Fence_Normal}"      Tag="12" IsCheckable="True" Click="TitleSize_Click"/>
+                            <MenuItem Header="{controls:Tr Fence_Large}"       Tag="14" IsCheckable="True" Click="TitleSize_Click"/>
+                            <MenuItem Header="{controls:Tr Fence_ExtraLarge}" Tag="16" IsCheckable="True" Click="TitleSize_Click"/>
                         </MenuItem>
-                        <MenuItem x:Name="BackgroundMenu" Header="Background">
-                            <MenuItem Header="Choose image or video…" Click="ChooseBackground_Click"/>
-                            <MenuItem x:Name="MiRemoveBackground" Header="Remove background" Click="RemoveBackground_Click"/>
-                            <MenuItem x:Name="MiMuteBackground" Header="Mute video sound" IsCheckable="True" Click="MuteBackground_Click"/>
+                        <MenuItem x:Name="BackgroundMenu" Header="{controls:Tr Fence_Background}">
+                            <MenuItem Header="{controls:Tr Fence_ChooseImageOrVideo}" Click="ChooseBackground_Click"/>
+                            <MenuItem x:Name="MiRemoveBackground" Header="{controls:Tr Fence_RemoveBackground}" Click="RemoveBackground_Click"/>
+                            <MenuItem x:Name="MiMuteBackground" Header="{controls:Tr Fence_MuteVideoSound}" IsCheckable="True" Click="MuteBackground_Click"/>
                             <Separator/>
-                            <MenuItem x:Name="BgFitMenu" Header="Fit">
-                                <MenuItem Header="Fill (crop to cover)" Tag="Fill"    IsCheckable="True" Click="BackgroundFit_Click"/>
-                                <MenuItem Header="Fit (show all)"       Tag="Fit"     IsCheckable="True" Click="BackgroundFit_Click"/>
-                                <MenuItem Header="Stretch"              Tag="Stretch" IsCheckable="True" Click="BackgroundFit_Click"/>
+                            <MenuItem x:Name="BgFitMenu" Header="{controls:Tr Fence_Fit}">
+                                <MenuItem Header="{controls:Tr Fence_FillCropToCover}" Tag="Fill"    IsCheckable="True" Click="BackgroundFit_Click"/>
+                                <MenuItem Header="{controls:Tr Fence_FitShowAll}"       Tag="Fit"     IsCheckable="True" Click="BackgroundFit_Click"/>
+                                <MenuItem Header="{controls:Tr Fence_Stretch}"              Tag="Stretch" IsCheckable="True" Click="BackgroundFit_Click"/>
                             </MenuItem>
-                            <MenuItem x:Name="BgDimMenu" Header="Darken">
-                                <MenuItem Header="None"   Tag="0.00" IsCheckable="True" Click="BackgroundDim_Click"/>
-                                <MenuItem Header="Light"  Tag="0.20" IsCheckable="True" Click="BackgroundDim_Click"/>
-                                <MenuItem Header="Medium" Tag="0.35" IsCheckable="True" Click="BackgroundDim_Click"/>
-                                <MenuItem Header="Strong" Tag="0.55" IsCheckable="True" Click="BackgroundDim_Click"/>
+                            <MenuItem x:Name="BgDimMenu" Header="{controls:Tr Fence_Darken}">
+                                <MenuItem Header="{controls:Tr Fence_None}"   Tag="0.00" IsCheckable="True" Click="BackgroundDim_Click"/>
+                                <MenuItem Header="{controls:Tr Theme_Light}"  Tag="0.20" IsCheckable="True" Click="BackgroundDim_Click"/>
+                                <MenuItem Header="{controls:Tr Fence_Medium}" Tag="0.35" IsCheckable="True" Click="BackgroundDim_Click"/>
+                                <MenuItem Header="{controls:Tr Fence_Strong}" Tag="0.55" IsCheckable="True" Click="BackgroundDim_Click"/>
                             </MenuItem>
                         </MenuItem>
-                        <MenuItem x:Name="TransparencyMenu" Header="Transparency">
-                            <MenuItem Header="Opaque"             Tag="1.00" IsCheckable="True" Click="Transparency_Click"/>
-                            <MenuItem Header="Slight (90%)"       Tag="0.90" IsCheckable="True" Click="Transparency_Click"/>
-                            <MenuItem Header="Medium (75%)"       Tag="0.75" IsCheckable="True" Click="Transparency_Click"/>
-                            <MenuItem Header="High (60%)"         Tag="0.60" IsCheckable="True" Click="Transparency_Click"/>
-                            <MenuItem Header="Very High (40%)"    Tag="0.40" IsCheckable="True" Click="Transparency_Click"/>
-                            <MenuItem Header="Glass (20%)"        Tag="0.20" IsCheckable="True" Click="Transparency_Click"/>
-                            <MenuItem Header="Invisible (0%)"     Tag="0.00" IsCheckable="True" Click="Transparency_Click"/>
+                        <MenuItem x:Name="TransparencyMenu" Header="{controls:Tr Fence_Transparency}">
+                            <MenuItem Header="{controls:Tr Fence_Opaque}"             Tag="1.00" IsCheckable="True" Click="Transparency_Click"/>
+                            <MenuItem Header="{controls:Tr Fence_Slight90}"       Tag="0.90" IsCheckable="True" Click="Transparency_Click"/>
+                            <MenuItem Header="{controls:Tr Fence_Medium75}"       Tag="0.75" IsCheckable="True" Click="Transparency_Click"/>
+                            <MenuItem Header="{controls:Tr Fence_High60}"         Tag="0.60" IsCheckable="True" Click="Transparency_Click"/>
+                            <MenuItem Header="{controls:Tr Fence_VeryHigh40}"    Tag="0.40" IsCheckable="True" Click="Transparency_Click"/>
+                            <MenuItem Header="{controls:Tr Fence_Glass20}"        Tag="0.20" IsCheckable="True" Click="Transparency_Click"/>
+                            <MenuItem Header="{controls:Tr Fence_Invisible0}"     Tag="0.00" IsCheckable="True" Click="Transparency_Click"/>
                             <Separator/>
-                            <MenuItem x:Name="MiGlass" Header="Frosted glass" IsCheckable="True" Click="Glass_Click"/>
+                            <MenuItem x:Name="MiGlass" Header="{controls:Tr Fence_FrostedGlass}" IsCheckable="True" Click="Glass_Click"/>
                         </MenuItem>
                         <Separator/>
-                        <MenuItem Header="Delete Fence…" Foreground="{DynamicResource Menu.Danger}" Click="DeleteFence_Click"/>
+                        <MenuItem Header="{controls:Tr Fence_DeleteFence}" Foreground="{DynamicResource Menu.Danger}" Click="DeleteFence_Click"/>
                         <Separator/>
-                        <MenuItem Header="Close Fence" Click="Close_Click"/>
+                        <MenuItem Header="{controls:Tr Fence_CloseFence}" Click="Close_Click"/>
                     </ContextMenu>
                 </Grid.ContextMenu>
             </Grid>
@@ -504,7 +505,7 @@
                         Width="26" Height="24"
                         Content="+"
                         FontSize="15"
-                        ToolTip="Add tab"
+                        ToolTip="{controls:Tr Fence_AddTab}"
                         Click="AddTab_Click"/>
                 <WrapPanel x:Name="TabHeaders" VerticalAlignment="Center"/>
             </DockPanel>
@@ -519,9 +520,9 @@
                         Style="{StaticResource FenceTitleButton}"
                         Width="28" Height="22"
                         Content="‹"
-                        AutomationProperties.Name="Back"
+                        AutomationProperties.Name="{controls:Tr Fence_Back}"
                         FontSize="16"
-                        ToolTip="Back (Backspace)"
+                        ToolTip="{controls:Tr Fence_BackBackspace}"
                         Click="Back_Click"/>
                 <StackPanel x:Name="Crumbs" Orientation="Horizontal" VerticalAlignment="Center" Margin="4,0,0,0"/>
             </DockPanel>
@@ -534,7 +535,7 @@
                        HorizontalAlignment="Left" VerticalAlignment="Top"
                        AutomationProperties.LiveSetting="Polite"/>
             <TextBlock x:Name="EmptyHint"
-                       Text="Drag items here"
+                       Text="{controls:Tr Fence_DragItemsHere}"
                        HorizontalAlignment="Center"
                        VerticalAlignment="Center"
                        Foreground="{DynamicResource Fence.Hint}"

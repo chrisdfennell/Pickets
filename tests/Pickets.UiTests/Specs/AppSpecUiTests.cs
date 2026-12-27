@@ -898,10 +898,24 @@ namespace Pickets.UiTests.Specs
                     main = WaitForWindow(next.Id, "Pickets");
                     var button = Find(main, ControlType.Button, "语言，简体中文");
                     Assert.True(button.Current.HelpText.Contains("退出"), "APP-120 the restart hint is translated");
+                    Assert.True(TryFind(main, ControlType.CheckBox, "隐藏文件扩展名") != null &&
+                                TryFind(main, ControlType.Button, "立即检查") != null,
+                                "APP-122 APP-125 Settings stays in Chinese beyond General");
+                    Assert.True(TryFind(main, ControlType.CheckBox, "以位为单位显示速度") != null,
+                                "APP-128 the monitor settings use Chinese");
+                    var fenceWindow = WaitForWindow(next.Id, "Work 工作 分区");
+                    Assert.True(TryFind(fenceWindow, ControlType.Button, "分区菜单") != null,
+                                "APP-127 translated fence action with an unchanged custom name");
                     Assert.True(TryFind(main, ControlType.RadioButton, "设置") != null &&
                                 TryFind(main, ControlType.Button, "隐藏到托盘") != null &&
                                 TryFind(main, ControlType.CheckBox, "随 Windows 启动") != null &&
                                 RawNames(main).Any(n => n.Name.StartsWith("版本 ")), "APP-122 translated navigation, General and version");
+                    Page(main, "关于");
+                    Invoke(main, "键盘快捷键");
+                    var shortcuts = WaitForWindow(next.Id, "键盘快捷键");
+                    Assert.True(Visible(shortcuts), "APP-126 About opens keyboard help in Chinese");
+                    ((WindowPattern)shortcuts.GetCurrentPattern(WindowPattern.Pattern)).Close();
+                    Page(main, "设置");
                     Pick(main, next.Id, button.Current.Name, "English (US)");
                     Assert.True(ConfigBecomes(data, c => c.GetProperty("Options").GetProperty("Language").GetString() == "en-US"),
                                 "APP-120 English is always selectable by its own name");
@@ -953,28 +967,27 @@ namespace Pickets.UiTests.Specs
             using var app = Start(sandbox);
             try
             {
-                var welcome = Retry(() => FindWindow(app.Id, "Welcome to Pickets"), timeoutMs: 30000);
-                Invoke(welcome, "I'll set it up myself");
+                var welcome = Retry(() => FindWindow(app.Id, FirstRun.Text("Welcome_Title")), timeoutMs: 30000);
+                Invoke(welcome, FirstRun.Text("Welcome_Manual"));
                 var main = WaitForWindow(app.Id, "Pickets");
 
                 var about = Retry(() => CfgUiKit.Navigation(main, "About"));
-                var strings = new System.Resources.ResourceManager("Pickets.Resources.Strings", typeof(AppConfig).Assembly);
                 // APP-121 first start uses the Windows display language
-                Assert.Equal(strings.GetString("Nav_About"), about.Current.Name);
+                Assert.Equal(FirstRun.Text("Nav_About"), about.Current.Name);
                 ((SelectionItemPattern)about.GetCurrentPattern(SelectionItemPattern.Pattern)).Select();
-                Invoke(main, "Welcome tour");
-                var again = Retry(() => FindWindow(app.Id, "Welcome to Pickets"));
+                Invoke(main, FirstRun.Text("About_WelcomeTour"));
+                var again = Retry(() => FindWindow(app.Id, FirstRun.Text("Welcome_Title")));
                 Assert.True(again != null, "APP-083 About opens the welcome again");
-                Invoke(again!, "I'll set it up myself");
-                Assert.True(Eventually(() => FindWindow(app.Id, "Welcome to Pickets") == null));
+                Invoke(again!, FirstRun.Text("Welcome_Manual"));
+                Assert.True(Eventually(() => FindWindow(app.Id, FirstRun.Text("Welcome_Title")) == null));
 
-                Invoke(main, "Keyboard shortcuts");
-                Assert.True(Eventually(() => FindWindow(app.Id, "Keyboard shortcuts") != null), "KEY-031 About opens the keyboard shortcuts");
-                Invoke(main, "Keyboard shortcuts");
+                Invoke(main, FirstRun.Text("Keyboard_Title"));
+                Assert.True(Eventually(() => FindWindow(app.Id, FirstRun.Text("Keyboard_Title")) != null), "KEY-031 About opens the keyboard shortcuts");
+                Invoke(main, FirstRun.Text("Keyboard_Title"));
                 Thread.Sleep(800);
                 int count = AutomationElement.RootElement.FindAll(TreeScope.Children, new AndCondition(
                     new PropertyCondition(AutomationElement.ProcessIdProperty, app.Id),
-                    new PropertyCondition(AutomationElement.NameProperty, "Keyboard shortcuts"))).Count;
+                    new PropertyCondition(AutomationElement.NameProperty, FirstRun.Text("Keyboard_Title")))).Count;
                 // KEY-031 only one at a time
                 Assert.Equal(1, count);
                 Quit(app);
@@ -986,7 +999,7 @@ namespace Pickets.UiTests.Specs
                 {
                     WaitForWindow(second.Id, "Pickets");
                     Thread.Sleep(3000);
-                    Assert.True(FindWindow(second.Id, "Welcome to Pickets") == null, "APP-080 later starts don't show the welcome");
+                    Assert.True(FindWindow(second.Id, FirstRun.Text("Welcome_Title")) == null, "APP-080 later starts don't show the welcome");
                     Quit(second);
                 }
                 finally { Kill(second); }
@@ -1002,11 +1015,11 @@ namespace Pickets.UiTests.Specs
             using var app = Start(sandbox);
             try
             {
-                Invoke(Retry(() => FindWindow(app.Id, "Welcome to Pickets"), timeoutMs: 30000), "Organize my desktop for me");
-                var done = Retry(() => AllWindows(app.Id, "Pickets").FirstOrDefault(w => TryFind(w, ControlType.Button, "OK") != null), timeoutMs: 20000);
-                Assert.True(RawNames(done).Any(n => n.Name.StartsWith("Auto-import complete.")), "APP-082 Organize runs Auto-import");
-                Invoke(done, "OK");
-                Assert.True(Eventually(() => FindWindow(app.Id, "Apps fence") != null), "APP-082 and the desktop is sorted");
+                Invoke(Retry(() => FindWindow(app.Id, FirstRun.Text("Welcome_Title")), timeoutMs: 30000), FirstRun.Text("Welcome_Organize"));
+                var done = Retry(() => AllWindows(app.Id, "Pickets").FirstOrDefault(w => TryFind(w, ControlType.Button, FirstRun.Text("Dialog_OK")) != null), timeoutMs: 20000);
+                Assert.True(RawNames(done).Any(n => n.Name.StartsWith(FirstRun.ImportDone)), "APP-082 Organize runs Auto-import");
+                Invoke(done, FirstRun.Text("Dialog_OK"));
+                Assert.True(Eventually(() => FindWindow(app.Id, FirstRun.Fence("Apps")) != null), "APP-082 and the desktop is sorted");
                 Quit(app);
             }
             finally { Kill(app); Ui.DeleteTempFolders(); }
