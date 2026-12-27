@@ -334,8 +334,8 @@ namespace Pickets.Tests.Specs
             var paths = Regex.Match(on, @"paths: \[(?<list>[^\]]*)\]");
             Assert.True(paths.Success, "REL-060 only pushes that change the site's sources");
             var list = Regex.Matches(paths.Groups["list"].Value, "'([^']*)'").Select(m => m.Groups[1].Value).ToList();
-            var expected = new[] { "site/**", "Pickets/Docs/**", "Pickets/Assets/open-fence.png", "tools/download-stats.ps1", ".github/workflows/pages.yml" };
-            Assert.True(expected.All(list.Contains), "REL-060 site/, Pickets/Docs/, the icon, the counting script and the workflow: " + string.Join(", ", list));
+            var expected = new[] { "site/**", "Pickets/Docs/**", "Pickets/Assets/open-fence.png", "site-text/**", "tools/build-site.ps1", "tools/download-stats.ps1", ".github/workflows/pages.yml" };
+            Assert.True(expected.All(list.Contains), "REL-060 site/, Pickets/Docs/, the icon, the translations, the scripts and the workflow: " + string.Join(", ", list));
             Assert.Contains("workflow_dispatch", on); // REL-060 and by hand
             Assert.Contains("uses: actions/upload-pages-artifact", pages); // REL-060 to GitHub Pages
             Assert.Contains("path: site\n", pages); // REL-060 the site/ folder
@@ -412,23 +412,28 @@ namespace Pickets.Tests.Specs
                 var html = Path.Combine(dir, "index.html");
                 File.WriteAllText(json, releasesJson);
                 File.WriteAllText(html, page);
-                var psi = new ProcessStartInfo("pwsh")
-                {
-                    RedirectStandardOutput = true,
-                    RedirectStandardError = true,
-                    UseShellExecute = false,
-                    CreateNoWindow = true,
-                };
-                foreach (var arg in new[] { "-NoProfile", "-NonInteractive", "-File", Path.Combine(CfgSpecKit.RepoRoot(), "tools", "download-stats.ps1"),
-                                            "-Releases", json, "-Html", html, "-Now", now })
-                    psi.ArgumentList.Add(arg);
-                using var p = Process.Start(psi)!;
-                var output = p.StandardOutput.ReadToEndAsync();
-                var errors = p.StandardError.ReadToEndAsync();
-                Assert.True(p.WaitForExit(60_000), "download-stats.ps1 finishes");
-                return (p.ExitCode, File.ReadAllText(html), output.Result + errors.Result);
+                var run = RunTool("download-stats.ps1", "-Releases", json, "-Html", html, "-Now", now);
+                return (run.Exit, File.ReadAllText(html), run.Output);
             }
             finally { CfgSpecKit.Delete(dir); }
+        }
+
+        private static (int Exit, string Output) RunTool(string script, params string[] args)
+        {
+            var psi = new ProcessStartInfo("pwsh")
+            {
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+                UseShellExecute = false,
+                CreateNoWindow = true,
+            };
+            foreach (var arg in new[] { "-NoProfile", "-NonInteractive", "-File", Path.Combine(CfgSpecKit.RepoRoot(), "tools", script) }.Concat(args))
+                psi.ArgumentList.Add(arg);
+            using var p = Process.Start(psi)!;
+            var output = p.StandardOutput.ReadToEndAsync();
+            var errors = p.StandardError.ReadToEndAsync();
+            Assert.True(p.WaitForExit(120_000), script + " finishes");
+            return (p.ExitCode, output.Result + errors.Result);
         }
 
         private static string Block(string page)
@@ -508,11 +513,14 @@ namespace Pickets.Tests.Specs
             int count = pages.IndexOf("- name: Download counts", StringComparison.Ordinal);
             int upload = pages.IndexOf("uses: actions/upload-pages-artifact", StringComparison.Ordinal);
             Assert.True(assemble >= 0 && assemble < count && count < upload, "REL-067 assemble, count, then upload");
+            int translate = pages.IndexOf("run: pwsh tools/build-site.ps1 -Site site\n", StringComparison.Ordinal);
+            Assert.True(assemble < translate && translate < count, "REL-070 the translated pages are written before the counts");
             var step = pages.Substring(count, upload - count);
             Assert.Contains("GH_TOKEN: ${{ github.token }}", step); // REL-064 the workflow's own token
             Assert.Contains("gh api --paginate --slurp \"repos/${{ github.repository }}/releases?per_page=100\"", step); // REL-064 every release
             Assert.Contains("pwsh tools/download-stats.ps1 -Releases ", step); // REL-064
-            Assert.Contains(" -Html site/index.html", step); // REL-064
+            Assert.Contains("for page in site/index.html site/*/index.html; do\n", step); // REL-064 on every page
+            Assert.Contains(" -Html \"$page\"", step); // REL-064
             Assert.DoesNotContain("continue-on-error", step); // REL-067 a failure stops publishing
 
             // REL-067 unreadable releases or a page without markers fail and leave the page as it was
@@ -526,6 +534,318 @@ namespace Pickets.Tests.Specs
 
             // REL-067 the checked-in page (never published) shows the placeholder
             Assert.Equal("Download counts are added when the site is published.", Visible(Block(SiteDownload())));
+        }
+
+        // ---- The website's languages (site-text/, tools/build-site.ps1, run by pages.yml) ----
+
+        private const string SiteAddress = "https://chrisdfennell.github.io/Pickets/";
+
+        /// <summary>The app's languages by culture, "en" for the neutral texts: every value of its text file.</summary>
+        private static readonly Dictionary<string, Dictionary<string, string>> AppTexts =
+            Directory.GetFiles(Path.Combine(CfgSpecKit.RepoRoot(), "Pickets", "Resources"), "Strings*.resx").ToDictionary(
+                f => Path.GetFileNameWithoutExtension(f) is var name && name == "Strings" ? "en" : name.Substring("Strings.".Length),
+                f => XDocument.Load(f).Root!.Elements("data").ToDictionary(d => d.Attribute("name")!.Value, d => d.Element("value")!.Value));
+
+        private static IEnumerable<string> Translations => AppTexts.Keys.Where(c => c != "en").OrderBy(c => c, StringComparer.Ordinal);
+
+        private static Dictionary<string, string> SiteText(string culture) =>
+            System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(CfgSpecKit.ReadRepoFile($@"site-text\{culture}.json"))!;
+
+        /// <summary>A copy of site/ in a temp folder, with the translated pages written by the real script.</summary>
+        private static (int Exit, string Output, Dictionary<string, string> Pages) BuildSite(string? textFolder = null)
+        {
+            var dir = CfgSpecKit.TempDir();
+            try
+            {
+                foreach (var file in Directory.GetFiles(Path.Combine(CfgSpecKit.RepoRoot(), "site")))
+                    File.Copy(file, Path.Combine(dir, Path.GetFileName(file)));
+                var run = textFolder == null ? RunTool("build-site.ps1", "-Site", dir) : RunTool("build-site.ps1", "-Site", dir, "-TextFolder", textFolder);
+                var pages = Directory.GetFiles(dir, "*.html", SearchOption.AllDirectories)
+                    .ToDictionary(f => Path.GetRelativePath(dir, f).Replace('\\', '/'), f => File.ReadAllText(f).Replace("\r\n", "\n"));
+                return (run.Exit, run.Output, pages);
+            }
+            finally { CfgSpecKit.Delete(dir); }
+        }
+
+        private static readonly Lazy<Dictionary<string, string>> BuiltSite = new(() =>
+        {
+            var run = BuildSite();
+            Assert.True(run.Exit == 0, "REL-070 the script succeeds: " + run.Output);
+            return run.Pages;
+        });
+
+        private static string PageOf(string culture) => culture == "en" ? "index.html" : culture + "/index.html";
+
+        private static string[] Attributes(string html, string name) =>
+            Regex.Matches(html, $"(?<= {name}=\")[^\"]*").Select(m => System.Net.WebUtility.HtmlDecode(m.Value)).ToArray();
+
+        /// <summary>Where a relative address on a page leads: a path below the site's root, "" for the root itself.</summary>
+        private static string Resolve(string page, string address) =>
+            Uri.UnescapeDataString(new Uri(new Uri("https://site/" + page), address).AbsolutePath.TrimStart('/'));
+
+        private static string LanguageList(string html, string start) =>
+            Regex.Match(html, Regex.Escape(start) + ".*?<ul[^>]*>(.*?)</ul>", RegexOptions.Singleline).Groups[1].Value;
+
+        [Fact]
+        public void The_website_names_every_language_of_the_app()
+        {
+            int at = SiteHtml.IndexOf("<section id=\"languages\">", StringComparison.Ordinal);
+            Assert.True(at >= 0, "REL-068 the website has a Languages section");
+            var section = SiteHtml.Substring(at, SiteHtml.IndexOf("</section>", at, StringComparison.Ordinal) - at);
+            Assert.Contains($"Pickets speaks {AppTexts.Count} languages", Visible(section)); // REL-068 as many as the app has
+            var names = Regex.Matches(section, "<li>(.*?)</li>").Select(m => Visible(m.Groups[1].Value)).OrderBy(n => n, StringComparer.Ordinal);
+            var expected = AppTexts.Values.Select(t => t["Language_Name"]).OrderBy(n => n, StringComparer.Ordinal);
+            Assert.True(names.SequenceEqual(expected), "REL-068 each language by its Language_Name, once: " + string.Join(", ", names));
+            Assert.Contains("starts in your Windows display language when it's one of them", Visible(section)); // REL-068
+            Assert.Contains("Settings → General → Language, then quit and reopen Pickets", Visible(section)); // REL-068 how to switch
+
+            // REL-068 the translated pages give the same number, and the path as the app shows it in that language
+            foreach (var culture in Translations)
+            {
+                var text = SiteText(culture)["lang_p"];
+                var app = AppTexts[culture];
+                Assert.True(text.Contains(AppTexts.Count.ToString()), $"REL-068 {culture} says {AppTexts.Count} languages: {text}");
+                var path = string.Join(" → ", new[] { app["Nav_Settings"], app["Settings_General"], app["Language_Label"] }).Replace("_", "");
+                Assert.True(text.Contains($"<0>{path}</0>"), $"REL-068 {culture} gives the path {path}: {text}");
+            }
+        }
+
+        [Fact]
+        public void There_is_one_complete_page_per_translation()
+        {
+            var files = Directory.GetFiles(Path.Combine(CfgSpecKit.RepoRoot(), "site-text")).Select(f => Path.GetFileName(f).Replace(".json", "")).OrderBy(f => f, StringComparer.Ordinal);
+            Assert.True(files.SequenceEqual(Translations), "REL-070 one text file per bundled translation: " + string.Join(", ", files));
+            var pages = BuiltSite.Value;
+            Assert.True(pages.Keys.OrderBy(k => k).SequenceEqual(Translations.Append("en").Select(PageOf).Append("privacy.html").OrderBy(k => k)),
+                "REL-070 one page per bundled translation: " + string.Join(", ", pages.Keys));
+
+            var english = pages["index.html"];
+            foreach (var culture in Translations)
+            {
+                var page = pages[PageOf(culture)];
+                Assert.True(!page.Contains("data-t"), $"REL-070 {culture} has no marks left");
+                foreach (var tag in new[] { "code", "kbd" })
+                    Assert.True(Elements(page, tag).SequenceEqual(Elements(english, tag)), $"REL-070 {culture} has the English page's {tag} texts");
+                foreach (var tag in new[] { "section", "h2", "h3", "p", "img", "video", "li" })
+                    Assert.True(Regex.Matches(page, $@"<{tag}\b").Count == Regex.Matches(english, $@"<{tag}\b").Count, $"REL-070 {culture} has every <{tag}>");
+                Assert.True(Attributes(page, "id").SequenceEqual(Attributes(english, "id")), $"REL-070 {culture} has the same sections");
+                Assert.True(Links(PageOf(culture), page).SequenceEqual(Links("index.html", english)), $"REL-070 {culture} has the same links and pictures");
+            }
+
+            static string[] Elements(string html, string tag) =>
+                Regex.Matches(html, $"<{tag}>(.*?)</{tag}>").Select(m => m.Groups[1].Value).OrderBy(t => t, StringComparer.Ordinal).ToArray();
+
+            // Everything but the addresses of the pages themselves, which REL-071 and REL-072 look at.
+            static string[] Links(string page, string html) =>
+                Attributes(html, "href").Concat(Attributes(html, "src")).Concat(Attributes(html, "poster"))
+                    .Where(a => !a.StartsWith(SiteAddress, StringComparison.Ordinal))
+                    .Select(a => a.StartsWith("http", StringComparison.Ordinal) || a.StartsWith("#", StringComparison.Ordinal) ? a : Resolve(page, a))
+                    .Where(a => a != "" && !a.EndsWith("/", StringComparison.Ordinal)).OrderBy(a => a, StringComparer.Ordinal).ToArray();
+        }
+
+        [Fact]
+        public void Every_text_of_the_page_is_translated()
+        {
+            // REL-070 what isn't marked is a name: of a product, a person's language or a place in the page's own markup
+            var body = SiteHtml.Substring(SiteHtml.IndexOf("<body>", StringComparison.Ordinal));
+            var unmarked = Regex.Replace(Regex.Replace(body, "<!--.*?-->", "", RegexOptions.Singleline), "(?s)<([a-z][a-z0-9]*)\\b[^>]* data-t=\"[^>]*>.*?</\\1>", " ");
+            unmarked = Regex.Replace(unmarked, "(?s)<ul.*?</ul>|<kbd>.*?</kbd>|<code>.*?</code>", " ");
+            var words = Regex.Matches(unmarked, ">([^<]+)<").Select(m => Visible(m.Groups[1].Value)).Where(t => t != "").Distinct().ToList();
+            words.RemoveAll(w => w.All(c => !char.IsLetter(c))); // the pictures of the feature cards
+            Assert.True(words.All(new[] { "Pickets", "GitHub", "winget", "English (US)", "github.com/chrisdfennell/Pickets" }.Contains), "REL-070 texts without a mark: " + string.Join(" | ", words));
+            foreach (Match tag in Regex.Matches(body, "<[a-z][^>]*>"))
+                foreach (var name in new[] { "alt", "aria-label", "title" })
+                    Assert.True(!Regex.IsMatch(tag.Value, $" {name}=\"[^\"]") || tag.Value.Contains($" data-t-{name}=\""), "REL-070 no mark: " + tag.Value);
+
+            // REL-070 and no sentence was left in English
+            var english = Regex.Matches(SiteHtml, "(?s)<([a-z][a-z0-9]*)\\b[^>]* data-t=\"(\\w+)\"[^>]*>(.*?)</\\1>")
+                .GroupBy(m => m.Groups[2].Value).ToDictionary(g => g.Key, g => Visible(g.First().Groups[3].Value));
+            foreach (var culture in Translations)
+                foreach (var (id, text) in SiteText(culture))
+                    Assert.True(!english.TryGetValue(id, out var source) || source.Length < 25 || source != Regex.Replace(text, "</?\\d>", ""), $"REL-070 {culture} '{id}' is still in English");
+        }
+
+        [Fact]
+        public void A_wrong_translation_stops_publishing()
+        {
+            foreach (var (what, change, says) in new (string, Action<Dictionary<string, string>>, string)[]
+            {
+                ("a missing text", t => t.Remove("lead"), "de has no text 'lead'"),
+                ("an empty text", t => t["stats"] = " ", "de has no text 'stats'"),
+                ("an unknown text", t => t["leed"] = "?", "de has texts the page doesn't use: leed"),
+                ("a missing shortcut", t => t["search_p"] = t["search_p"].Replace("{1}", "Strg+Alt+H"), "'search_p' needs {1} once"),
+                ("a repeated shortcut", t => t["find_p"] += "{0}", "'find_p' needs {0} once"),
+                ("a missing link", t => t["dl_p"] = Regex.Replace(t["dl_p"], "</?0>", ""), "'dl_p' needs <0>words</0> once"),
+                ("an unknown placeholder", t => t["lead"] += " {0}", "'lead' has a placeholder the English text doesn't have"),
+            })
+            {
+                var dir = CfgSpecKit.TempDir();
+                try
+                {
+                    var texts = SiteText("de");
+                    change(texts);
+                    File.WriteAllText(Path.Combine(dir, "de.json"), System.Text.Json.JsonSerializer.Serialize(texts));
+                    var run = BuildSite(dir);
+                    var output = Regex.Replace(Regex.Replace(run.Output, "\u001b\\[[0-9;]*m", ""), @"[\s|]+", " ");
+                    Assert.True(run.Exit != 0 && output.Contains(says), $"REL-070 {what} stops with an error that names it: {output}");
+                    Assert.True(!run.Pages.ContainsKey("de/index.html"), $"REL-070 {what} writes no page");
+                }
+                finally { CfgSpecKit.Delete(dir); }
+            }
+        }
+
+        [Fact]
+        public void Every_page_has_a_language_picker_of_plain_links()
+        {
+            foreach (var (page, html) in BuiltSite.Value)
+            {
+                var header = html.Substring(0, html.IndexOf("</header>", StringComparison.Ordinal));
+                Assert.Contains("<details class=\"lang-picker\">", header); // REL-071 opens and closes without JavaScript, closed at first
+                var lists = new List<string> { LanguageList(header, "<details class=\"lang-picker\">") };
+                if (page != "privacy.html") lists.Add(LanguageList(html, "<section id=\"languages\">"));
+                foreach (var list in lists)
+                {
+                    var links = Regex.Matches(list, "<li><a href=\"([^\"]*)\" lang=\"([^\"]*)\" hreflang=\"([^\"]*)\"( aria-current=\"page\")?>([^<]*)</a></li>").ToList();
+                    Assert.True(links.Count == AppTexts.Count, $"REL-071 {page} links to every language: {links.Count}");
+                    foreach (var link in links)
+                    {
+                        var (address, culture) = (link.Groups[1].Value, link.Groups[2].Value);
+                        Assert.Equal(culture, link.Groups[3].Value); // REL-071
+                        Assert.Equal(AppTexts[culture]["Language_Name"], System.Net.WebUtility.HtmlDecode(link.Groups[5].Value)); // REL-071 its own name
+                        Assert.True(Resolve(page, address) == (culture == "en" ? "" : culture + "/"), $"REL-071 {page} links to {culture}: {address}");
+                        // REL-071 the page's own language is marked; the privacy policy is none of the pages
+                        Assert.True(link.Groups[4].Success == (page == PageOf(culture)), $"REL-071 {page} marks its own language: {culture}");
+                    }
+                }
+                var current = Regex.Match(header, "<span class=\"lang-now\">([^<]*)</span>").Groups[1].Value;
+                Assert.Equal(AppTexts[page.Contains('/') ? page.Split('/')[0] : "en"]["Language_Name"], System.Net.WebUtility.HtmlDecode(current)); // REL-071
+                Assert.True(!Regex.IsMatch(html, "http-equiv", RegexOptions.IgnoreCase), $"REL-071 {page} sends nobody elsewhere");
+            }
+        }
+
+        [Fact]
+        public void Every_page_states_its_language_and_its_other_versions()
+        {
+            var alternates = AppTexts.Keys.Select(c => $"{c} {SiteAddress}{(c == "en" ? "" : c + "/")}").Append("x-default " + SiteAddress).OrderBy(a => a, StringComparer.Ordinal).ToList();
+            foreach (var culture in AppTexts.Keys)
+            {
+                var html = BuiltSite.Value[PageOf(culture)];
+                Assert.True(html.Contains($"<html lang=\"{culture}\">"), $"REL-072 {culture} states its language");
+                Assert.True(html.Contains($"<link rel=\"canonical\" href=\"{SiteAddress}{(culture == "en" ? "" : culture + "/")}\">"), $"REL-072 {culture} is the canonical address");
+                var listed = Regex.Matches(html, "<link rel=\"alternate\" hreflang=\"([^\"]*)\" href=\"([^\"]*)\">").Select(m => m.Groups[1].Value + " " + m.Groups[2].Value).OrderBy(a => a, StringComparer.Ordinal);
+                Assert.True(listed.SequenceEqual(alternates), $"REL-072 {culture} lists every version: " + string.Join(", ", listed));
+                if (culture == "en") continue;
+                var title = Visible(Regex.Match(html, "<title>(.*?)</title>").Groups[1].Value);
+                var description = Regex.Match(html, "<meta name=\"description\" content=\"([^\"]*)\">").Groups[1].Value;
+                Assert.Equal(Visible(SiteText(culture)["title"]), title); // REL-072 title and description in the page's language
+                Assert.Equal(SiteText(culture)["description"], System.Net.WebUtility.HtmlDecode(description)); // REL-072
+            }
+        }
+
+        [Fact]
+        public void Every_page_has_the_counts_in_its_language()
+        {
+            var dir = CfgSpecKit.TempDir();
+            try
+            {
+                var json = Path.Combine(dir, "releases.json");
+                File.WriteAllText(json, StatsReleases);
+                foreach (var (culture, total, day, time) in new[]
+                {
+                    ("de", "1.655", "3. Dezember 2026", "4. Dezember 2026"), ("ja", "1,655", "2026年12月3日", "2026年12月4日"),
+                    ("pl", "1 655", "3 grudnia 2026", "4 grudnia 2026"), ("pt-BR", "1.655", "3 de dezembro de 2026", "4 de dezembro de 2026"),
+                    ("en", "1,655 downloads in total", "Dec 3, 2026", "Counted on Dec 4, 2026 at 23:30 UTC"),
+                })
+                {
+                    var file = Path.Combine(dir, culture + ".html");
+                    File.WriteAllText(file, BuiltSite.Value[PageOf(culture)]);
+                    var run = RunTool("download-stats.ps1", "-Releases", json, "-Html", file, "-Now", "2026-12-04T23:30:00Z");
+                    Assert.True(run.Exit == 0, $"REL-073 {culture}: {run.Output}");
+                    var block = Block(File.ReadAllText(file));
+                    var seen = Visible(block);
+                    Assert.True(seen.Contains(total), $"REL-073 {culture} total {total}: {seen}");
+                    Assert.True(block.Contains($"<td>{day}</td>"), $"REL-073 {culture} day {day}: {seen}");
+                    Assert.True(seen.Contains(time) && seen.Contains("23:30") && seen.Contains("UTC"), $"REL-073 {culture} time {time}: {seen}");
+                    Assert.Equal(5, Regex.Matches(block, "<tr>").Count); // REL-065 on every page: the head and four releases
+                    if (culture == "en") continue;
+                    var text = SiteText(culture);
+                    foreach (var id in new[] { "stats_table", "stats_version", "stats_released", "stats_downloads" })
+                        Assert.True(seen.Contains(text[id]), $"REL-073 {culture} {id}: {seen}");
+                    Assert.True(!seen.Contains("Counted on") && !Regex.IsMatch(seen, @"[{}<>]"), $"REL-073 {culture} nothing left over: {seen}");
+                }
+
+                // REL-073 every language's sentence and date formats work
+                foreach (var culture in Translations)
+                {
+                    var text = SiteText(culture);
+                    Assert.True(Regex.IsMatch(text["stats"], @"<0>[^<]*\{0\}[^<]*</0>") && Regex.Matches(text["stats"], @"\{1\}").Count == 1, $"REL-073 {culture} has the total and the time: {text["stats"]}");
+                    Assert.True(text["stats"].Contains("GitHub") && text["stats"].Contains("Pickets") && text["stats"].Contains("winget"), $"REL-066 {culture} says what the counts include: {text["stats"]}");
+                    var moment = new DateTime(2026, 12, 4, 23, 30, 0).ToString(text["time_format"], System.Globalization.CultureInfo.GetCultureInfo(culture));
+                    Assert.True(moment.Contains("2026") && moment.Contains("4") && Regex.IsMatch(moment, @"23(\sh\s|[:.])30") && moment.Contains("UTC"), $"REL-073 {culture} time: {moment}");
+                }
+
+                // REL-073 a language without texts fails instead of falling back to English
+                var other = Path.Combine(dir, "other.html");
+                File.WriteAllText(other, StatsPage.Replace("<html>", "<html lang=\"xx\">"));
+                Assert.True(RunTool("download-stats.ps1", "-Releases", json, "-Html", other).Exit != 0 && Block(File.ReadAllText(other)).Contains("old"), "REL-073 a language without texts fails");
+            }
+            finally { CfgSpecKit.Delete(dir); }
+        }
+
+        [Fact]
+        public void Links_to_the_privacy_policy_say_it_is_in_english()
+        {
+            Assert.Contains("<html lang=\"en\">", BuiltSite.Value["privacy.html"]); // REL-074
+            foreach (var culture in Translations)
+            {
+                var links = Regex.Matches(BuiltSite.Value[PageOf(culture)], "<a\\b[^>]*privacy\\.html[^>]*>[^<]*</a>").Select(m => m.Value).ToList();
+                var note = SiteText(culture)["in_english"];
+                Assert.True(links.Count == 3 && links.All(l => l.Contains("hreflang=\"en\"") && l.Contains(note)), $"REL-074 {culture}: " + string.Join(" ", links));
+            }
+        }
+
+        [Fact]
+        public void No_page_loads_anything_from_elsewhere()
+        {
+            foreach (var (page, html) in BuiltSite.Value)
+            {
+                Assert.True(!Regex.IsMatch(html, @"<script|<iframe|javascript:|document\.cookie|\son[a-z]+=""", RegexOptions.IgnoreCase), $"REL-075 {page} has no script");
+                var loaded = Attributes(html, "src").Concat(Attributes(html, "poster")).Concat(Attributes(html, "srcset"))
+                    .Concat(Regex.Matches(html, "<link rel=\"(?:stylesheet|icon|preload|preconnect)\"[^>]*>").SelectMany(m => Attributes(m.Value, "href")));
+                Assert.True(loaded.All(a => !a.Contains("//")), $"REL-075 {page} loads only its own files: " + string.Join(", ", loaded));
+
+                // Every link inside the site leads somewhere; what pages.yml copies into assets/ lives with the app.
+                foreach (var address in Attributes(html, "href").Concat(loaded).Where(a => !a.Contains("//")))
+                {
+                    var parts = address.Split('#');
+                    var target = parts[0] == "" ? page : Resolve(page, parts[0]);
+                    if (target == "" || target.EndsWith("/", StringComparison.Ordinal)) target += "index.html";
+                    var file = Path.GetFileName(target);
+                    bool exists = target.StartsWith("assets/", StringComparison.Ordinal)
+                        ? File.Exists(Path.Combine(CfgSpecKit.RepoRoot(), "Pickets", "Docs", file)) || file == "open-fence.png"
+                        : BuiltSite.Value.ContainsKey(target) || target == "styles.css";
+                    Assert.True(exists, $"REL-070 {page} links to {address}, which isn't there");
+                    if (parts.Length > 1)
+                        Assert.True(BuiltSite.Value[target].Contains($" id=\"{parts[1]}\""), $"REL-070 {page} links to {address}, which isn't there");
+                }
+            }
+            var css = CfgSpecKit.ReadRepoFile(@"site\styles.css");
+            Assert.True(!Regex.IsMatch(css, @"@import|url\(", RegexOptions.IgnoreCase), "REL-075 the stylesheet loads nothing");
+        }
+
+        [Fact]
+        public void Asian_pages_use_fonts_made_for_their_language()
+        {
+            var css = CfgSpecKit.ReadRepoFile(@"site\styles.css");
+            foreach (var (culture, fonts) in new[]
+            {
+                ("ja", new[] { "Yu Gothic UI", "Hiragino Sans", "Noto Sans CJK JP" }), ("ko", new[] { "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR" }),
+                ("zh-Hans", new[] { "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC" }), ("zh-Hant", new[] { "Microsoft JhengHei UI", "PingFang TC", "Noto Sans CJK TC" }),
+            })
+            {
+                var rule = Regex.Match(css, $@":lang\({culture}\) \{{([^}}]*--font:[^}}]*)\}}").Groups[1].Value;
+                Assert.True(fonts.All(rule.Contains), $"REL-076 {culture} has its own fonts on Windows, Apple devices and Linux: {rule}");
+            }
         }
     }
 }
