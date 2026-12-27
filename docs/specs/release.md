@@ -133,7 +133,7 @@ Releasing by hand is described in `docs/RELEASING.md`.
   text of the page, in the page's language, not with letters in the picture. The lawn goes on behind the whole page;
   what takes more reading (the smaller features, the languages, the downloads after the first, open source and
   signing) stands on a white board wall.
-- **REL-081** One orange document got out of its pen and left a track in the grass from the first picture on. It
+- **REL-081** One orange document got out of its pen and left one unbroken track in the grass from the first picture on, on a phone too. It
   appears in four places down the page: squeezing through a fence in the Features section, lying in the grass at the
   search, leaning on a post under the languages, and back in its pen in the Download section. Its alternative text
   says what is seen, in the page's language.

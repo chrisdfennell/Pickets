@@ -290,18 +290,32 @@ source { display: none; }
   .pen { width: 158%; max-width: none !important; margin-left: -9% !important; }
   .tabbed .docs { width: 108%; max-width: none; margin-left: -14px; } .tabbed .archive { width: 62%; margin: 28px 0 0 auto; }
   .found { display: grid; } .found .apps { width: 76%; margin-left: -40px; } .found .docs { width: 92%; margin: -70px -44px 0 auto; } .found .box { width: 100%; margin-top: -120px; z-index: 1; }
-  .stray-2 { width: 62%; margin-left: -20px !important; }
-  .looked .card { width: 122%; max-width: none; }
+  .stray-2 { width: 62%; margin-right: -20px !important; }
+  .looked .card { width: 100%; }
   .watched .big { width: 100%; } .watched .small { width: 72%; margin: -24px -28px 0 auto; position: relative; }
   .window { margin-top: 28px; } .mown + picture .fence { margin-top: 28px; }
-  .settings { width: 74%; margin-left: 0 !important; } .window { width: 118% !important; max-width: none !important; margin-left: -6% !important; }
-  /* on a small screen the track shows between one thing and the next */
-  .lawn .plot + .plot::before { content: ""; position: absolute; z-index: -1; top: -100px; left: 52%; width: 250px; height: 250px; filter: brightness(1.2); background: url("yard/track-straight-day.webp") 0 0 / 100% 100%; mask-image: linear-gradient(transparent, #000 20%, #000 85%, transparent); }
-  .lawn .plot:nth-of-type(2n) + .plot::before { left: -8%; scale: -1 1; }
+  .settings { width: 100%; } .window { width: 118% !important; max-width: none !important; margin-left: -6% !important; }
+  /* On a small screen the track runs down one side, and crosses to the other between one thing and the next. */
+  .lawn { --t: 130px; --side: calc(26px - var(--t) / 2); --down: url("yard/track-small-down-day.webp"); --flat: url("yard/track-small-flat-day.webp"); --left: url("yard/track-small-left-day.webp"); --rd: url("yard/track-small-rd-day.webp"); --track: brightness(1.5); }
+  .lawn .plot { padding-block: 112px 16px; padding-left: 56px; }
+  .lawn .plot:nth-of-type(2n) { padding-left: var(--gutter); padding-right: 56px; }
+  .lawn .mown::before { z-index: -2; }
+  .lawn .plot::before, .lawn .plot::after { content: ""; position: absolute; z-index: -1; filter: var(--track); pointer-events: none; }
+  .lawn .plot::after { top: var(--t); bottom: 0; left: var(--side); width: var(--t); background: var(--down) 0 0 / var(--t) var(--t); }
+  .lawn .plot::before { top: 0; left: var(--side); right: var(--side); height: var(--t); padding-inline: var(--t);
+    background: var(--rd) 0 0 / var(--t) var(--t) no-repeat border-box, var(--left) 100% 0 / var(--t) var(--t) no-repeat border-box, var(--flat) 0 0 / var(--t) var(--t) repeat-x content-box; }
+  .lawn .plot:nth-of-type(2n)::before { scale: -1 1; }
+  .lawn .plot:nth-of-type(2n)::after { left: auto; right: var(--side); }
+  #tour.plot { padding-top: 56px; } #tour.plot::before { display: none; }
+  #tour.plot::after { top: -30px; mask-image: linear-gradient(transparent, #000 40px); }
+  /* the last bend goes home, into the pen */
+  .lawn-2 .plot { padding: 72px 56px 56px var(--gutter); } .lawn-2 .plot::after { top: 0; bottom: calc(160px + var(--t)); left: auto; right: var(--side); }
+  .lawn-2 .plot.plot::before { scale: none; top: auto; bottom: 160px; left: 50%; padding-left: 0; background: var(--left) 100% 0 / var(--t) var(--t) no-repeat border-box, var(--flat) 100% 0 / var(--t) var(--t) repeat-x content-box; }
 }
 @media (max-width: 1179px) and (prefers-color-scheme: dark) {
-  .lawn .plot + .plot::before { background-image: url("yard/track-straight-dusk.webp"); filter: brightness(1.25); }
+  .lawn { --down: url("yard/track-small-down-dusk.webp"); --flat: url("yard/track-small-flat-dusk.webp"); --left: url("yard/track-small-left-dusk.webp"); --rd: url("yard/track-small-rd-dusk.webp"); --track: brightness(2); }
 }
+@media (max-width: 520px) { .site-nav a[href^="https://github.com"] { display: none; } } /* one line; GitHub is on the page and in the footer */
 
 @media (max-width: 760px) { .lawn :is(.notes-pen, .photos-pen) { display: none; } } /* less to load on a phone */
 
@@ -319,7 +333,7 @@ source { display: none; }
 
   .trail { display: block; position: absolute; z-index: 0; left: calc(50vw - 50 * var(--u)); top: 0; }
   .trail { left: calc(50% - 50 * var(--u)); }
-  .trail i { position: absolute; width: calc(22.24 * var(--u)); height: calc(22.24 * var(--u)); left: calc((var(--x) - 11.12) * var(--u)); top: calc((var(--y) - 11.12) * var(--u)); background: url("yard/track-straight-day.webp") 0 0 / 100% 100%; filter: brightness(1.18); }
+  .trail i { position: absolute; width: calc(22.24 * var(--u)); height: calc(22.24 * var(--u)); left: calc((var(--x) - 11.12) * var(--u)); top: calc((var(--y) - 11.12) * var(--u)); background: url("yard/track-straight-day.webp") 0 0 / 100% 100%; filter: brightness(1.5); }
   .trail .start { background-image: url("yard/track-start-day.webp"); }
   .trail .left { background-image: url("yard/track-left-day.webp"); }
   .trail .right { background-image: url("yard/track-right-day.webp"); }
@@ -366,13 +380,13 @@ source { display: none; }
   #search .mown p { margin: 0; break-inside: avoid; }
 
   #look { --h: 52; }
-  .looked .card { --x: 40; --y: -1; --w: 64; }
+  .looked .card { --x: 39; --y: 0; --w: 57; }
   #look .mown { --x: 7; --y: 8; --w: 28; }
 
-  #backgrounds { --h: 62; }
-  #backgrounds video { --x: 3; --y: 4; --w: 60; }
+  #backgrounds { --h: 60; }
+  #backgrounds video { --x: 3; --y: 6; --w: 62; }
   .photos-pen { --x: 68; --y: 12; --w: 46.5; }
-  #backgrounds .mown { --x: 14; --y: 41; --w: 55; }
+  #backgrounds .mown { --x: 14; --y: 38; --w: 52; }
   #backgrounds .mown p { max-width: 58ch; }
 
   #monitor { --h: 74; }
@@ -380,10 +394,10 @@ source { display: none; }
   .watched .big { --x: 43; --y: 2; --w: 53; } .watched .small { --x: 44; --y: 49; --w: 28; }
 
   #app { --h: 80; }
-  #app .settings { --x: 6; --y: -3; --w: 30; }
-  #app .tuned { --x: 41; --y: -1; --w: 30; }
+  #app .settings { --x: 5; --y: -4; --w: 34; }
+  #app .tuned { --x: 43; --y: -1; --w: 29; }
   #app .window { --x: 45; --y: 24; --w: 52; }
-  #app .tuned + picture + .mown { --x: 9; --y: 45; --w: 30; }
+  #app .tuned + picture + .mown { --x: 8; --y: 50; --w: 31; }
 
   .wall .plot { height: auto; padding: calc(8 * var(--u)) calc(7 * var(--u)) calc(7 * var(--u)); }
   .wall p { font-size: clamp(18px, calc(1.32 * var(--u)), 30px); }
@@ -425,20 +439,17 @@ source { display: none; }
 @media (min-width: 3000px) {
   .far { display: block; }
   #tour .far-1 { --x: -34; --y: 10; --w: 24; } #tour .far-2 { --x: 104; --y: 14; --w: 46.5; } #tour .far-3 { --x: -20; --y: 34; --w: 17; }
-  #features .far-1 { --x: 112; --y: 26; --w: 24.3; } #features .far-2 { --x: -36; --y: 22; --w: 26; } #features .far-3 { --x: -22; --y: 44; --w: 14.6; }
-  #sort .far-1 { --x: 106; --y: 12; --w: 30; } #sort .far-2 { --x: -44; --y: 14; --w: 46.5; }
+  #features .far-1 { --x: 112; --y: 26; --w: 24.3; } #features .far-3 { --x: -22; --y: 44; --w: 14.6; }
+ #sort .far-2 { --x: -44; --y: 14; --w: 46.5; }
   #portals .far-1 { --x: -44; --y: 26; --w: 42.4; }
   #tabs .far-1 { --x: 104; --y: 14; --w: 30; } #tabs .far-2 { --x: -26; --y: 26; --w: 14.6; rotate: 40deg; }
-  #search .far-1 { --x: -38; --y: 14; --w: 34; } #search .far-2 { --x: 110; --y: 26; --w: 24.3; }
-  #look .far-1 { --x: -26; --y: 16; --w: 14.6; }
-  #backgrounds .far-1 { --x: 106; --y: 42; --w: 42.4; } #backgrounds .far-2 { --x: -34; --y: 20; --w: 25; }
-  #monitor .far-1 { --x: -40; --y: 26; --w: 32; } #monitor .far-2 { --x: 104; --y: 26; --w: 46.5; }
-  #app .far-1 { --x: -45; --y: 20; --w: 46.5; } #app .far-2 { --x: 106; --y: 20; --w: 23; }
-  #download .far-1 { --x: 102; --y: 14; --w: 45.8; } #download .far-2 { --x: -32; --y: 14; --w: 24.3; }
+  #backgrounds .far-1 { --x: 106; --y: 42; --w: 42.4; }
+ #monitor .far-2 { --x: 104; --y: 26; --w: 46.5; }
+  #download .far-1 { --x: 102; --y: 14; --w: 45.8; }
 }
 
 @media (prefers-color-scheme: dark) and (min-width: 1180px) {
-  .trail i { background-image: url("yard/track-straight-dusk.webp"); filter: brightness(1.25); }
+  .trail i { background-image: url("yard/track-straight-dusk.webp"); filter: brightness(2); }
   .trail .start { background-image: url("yard/track-start-dusk.webp"); }
   .trail :is(.left, .turn-ld) { background-image: url("yard/track-left-dusk.webp"); }
   .trail :is(.right, .turn-rd) { background-image: url("yard/track-right-dusk.webp"); }
@@ -491,8 +502,9 @@ kbd {
 
 /* Windows high contrast: its own colors everywhere, and text on the picture gets a plain ground. */
 @media (forced-colors: active) {
-  .hero-text, .say, .mown, .lawn h2, .site-footer .wrap, .wall .plot, .sign b { background: Canvas; color: CanvasText; padding: 8px; }
-  .mown::before { display: none; }
+  .hero-text, .say, .mown, .lawn h2, .site-footer .wrap, .wall .plot, .sign b { background: Canvas; color: CanvasText; }
+  .hero-text, .say, .mown, .lawn .plot > h2, .sign b { outline: 8px solid Canvas; } /* room around the words that moves nothing */
+  .mown::before, .hero .wrap::before, .site-footer::before { display: none; }
   .btn { border: 2px solid ButtonText; padding: 12px 20px; }
   .fence { border: 1px solid CanvasText; }
   kbd { border-color: CanvasText; }

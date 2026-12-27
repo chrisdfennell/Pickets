@@ -27,7 +27,8 @@ using Pickets;
 
 internal static class Program
 {
-    internal const int SceneX = 40, SceneY = 40, SceneW = 1280, SceneH = 720;
+    internal const int SceneX = 40, SceneY = 40, SceneW = 1280;
+    internal static int SceneH = 720;
     private const double Seconds = 17;
 
     internal static string _out = ".";
@@ -35,6 +36,7 @@ internal static class Program
     internal static string _work = "";
     private static Window? _scene;
     private static TextBlock? _caption;
+    private static Border? _pill;
     internal static readonly List<FenceWindow> _fences = new();
     // Windows shown over the fences (search, Quick Look): kept above them while recording.
     internal static readonly List<Window> _overlays = new();
@@ -75,11 +77,12 @@ internal static class Program
         Ffmpeg($"-y -f lavfi -i \"gradients=s=960x540:c0=0x1f4d2b:c1=0x7fae3f:c2=0xf0b429:c3=0x4f97b3:n=4:speed=0.015:duration=20:rate=30\" " +
                $"-c:v libx264 -pix_fmt yuv420p \"{video}\"");
 
+        // Two fences side by side fill the clip: on the website it lies on the lawn like a fence.
+        SceneH = 560;
         ShowScene();
         var items = DemoItems();
-        var apps = AddFence(new FenceModel { Name = "Apps", ItemPaths = items.apps, Width = 400, Height = 250 }, 220, 70);
-        var photos = AddFence(new FenceModel { Name = "Photos", ItemPaths = items.photos, Width = 400, Height = 250 }, 660, 70);
-        var media = AddFence(new FenceModel { Name = "Media", ItemPaths = items.media, Width = 400, Height = 250, AccentColor = "#A16207" }, 660, 370);
+        var photos = AddFence(new FenceModel { Name = "Photos", ItemPaths = items.photos, Width = SceneW / 2, Height = SceneH }, 0, 0);
+        var media = AddFence(new FenceModel { Name = "Media", ItemPaths = items.media, Width = SceneW / 2, Height = SceneH, AccentColor = "#A16207" }, SceneW / 2, 0);
         Pin();
 
         // Scripted timeline (seconds from the start of recording).
@@ -123,6 +126,7 @@ internal static class Program
                 tick.Stop();
                 rec.Finish();
                 CloseScene();
+                SceneH = 720;
                 MakeGif("backgrounds-demo", width: 800, fps: 12);
                 MakePoster("backgrounds-demo", "screenshot-backgrounds.webp", at: 6.4);
                 Console.WriteLine("Saved " + Path.Combine(_out, "backgrounds-demo.mp4") + " and .gif");
@@ -162,6 +166,8 @@ internal static class Program
             VerticalAlignment = VerticalAlignment.Bottom,
             Margin = new Thickness(0, 0, 0, 28)
         };
+
+        _pill = pill;
 
         // The website's backyard: grass and boards behind a fence make its transparency easy to see.
         var yard = Path.Combine(_work, "wallpaper.png");
@@ -352,7 +358,7 @@ internal static class Program
         {
             int due = (int)(now * Fps) + 1 - _written;
             if (due <= 0) return;
-            var drawing = new DrawingVisual();
+            DrawingVisual drawing = new(), caption = new();
             using (var dc = drawing.RenderOpen())
                 foreach (var w in new[] { _scene! }.Concat(_fences).Concat(_overlays).Where(w => w.IsVisible))
                 {
@@ -362,8 +368,13 @@ internal static class Program
                     picture.Render(root);
                     dc.DrawImage(picture, new Rect(w.Left - SceneX, w.Top - SceneY, picture.PixelWidth, picture.PixelHeight));
                 }
+            // The caption again, over fences that reach down to it.
+            if (_pill is { ActualWidth: > 0 })
+                using (var dc = caption.RenderOpen())
+                    dc.DrawRectangle(new VisualBrush(_pill), null, new Rect(_pill.TranslatePoint(new Point(0, 0), (UIElement)_scene!.Content), _pill.RenderSize));
             var frame = new RenderTargetBitmap(SceneW, SceneH, 96, 96, PixelFormats.Pbgra32);
             frame.Render(drawing);
+            if (SceneH < 720) frame.Render(caption); // elsewhere the scene shows it already
             frame.CopyPixels(_pixels, SceneW * 4, 0);
             for (; due > 0; due--, _written++) _process.StandardInput.BaseStream.Write(_pixels, 0, _pixels.Length);
         }

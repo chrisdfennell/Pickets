@@ -67,11 +67,12 @@ internal static class Program
                 SaveWelcome("screenshot-welcome.webp");
                 SaveAppWindow(fences, "screenshot-app.webp");
                 SaveAlone(fences, monitors, "dark");
+                SaveMonitorSettings(fences.First(f => f.FenceName == "PC"), "fence-monitor-settings-dark.webp", alone: true);
                 UsePalette("Light");
                 SaveAppWindow(fences, "screenshot-app-light.webp");
                 foreach (var f in fences.Concat(monitors)) f.ApplyTheme();
                 SaveAlone(fences, monitors, "light");
-                SaveMonitorSettings(monitors[0], "screenshot-monitor-settings-light.webp");
+                SaveMonitorSettings(fences.First(f => f.FenceName == "PC"), "fence-monitor-settings-light.webp", alone: true);
                 UsePalette("Dark");
                 foreach (var f in fences.Concat(monitors)) f.ApplyTheme();
                 SaveQuickLook(fences, "screenshot-quicklook.webp");
@@ -126,7 +127,7 @@ internal static class Program
 
         // In a folder of their own, so Recent files doesn't list them.
         var home = Directory.CreateDirectory(Path.Combine(root, "Home")).FullName;
-        foreach (var file in WeekendFiles.Concat(MusicFiles)) File.WriteAllText(Path.Combine(home, file), "");
+        foreach (var file in WeekendFiles.Concat(MusicFiles).Concat(ArchiveFiles)) File.WriteAllText(Path.Combine(home, file), "");
 
         // Shortcuts to apps every Windows PC has.
         var win = Environment.GetFolderPath(Environment.SpecialFolder.Windows);
@@ -153,6 +154,7 @@ internal static class Program
 
     private static readonly string[] WeekendFiles = { "Garden Plan.pdf", "Paint Colors.txt", "Mower Manual.pdf", "Seed List.txt", "Shed Drawings.zip", "Picnic.txt" };
     private static readonly string[] MusicFiles = { "Porch Songs.mp3", "Slow Sunday.mp3", "Rain Radio.mp3" };
+    private static readonly string[] ArchiveFiles = { "Old Invoices.zip", "Taxes 2024.pdf", "Last Year's Garden.pdf", "Warranty.pdf" };
 
     private static List<FenceWindow> BuildFences()
     {
@@ -189,7 +191,11 @@ internal static class Program
                 Name = "Projects", IsPortal = true, FolderPath = D("Projects"), AccentColor = "#A16207",
                 Left = 530, Top = 390, Width = 520, Height = 260
             },
-            new FenceModel { Name = "Archive", Collapsed = true, Left = 1090, Top = 60, Width = 300, Height = 200 },
+            new FenceModel
+            {
+                Name = "Archive", Collapsed = true, Left = 1090, Top = 60, Width = 300, Height = 200,
+                ItemPaths = ArchiveFiles.Select(f => Path.Combine(_demo, "Home", f)).ToList()
+            },
             // List view: one row per item with its size and date, like the Recent files fence.
             new FenceModel
             {
@@ -473,10 +479,11 @@ internal static class Program
         Save(scene, file);
     }
 
-    // Settings → System monitor, editing the big monitor's tiles.
-    private static void SaveMonitorSettings(FenceWindow monitor, string file)
+    // Settings → System monitor, editing a monitor's tiles. Alone: only that part of a narrow window, to be read when small.
+    private static void SaveMonitorSettings(FenceWindow monitor, string file, bool alone = false)
     {
         var w = LoadHub(1340);
+        if (alone) w.Width = 860;
         T Find<T>(string name) where T : class => (w.FindName(name) as T)!;
 
         Find<RadioButton>("NavSettings").IsChecked = true;
@@ -501,7 +508,19 @@ internal static class Program
             .ToList();
         Flush();
 
-        Save((FrameworkElement)w.Content, file);
+        if (alone)
+        {
+            var root = (FrameworkElement)w.Content;
+            FrameworkElement first = (FrameworkElement)page.Children[start], last = (FrameworkElement)page.Children[start + 2];
+            var from = first.TranslatePoint(new Point(0, 0), root);
+            var to = last.TranslatePoint(new Point(last.ActualWidth, last.ActualHeight), root);
+            const int room = 20;
+            var all = new RenderTargetBitmap((int)(root.ActualWidth * 2), (int)(root.ActualHeight * 2), 192, 192, PixelFormats.Pbgra32);
+            all.Render(root);
+            Write(new CroppedBitmap(all, new Int32Rect((int)(from.X - room) * 2, (int)(from.Y - room) * 2,
+                                                       (int)(to.X - from.X + 2 * room) * 2, (int)(to.Y - from.Y + 2 * room) * 2)), file);
+        }
+        else Save((FrameworkElement)w.Content, file);
         w.Close();
     }
 
