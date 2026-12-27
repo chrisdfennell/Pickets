@@ -171,7 +171,7 @@ internal static class Program
 
         // The website's backyard: grass and boards behind a fence make its transparency easy to see.
         var yard = Path.Combine(_work, "wallpaper.png");
-        if (!File.Exists(yard)) Ffmpeg($"-y -i \"{FindRepoFile(Path.Combine("site", "yard", "wallpaper-day.webp"))}\" \"{yard}\"");
+        if (!File.Exists(yard)) Ffmpeg($"-y -i \"{FindRepoFile(Path.Combine("art", "yard", "wallpaper-day.webp"))}\" \"{yard}\"");
         var wallpaper = new Grid
         {
             Background = new ImageBrush(new BitmapImage(new Uri(yard))) { Stretch = Stretch.UniformToFill, AlignmentY = AlignmentY.Bottom }

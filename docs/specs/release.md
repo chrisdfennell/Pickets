@@ -151,7 +151,7 @@ Releasing by hand is described in `docs/RELEASING.md`.
 - **REL-086** The website's lettering is National Park, with Nunito for Cyrillic letters. The font files are in
   `site/fonts/`, each with the text of its SIL Open Font License.
 - **REL-087** The screenshots and videos in `Pickets/Docs/` show made-up files and readings in front of the website's
-  lawn (`site/yard/wallpaper-day.webp`), or a single fence or window with nothing behind it, which the website lays on
+  lawn (`art/yard/wallpaper-day.webp`), or a single fence or window with nothing behind it, which the website lays on
   its own lawn. `tools/Screenshots` and `tools/DemoVideo` draw them from the app's own windows and never record the
   screen.
 - **REL-088** Keyboard focus is outlined on every link, button, video and list of the website, and Windows

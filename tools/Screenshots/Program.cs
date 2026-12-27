@@ -319,7 +319,7 @@ internal static class Program
     {
         var picture = new BitmapImage(); // WebP: Windows' own codec
         picture.BeginInit();
-        picture.UriSource = new Uri(FindRepoFile(Path.Combine("site", "yard", "wallpaper-day.webp")));
+        picture.UriSource = new Uri(FindRepoFile(Path.Combine("art", "yard", "wallpaper-day.webp")));
         picture.CacheOption = BitmapCacheOption.OnLoad;
         picture.EndInit();
         return picture;

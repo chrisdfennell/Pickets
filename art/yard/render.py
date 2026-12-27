@@ -10,8 +10,9 @@ from yard import T, lay
 print = functools.partial(print, flush=True)
 shot, when, pct, spp, out, Y.TEX = sys.argv[sys.argv.index("--") + 1:][:6]
 pct, spp = int(pct), int(spp); t0 = time.time()
-Y.RUN_GLOW = 0 if when == "day" else .30
-Y.reset(); sc = bpy.context.scene; DAY = when == "day"; signs = []; size = (1000, 1000); r = np.random.default_rng(11)
+Y.RUN_GLOW = 0 if when == "day" else .52 if shot.startswith("runaway") else .40
+Y.RUN_BLUE = .042 if shot in ("runaway-1", "runaway-3", "runaway-4") else .0      # upright or in warm light: less of the sky's blue reaches those
+Y.reset(); sc = bpy.context.scene; DAY = when == "day"; signs = []; marks = {}; size = (1000, 1000); r = np.random.default_rng(11)
 
 
 # The endless ground: parallel view, as steep and as large as the hero's lawn is just below its bottom edge.
@@ -78,39 +79,18 @@ def island(cx, cy, rx, ry, seed=1):
     return k
 
 
-def runaway(n):
-    global size
-    size = (1400, 1300); sc.render.film_transparent = True; e = bpy.data.objects.new("p", None); Y.COL.objects.link(e); flat = []; edges = []
-    if n == 1:      # peeking through the gap that a loose picket leaves
-        Y.post(-.44, 0, r=r); Y.post(.44, 0, r=r); edges = [((-.47, 0), (.47, 0))]
-        for z in (.135, .375):
-            Y.rail((-.40, 0), (.40, 0), z)
-        for i, x in enumerate((-.345, -.232, -.119, .150, .238, .346)):
-            M = T(x, -.013 - Y.PT / 2 - (.006 if i == 3 else 0), .375, 0, 15 if i == 3 else r.normal(0, .7), 0) @ T(z=-.347)      # the loose one hangs on its upper nails
-            Y.obj("picket", Y.picket(r), Y.paint(), M); Y.nails(M, (.107, .347), None)
-        lay("runaway", 0, 0, 0, 0, r=r, base=T(-.045, .205, .185) @ T(rx=50) @ T(rz=-5))
-        Y.lawn((-.8, .8, -.5, .7), edges=edges, keep=island(0, .06, .56, .24), stripe=0, soil_plane=False, density=1000, flowers=1.5)
-        Y.light(when, az=215); Y.camera((0, 0, .26), 24, 1.5, 70, yaw=6)
-    if n == 2:
-        flat.append(lay("runaway", 0, 0, -16, tilt=(3, -3), r=r))
-        Y.lawn((-.6, .6, -.6, .6), flat=flat, keep=island(0, 0, .37, .36), stripe=0, soil_plane=False, density=1000, flowers=2)
-        Y.light(when); Y.camera((0, -.01, .02), 50, 1.25, 70)
-    if n == 3:
-        Y.post(.06, .0, .60, r=r); edges = [((.0, 0), (.12, 0))]
-        lay("runaway", 0, 0, 0, 0, r=r, base=T(-.035, -.150, .222) @ T(rz=-7) @ T(rx=67) @ T(rz=5))
-        Y.lawn((-.6, .6, -.6, .6), edges=edges, keep=island(-.02, -.06, .36, .24, 4), stripe=0, soil_plane=False, density=1000, flowers=2)
-        Y.light(when, az=215); Y.camera((-.02, -.05, .30), 26, 1.15, 70, yaw=8)
-    if n == 4:
-        a, s, g = Y.pen(-.46, -.42, .92, .84, 0, (0, .60), 0, None, r=r); edges = g
-        flat.append(lay("runaway", 0, .06, -3, r=r))
-        Y.lawn((-.9, .9, -.9, .9), flat=flat, edges=edges, keep=island(0, 0, .66, .60), stripe=0, soil_plane=False, density=1000, flowers=1.5)
-        Y.light(when); Y.camera((0, 0, .16), 50, 2.0, 60, yaw=-12)
-
-
 def flat_camera(cx, cy, w, h):
     """Parallel view of the lawn, w x h pixels around cx, cy."""
     global size
     size = (w, h); Y.camera((cx, cy, 0), STEEP, 8, ortho=max(w, h) / PPM)
+
+
+def near_camera(cx, cy, w, h, dist=6.5, pitch=58, zoom=1):
+    """The hero's kind of view for one piece: real perspective, but the scale in its middle is that of the ground."""
+    global size
+    size = (w, h); wide = max(w, h) / PPM / zoom; Y.camera((cx, cy, 0), pitch, wide, dist * 36 / wide)
+    if h > w:
+        sc.camera.data.sensor_fit = "VERTICAL"; sc.camera.data.sensor_height = 36
 
 
 def ground():
@@ -161,6 +141,20 @@ def clapboard():
     Y.camera((0, 0, 2 + (n * ex) / 2 - .065), 0, 8, ortho=w)
 
 
+def along(P, p, q):
+    """Distance of the points from the line p - q."""
+    p = np.array(p[:2]); d = np.array(q[:2]) - p; t = np.clip(((P[:, :2] - p) @ d) / (d @ d), 0, 1); return np.linalg.norm(P[:, :2] - (p + t[:, None] * d), axis=1)
+
+
+# Small pens with different contents: gate, how far the gate is open, rows from back to front, x and y of the first one, steps
+PENS = {
+    "pen-music": ((1.40, 2.04), 0, [["record1", "reel", "record2"], ["reel", "disc", "disc"]], .38, 1.20, .645, .56),
+    "pen-parcels": ((0, .64), 24, [["parcel", "parcel", "parcel"], ["parcel", "parcel", "parcel"]], .38, 1.18, .64, .54),
+    "pen-notes": ((.70, 1.34), 0, [["notebook", "blueprint", "notebook", "blueprint"], ["ledger", "notebook", "report", "notebook"]], .31, 1.20, .475, .56),
+    "pen-photos": ((1.40, 2.04), -38, [["flower", "boat", "balloon"], ["city", "tree", "beach"]], .40, 1.20, .62, .56),
+}
+
+
 def loose(what):
     """One piece of the yard on a transparent background, with its shadow; same view and scale as the ground."""
     sc.render.film_transparent = True; flat, edges, near = [], [], None; box = 1.5; post_r = np.random.default_rng(3)
@@ -172,76 +166,112 @@ def loose(what):
                 Y.post(x - w / 2, d / 2, r=post_r)
         else:                                               # only the front side: lies over a window, so that the window is inside the pen
             Y.pen(-w / 2, -d / 2, w, d, 0, (w - .72, w), 0, r=post_r, front_only=True); edges = [((-w / 2, -d / 2), (w / 2, -d / 2))]
-        flat_camera(.12, .14, 2520, 1600)
-        for n, (x, y) in {"INNER_BACK_LEFT": (-w / 2 + .06, d / 2 - .05), "INNER_FRONT_RIGHT": (w / 2 - .06, -d / 2 + .05)}.items():
-            print(n, round((x - .12) * PPM / 25.2 + 50, 2), round(50 - (y - .14) * PPM * math.sin(math.radians(STEEP)) / 16, 2))
+        near_camera(.30, .14, 2960, 1680, 9.5)
+        marks.update(INNER_BACK_LEFT=(-w / 2 + .06, d / 2 - .05, 0), INNER_BACK_RIGHT=(w / 2 - .06, d / 2 - .05, 0), INNER_FRONT_LEFT=(-w / 2 + .06, -d / 2 + .05, 0), INNER_FRONT_RIGHT=(w / 2 - .06, -d / 2 + .05, 0))
+    if what == "runaway-1":                                  # peeking through the gap that a loose picket leaves
+        Y.post(-.44, 0, r=post_r); Y.post(.44, 0, r=post_r); edges = [((-.47, 0), (.47, 0)), ((-.20, .03), (.13, .03))]
+        for z in (.135, .375):
+            Y.rail((-.40, 0), (.40, 0), z)
+        for i, x in enumerate((-.345, -.232, -.119, .150, .238, .346)):
+            M = T(x, -.013 - Y.PT / 2 - (.006 if i == 3 else 0), .375, 0, 15 if i == 3 else r.normal(0, .7), 0) @ T(z=-.347)      # it hangs on its upper nails
+            Y.obj("picket", Y.picket(r), Y.paint(), M); Y.nails(M, (.107, .347), None)
+        lay("runaway", 0, 0, 0, 0, r=r, base=T(-.045, .185, .200) @ T(rx=54) @ T(rz=-5)); near_camera(.37, .06, 1600, 900, 5, 46, 2)
+    if what == "runaway-2":
+        flat.append(lay("runaway", 0, 0, -16, tilt=(3, -3), r=r)); near_camera(.04, 0, 600, 640, 5, 58, 2)
+    if what == "runaway-3":                                  # leaning on a post
+        Y.post(.06, .0, .60, r=post_r); edges = [((.0, 0), (.12, 0)), ((-.20, -.215), (.13, -.255))]
+        lay("runaway", 0, 0, 0, 0, r=r, base=T(-.035, -.150, .222) @ T(rz=-7) @ T(rx=67) @ T(rz=5)); near_camera(.26, .0, 1120, 860, 5, 46, 2)
+    if what == "runaway-4":                                  # home again, gate closed
+        e, _, edges = Y.pen(-.46, -.42, .92, .84, -4, (0, .60), 0, None, r=post_r); flat.append(lay("runaway", .03, .05, -5, r=r)); near_camera(.35, .10, 1740, 1140, 5, 58, 2)
+    if what in PENS:
+        e, _, edges = Y.pen(-1.02, -.80, 2.04, 1.56, 0, PENS[what][0], PENS[what][1], r=post_r); fill(e, *PENS[what][2:], flat); near_camera(.30, .10, 1340, 920)
     if what == "fence-corner":
         Y.post(0, 0, r=post_r); Y.post(-1.25, 0, r=post_r); Y.post(0, 1.05, r=post_r)
-        Y.run((-1.21, 0), (-.04, 0), r=post_r, front=True); Y.run((0, .04), (0, 1.01), r=post_r); edges = [((-1.25, 0), (0, 0)), ((0, 0), (0, 1.05))]; flat_camera(-.45, .55, 1000, 900)
+        Y.run((-1.21, 0), (-.04, 0), r=post_r, front=True); Y.run((0, .04), (0, 1.01), r=post_r); edges = [((-1.25, 0), (0, 0)), ((0, 0), (0, 1.05))]; near_camera(-.24, .58, 1220, 900)
     if what == "gate-open":
         for x in (-.86, -.36, .36, .86):
             Y.post(x, 0, r=post_r)
         for a, b in ((-.82, -.40), (.40, .82)):
             Y.run((a, 0), (b, 0), r=post_r, front=True)
-        Y.gate((-.319, 0), (.319, 0), 68, None, post_r); edges = [((-.9, 0), (-.34, 0)), ((.34, 0), (.9, 0))]; flat_camera(.1, .1, 1000, 800)
+        Y.gate((-.319, 0), (.319, 0), 68, None, post_r); edges = [((-.9, 0), (-.34, 0)), ((.34, 0), (.9, 0))]; near_camera(.34, .06, 1320, 800)
     if what in ("loose-paper", "loose-folder"):
         flat.append(lay("letter" if what == "loose-paper" else "manila", 0, 0, 17 if what == "loose-paper" else -12, tilt=(2, -2), r=r)); flat_camera(0, 0, 420, 420)
     if what == "hose":
-        Y.hose(); near = lambda P: np.zeros(len(P), bool); flat_camera(-.08, -.03, 620, 560)
+        Y.hose(); near = lambda P: np.zeros(len(P), bool); flat_camera(-.06, -.16, 700, 820)
     if what == "gloves":
-        Y.glove(T(-.075, 0, .022, 0, 2, 14), 1, 2); Y.glove(T(.085, -.020, .024, 3, -3, -28), -1, 5); near = lambda P: np.zeros(len(P), bool); flat_camera(0, 0, 420, 400)
+        Y.glove(T(-.060, .012, .020, 0, 2, 38), 1, 2); Y.glove(T(.052, -.018, .045, 4, -7, -21), -1, 5); near = lambda P: np.zeros(len(P), bool); flat_camera(0, 0, 420, 400)
         sc.camera.data.ortho_scale = 420 / PPM / 1.35; print("SCALE 1.35")           # gloves a little larger than life, like the files
     X = 3.6
     if flat:                                                # blades that lean over the edges of what lies there
-        M, hx, hy = flat[0]
-        def near(P):
+        def edge(P, M, hx, hy):
             L = (np.column_stack([P[:, :2], np.zeros(len(P)), np.ones(len(P))]) @ np.array(M.inverted()).T)[:, :2]; q = np.maximum(np.abs(L[:, 0]) - hx, np.abs(L[:, 1]) - hy)
             return (q > -.02) & (q < .012)
-        X = .6
+        def near(P):
+            m = np.any([edge(P, *f) for f in flat], axis=0)
+            for p, q in edges:
+                m |= along(P, p, q) < .045
+            return m
+        X = 1.5
     elif near is None:
         def near(P):
             m = np.zeros(len(P), bool)
             for p, q in edges:
-                p = np.array(p[:2]); d = np.array(q[:2]) - p; t = np.clip(((P[:, :2] - p) @ d) / (d @ d), 0, 1); m |= np.linalg.norm(P[:, :2] - (p + t[:, None] * d), axis=1) < .045
+                m |= along(P, p, q) < .045
             return m
     if what not in ("hose", "gloves"):
         Y.lawn((-X, X, -min(X, 2.4), min(X, 2.4)), density=900, stripe=0, flowers=0, flat=flat, edges=edges, keep=near, soil_plane=False)
     me = bpy.data.meshes.new("catch"); me.from_pydata([(-9, -9, .012), (9, -9, .012), (9, 9, .012), (-9, 9, .012)], [], [(0, 1, 2, 3)]); o = Y.obj("catch", me, Y.plain((.1, .15, .03), 1.)); o.is_shadow_catcher = True
     Y.light(when, el=33)
-    if not DAY and what.startswith(("pen", "fence", "gate")):
-        pass
+    if not DAY and what.startswith(("pen", "fence", "gate", "runaway-1", "runaway-3", "runaway-4")):
+        Y.sun(238, 9, .55, (1, .55, .22), 5)                # the last warm light from the porch on the pickets
 
 
 def clothesline():
     """A white bed sheet pegged to a line, straight from the front. Its flat middle is 16:9."""
     global size
-    sc.render.film_transparent = True; size = (2400, 1500); PX = 560.; W2, H2 = 1.70, 2.02; top = 2.26; px = 1.93
+    sc.render.film_transparent = True; size = (2720, 1500); PX = 560.; W2, H2 = 1.70, 2.02; top = 2.26; px = 1.93
     for x in (-px, px):
-        Y.post(x, 0, 2.42, .085, r=r); Y.obj("hook", Y.board(.018, .018, .10), Y.plain((.05, .05, .05), .5, .8), T(x - math.copysign(.04, x), 0, top + .085) @ Matrix.Rotation(math.copysign(math.pi / 2, -x), 4, 'Y'))
+        Y.post(x, 0, 2.42, .085, r=r)
+    bulbs = lambda x: 2.40 - .11 * (1 - (x / px) ** 2) + .045                       # a string of garden lights above the sheet
+    Y.tube([(x, .0, bulbs(x)) for x in np.linspace(-px, px, 40)], .0035, Y.plain((.03, .035, .03), .6))
+    for x in np.linspace(-px, px, 12)[1:-1]:
+        Y.obj("socket", Y.prism(Y.circle(.011, 16), .030, .002), Y.plain((.03, .035, .03), .5), T(x, 0, bulbs(x) - .030)); bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=16, radius=.021, location=(x, 0, bulbs(x) - .047))
+        b = bpy.context.object; b.scale.z = 1.18; b.data.shade_smooth(); b.data.materials.append(Y.pane(not DAY, 3.2))
     sag = lambda x: top + .075 * (abs(x) / px) ** 2 - .012
-    Y.tube([(x, 0, sag(x) + .010) for x in np.linspace(-px + .1, px - .1, 40)], .0042, Y.plain((.72, .69, .60), .9))
-    nx, ny = 260, 160; V, F = [], []; pegs = np.linspace(-W2, W2, 8) * .985
-    for j in range(ny + 1):
-        for i in range(nx + 1):
-            u, v = i / nx, j / ny; x = -W2 + 2 * W2 * u; near = np.min(np.abs(x - pegs)) / (pegs[1] - pegs[0]) * 2; drop = .016 * near ** 2 * (1 - v) ** 3
-            side = max(0, (abs(u - .5) * 2 - .90) / .10); fold = .006 * math.sin(u * 47 + v * 2) * (.35 + .65 * v) * (.35 + side) + .016 * side * math.sin(u * 160 + v * 3) + .010 * (1 - v) ** 6 * math.cos((x - pegs[0]) / (pegs[1] - pegs[0]) * math.tau)
-            hem = .012 * v * math.sin(u * 5.1 + .6); V.append((x + .006 * math.sin(v * 6) * (u - .5), fold - .012, sag(x) + .008 - drop - v * (H2 + hem)))
+    Y.tube([(x, 0, sag(x) + .010) for x in np.linspace(-px, px, 40)], .0042, Y.plain((.72, .69, .60), .9))
+    nx, ny = 420, 240; pegs = np.linspace(-W2, W2, 8) * .985; gap = pegs[1] - pegs[0]
+    def cloth(u, v):
+        """The hanging sheet: swags between the pegs, creases that run down from each peg, soft folds, rolled sides."""
+        x = -W2 + 2 * W2 * u; q = (x - pegs[0]) / gap; near = abs(q - round(q)) * 2; side = max(0, (abs(u - .5) * 2 - .86) / .14)
+        drop = .034 * near ** 1.7 * (1 - v) ** 3; f = .020 * (1 - v) ** 3.2 * math.cos(q * math.tau) + .007 * (1 - v) ** 2 * math.sin(q * math.tau * 3 + v * 6)
+        f += .013 * math.sin(u * 21 + v * 2.2 + .8 * math.sin(v * 3)) * (.35 + .65 * v) + .005 * math.sin(u * 53 - v * 3.5) * (.3 + v) + .030 * side * math.sin(u * 95 + v * 2.5)
+        hem = .020 * v * math.sin(u * 5.1 + .6) + .007 * v ** 4 * math.sin(u * 40)
+        return x * (1 - .012 * math.sin(v * math.pi)) + .008 * math.sin(v * 5 + 1) * (u - .5), f - .012, sag(x) + .008 - drop - v * (H2 + hem)
+    V = [cloth(i / nx, j / ny) for j in range(ny + 1) for i in range(nx + 1)]
     F = [(j * (nx + 1) + i, j * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i) for j in range(ny) for i in range(nx)]
     me = bpy.data.meshes.new("sheet"); me.from_pydata(V, [], F); me.shade_smooth(); Y.obj("sheet", me, Y.linen())
-    for q in (.012, H2 - .035):                            # hems, sewn double
-        pts = [(x, -.016, sag(x) + .008 - q - (0 if q > 1 else .016)) for x in np.linspace(-W2 + .01, W2 - .01, 60)]
-        Y.tube(pts, .0011, Y.plain((.62, .62, .60), .9))
+    row = lambda v, d: [tuple(np.array(cloth(u, v)) + (0, d, 0)) for u in np.linspace(.004, .996, 200)]
+    col = lambda u, d: [tuple(np.array(cloth(u, v)) + (0, d, 0)) for v in np.linspace(.004, .996, 160)]
+    thread = Y.plain((.60, .60, .58), .9)
+    for v, w in ((.022, .0010), (.966, .0010)):             # stitched hems all around, the edge itself a little thicker
+        Y.tube(row(v, -.0006), w, thread)
+    for v in (.003, .998):
+        Y.tube(row(v, 0), .0032, Y.linen())
+    for u, c in ((.008, .0010), (.992, .0010)):
+        Y.tube(col(u, -.0006), c, thread)
     for x in pegs:
         for s in (-1, 1):
             Y.obj("peg", Y.board(.013, .008, .085, .002), Y.cedar((.62, .45, .28), (.46, .31, .18)), T(x, -.010 * s - .010, sag(x) - .045, rx=5 * s, ry=r.normal(0, 2.5)))
         Y.tube([(x - .008, -.022, sag(x) + .012), (x, -.026, sag(x) + .012), (x + .008, -.022, sag(x) + .012)], .0018, Y.plain((.5, .5, .5), .3, 1.))
-    Y.lawn((-2.3, 2.3, -.4, .4), density=1100, height=.06, stripe=0, flowers=1.2, soil_plane=False, stripe_depth=0, edges=[((-px, 0), (-px + .02, 0)), ((px, 0), (px + .02, 0))], keep=island(0, 0, 2.02, .24, 2))
+    Y.lawn((-2.35, 2.35, -.4, .4), density=1100, height=.06, stripe=0, flowers=1.2, soil_plane=False, stripe_depth=0, edges=[((-px, 0), (-px + .02, 0)), ((px, 0), (px + .02, 0))], keep=island(0, 0, 1.95, .24, 2))
     if DAY:
         Y.light(when, az=225, el=33)
     else:
-        Y.world((.06, .11, .32), (.22, .27, .50), 1.5); Y.sun(235, 24, .8, (1, .58, .28), 10)
+        Y.world((.050, .105, .34), (.20, .25, .50), 1.15)                          # the yard's evening, and a projector somewhere behind the viewer
+        L = bpy.data.lights.new("projector", "SPOT"); L.energy = 1500; L.color = (1, .80, .54); L.spot_size = math.radians(39); L.spot_blend = .35; L.shadow_soft_size = .06
+        o = bpy.data.objects.new("projector", L); Y.COL.objects.link(o); o.location = (2.6, -6.2, 1.0); o.rotation_euler = (Vector((0, 0, 1.24)) - o.location).to_track_quat('-Z', 'Y').to_euler()
     Y.camera((0, 0, 1.22), 5, 8, ortho=size[0] / PX); fw = 2 * W2 * .90; fh = fw * 9 / 16; cz = top - .10 - fh / 2 - .04
-    print("FLAT 16:9 percent left top width height", round(50 - fw / 2 * PX / 24, 2), round(50 - (cz + fh / 2 - 1.22) * PX / 15, 2), round(fw * PX / 24, 2), round(fh * PX / 15, 2))
+    print("FLAT 16:9 percent left top width height", round(50 - fw / 2 * PX / 27.2, 2), round(50 - (cz + fh / 2 - 1.22) * PX / 15, 2), round(fw * PX / 27.2, 2), round(fh * PX / 15, 2))
 
 
 def grass_edge():
@@ -272,8 +302,8 @@ def fence_run():
 
 
 t = {"hero": hero, "hero-phone": phone, "wallpaper": wallpaper, "fence-run": fence_run, "ground": ground, "clapboard": clapboard, "grass-edge": grass_edge, "clothesline": clothesline,
-     **{k: functools.partial(loose, k) for k in ("pen-long", "pen-long-front", "fence-corner", "gate-open", "loose-paper", "loose-folder", "hose", "gloves")}}
-track(shot[6:]) if shot.startswith("track") else runaway(int(shot[-1])) if shot.startswith("runaway") else t[shot]()
+     **{k: functools.partial(loose, k) for k in (*PENS, "pen-long", "pen-long-front", "fence-corner", "gate-open", "loose-paper", "loose-folder", "hose", "gloves")}}
+track(shot[6:]) if shot.startswith("track") else loose(shot) if shot.startswith("runaway") else t[shot]()
 
 # ---------- render settings ----------
 sc.render.engine = "CYCLES"; p = bpy.context.preferences.addons["cycles"].preferences
@@ -297,4 +327,6 @@ from bpy_extras.object_utils import world_to_camera_view as wc
 for s in signs:
     c = list(s["corners"]); q = [wc(sc, sc.camera, s.matrix_world @ Vector(c[i:i + 3])) for i in range(0, 12, 3)]
     print("SIGN", json.dumps([[round(v.x * 100, 2), round((1 - v.y) * 100, 2)] for v in q]))
+for n, c in marks.items():
+    v = wc(sc, sc.camera, Vector(c)); print("MARK", n, round(v.x * 100, 2), round((1 - v.y) * 100, 2))
 print("BUILT", round(time.time() - t0, 1)); bpy.ops.render.render(write_still=True); print("DONE", round(time.time() - t0, 1))

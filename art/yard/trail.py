@@ -42,7 +42,7 @@ mask('trail-in',[(225,66,0),(195,68,.12),(150,78,.35),(98,72,.7),(48,84,.85),(27
 mask('trail-pen',[(169,-20,.8),(169,0,.8),(166,30,.85),(130,70,.85),(80,78,.8),(20,84,.6)],195,150,2,17)
 # the pressed grass itself, a small tile
 for t in('day','dusk'):
-    s=np.asarray(Image.open(Y+f'track-straight-{t}.webp').convert('RGB')).astype(float)[:,280:360];h,w=640,480;o=np.zeros((h,w,3));wt=np.zeros((h,w,1));p=np.clip(np.minimum(np.arange(80),np.arange(80)[::-1])/14+.02,0,1)[None,:,None]
+    s=np.asarray(Image.open(Path(__file__).with_name(f'track-straight-{t}.webp')).convert('RGB')).astype(float)[:,280:360];h,w=640,480;o=np.zeros((h,w,3));wt=np.zeros((h,w,1));p=np.clip(np.minimum(np.arange(80),np.arange(80)[::-1])/14+.02,0,1)[None,:,None]
     for i in range(8):
         k=np.roll(s if i%2 else s[:,::-1],int(rng.integers(640)),0)
         for c in range(80):o[:,(i*60+c)%w]+=k[:,c]*p[:,c];wt[:,(i*60+c)%w]+=p[:,c]

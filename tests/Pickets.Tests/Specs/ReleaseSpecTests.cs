@@ -882,9 +882,10 @@ namespace Pickets.Tests.Specs
         {
             foreach (var (page, html) in BuiltSite.Value)
             {
-                var found = Regex.Matches(html, "<img class=\"stray stray-(\\d)\" src=\"[^\"]*yard/runaway-(\\d)\\.webp\"[^>]* alt=\"([^\"]*)\"").ToList();
+                var found = Regex.Matches(html, "srcset=\"[^\"]*yard/runaway-(?<dusk>\\d)-dusk\\.webp\"><img class=\"stray stray-(\\d)\" src=\"[^\"]*yard/runaway-(\\d)\\.webp\"[^>]* alt=\"([^\"]*)\"").ToList();
                 if (page == "privacy.html") { Assert.True(found.Count == 0, "REL-081 not on the privacy policy"); continue; }
-                Assert.True(string.Concat(found.Select(m => m.Groups[2].Value)) == "1234" && Regex.Matches(html, "runaway-").Count == 4, $"REL-081 {page} shows it four times, in order");
+                Assert.True(string.Concat(found.Select(m => m.Groups[2].Value)) == "1234" && Regex.Matches(html, "runaway-").Count == 8, $"REL-081 {page} shows it four times, in order");
+                Assert.True(found.All(m => m.Groups["dusk"].Value == m.Groups[2].Value), $"REL-083 {page}: at dusk the same picture by lamp light");
                 Assert.True(found.Select(m => m.Groups[3].Value).Where(a => a.Length > 5).Distinct().Count() == 4, $"REL-081 {page} says what is seen each time");
                 var sections = found.Select(m => Regex.Matches(html.Substring(0, m.Index), "<section id=\"(\\w+)\"").Last().Groups[1].Value);
                 Assert.True(sections.SequenceEqual(new[] { "features", "search", "languages", "download" }), $"REL-081 {page}: " + string.Join(", ", sections));
@@ -973,11 +974,11 @@ namespace Pickets.Tests.Specs
             foreach (var tool in new[] { "Screenshots", "DemoVideo" })
             {
                 var code = CfgSpecKit.ReadRepoFile($@"tools\{tool}\Program.cs");
-                Assert.True(code.Contains("Path.Combine(\"site\", \"yard\", \"wallpaper-day.webp\")"), $"REL-087 {tool} uses the website's lawn");
+                Assert.True(code.Contains("Path.Combine(\"art\", \"yard\", \"wallpaper-day.webp\")"), $"REL-087 {tool} uses the website's lawn");
                 if (tool == "Screenshots") Assert.True(code.Contains("SaveAlone(fences, monitors, \"light\")") && code.Contains("PixelFormats.Pbgra32"), "REL-087 every fence also by itself, with nothing behind it");
                 Assert.True(!Regex.IsMatch(code, "gdigrab|CopyFromScreen|ddagrab"), $"REL-087 {tool} doesn't record the screen");
             }
-            Assert.True(File.Exists(Path.Combine(CfgSpecKit.RepoRoot(), "site", "yard", "wallpaper-day.webp")), "REL-087 the lawn is there");
+            Assert.True(File.Exists(Path.Combine(CfgSpecKit.RepoRoot(), "art", "yard", "wallpaper-day.webp")), "REL-087 the lawn is there");
         }
     }
 }

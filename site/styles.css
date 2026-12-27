@@ -151,9 +151,9 @@ source { display: none; }
 /* the lamp lights the boards unevenly, so the wood is darker behind the letters */
 @media (prefers-color-scheme: dark) { .sign { color: #fff3da; background: linear-gradient(rgb(36 22 12 / .5) 0 0) center / 94% 84% no-repeat; } }
 :is(:lang(hu), :lang(nl), :lang(ru), :lang(uk)) .sign b { font-size: 1.3cqw; }
-.sign-documents { left: 51.1%; top: 38.6%; width: 11.7%; height: 5.6%; }
-.sign-pictures { left: 84.4%; top: 38.4%; width: 11.9%; height: 5.5%; }
-.sign-folders { left: 69.3%; top: 89.9%; width: 13.8%; height: 5.4%; }
+.sign-documents { left: 51.1%; top: 38.8%; width: 11.7%; height: 5.5%; }
+.sign-pictures { left: 84.3%; top: 38.3%; width: 12.2%; height: 5.6%; }
+.sign-folders { left: 69.2%; top: 89.8%; width: 14.1%; height: 5.6%; }
 
 @media (min-width: 1180px) {
   .hero { width: calc(100 * var(--u)); height: calc(52.083 * var(--u)); margin: 0 auto; }
@@ -162,6 +162,7 @@ source { display: none; }
   .hero-more .foot { top: calc(52.05 * var(--u)); height: calc(14.583 * var(--u)); background: url("yard/hero-foot-day-1440.webp") 0 0 / 100% 100%; }
   .hero .wrap { position: relative; width: 100%; max-width: none; padding: calc(4.6 * var(--u)) calc(7 * var(--u)) 0; }
   .hero-text { max-width: calc(39 * var(--u)); }
+  .hero-text::before { content: ""; position: absolute; z-index: -1; inset: calc(-2 * var(--u)) calc(-4 * var(--u)); background: rgb(16 34 5 / .3); filter: blur(calc(2 * var(--u))); } /* calmer grass behind the small text */
   .site-header .wrap { max-width: none; width: calc(100 * var(--u)); padding-inline: calc(7 * var(--u)); }
   .hero .btn { font-size: clamp(19px, calc(1.3 * var(--u)), 32px); } .hero .btn-primary { padding: .75em 1.25em; }
   .hero h1 { font-size: clamp(44px, calc(4.05 * var(--u)), 105px); }
@@ -186,7 +187,7 @@ source { display: none; }
   .hero-text { position: relative; }
   .hero { display: flex; flex-direction: column-reverse; }
   .stage { max-width: 900px; width: 100%; margin: 0 auto; mask-image: linear-gradient(transparent, #000 22%, #000 97%, transparent); }
-  .sign-documents { left: 18.4%; top: 75.2%; width: 36.8%; height: 7.2%; rotate: -1.2deg; }
+  .sign-documents { left: 17.9%; top: 75%; width: 37.5%; height: 7.5%; }
   .sign-documents b { font-size: 5.2cqw; }
   :is(:lang(hu), :lang(nl), :lang(ru), :lang(uk)) .sign-documents b { font-size: 4.2cqw; }
   .sign-pictures, .sign-folders { display: none; }
@@ -211,9 +212,6 @@ source { display: none; }
 .plot { z-index: 0; }
 @media (prefers-color-scheme: dark) { .mown::before { opacity: .4; } }
 
-.stray-2 { filter: brightness(.86); }
-@media (prefers-color-scheme: dark) { .stray { filter: brightness(.62) saturate(.9); } }
-
 /* ---------- The track of the file that got out ---------- */
 /* Grass pressed down in a wandering line. The masks hold the line, thick and thin and lost in places; the picture is the
    pressed grass, over a darker copy a little to the side: the edge the sun doesn't reach. */
@@ -224,7 +222,7 @@ source { display: none; }
 /* The tour hangs on the clothesline. */
 .line { position: relative; }
 .line .posts { width: 100%; height: auto; }
-.line video { position: absolute; left: 14.3%; top: 16.4%; width: 71.4%; height: auto; }
+.line video { position: absolute; left: 18.5%; top: 16.4%; width: 63%; height: auto; }
 
 /* A pen with a window in it: back fence, window, front fence. */
 .pen { position: relative; }
@@ -260,12 +258,12 @@ source { display: none; }
 .lang-list a { display: inline-block; padding: 6px 0; color: var(--ink); text-decoration-color: color-mix(in srgb, var(--ink) 35%, transparent); }
 .lang-list a[aria-current] { font-weight: 700; }
 #languages { z-index: 1; }
-.stray-3 { width: 200px; margin: 8px 0 -84px auto; position: relative; z-index: 1; display: block; }
+.stray-3 { width: 300px; margin: 8px -40px -118px auto; position: relative; z-index: 1; display: block; }
 
 /* ---------- Download ---------- */
 .lawn-2 .btn { margin: 26px 0 8px; font-size: 22px; padding: 18px 30px; background: #fff; color: #18221a; }
 .lawn-2 .btn:hover { background: #e6eedd; }
-.stray-4 { width: min(100%, 420px); margin: 24px auto 0; }
+.stray-4 { width: 150%; max-width: 700px; margin: 24px 0 0 -10px; }
 .step { margin-top: 34px; }
 .step h3 { font-size: 24px; }
 .step p { margin-top: .4em; }
@@ -281,8 +279,8 @@ source { display: none; }
   .lawn { z-index: 0; } .lawn .plot { z-index: auto; }
   .plot > * { max-width: 760px; margin-inline: auto; }
   .lawn .plot > * + * { margin-top: 28px; }
-  .line { width: calc(100% + 2 * var(--gutter)); max-width: none !important; margin-inline: calc(-1 * var(--gutter)) !important; }
-  .stray-1 { width: 88%; margin-left: -6% !important; }
+  .line { width: 118vw; max-width: none !important; margin-left: calc(-9vw - 56px) !important; }
+  .stray-1 { width: 135%; max-width: 900px; margin: 0 0 -64px -12px; }
   .notes-pen { width: 104%; max-width: none; } .photos-pen { width: 96%; margin: 28px -20px 0 auto; }
   .keep { display: grid; }
   .keep .weekend { width: 92%; margin-left: -34px; }
@@ -294,7 +292,7 @@ source { display: none; }
   .pen { width: 158%; max-width: none !important; margin-left: -9% !important; }
   .tabbed .docs { width: 108%; max-width: none; margin-left: -14px; } .tabbed .archive { width: 62%; margin: 28px 0 0 auto; }
   .found { display: grid; } .found .apps { width: 76%; margin-left: -40px; } .found .docs { width: 92%; margin: -70px -44px 0 auto; } .found .box { width: 100%; margin-top: -120px; z-index: 1; }
-  .stray-2 { width: 62%; margin-right: -20px !important; }
+  .lawn .stray-2 { width: 56%; max-width: 380px; margin: 28px -10px 0 auto; }
   .looked .card { width: 100%; }
   .watched .big { width: 100%; } .watched .small { width: 72%; margin: -24px -28px 0 auto; position: relative; }
   .window { margin-top: 28px; } .mown + picture .fence { margin-top: 28px; }
@@ -342,11 +340,11 @@ source { display: none; }
 
   #tour { --h: 56; }
   #tour .say { --x: 74; --y: 25; --w: 24; translate: 0 -50%; }
-  .lawn .plot > .line { --x: -1; --y: 3; --w: 73; }
+  .lawn .plot > .line { --x: -6; --y: 3; --w: 84; }
   #tour .aside { --x: 40; --y: 47.6; --w: 52; }
 
   #features { --h: 78; }
-  .stray-1 { --x: 18; --y: 6; --w: 27; }
+  .stray-1 { --x: 20; --y: 7; --w: 37; }
   #features .say { --x: 51; --y: 4; --w: 43; }
   .keep .weekend { --x: 4; --y: 27; --w: 37; } .keep .recent { --x: 74; --y: 37; --w: 23; } .notes-pen { --x: 45; --y: 24; --w: 46.5; }
   #features .one { --x: 11; --y: 60; --w: 34; }
@@ -370,7 +368,7 @@ source { display: none; }
 
   #search { --h: 78; }
   .found .apps { --x: 15; --y: 4; --w: 38; } .found .docs { --x: 51; --y: -2; --w: 47; } .found .box { --x: 33; --y: 15; --w: 40; z-index: 1; }
-  .stray-2 { --x: -1; --y: 41; --w: 21; }
+  .stray-2 { --x: 0; --y: 40; --w: 19; }
   #search h2 { --x: 23; --y: 36; --w: 74; font-size: clamp(44px, calc(4.6 * var(--u)), 120px); }
   #search .mown { --x: 23; --y: 43; --w: 68; columns: 2; column-gap: calc(4 * var(--u)); }
   #search .mown p { margin: 0; break-inside: avoid; }
@@ -406,13 +404,13 @@ source { display: none; }
   .wall #languages { padding-top: 0; padding-right: calc(5 * var(--u)); }
   #languages > div { width: calc(52 * var(--u)); }
   .lang-list { font-size: clamp(22px, calc(2.1 * var(--u)), 52px); gap: .1em 1.1em; width: calc(62 * var(--u)); }
-  .plot > .stray-3 { position: absolute; z-index: 3; right: calc(8 * var(--u)); bottom: calc(-6 * var(--u)); width: calc(21 * var(--u)); margin: 0; }
+  .plot .stray-3 { position: absolute; z-index: 3; left: calc(68 * var(--u)); bottom: calc(-8.8 * var(--u)); width: calc(31 * var(--u)); max-width: none; margin: 0; }
 
   .lawn-2 .plot { --h: 48; }
   .lawn-2 .say { --x: 7; --y: 9; --w: 46; }
   .lawn-2 h2 { font-size: clamp(44px, calc(5 * var(--u)), 130px); }
   .lawn-2 .btn { font-size: clamp(20px, calc(1.8 * var(--u)), 42px); padding: .8em 1.4em; }
-  .stray-4 { --x: 59; --y: 7; --w: 34; }
+  .stray-4 { --x: 60; --y: 9; --w: 44; }
   .steps { display: grid; grid-template-columns: 5fr 3fr; column-gap: calc(9 * var(--u)); align-items: start; }
   .step { margin-top: calc(3 * var(--u)); }
   .wall .step h3 { font-size: clamp(22px, calc(1.9 * var(--u)), 46px); }

@@ -31,7 +31,7 @@ description: "Task list for the website as a backyard"
 - [x] T008 [US1] [US2] [US3] New layout in site/index.html and site/styles.css
 - [x] T009 [US2] New and changed texts in site-text/ for 26 languages
 - [x] T010 [US2] `srcset` in tools/build-site.ps1
-- [ ] T011 [US1] Final pictures of the yard in site/yard/
+- [x] T011 [US1] Final pictures of the yard in site/yard/
 
 ## Phase 4: Pictures of the app
 
