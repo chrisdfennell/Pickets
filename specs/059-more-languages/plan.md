@@ -1,6 +1,6 @@
 # Implementation plan for 25 more languages
 
-**Branch**: `058-more-languages` | **Date**: 2026-12-27 | [Specification](spec.md)
+**Branch**: `059-more-languages` | **Date**: 2026-12-27 | [Specification](spec.md)
 
 ## Technical context
 

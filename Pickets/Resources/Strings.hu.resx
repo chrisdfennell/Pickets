@@ -56,6 +56,7 @@
   <data name="Desktop_CreateFenceHere" xml:space="preserve"><value>Keret létrehozása itt</value></data>
   <data name="Desktop_CreateFolderPortalHere" xml:space="preserve"><value>Mappaportál létrehozása itt…</value></data>
   <data name="Desktop_CreateSystemMonitorHere" xml:space="preserve"><value>Rendszerfigyelő létrehozása itt</value></data>
+  <data name="Desktop_Label" xml:space="preserve"><value>Asztal</value></data>
   <data name="Desktop_Network" xml:space="preserve"><value>Hálózat</value></data>
   <data name="Desktop_RecycleBin" xml:space="preserve"><value>Lomtár</value></data>
   <data name="Desktop_ThisPC" xml:space="preserve"><value>Ez a gép</value></data>
@@ -359,7 +360,7 @@ System: {2}</value></data>
   <data name="Main_BeforeAutoImport" xml:space="preserve"><value>Automatikus importálás előtt</value></data>
   <data name="Main_BeforeDeletingAllFences" xml:space="preserve"><value>Az összes keret törlése előtt</value></data>
   <data name="Main_BeforeRestoring" xml:space="preserve"><value>„{0}” visszaállítása előtt</value></data>
-  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>A Desktop keret rendezése előtt</value></data>
+  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>A(z) {0} keret rendezése előtt</value></data>
   <data name="Main_ChooseAFolderToMirrorAs" xml:space="preserve"><value>Válassza ki a portálban megjelenítendő mappát</value></data>
   <data name="Main_CouldntCheckForUpdates" xml:space="preserve"><value>Nem sikerült frissítést keresni:
 </value></data>
@@ -381,10 +382,10 @@ Az asztalról semmi sem törlődik – az elemek ebbe a keretbe kerülnek: „{1
   <data name="Main_Layout" xml:space="preserve"><value>Elrendezés, {0:m}</value></data>
   <data name="Main_Move1ItemToANew" xml:space="preserve"><value>1 elem áthelyezése új keretbe</value></data>
   <data name="Main_MoveItemsToANewFence" xml:space="preserve"><value>{0} elem áthelyezése új keretbe</value></data>
-  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>{0} elem került át a Desktop keretből {1} másik keretbe.</value></data>
+  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>{0} elem került át a(z) {2} keretből {1} másik keretbe.</value></data>
   <data name="Main_NameThisLayout" xml:space="preserve"><value>Nevezze el az elrendezést:</value></data>
   <data name="Main_NoDesktopItemsWereFoundTo" xml:space="preserve"><value>Nincs rendezhető elem az asztalon.</value></data>
-  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>A Desktop keret egyik elemére sem illik szabály.</value></data>
+  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>A(z) {0} keret egyik elemére sem illik szabály.</value></data>
   <data name="Main_Portal" xml:space="preserve"><value>Portál</value></data>
   <data name="Main_RemovePortal" xml:space="preserve"><value>Portál eltávolítása: „{0}”</value></data>
   <data name="Main_RemovePortalLabel" xml:space="preserve"><value>Portál eltávolítása</value></data>
@@ -400,7 +401,7 @@ A jelenlegi keretek helyére az elrendezés keretei kerülnek. Az asztalról sem
 
 A jelenlegi keretek és rendezési szabályok helyére az elrendezés keretei és szabályai kerülnek. Az asztalról semmi sem törlődik, és előbb megtörténik a jelenlegi elrendezés mentése, így vissza is térhet hozzá.</value></data>
   <data name="Main_SaveLayout" xml:space="preserve"><value>Elrendezés mentése</value></data>
-  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>A Desktop keret rendezése</value></data>
+  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>A(z) {0} keret rendezése</value></data>
   <data name="Main_MonitorName" xml:space="preserve"><value>Rendszer</value></data>
   <data name="Main_System" xml:space="preserve"><value>Rendszer ({0})</value></data>
   <data name="Main_TheDamagedFileWasKeptAs" xml:space="preserve"><value>
@@ -580,7 +581,7 @@ A hétvégék kihagyásához írja mögé: weekdays, például 9:00 weekdays</va
   <data name="Rules_AutoOrganizeNewDesktopItemsUsing" xml:space="preserve"><value>Új asztali elemek automatikus rendezése e szabályok szerint</value></data>
   <data name="Rules_AutoOrganizeRules" xml:space="preserve"><value>Rendezési szabályok</value></data>
   <data name="Rules_ChooseAnExistingFence" xml:space="preserve"><value>Meglévő keret kiválasztása</value></data>
-  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Napok, például 30 (tipp: a „Mentés és a Desktop keret rendezése” gombbal a már meglévő elemekre is alkalmazható)</value></data>
+  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Napok, például 30 (tipp: a „Mentés és a(z) {0} keret rendezése” gombbal a már meglévő elemekre is alkalmazható)</value></data>
   <data name="Rules_DeleteRule" xml:space="preserve"><value>Szabály törlése</value></data>
   <data name="Rules_FenceToPutMatchingItemsIn" xml:space="preserve"><value>Ebbe a keretbe kerülnek az illeszkedő elemek</value></data>
   <data name="Rules_FileTypesEGPngJpg" xml:space="preserve"><value>Fájltípusok, például .png .jpg .gif</value></data>
@@ -602,11 +603,11 @@ A hétvégék kihagyásához írja mögé: weekdays, például 9:00 weekdays</va
   <data name="Rules_ResetToDefaults" xml:space="preserve"><value>Alapértékek visszaállítása</value></data>
   <data name="Rules_Rule" xml:space="preserve"><value>{0}. szabály: {1}.</value></data>
   <data name="Rules_RuleNeedsAFenceToPut" xml:space="preserve"><value>{0}. szabály: adja meg, melyik keretbe kerüljenek az elemek.</value></data>
-  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Mentés és a Desktop keret rendezése</value></data>
-  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Mentés, majd a Desktop keretben lévő elemek áthelyezése oda, ahová e szabályok küldik őket</value></data>
+  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Mentés és a(z) {0} keret rendezése</value></data>
+  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Mentés, majd a(z) {0} keretben lévő elemek áthelyezése oda, ahová e szabályok küldik őket</value></data>
   <data name="Rules_SizeInMBEG100" xml:space="preserve"><value>Méret MB-ban, például 100</value></data>
   <data name="Rules_WhatThisRuleMatches" xml:space="preserve"><value>Mire vonatkozik a szabály</value></data>
-  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>Ha valami új jelenik meg az asztalon, ezek a szabályok döntik el, melyik keretbe kerül. Az ellenőrzés felülről lefelé halad, és az első illeszkedő szabály érvényes; amire egyik sem illik, az a Desktop keretbe kerül. A még nem létező keret automatikusan létrejön.</value></data>
+  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>Ha valami új jelenik meg az asztalon, ezek a szabályok döntik el, melyik keretbe kerül. Az ellenőrzés felülről lefelé halad, és az első illeszkedő szabály érvényes; amire egyik sem illik, az a(z) {0} keretbe kerül. A még nem létező keret automatikusan létrejön.</value></data>
   <data name="Search_ChooseEnterOpenEscClose" xml:space="preserve"><value>↑↓ választás · Enter megnyitás · Esc bezárás</value></data>
   <data name="Search_NoMatches" xml:space="preserve"><value>Nincs találat</value></data>
   <data name="Search_Title" xml:space="preserve"><value>Keresés a keretekben</value></data>
@@ -742,5 +743,5 @@ Ha vissza szeretné kapni a megszokott asztalt, lépjen ki a Picketsből az ért
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>az összecsukásához; ha rámutat, belenézhet. A címre jobb gombbal kattintva színt, rendezést és egyebeket állíthat be.</value></data>
   <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Gyorsan kezdene? A Pickets az Apps, Documents és System keretbe rendezheti az asztalt. Utána bármit átrendezhet.</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Az asztala, keretekbe rendezve.</value></data>
-  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Az asztal változatlan marad, amíg elemeket nem tesz egy keretbe, vagy nem engedi, hogy a Pickets rendezze. Onnantól az asztal elemei keretekben jelennek meg (ami nincs másik keretben, az a Desktop keretben látható). A fájlok nem kerülnek máshová, és másolat sem készül róluk; kilépéskor pedig visszatérnek a megszokott asztali ikonok.</value></data>
+  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Az asztal változatlan marad, amíg elemeket nem tesz egy keretbe, vagy nem engedi, hogy a Pickets rendezze. Onnantól az asztal elemei keretekben jelennek meg (ami nincs másik keretben, az a(z) {0} keretben látható). A fájlok nem kerülnek máshová, és másolat sem készül róluk; kilépéskor pedig visszatérnek a megszokott asztali ikonok.</value></data>
 </root>

@@ -56,6 +56,7 @@
   <data name="Desktop_CreateFenceHere" xml:space="preserve"><value>여기에 펜스 만들기</value></data>
   <data name="Desktop_CreateFolderPortalHere" xml:space="preserve"><value>여기에 폴더 포털 만들기…</value></data>
   <data name="Desktop_CreateSystemMonitorHere" xml:space="preserve"><value>여기에 시스템 모니터 만들기</value></data>
+  <data name="Desktop_Label" xml:space="preserve"><value>바탕 화면</value></data>
   <data name="Desktop_Network" xml:space="preserve"><value>네트워크</value></data>
   <data name="Desktop_RecycleBin" xml:space="preserve"><value>휴지통</value></data>
   <data name="Desktop_ThisPC" xml:space="preserve"><value>내 PC</value></data>
@@ -359,7 +360,7 @@ System: {2}</value></data>
   <data name="Main_BeforeAutoImport" xml:space="preserve"><value>자동 가져오기 전</value></data>
   <data name="Main_BeforeDeletingAllFences" xml:space="preserve"><value>모든 펜스 삭제 전</value></data>
   <data name="Main_BeforeRestoring" xml:space="preserve"><value>“{0}” 복원 전</value></data>
-  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>Desktop 펜스 정리 전</value></data>
+  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>{0} 펜스 정리 전</value></data>
   <data name="Main_ChooseAFolderToMirrorAs" xml:space="preserve"><value>포털로 표시할 폴더 선택</value></data>
   <data name="Main_CouldntCheckForUpdates" xml:space="preserve"><value>업데이트를 확인하지 못했습니다.
 </value></data>
@@ -381,10 +382,10 @@ System: {2}</value></data>
   <data name="Main_Layout" xml:space="preserve"><value>레이아웃 {0:m}</value></data>
   <data name="Main_Move1ItemToANew" xml:space="preserve"><value>항목 1개를 새 펜스로 이동</value></data>
   <data name="Main_MoveItemsToANewFence" xml:space="preserve"><value>항목 {0}개를 새 펜스로 이동</value></data>
-  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>Desktop 펜스의 항목 {0}개를 펜스 {1}개로 옮겼습니다.</value></data>
+  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>{2} 펜스의 항목 {0}개를 펜스 {1}개로 옮겼습니다.</value></data>
   <data name="Main_NameThisLayout" xml:space="preserve"><value>이 레이아웃의 이름:</value></data>
   <data name="Main_NoDesktopItemsWereFoundTo" xml:space="preserve"><value>정리할 바탕 화면 항목이 없습니다.</value></data>
-  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>Desktop 펜스에 규칙과 일치하는 항목이 없습니다.</value></data>
+  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>{0} 펜스에 규칙과 일치하는 항목이 없습니다.</value></data>
   <data name="Main_Portal" xml:space="preserve"><value>포털</value></data>
   <data name="Main_RemovePortal" xml:space="preserve"><value>“{0}” 포털 제거</value></data>
   <data name="Main_RemovePortalLabel" xml:space="preserve"><value>포털 제거</value></data>
@@ -400,7 +401,7 @@ System: {2}</value></data>
 
 현재 펜스와 자동 정리 규칙이 이 레이아웃의 펜스와 규칙으로 바뀝니다. 바탕 화면에서는 아무것도 삭제되지 않으며, 현재 레이아웃을 먼저 저장하므로 되돌릴 수 있습니다.</value></data>
   <data name="Main_SaveLayout" xml:space="preserve"><value>레이아웃 저장</value></data>
-  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Desktop 펜스 정리</value></data>
+  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>{0} 펜스 정리</value></data>
   <data name="Main_MonitorName" xml:space="preserve"><value>시스템</value></data>
   <data name="Main_System" xml:space="preserve"><value>시스템({0})</value></data>
   <data name="Main_TheDamagedFileWasKeptAs" xml:space="preserve"><value>
@@ -580,7 +581,7 @@ System: {2}</value></data>
   <data name="Rules_AutoOrganizeNewDesktopItemsUsing" xml:space="preserve"><value>이 규칙에 따라 새 바탕 화면 항목 자동 정리</value></data>
   <data name="Rules_AutoOrganizeRules" xml:space="preserve"><value>자동 정리 규칙</value></data>
   <data name="Rules_ChooseAnExistingFence" xml:space="preserve"><value>기존 펜스 선택</value></data>
-  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>일수(예: 30). 팁: 이미 있는 항목에도 적용하려면 “저장하고 지금 Desktop 펜스 정리”를 사용하세요</value></data>
+  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>일수(예: 30). 팁: 이미 있는 항목에도 적용하려면 “저장하고 지금 {0} 펜스 정리”를 사용하세요</value></data>
   <data name="Rules_DeleteRule" xml:space="preserve"><value>규칙 삭제</value></data>
   <data name="Rules_FenceToPutMatchingItemsIn" xml:space="preserve"><value>일치하는 항목을 넣을 펜스</value></data>
   <data name="Rules_FileTypesEGPngJpg" xml:space="preserve"><value>파일 형식(예: .png .jpg .gif)</value></data>
@@ -602,11 +603,11 @@ System: {2}</value></data>
   <data name="Rules_ResetToDefaults" xml:space="preserve"><value>기본값으로 되돌리기</value></data>
   <data name="Rules_Rule" xml:space="preserve"><value>규칙 {0}: {1}.</value></data>
   <data name="Rules_RuleNeedsAFenceToPut" xml:space="preserve"><value>규칙 {0}: 항목을 넣을 펜스를 지정하세요.</value></data>
-  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>저장하고 지금 Desktop 펜스 정리</value></data>
-  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>저장한 다음, 이미 Desktop 펜스에 있는 항목을 이 규칙에 맞는 펜스로 옮깁니다</value></data>
+  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>저장하고 지금 {0} 펜스 정리</value></data>
+  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>저장한 다음, 이미 {0} 펜스에 있는 항목을 이 규칙에 맞는 펜스로 옮깁니다</value></data>
   <data name="Rules_SizeInMBEG100" xml:space="preserve"><value>크기(MB, 예: 100)</value></data>
   <data name="Rules_WhatThisRuleMatches" xml:space="preserve"><value>이 규칙을 적용할 대상</value></data>
-  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>바탕 화면에 새 항목이 생기면 이 규칙에 따라 어느 펜스에 넣을지 정합니다. 위에서부터 차례로 확인하여 처음 일치하는 규칙을 적용하며, 일치하는 규칙이 없는 항목은 Desktop 펜스로 갑니다. 아직 없는 펜스는 새로 만듭니다.</value></data>
+  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>바탕 화면에 새 항목이 생기면 이 규칙에 따라 어느 펜스에 넣을지 정합니다. 위에서부터 차례로 확인하여 처음 일치하는 규칙을 적용하며, 일치하는 규칙이 없는 항목은 {0} 펜스로 갑니다. 아직 없는 펜스는 새로 만듭니다.</value></data>
   <data name="Search_ChooseEnterOpenEscClose" xml:space="preserve"><value>↑↓ 선택 · Enter 열기 · Esc 닫기</value></data>
   <data name="Search_NoMatches" xml:space="preserve"><value>일치하는 항목 없음</value></data>
   <data name="Search_Title" xml:space="preserve"><value>펜스 검색</value></data>
@@ -742,5 +743,5 @@ System: {2}</value></data>
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>펜스가 접힙니다. 마우스 포인터를 올리면 안을 들여다볼 수 있습니다. 색, 정렬 등을 바꾸려면 제목을 마우스 오른쪽 단추로 클릭하세요.</value></data>
   <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>빠르게 시작하고 싶으세요? Pickets가 바탕 화면을 Apps, Documents, System 펜스로 분류해 드립니다. 나중에 자유롭게 다시 배치할 수 있습니다.</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>바탕 화면을 펜스로 깔끔하게 정리하세요.</value></data>
-  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>펜스에 항목을 넣거나 Pickets에 정리를 맡기기 전까지 바탕 화면은 그대로입니다. 그 후에는 바탕 화면 항목이 펜스 안에 표시되며, 다른 펜스에 없는 항목은 Desktop 펜스에 표시됩니다. 파일을 옮기거나 복사하지 않으며, Pickets를 끝내면 원래의 바탕 화면 아이콘이 다시 표시됩니다.</value></data>
+  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>펜스에 항목을 넣거나 Pickets에 정리를 맡기기 전까지 바탕 화면은 그대로입니다. 그 후에는 바탕 화면 항목이 펜스 안에 표시되며, 다른 펜스에 없는 항목은 {0} 펜스에 표시됩니다. 파일을 옮기거나 복사하지 않으며, Pickets를 끝내면 원래의 바탕 화면 아이콘이 다시 표시됩니다.</value></data>
 </root>

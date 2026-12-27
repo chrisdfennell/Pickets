@@ -56,6 +56,7 @@
   <data name="Desktop_CreateFenceHere" xml:space="preserve"><value>Bereich hier erstellen</value></data>
   <data name="Desktop_CreateFolderPortalHere" xml:space="preserve"><value>Ordnerportal hier erstellen…</value></data>
   <data name="Desktop_CreateSystemMonitorHere" xml:space="preserve"><value>Systemmonitor hier erstellen</value></data>
+  <data name="Desktop_Label" xml:space="preserve"><value>Desktop</value></data>
   <data name="Desktop_Network" xml:space="preserve"><value>Netzwerk</value></data>
   <data name="Desktop_RecycleBin" xml:space="preserve"><value>Papierkorb</value></data>
   <data name="Desktop_ThisPC" xml:space="preserve"><value>Dieser PC</value></data>
@@ -359,7 +360,7 @@ System: {2}</value></data>
   <data name="Main_BeforeAutoImport" xml:space="preserve"><value>Vor dem automatischen Import</value></data>
   <data name="Main_BeforeDeletingAllFences" xml:space="preserve"><value>Vor dem Löschen aller Bereiche</value></data>
   <data name="Main_BeforeRestoring" xml:space="preserve"><value>Vor dem Wiederherstellen von „{0}“</value></data>
-  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>Vor dem Sortieren des Bereichs „Desktop“</value></data>
+  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>Vor dem Sortieren des Bereichs „{0}“</value></data>
   <data name="Main_ChooseAFolderToMirrorAs" xml:space="preserve"><value>Ordner auswählen, den das Portal anzeigen soll</value></data>
   <data name="Main_CouldntCheckForUpdates" xml:space="preserve"><value>Die Suche nach Updates ist fehlgeschlagen:
 </value></data>
@@ -381,10 +382,10 @@ Von Ihrem Desktop wird nichts gelöscht – die Elemente werden in den Bereich �
   <data name="Main_Layout" xml:space="preserve"><value>Layout {0:m}</value></data>
   <data name="Main_Move1ItemToANew" xml:space="preserve"><value>1 Element in einen neuen Bereich verschieben</value></data>
   <data name="Main_MoveItemsToANewFence" xml:space="preserve"><value>{0} Elemente in einen neuen Bereich verschieben</value></data>
-  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>Aus dem Bereich „Desktop“ verschobene Elemente: {0}. Zielbereiche: {1}.</value></data>
+  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>Aus dem Bereich „{2}“ verschobene Elemente: {0}. Zielbereiche: {1}.</value></data>
   <data name="Main_NameThisLayout" xml:space="preserve"><value>Name für dieses Layout:</value></data>
   <data name="Main_NoDesktopItemsWereFoundTo" xml:space="preserve"><value>Auf dem Desktop wurde nichts gefunden, das sortiert werden kann.</value></data>
-  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>Auf kein Element im Bereich „Desktop“ trifft eine Regel zu.</value></data>
+  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>Auf kein Element im Bereich „{0}“ trifft eine Regel zu.</value></data>
   <data name="Main_Portal" xml:space="preserve"><value>Portal</value></data>
   <data name="Main_RemovePortal" xml:space="preserve"><value>Portal „{0}“ entfernen</value></data>
   <data name="Main_RemovePortalLabel" xml:space="preserve"><value>Portal entfernen</value></data>
@@ -400,7 +401,7 @@ Ihre aktuellen Bereiche werden durch die Bereiche dieses Layouts ersetzt. Von Ih
 
 Ihre aktuellen Bereiche und Ihre Regeln zum automatischen Sortieren werden durch die dieses Layouts ersetzt. Von Ihrem Desktop wird nichts gelöscht, und das aktuelle Layout wird vorher gespeichert, damit Sie dazu zurückkehren können.</value></data>
   <data name="Main_SaveLayout" xml:space="preserve"><value>Layout speichern</value></data>
-  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Bereich „Desktop“ sortieren</value></data>
+  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Bereich „{0}“ sortieren</value></data>
   <data name="Main_MonitorName" xml:space="preserve"><value>System</value></data>
   <data name="Main_System" xml:space="preserve"><value>System ({0})</value></data>
   <data name="Main_TheDamagedFileWasKeptAs" xml:space="preserve"><value>
@@ -580,7 +581,7 @@ Nur montags bis freitags: „weekdays“ anhängen, also 9:00 weekdays</value></
   <data name="Rules_AutoOrganizeNewDesktopItemsUsing" xml:space="preserve"><value>Neue Desktopelemente nach diesen Regeln automatisch sortieren</value></data>
   <data name="Rules_AutoOrganizeRules" xml:space="preserve"><value>Regeln zum automatischen Sortieren</value></data>
   <data name="Rules_ChooseAnExistingFence" xml:space="preserve"><value>Vorhandenen Bereich auswählen</value></data>
-  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Tage, z. B. 30 (Tipp: Mit „Speichern und ‚Desktop‘ sortieren“ gilt die Regel auch für bereits vorhandene Elemente)</value></data>
+  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Tage, z. B. 30 (Tipp: Mit „Speichern und ‚{0}‘ sortieren“ gilt die Regel auch für bereits vorhandene Elemente)</value></data>
   <data name="Rules_DeleteRule" xml:space="preserve"><value>Regel löschen</value></data>
   <data name="Rules_FenceToPutMatchingItemsIn" xml:space="preserve"><value>Bereich für passende Elemente</value></data>
   <data name="Rules_FileTypesEGPngJpg" xml:space="preserve"><value>Dateitypen, z. B. .png .jpg .gif</value></data>
@@ -602,11 +603,11 @@ Nur montags bis freitags: „weekdays“ anhängen, also 9:00 weekdays</value></
   <data name="Rules_ResetToDefaults" xml:space="preserve"><value>Auf Standard zurücksetzen</value></data>
   <data name="Rules_Rule" xml:space="preserve"><value>Regel {0} {1}.</value></data>
   <data name="Rules_RuleNeedsAFenceToPut" xml:space="preserve"><value>Regel {0} braucht einen Bereich, in den die Elemente kommen.</value></data>
-  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Speichern und „Desktop“ sortieren</value></data>
-  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Speichert die Regeln und verschiebt dann die Elemente, die bereits im Bereich „Desktop“ liegen, in die passenden Bereiche</value></data>
+  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Speichern und „{0}“ sortieren</value></data>
+  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Speichert die Regeln und verschiebt dann die Elemente, die bereits im Bereich „{0}“ liegen, in die passenden Bereiche</value></data>
   <data name="Rules_SizeInMBEG100" xml:space="preserve"><value>Größe in MB, z. B. 100</value></data>
   <data name="Rules_WhatThisRuleMatches" xml:space="preserve"><value>Worauf diese Regel zutrifft</value></data>
-  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>Wenn auf Ihrem Desktop etwas Neues erscheint, bestimmen diese Regeln, in welchen Bereich es kommt. Sie werden von oben nach unten geprüft, und die erste passende Regel gilt; alles andere kommt in den Bereich „Desktop“. Ein Bereich, den es noch nicht gibt, wird erstellt.</value></data>
+  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>Wenn auf Ihrem Desktop etwas Neues erscheint, bestimmen diese Regeln, in welchen Bereich es kommt. Sie werden von oben nach unten geprüft, und die erste passende Regel gilt; alles andere kommt in den Bereich „{0}“. Ein Bereich, den es noch nicht gibt, wird erstellt.</value></data>
   <data name="Search_ChooseEnterOpenEscClose" xml:space="preserve"><value>↑↓ auswählen · Eingabe öffnen · Esc schließen</value></data>
   <data name="Search_NoMatches" xml:space="preserve"><value>Keine Treffer</value></data>
   <data name="Search_Title" xml:space="preserve"><value>Bereiche durchsuchen</value></data>
@@ -742,5 +743,5 @@ Um Ihren normalen Desktop zurückzubekommen, beenden Sie Pickets über das Symbo
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>um ihn einzuklappen; zeigen Sie darauf, um hineinzusehen. Ein Rechtsklick auf den Titel bietet Farben, Sortierung und mehr.</value></data>
   <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Möchten Sie schneller loslegen? Pickets kann Ihren Desktop in die Bereiche „Apps“, „Documents“ und „System“ sortieren. Danach können Sie alles neu anordnen.</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Ihr Desktop, in Bereiche sortiert.</value></data>
-  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Ihr Desktop bleibt, wie er ist, bis Sie Elemente in einen Bereich legen oder Pickets ihn sortieren lassen. Ab dann erscheinen Ihre Desktopelemente in Bereichen (was in keinem anderen Bereich liegt, steht im Bereich „Desktop“). Nichts wird verschoben oder kopiert, und Ihre normalen Desktopsymbole erscheinen wieder, wenn Sie Pickets beenden.</value></data>
+  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Ihr Desktop bleibt, wie er ist, bis Sie Elemente in einen Bereich legen oder Pickets ihn sortieren lassen. Ab dann erscheinen Ihre Desktopelemente in Bereichen (was in keinem anderen Bereich liegt, steht im Bereich „{0}“). Nichts wird verschoben oder kopiert, und Ihre normalen Desktopsymbole erscheinen wieder, wenn Sie Pickets beenden.</value></data>
 </root>

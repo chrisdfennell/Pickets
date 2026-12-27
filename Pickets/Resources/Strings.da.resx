@@ -56,6 +56,7 @@
   <data name="Desktop_CreateFenceHere" xml:space="preserve"><value>Opret boks her</value></data>
   <data name="Desktop_CreateFolderPortalHere" xml:space="preserve"><value>Opret mappeportal her…</value></data>
   <data name="Desktop_CreateSystemMonitorHere" xml:space="preserve"><value>Opret systemmonitor her</value></data>
+  <data name="Desktop_Label" xml:space="preserve"><value>Skrivebord</value></data>
   <data name="Desktop_Network" xml:space="preserve"><value>Netværk</value></data>
   <data name="Desktop_RecycleBin" xml:space="preserve"><value>Papirkurv</value></data>
   <data name="Desktop_ThisPC" xml:space="preserve"><value>Denne pc</value></data>
@@ -359,7 +360,7 @@ System: {2}</value></data>
   <data name="Main_BeforeAutoImport" xml:space="preserve"><value>Før automatisk import</value></data>
   <data name="Main_BeforeDeletingAllFences" xml:space="preserve"><value>Før sletning af alle bokse</value></data>
   <data name="Main_BeforeRestoring" xml:space="preserve"><value>Før gendannelse af “{0}”</value></data>
-  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>Før sortering af boksen Desktop</value></data>
+  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>Før sortering af boksen {0}</value></data>
   <data name="Main_ChooseAFolderToMirrorAs" xml:space="preserve"><value>Vælg den mappe, portalen skal vise</value></data>
   <data name="Main_CouldntCheckForUpdates" xml:space="preserve"><value>Der kunne ikke søges efter opdateringer:
 </value></data>
@@ -381,10 +382,10 @@ Intet slettes fra skrivebordet – elementerne flyttes til boksen “{1}”.</va
   <data name="Main_Layout" xml:space="preserve"><value>Layout {0:m}</value></data>
   <data name="Main_Move1ItemToANew" xml:space="preserve"><value>Flyt 1 element til en ny boks</value></data>
   <data name="Main_MoveItemsToANewFence" xml:space="preserve"><value>Flyt {0} elementer til en ny boks</value></data>
-  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>Elementer flyttet ud af boksen Desktop: {0}. Antal bokse, de nu ligger i: {1}.</value></data>
+  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>Elementer flyttet ud af boksen {2}: {0}. Antal bokse, de nu ligger i: {1}.</value></data>
   <data name="Main_NameThisLayout" xml:space="preserve"><value>Giv layoutet et navn:</value></data>
   <data name="Main_NoDesktopItemsWereFoundTo" xml:space="preserve"><value>Der blev ikke fundet nogen skrivebordselementer at organisere.</value></data>
-  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>Ingen regel passede på noget i boksen Desktop.</value></data>
+  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>Ingen regel passede på noget i boksen {0}.</value></data>
   <data name="Main_Portal" xml:space="preserve"><value>Portal</value></data>
   <data name="Main_RemovePortal" xml:space="preserve"><value>Fjern portalen “{0}”</value></data>
   <data name="Main_RemovePortalLabel" xml:space="preserve"><value>Fjern portal</value></data>
@@ -400,7 +401,7 @@ Dine nuværende bokse erstattes af dem i dette layout. Intet på skrivebordet sl
 
 Dine nuværende bokse og dine regler for automatisk organisering erstattes af dem i dette layout. Intet på skrivebordet slettes, og det aktuelle layout gemmes først, så du kan gå tilbage.</value></data>
   <data name="Main_SaveLayout" xml:space="preserve"><value>Gem layout</value></data>
-  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Sortér boksen Desktop</value></data>
+  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Sortér boksen {0}</value></data>
   <data name="Main_MonitorName" xml:space="preserve"><value>System</value></data>
   <data name="Main_System" xml:space="preserve"><value>System ({0})</value></data>
   <data name="Main_TheDamagedFileWasKeptAs" xml:space="preserve"><value>
@@ -580,7 +581,7 @@ Skriv “weekdays” efter for at springe weekender over: 9:00 weekdays</value><
   <data name="Rules_AutoOrganizeNewDesktopItemsUsing" xml:space="preserve"><value>Organiser automatisk nye skrivebordselementer efter disse regler</value></data>
   <data name="Rules_AutoOrganizeRules" xml:space="preserve"><value>Regler for automatisk organisering</value></data>
   <data name="Rules_ChooseAnExistingFence" xml:space="preserve"><value>Vælg en eksisterende boks</value></data>
-  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Dage, f.eks. 30 (tip: brug “Gem og sortér Desktop nu” for også at anvende reglen på det, der allerede er der)</value></data>
+  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Dage, f.eks. 30 (tip: brug “Gem og sortér {0} nu” for også at anvende reglen på det, der allerede er der)</value></data>
   <data name="Rules_DeleteRule" xml:space="preserve"><value>Slet regel</value></data>
   <data name="Rules_FenceToPutMatchingItemsIn" xml:space="preserve"><value>Boks til elementer, som reglen passer på</value></data>
   <data name="Rules_FileTypesEGPngJpg" xml:space="preserve"><value>Filtyper, f.eks. .png .jpg .gif</value></data>
@@ -602,11 +603,11 @@ Skriv “weekdays” efter for at springe weekender over: 9:00 weekdays</value><
   <data name="Rules_ResetToDefaults" xml:space="preserve"><value>Nulstil til standard</value></data>
   <data name="Rules_Rule" xml:space="preserve"><value>Regel {0} {1}.</value></data>
   <data name="Rules_RuleNeedsAFenceToPut" xml:space="preserve"><value>Regel {0} mangler en boks at lægge elementer i.</value></data>
-  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Gem og sortér Desktop nu</value></data>
-  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Gem reglerne, og flyt derefter de elementer, der allerede ligger i boksen Desktop, derhen, hvor reglerne siger</value></data>
+  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Gem og sortér {0} nu</value></data>
+  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Gem reglerne, og flyt derefter de elementer, der allerede ligger i boksen {0}, derhen, hvor reglerne siger</value></data>
   <data name="Rules_SizeInMBEG100" xml:space="preserve"><value>Størrelse i MB, f.eks. 100</value></data>
   <data name="Rules_WhatThisRuleMatches" xml:space="preserve"><value>Det, reglen gælder for</value></data>
-  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>Når der dukker noget nyt op på skrivebordet, afgør disse regler, hvilken boks det havner i. De gennemgås oppefra og ned, og den første, der passer, gælder. Det, som ingen regel passer på, havner i boksen Desktop. En boks, der ikke findes endnu, bliver oprettet.</value></data>
+  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>Når der dukker noget nyt op på skrivebordet, afgør disse regler, hvilken boks det havner i. De gennemgås oppefra og ned, og den første, der passer, gælder. Det, som ingen regel passer på, havner i boksen {0}. En boks, der ikke findes endnu, bliver oprettet.</value></data>
   <data name="Search_ChooseEnterOpenEscClose" xml:space="preserve"><value>↑↓ vælg · Enter åbn · Esc luk</value></data>
   <data name="Search_NoMatches" xml:space="preserve"><value>Ingen resultater</value></data>
   <data name="Search_Title" xml:space="preserve"><value>Søg i bokse</value></data>
@@ -742,5 +743,5 @@ Vil du have dit almindelige skrivebord tilbage, skal du afslutte Pickets fra iko
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>for at folde boksen sammen. Peg på den for at kigge i den. Højreklik på titlen for at vælge farve, sortering og mere.</value></data>
   <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Vil du hurtigt i gang? Pickets kan sortere dit skrivebord i boksene Apps, Documents og System. Du kan flytte rundt på det hele bagefter.</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Dit skrivebord, sorteret i bokse.</value></data>
-  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Dit skrivebord forbliver, som det er, indtil du lægger elementer i en boks eller lader Pickets sortere det. Derefter vises dine skrivebordselementer i bokse (det, der ikke ligger i en anden boks, vises i boksen Desktop). Intet flyttes eller kopieres, og dine almindelige skrivebordsikoner kommer tilbage, når du afslutter Pickets.</value></data>
+  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Dit skrivebord forbliver, som det er, indtil du lægger elementer i en boks eller lader Pickets sortere det. Derefter vises dine skrivebordselementer i bokse (det, der ikke ligger i en anden boks, vises i boksen {0}). Intet flyttes eller kopieres, og dine almindelige skrivebordsikoner kommer tilbage, når du afslutter Pickets.</value></data>
 </root>

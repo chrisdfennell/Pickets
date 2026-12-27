@@ -82,6 +82,12 @@ and keeps fences in the desktop layer, sharp on every monitor.
 - **DESK-041** A Desktop fence that's needed and doesn't exist is created at 80, 80, 420 × 260. With nothing to put
   in it, it's created (empty) only when there's no fence for desktop items at all; when other fences hold
   everything, there's no Desktop fence.
+- **DESK-042** The ordinary Desktop fence uses its translated label (桌面 in Simplified Chinese) on its title
+  bar, in Home, search, move menus, prompts and screen-reader names. Its saved name, icon ownership and
+  routing still use Desktop (DESK-040).
+- **DESK-043** If another fence in the current layout already has the translated name, ignoring case, the
+  built-in fence shows Desktop instead. Closed fences, folder portals and monitors count. Creating, renaming,
+  deleting or restoring a fence updates the label without renaming any other fence.
 
 ## Repairing a config
 - **DESK-050** At start, fences for desktop items with the same name (any case) are merged into the copy with the

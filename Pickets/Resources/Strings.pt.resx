@@ -56,6 +56,7 @@
   <data name="Desktop_CreateFenceHere" xml:space="preserve"><value>Criar caixa aqui</value></data>
   <data name="Desktop_CreateFolderPortalHere" xml:space="preserve"><value>Criar portal de pasta aqui…</value></data>
   <data name="Desktop_CreateSystemMonitorHere" xml:space="preserve"><value>Criar monitor do sistema aqui</value></data>
+  <data name="Desktop_Label" xml:space="preserve"><value>Ambiente de trabalho</value></data>
   <data name="Desktop_Network" xml:space="preserve"><value>Rede</value></data>
   <data name="Desktop_RecycleBin" xml:space="preserve"><value>Reciclagem</value></data>
   <data name="Desktop_ThisPC" xml:space="preserve"><value>Este PC</value></data>
@@ -359,7 +360,7 @@ System: {2}</value></data>
   <data name="Main_BeforeAutoImport" xml:space="preserve"><value>Antes da importação automática</value></data>
   <data name="Main_BeforeDeletingAllFences" xml:space="preserve"><value>Antes de eliminar todas as caixas</value></data>
   <data name="Main_BeforeRestoring" xml:space="preserve"><value>Antes de restaurar “{0}”</value></data>
-  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>Antes de organizar a caixa Desktop</value></data>
+  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>Antes de organizar a caixa {0}</value></data>
   <data name="Main_ChooseAFolderToMirrorAs" xml:space="preserve"><value>Escolher uma pasta para mostrar como portal</value></data>
   <data name="Main_CouldntCheckForUpdates" xml:space="preserve"><value>Não foi possível procurar atualizações:
 </value></data>
@@ -381,10 +382,10 @@ Nada é eliminado do seu ambiente de trabalho: os itens passam para a caixa “{
   <data name="Main_Layout" xml:space="preserve"><value>Esquema {0:m}</value></data>
   <data name="Main_Move1ItemToANew" xml:space="preserve"><value>Mover 1 item para uma nova caixa</value></data>
   <data name="Main_MoveItemsToANewFence" xml:space="preserve"><value>Mover {0} itens para uma nova caixa</value></data>
-  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>Itens movidos da caixa Desktop: {0}. Caixas de destino: {1}.</value></data>
+  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>Itens movidos da caixa {2}: {0}. Caixas de destino: {1}.</value></data>
   <data name="Main_NameThisLayout" xml:space="preserve"><value>Nome deste esquema:</value></data>
   <data name="Main_NoDesktopItemsWereFoundTo" xml:space="preserve"><value>Não foram encontrados itens para organizar no ambiente de trabalho.</value></data>
-  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>Nada na caixa Desktop correspondeu a uma regra.</value></data>
+  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>Nada na caixa {0} correspondeu a uma regra.</value></data>
   <data name="Main_Portal" xml:space="preserve"><value>Portal</value></data>
   <data name="Main_RemovePortal" xml:space="preserve"><value>Remover portal “{0}”</value></data>
   <data name="Main_RemovePortalLabel" xml:space="preserve"><value>Remover portal</value></data>
@@ -400,7 +401,7 @@ As caixas atuais são substituídas pelas deste esquema. Nada é eliminado do se
 
 As caixas atuais são substituídas pelas deste esquema, e as suas regras de organização automática pelas dele. Nada é eliminado do seu ambiente de trabalho e o esquema atual é guardado primeiro, para que possa voltar atrás.</value></data>
   <data name="Main_SaveLayout" xml:space="preserve"><value>Guardar esquema</value></data>
-  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Organizar a caixa Desktop</value></data>
+  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Organizar a caixa {0}</value></data>
   <data name="Main_MonitorName" xml:space="preserve"><value>Sistema</value></data>
   <data name="Main_System" xml:space="preserve"><value>Sistema ({0})</value></data>
   <data name="Main_TheDamagedFileWasKeptAs" xml:space="preserve"><value>
@@ -580,7 +581,7 @@ Para excluir os fins de semana: 9:00 weekdays</value></data>
   <data name="Rules_AutoOrganizeNewDesktopItemsUsing" xml:space="preserve"><value>Organizar automaticamente os novos itens do ambiente de trabalho com estas regras</value></data>
   <data name="Rules_AutoOrganizeRules" xml:space="preserve"><value>Regras de organização automática</value></data>
   <data name="Rules_ChooseAnExistingFence" xml:space="preserve"><value>Escolher uma caixa existente</value></data>
-  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Dias, por exemplo, 30 (sugestão: utilize “Guardar e organizar a caixa Desktop” para aplicar a regra ao que já lá está)</value></data>
+  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Dias, por exemplo, 30 (sugestão: utilize “Guardar e organizar a caixa {0}” para aplicar a regra ao que já lá está)</value></data>
   <data name="Rules_DeleteRule" xml:space="preserve"><value>Eliminar regra</value></data>
   <data name="Rules_FenceToPutMatchingItemsIn" xml:space="preserve"><value>Caixa onde colocar os itens correspondentes</value></data>
   <data name="Rules_FileTypesEGPngJpg" xml:space="preserve"><value>Tipos de ficheiro, por exemplo, .png .jpg .gif</value></data>
@@ -602,11 +603,11 @@ Para excluir os fins de semana: 9:00 weekdays</value></data>
   <data name="Rules_ResetToDefaults" xml:space="preserve"><value>Repor predefinições</value></data>
   <data name="Rules_Rule" xml:space="preserve"><value>A regra {0} {1}.</value></data>
   <data name="Rules_RuleNeedsAFenceToPut" xml:space="preserve"><value>A regra {0} precisa de uma caixa onde colocar os itens.</value></data>
-  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Guardar e organizar a caixa Desktop</value></data>
-  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Guarda e depois move os itens que já estão na caixa Desktop para onde estas regras os enviam</value></data>
+  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Guardar e organizar a caixa {0}</value></data>
+  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Guarda e depois move os itens que já estão na caixa {0} para onde estas regras os enviam</value></data>
   <data name="Rules_SizeInMBEG100" xml:space="preserve"><value>Tamanho em MB, por exemplo, 100</value></data>
   <data name="Rules_WhatThisRuleMatches" xml:space="preserve"><value>A que corresponde esta regra</value></data>
-  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>Quando aparece algo novo no ambiente de trabalho, estas regras decidem para que caixa vai. São verificadas de cima para baixo e aplica-se a primeira que corresponder; o que não corresponder a nenhuma vai para a caixa Desktop. Se a caixa ainda não existir, é criada.</value></data>
+  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>Quando aparece algo novo no ambiente de trabalho, estas regras decidem para que caixa vai. São verificadas de cima para baixo e aplica-se a primeira que corresponder; o que não corresponder a nenhuma vai para a caixa {0}. Se a caixa ainda não existir, é criada.</value></data>
   <data name="Search_ChooseEnterOpenEscClose" xml:space="preserve"><value>↑↓ escolher · Enter abrir · Esc fechar</value></data>
   <data name="Search_NoMatches" xml:space="preserve"><value>Sem resultados</value></data>
   <data name="Search_Title" xml:space="preserve"><value>Procurar nas caixas</value></data>
@@ -742,5 +743,5 @@ Para voltar ao ambiente de trabalho normal, saia do Pickets no ícone do tabulei
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>para a recolher; passe o rato por cima para espreitar lá para dentro. Clique com o botão direito no título para ver cores, ordenação e mais.</value></data>
   <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Quer uma ajuda para começar? O Pickets pode separar o seu ambiente de trabalho nas caixas Apps, Documents e System. Depois pode reorganizar tudo.</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>O seu ambiente de trabalho, arrumado em caixas.</value></data>
-  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>O ambiente de trabalho fica como está até pôr itens numa caixa ou deixar o Pickets organizá-lo. A partir daí, os itens aparecem dentro de caixas (o que não estiver noutra caixa aparece na caixa Desktop). Nada é movido nem copiado e os ícones normais voltam a aparecer quando sair do Pickets.</value></data>
+  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>O ambiente de trabalho fica como está até pôr itens numa caixa ou deixar o Pickets organizá-lo. A partir daí, os itens aparecem dentro de caixas (o que não estiver noutra caixa aparece na caixa {0}). Nada é movido nem copiado e os ícones normais voltam a aparecer quando sair do Pickets.</value></data>
 </root>

@@ -206,14 +206,15 @@ namespace Pickets.UiTests.Specs
                 Assert.Equal(new[] { "Notes.txt" }, K.TileNames(K.WaitForWindow(app.Id, FirstRun.Fence("Imported")), "Imported"));
                 Assert.True(K.WaitFor(() => K.FindWindow(app.Id, FirstRun.Fence("Apps")) == null), "LAYOUT-010 instead of the fences that were on screen");
                 // LAYOUT-011 desktop items the layout doesn't place go to the Desktop fence
-                Assert.Equal(new[] { "Setup.exe" }, K.TileNames(K.WaitForWindow(app.Id, FirstRun.Fence("Desktop")), "Desktop"));
+                var desktopLabel = FirstRun.Text("Desktop_Label");
+                Assert.Equal(new[] { "Setup.exe" }, K.TileNames(K.WaitForWindow(app.Id, FirstRun.Fence(desktopLabel)), desktopLabel));
                 Assert.NotNull(K.Retry(() => LayoutFile(layouts, FirstRun.Format("Main_BeforeRestoring", "From my old PC")))); // LAYOUT-006
 
                 // Edit rules… → Save & sort Desktop fence now.
                 K.Click(main, FirstRun.Text("Settings_EditRules"));
-                K.Click(K.WaitForWindow(app.Id, FirstRun.Text("Rules_AutoOrganizeRules")), FirstRun.Text("Rules_SaveSortDesktopFenceNow"));
-                K.Click(K.WaitForMessage(app.Id, "Pickets", FirstRun.Format("Main_MovedItemSOutOfThe", 1, 1)), FirstRun.Text("Dialog_OK"));
-                Assert.NotNull(K.Retry(() => LayoutFile(layouts, FirstRun.Text("Main_BeforeSortingTheDesktopFence")))); // LAYOUT-007
+                K.Click(K.WaitForWindow(app.Id, FirstRun.Text("Rules_AutoOrganizeRules")), FirstRun.Format("Rules_SaveSortDesktopFenceNow", desktopLabel));
+                K.Click(K.WaitForMessage(app.Id, "Pickets", FirstRun.Format("Main_MovedItemSOutOfThe", 1, 1, desktopLabel)), FirstRun.Text("Dialog_OK"));
+                Assert.NotNull(K.Retry(() => LayoutFile(layouts, FirstRun.Format("Main_BeforeSortingTheDesktopFence", desktopLabel)))); // LAYOUT-007
 
                 // Start over.
                 K.Click(main, FirstRun.Text("Settings_DeleteAllFencesEllipsis"));

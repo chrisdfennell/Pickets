@@ -42,13 +42,26 @@ namespace Pickets
             {
                 RuleKind.Extensions => Loc.Get("Rules_FileTypesEGPngJpg"),
                 RuleKind.NamePattern => Loc.Get("Rules_NamesEGInvoiceScreenshotAnything"),
-                RuleKind.OlderThan => Loc.Get("Rules_DaysEG30TipUse"),
+                RuleKind.OlderThan => Loc.Format("Rules_DaysEG30TipUse", DesktopLabel),
                 RuleKind.LargerThan => Loc.Get("Rules_SizeInMBEG100"),
                 _ => ""
             };
             // File types, name patterns, or a number of days / MB, depending on Kind.
             public string ValueText { get => _valueText; set { _valueText = value; OnChanged(); } }
-            public string Target { get => _target; set { _target = value; OnChanged(); } }
+
+            // A menu choice has a saved name. Never translate typed text back into one (ORG-029).
+            internal string DesktopLabel { get; init; } = MainWindow.CatchAllFenceName;
+            public string Target
+            {
+                get => _target;
+                set { _target = value; OnChanged(); OnChanged(nameof(TargetText)); }
+            }
+            public string TargetText
+            {
+                get => TargetLabel(_target, DesktopLabel);
+                set { _target = value; OnChanged(nameof(Target)); }
+            }
+
             public int Number { get => _number; set { _number = value; OnChanged(); } }
 
             public event PropertyChangedEventHandler? PropertyChanged;
@@ -75,16 +88,25 @@ namespace Pickets
 
         private readonly ObservableCollection<RuleRow> _rows = new();
         private readonly IReadOnlyList<string> _fenceNames;
+        private readonly string _desktopLabel;
+
+        private static string TargetLabel(string name, string desktopLabel) =>
+            string.Equals(name, MainWindow.CatchAllFenceName, StringComparison.OrdinalIgnoreCase) ? desktopLabel : name;
 
         public List<FenceRule> Rules { get; private set; } = new();
         public bool AutoOrganize => ChkAutoOrganize.IsChecked == true;
         public bool ApplyNow { get; private set; }
 
-        public RulesDialog(IEnumerable<FenceRule> rules, bool autoOrganize, IEnumerable<string> fenceNames)
+        public RulesDialog(IEnumerable<FenceRule> rules, bool autoOrganize, IEnumerable<string> fenceNames, string? desktopLabel = null)
         {
             InitializeComponent();
             Pickets.Services.DarkTitleBar.Apply(this);
-            _fenceNames = fenceNames.Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(n => n).ToList();
+            var names = fenceNames.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+            _desktopLabel = desktopLabel ?? DesktopTakeover.DesktopLabel(names, Loc.Get("Desktop_Label"));
+            _fenceNames = names.OrderBy(n => TargetLabel(n, _desktopLabel)).ToList();
+            Instructions.Text = Loc.Format("Rules_WhenSomethingNewAppearsOnYour", _desktopLabel);
+            SortButton.Content = Loc.Format("Rules_SaveSortDesktopFenceNow", _desktopLabel);
+            SortButton.ToolTip = Loc.Format("Rules_SaveThenMoveItemsAlreadyIn", _desktopLabel);
             ChkAutoOrganize.IsChecked = autoOrganize;
             Load(rules);
             RuleList.ItemsSource = _rows;
@@ -97,6 +119,7 @@ namespace Pickets
             foreach (var r in rules)
                 _rows.Add(new RuleRow
                 {
+                    DesktopLabel = _desktopLabel,
                     Kind = r.Kind,
                     ValueText = r.Kind switch
                     {
@@ -139,7 +162,7 @@ namespace Pickets
                 menu.Items.Add(new MenuItem { Header = Loc.Get("Rules_NoFencesYetTypeAName"), IsEnabled = false });
             foreach (var name in _fenceNames)
             {
-                var mi = new MenuItem { Header = name };
+                var mi = new MenuItem { Header = TargetLabel(name, _desktopLabel) };
                 mi.Click += (_, __) => row.Target = name;
                 menu.Items.Add(mi);
             }
@@ -168,7 +191,7 @@ namespace Pickets
         private void Add_Click(object sender, RoutedEventArgs e)
         {
             // New rules go above a trailing "Anything else" catch-all, or they could never match.
-            var row = new RuleRow { Kind = RuleKind.Extensions, ValueText = "", Target = "" };
+            var row = new RuleRow { DesktopLabel = _desktopLabel, Kind = RuleKind.Extensions };
             int at = _rows.Count;
             while (at > 0 && _rows[at - 1].Kind == RuleKind.Any) at--;
             _rows.Insert(at, row);

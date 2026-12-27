@@ -15,6 +15,7 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using System.Windows.Threading;
+using Pickets.Services;
 using Xunit;
 
 namespace Pickets.UiTests.Specs
@@ -110,6 +111,49 @@ namespace Pickets.UiTests.Specs
                     Assert.True(Rows(d)[1].Kind == RuleKind.Folder && Rows(d)[1].KindLabel == "Folders", "ORG-021 picking a kind changes the rule");
                     d.DialogResult = false;
                 });
+            });
+        }
+
+        [Fact]
+        public void Desktop_label_distinguishes_picked_and_typed_rule_targets()
+        {
+            Ui.Run(() =>
+            {
+                var previous = Loc.LanguageTag;
+                try
+                {
+                    Loc.Initialize("zh-Hans");
+                    var rules = SampleRules();
+                    rules[0].TargetFence = "dEsKtOp";
+                    var dlg = new RulesDialog(rules, true, new[] { "Desktop", "Work" });
+                    Run(dlg, d =>
+                    {
+                        var inputs = OrgPortalUi.Descendants<TextBox>(d)
+                            .Where(t => Equals(t.ToolTip, "选择接收匹配项目的分区")).ToList();
+                        Assert.Equal("桌面", inputs[0].Text);
+                        OrgPortalUi.Click(RowButton(d, 1, "选择现有分区"));
+                        var menu = OrgPortalUi.WaitForMenu("桌面");
+                        OrgPortalUi.Click(menu.Single(i => Equals(i.Header, "桌面")));
+                        OrgPortalUi.CloseMenus();
+                        Assert.Equal("桌面", inputs[1].Text);
+                        inputs[2].Text = " 桌面 ";
+                        OrgPortalUi.Click(DialogButton(d, "保存"));
+                    });
+                    // ORG-029 a selection keeps the fence name, free text stays literal
+                    Assert.Equal(new[] { "dEsKtOp", "Desktop", "桌面" }, dlg.Rules.Take(3).Select(r => r.TargetFence));
+
+                    var conflict = new RulesDialog(dlg.Rules, true, new[] { "Desktop", "桌面" });
+                    Run(conflict, d =>
+                    {
+                        Assert.NotNull(DialogButton(d, "保存并立即整理Desktop分区"));
+                        OrgPortalUi.Click(RowButton(d, 0, "选择现有分区"));
+                        var menu = OrgPortalUi.WaitForMenu("Desktop");
+                        Assert.Contains(menu, item => Equals(item.Header, "桌面"));
+                        OrgPortalUi.CloseMenus();
+                        d.DialogResult = false;
+                    });
+                }
+                finally { Loc.Initialize(previous); }
             });
         }
 

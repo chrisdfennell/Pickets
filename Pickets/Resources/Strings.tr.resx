@@ -56,6 +56,7 @@
   <data name="Desktop_CreateFenceHere" xml:space="preserve"><value>Burada çerçeve oluştur</value></data>
   <data name="Desktop_CreateFolderPortalHere" xml:space="preserve"><value>Burada klasör portalı oluştur…</value></data>
   <data name="Desktop_CreateSystemMonitorHere" xml:space="preserve"><value>Burada sistem izleyicisi oluştur</value></data>
+  <data name="Desktop_Label" xml:space="preserve"><value>Masaüstü</value></data>
   <data name="Desktop_Network" xml:space="preserve"><value>Ağ</value></data>
   <data name="Desktop_RecycleBin" xml:space="preserve"><value>Geri Dönüşüm Kutusu</value></data>
   <data name="Desktop_ThisPC" xml:space="preserve"><value>Bu bilgisayar</value></data>
@@ -359,7 +360,7 @@ System: {2}</value></data>
   <data name="Main_BeforeAutoImport" xml:space="preserve"><value>Masaüstü düzenlenmeden önce</value></data>
   <data name="Main_BeforeDeletingAllFences" xml:space="preserve"><value>Tüm çerçeveler silinmeden önce</value></data>
   <data name="Main_BeforeRestoring" xml:space="preserve"><value>“{0}” geri yüklenmeden önce</value></data>
-  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>Desktop çerçevesi düzenlenmeden önce</value></data>
+  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>{0} çerçevesi düzenlenmeden önce</value></data>
   <data name="Main_ChooseAFolderToMirrorAs" xml:space="preserve"><value>Portalda gösterilecek klasörü seçin</value></data>
   <data name="Main_CouldntCheckForUpdates" xml:space="preserve"><value>Güncelleştirmeler denetlenemedi:
 </value></data>
@@ -381,10 +382,10 @@ Masaüstünüzden hiçbir şey silinmez; öğeleri “{1}” çerçevesine taş�
   <data name="Main_Layout" xml:space="preserve"><value>Düzen {0:m}</value></data>
   <data name="Main_Move1ItemToANew" xml:space="preserve"><value>1 öğeyi yeni çerçeveye taşıma</value></data>
   <data name="Main_MoveItemsToANewFence" xml:space="preserve"><value>{0} öğeyi yeni çerçeveye taşıma</value></data>
-  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>Desktop çerçevesindeki {0} öğe {1} çerçeveye taşındı.</value></data>
+  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>{2} çerçevesindeki {0} öğe {1} çerçeveye taşındı.</value></data>
   <data name="Main_NameThisLayout" xml:space="preserve"><value>Düzenin adı:</value></data>
   <data name="Main_NoDesktopItemsWereFoundTo" xml:space="preserve"><value>Masaüstünde düzenlenecek öğe bulunamadı.</value></data>
-  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>Desktop çerçevesinde kurallarla eşleşen öğe yok.</value></data>
+  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>{0} çerçevesinde kurallarla eşleşen öğe yok.</value></data>
   <data name="Main_Portal" xml:space="preserve"><value>Portal</value></data>
   <data name="Main_RemovePortal" xml:space="preserve"><value>“{0}” portalını kaldırma</value></data>
   <data name="Main_RemovePortalLabel" xml:space="preserve"><value>Portalı Kaldır</value></data>
@@ -400,7 +401,7 @@ Yalnızca çerçeve kaldırılır. Klasörünüz silinmez:
 
 Şu anki çerçevelerinizin ve otomatik düzenleme kurallarınızın yerini bu düzendekiler alır. Masaüstünüzden hiçbir şey silinmez; geri dönebilmeniz için önce geçerli düzen kaydedilir.</value></data>
   <data name="Main_SaveLayout" xml:space="preserve"><value>Düzeni Kaydet</value></data>
-  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Desktop çerçevesini düzenleme</value></data>
+  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>{0} çerçevesini düzenleme</value></data>
   <data name="Main_MonitorName" xml:space="preserve"><value>Sistem</value></data>
   <data name="Main_System" xml:space="preserve"><value>Sistem ({0})</value></data>
   <data name="Main_TheDamagedFileWasKeptAs" xml:space="preserve"><value>
@@ -580,7 +581,7 @@ Yalnızca hafta içi için weekdays sözcüğünü ekleyin: 9:00 weekdays</value
   <data name="Rules_AutoOrganizeNewDesktopItemsUsing" xml:space="preserve"><value>Yeni masaüstü öğelerini bu kurallarla otomatik düzenle</value></data>
   <data name="Rules_AutoOrganizeRules" xml:space="preserve"><value>Otomatik düzenleme kuralları</value></data>
   <data name="Rules_ChooseAnExistingFence" xml:space="preserve"><value>Var olan bir çerçeve seçin</value></data>
-  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Gün sayısı, örneğin 30 (ipucu: zaten orada olanlara uygulamak için “Kaydet ve Desktop çerçevesini düzenle” düğmesini kullanın)</value></data>
+  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Gün sayısı, örneğin 30 (ipucu: zaten orada olanlara uygulamak için “Kaydet ve {0} çerçevesini düzenle” düğmesini kullanın)</value></data>
   <data name="Rules_DeleteRule" xml:space="preserve"><value>Kuralı sil</value></data>
   <data name="Rules_FenceToPutMatchingItemsIn" xml:space="preserve"><value>Eşleşen öğelerin konacağı çerçeve</value></data>
   <data name="Rules_FileTypesEGPngJpg" xml:space="preserve"><value>Dosya türleri, örneğin .png .jpg .gif</value></data>
@@ -602,11 +603,11 @@ Yalnızca hafta içi için weekdays sözcüğünü ekleyin: 9:00 weekdays</value
   <data name="Rules_ResetToDefaults" xml:space="preserve"><value>Varsayılanlara sıfırla</value></data>
   <data name="Rules_Rule" xml:space="preserve"><value>Kural {0}: {1}.</value></data>
   <data name="Rules_RuleNeedsAFenceToPut" xml:space="preserve"><value>Kural {0}: öğelerin konacağı bir çerçeve gerekli.</value></data>
-  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Kaydet ve Desktop çerçevesini düzenle</value></data>
-  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Kaydeder, ardından Desktop çerçevesindeki öğeleri bu kuralların gösterdiği yere taşır</value></data>
+  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Kaydet ve {0} çerçevesini düzenle</value></data>
+  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Kaydeder, ardından {0} çerçevesindeki öğeleri bu kuralların gösterdiği yere taşır</value></data>
   <data name="Rules_SizeInMBEG100" xml:space="preserve"><value>MB cinsinden boyut, örneğin 100</value></data>
   <data name="Rules_WhatThisRuleMatches" xml:space="preserve"><value>Bu kuralın eşleştiği öğeler</value></data>
-  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>Masaüstünüzde yeni bir şey belirdiğinde hangi çerçeveye gideceğine bu kurallar karar verir. Yukarıdan aşağıya denetlenirler ve ilk eşleşen geçerli olur; hiçbir kurala uymayanlar Desktop çerçevesine gider. Henüz var olmayan bir çerçeve otomatik oluşturulur.</value></data>
+  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>Masaüstünüzde yeni bir şey belirdiğinde hangi çerçeveye gideceğine bu kurallar karar verir. Yukarıdan aşağıya denetlenirler ve ilk eşleşen geçerli olur; hiçbir kurala uymayanlar {0} çerçevesine gider. Henüz var olmayan bir çerçeve otomatik oluşturulur.</value></data>
   <data name="Search_ChooseEnterOpenEscClose" xml:space="preserve"><value>↑↓ seç · Enter aç · Esc kapat</value></data>
   <data name="Search_NoMatches" xml:space="preserve"><value>Eşleşme yok</value></data>
   <data name="Search_Title" xml:space="preserve"><value>Çerçevelerde ara</value></data>
@@ -742,5 +743,5 @@ Normal masaüstünüze dönmek için tepsi simgesinden Pickets’ten çıkın.</
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>çerçeve daralır; içine göz atmak için fareyle üzerine gelin. Renk, sıralama ve diğer seçenekler için başlığa sağ tıklayın.</value></data>
   <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Hızlı başlamak ister misiniz? Pickets masaüstünüzü Apps, Documents ve System çerçevelerine ayırabilir. Sonra her şeyin yerini değiştirebilirsiniz.</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Çerçevelere ayrılmış masaüstünüz.</value></data>
-  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Siz bir çerçeveye öğe koyana veya Pickets’in düzenlemesine izin verene kadar masaüstünüz olduğu gibi kalır. Ondan sonra masaüstü öğeleriniz çerçevelerin içinde görünür (başka bir çerçevede olmayanlar Desktop çerçevesinde gösterilir). Hiçbir şey taşınmaz veya kopyalanmaz; çıktığınızda normal masaüstü simgeleriniz geri gelir.</value></data>
+  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Siz bir çerçeveye öğe koyana veya Pickets’in düzenlemesine izin verene kadar masaüstünüz olduğu gibi kalır. Ondan sonra masaüstü öğeleriniz çerçevelerin içinde görünür (başka bir çerçevede olmayanlar {0} çerçevesinde gösterilir). Hiçbir şey taşınmaz veya kopyalanmaz; çıktığınızda normal masaüstü simgeleriniz geri gelir.</value></data>
 </root>

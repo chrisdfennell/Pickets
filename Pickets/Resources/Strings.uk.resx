@@ -56,6 +56,7 @@
   <data name="Desktop_CreateFenceHere" xml:space="preserve"><value>Створити рамку тут</value></data>
   <data name="Desktop_CreateFolderPortalHere" xml:space="preserve"><value>Створити портал папки тут…</value></data>
   <data name="Desktop_CreateSystemMonitorHere" xml:space="preserve"><value>Створити системний монітор тут</value></data>
+  <data name="Desktop_Label" xml:space="preserve"><value>Робочий стіл</value></data>
   <data name="Desktop_Network" xml:space="preserve"><value>Мережа</value></data>
   <data name="Desktop_RecycleBin" xml:space="preserve"><value>Кошик</value></data>
   <data name="Desktop_ThisPC" xml:space="preserve"><value>Цей ПК</value></data>
@@ -359,7 +360,7 @@ System: {2}</value></data>
   <data name="Main_BeforeAutoImport" xml:space="preserve"><value>До розкладання робочого стола</value></data>
   <data name="Main_BeforeDeletingAllFences" xml:space="preserve"><value>До видалення всіх рамок</value></data>
   <data name="Main_BeforeRestoring" xml:space="preserve"><value>До відновлення «{0}»</value></data>
-  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>До розкладання рамки «Desktop»</value></data>
+  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>До розкладання рамки «{0}»</value></data>
   <data name="Main_ChooseAFolderToMirrorAs" xml:space="preserve"><value>Виберіть папку для порталу</value></data>
   <data name="Main_CouldntCheckForUpdates" xml:space="preserve"><value>Не вдалося перевірити наявність оновлень:
 </value></data>
@@ -381,10 +382,10 @@ System: {2}</value></data>
   <data name="Main_Layout" xml:space="preserve"><value>Макет {0:m}</value></data>
   <data name="Main_Move1ItemToANew" xml:space="preserve"><value>Переміщення 1 елемента до нової рамки</value></data>
   <data name="Main_MoveItemsToANewFence" xml:space="preserve"><value>Переміщення елементів ({0}) до нової рамки</value></data>
-  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>Переміщено елементів із рамки «Desktop»: {0}. Рамок, до яких вони потрапили: {1}.</value></data>
+  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>Переміщено елементів із рамки «{2}»: {0}. Рамок, до яких вони потрапили: {1}.</value></data>
   <data name="Main_NameThisLayout" xml:space="preserve"><value>Ім’я макета:</value></data>
   <data name="Main_NoDesktopItemsWereFoundTo" xml:space="preserve"><value>На робочому столі немає чого розкладати.</value></data>
-  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>У рамці «Desktop» немає елементів, які відповідають правилам.</value></data>
+  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>У рамці «{0}» немає елементів, які відповідають правилам.</value></data>
   <data name="Main_Portal" xml:space="preserve"><value>Портал</value></data>
   <data name="Main_RemovePortal" xml:space="preserve"><value>Видалення порталу «{0}»</value></data>
   <data name="Main_RemovePortalLabel" xml:space="preserve"><value>Видалення порталу</value></data>
@@ -400,7 +401,7 @@ System: {2}</value></data>
 
 Поточні рамки й правила розкладання буде замінено рамками та правилами з цього макета. З робочого стола нічого не видаляється, а поточний макет спершу зберігається, щоб до нього можна було повернутися.</value></data>
   <data name="Main_SaveLayout" xml:space="preserve"><value>Збереження макета</value></data>
-  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Розкладання рамки «Desktop»</value></data>
+  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Розкладання рамки «{0}»</value></data>
   <data name="Main_MonitorName" xml:space="preserve"><value>Система</value></data>
   <data name="Main_System" xml:space="preserve"><value>Система ({0})</value></data>
   <data name="Main_TheDamagedFileWasKeptAs" xml:space="preserve"><value>
@@ -580,7 +581,7 @@ System: {2}</value></data>
   <data name="Rules_AutoOrganizeNewDesktopItemsUsing" xml:space="preserve"><value>Розкладати нові елементи робочого стола за цими правилами</value></data>
   <data name="Rules_AutoOrganizeRules" xml:space="preserve"><value>Правила розкладання</value></data>
   <data name="Rules_ChooseAnExistingFence" xml:space="preserve"><value>Вибрати наявну рамку</value></data>
-  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Кількість днів, наприклад 30 (порада: щоб застосувати правило до наявних елементів, натисніть «Зберегти й розкласти рамку “Desktop”»)</value></data>
+  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Кількість днів, наприклад 30 (порада: щоб застосувати правило до наявних елементів, натисніть «Зберегти й розкласти рамку “{0}”»)</value></data>
   <data name="Rules_DeleteRule" xml:space="preserve"><value>Видалити правило</value></data>
   <data name="Rules_FenceToPutMatchingItemsIn" xml:space="preserve"><value>Рамка для відповідних елементів</value></data>
   <data name="Rules_FileTypesEGPngJpg" xml:space="preserve"><value>Типи файлів, наприклад .png .jpg .gif</value></data>
@@ -602,11 +603,11 @@ System: {2}</value></data>
   <data name="Rules_ResetToDefaults" xml:space="preserve"><value>Повернути стандартні</value></data>
   <data name="Rules_Rule" xml:space="preserve"><value>Правило {0}: {1}.</value></data>
   <data name="Rules_RuleNeedsAFenceToPut" xml:space="preserve"><value>Правило {0}: вкажіть рамку для елементів.</value></data>
-  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Зберегти й розкласти рамку «Desktop»</value></data>
-  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Зберегти правила й розкласти за ними елементи, які вже є в рамці «Desktop»</value></data>
+  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Зберегти й розкласти рамку «{0}»</value></data>
+  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Зберегти правила й розкласти за ними елементи, які вже є в рамці «{0}»</value></data>
   <data name="Rules_SizeInMBEG100" xml:space="preserve"><value>Розмір у МБ, наприклад 100</value></data>
   <data name="Rules_WhatThisRuleMatches" xml:space="preserve"><value>До чого застосовується правило</value></data>
-  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>Коли на робочому столі з’являється щось нове, ці правила визначають, до якої рамки воно потрапить. Їх перевіряють згори вниз, і спрацьовує перше відповідне; усе інше потрапляє до рамки «Desktop». Якщо потрібної рамки ще немає, її буде створено.</value></data>
+  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>Коли на робочому столі з’являється щось нове, ці правила визначають, до якої рамки воно потрапить. Їх перевіряють згори вниз, і спрацьовує перше відповідне; усе інше потрапляє до рамки «{0}». Якщо потрібної рамки ще немає, її буде створено.</value></data>
   <data name="Search_ChooseEnterOpenEscClose" xml:space="preserve"><value>↑↓ вибрати · Enter відкрити · Esc закрити</value></data>
   <data name="Search_NoMatches" xml:space="preserve"><value>Нічого не знайдено</value></data>
   <data name="Search_Title" xml:space="preserve"><value>Пошук у рамках</value></data>
@@ -742,5 +743,5 @@ System: {2}</value></data>
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>щоб згорнути її; наведіть вказівник, щоб зазирнути всередину. Клацніть заголовок правою кнопкою, щоб вибрати колір, сортування та інше.</value></data>
   <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Хочете почати швидше? Pickets може розкласти робочий стіл по рамках Apps, Documents і System. Потім усе можна переставити.</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Ваш робочий стіл, розкладений по рамках.</value></data>
-  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Робочий стіл залишиться таким, як є, доки ви не покладете елементи в рамку або не доручите це Pickets. Відтоді елементи робочого стола показуються в рамках (усе, чого немає в інших рамках, — у рамці «Desktop»). Нічого не переміщується й не копіюється, а після виходу повертаються звичайні піктограми.</value></data>
+  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Робочий стіл залишиться таким, як є, доки ви не покладете елементи в рамку або не доручите це Pickets. Відтоді елементи робочого стола показуються в рамках (усе, чого немає в інших рамках, — у рамці «{0}»). Нічого не переміщується й не копіюється, а після виходу повертаються звичайні піктограми.</value></data>
 </root>

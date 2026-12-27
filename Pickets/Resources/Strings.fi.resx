@@ -56,6 +56,7 @@
   <data name="Desktop_CreateFenceHere" xml:space="preserve"><value>Luo kehys tähän</value></data>
   <data name="Desktop_CreateFolderPortalHere" xml:space="preserve"><value>Luo kansioportaali tähän…</value></data>
   <data name="Desktop_CreateSystemMonitorHere" xml:space="preserve"><value>Luo järjestelmämittari tähän</value></data>
+  <data name="Desktop_Label" xml:space="preserve"><value>Työpöytä</value></data>
   <data name="Desktop_Network" xml:space="preserve"><value>Verkko</value></data>
   <data name="Desktop_RecycleBin" xml:space="preserve"><value>Roskakori</value></data>
   <data name="Desktop_ThisPC" xml:space="preserve"><value>Tämä tietokone</value></data>
@@ -359,7 +360,7 @@ System: {2}</value></data>
   <data name="Main_BeforeAutoImport" xml:space="preserve"><value>Ennen automaattista tuontia</value></data>
   <data name="Main_BeforeDeletingAllFences" xml:space="preserve"><value>Ennen kaikkien kehysten poistoa</value></data>
   <data name="Main_BeforeRestoring" xml:space="preserve"><value>Ennen palautusta: ”{0}”</value></data>
-  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>Ennen Desktop-kehyksen lajittelua</value></data>
+  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>Ennen {0}-kehyksen lajittelua</value></data>
   <data name="Main_ChooseAFolderToMirrorAs" xml:space="preserve"><value>Valitse portaalina näytettävä kansio</value></data>
   <data name="Main_CouldntCheckForUpdates" xml:space="preserve"><value>Päivityksiä ei voitu tarkistaa:
 </value></data>
@@ -381,10 +382,10 @@ Työpöydältä ei poisteta mitään – kohteet siirtyvät kehykseen ”{1}”.
   <data name="Main_Layout" xml:space="preserve"><value>Asettelu {0:m}</value></data>
   <data name="Main_Move1ItemToANew" xml:space="preserve"><value>Siirrä 1 kohde uuteen kehykseen</value></data>
   <data name="Main_MoveItemsToANewFence" xml:space="preserve"><value>Siirrä {0} kohdetta uuteen kehykseen</value></data>
-  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>Desktop-kehys on lajiteltu. Siirrettyjä kohteita: {0}. Kehyksiä, joihin niitä siirrettiin: {1}.</value></data>
+  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>{2}-kehys on lajiteltu. Siirrettyjä kohteita: {0}. Kehyksiä, joihin niitä siirrettiin: {1}.</value></data>
   <data name="Main_NameThisLayout" xml:space="preserve"><value>Anna asettelulle nimi:</value></data>
   <data name="Main_NoDesktopItemsWereFoundTo" xml:space="preserve"><value>Työpöydältä ei löytynyt järjestettäviä kohteita.</value></data>
-  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>Mikään Desktop-kehyksessä ei vastannut sääntöjä.</value></data>
+  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>Mikään {0}-kehyksessä ei vastannut sääntöjä.</value></data>
   <data name="Main_Portal" xml:space="preserve"><value>Portaali</value></data>
   <data name="Main_RemovePortal" xml:space="preserve"><value>Poista portaali ”{0}”</value></data>
   <data name="Main_RemovePortalLabel" xml:space="preserve"><value>Poista portaali</value></data>
@@ -400,7 +401,7 @@ Nykyiset kehykset korvataan tämän asettelun kehyksillä. Työpöydältä ei po
 
 Nykyiset kehykset ja lajittelusäännöt korvataan tämän asettelun kehyksillä ja säännöillä. Työpöydältä ei poisteta mitään, ja nykyinen asettelu tallennetaan ensin, joten voit palata siihen.</value></data>
   <data name="Main_SaveLayout" xml:space="preserve"><value>Tallenna asettelu</value></data>
-  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Lajittele Desktop-kehys</value></data>
+  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Lajittele {0}-kehys</value></data>
   <data name="Main_MonitorName" xml:space="preserve"><value>Järjestelmä</value></data>
   <data name="Main_System" xml:space="preserve"><value>Järjestelmä ({0})</value></data>
   <data name="Main_TheDamagedFileWasKeptAs" xml:space="preserve"><value>
@@ -580,7 +581,7 @@ Jos haluat ohittaa viikonloput, kirjoita: 9:00 weekdays</value></data>
   <data name="Rules_AutoOrganizeNewDesktopItemsUsing" xml:space="preserve"><value>Lajittele työpöydän uudet kohteet automaattisesti näillä säännöillä</value></data>
   <data name="Rules_AutoOrganizeRules" xml:space="preserve"><value>Lajittelusäännöt</value></data>
   <data name="Rules_ChooseAnExistingFence" xml:space="preserve"><value>Valitse olemassa oleva kehys</value></data>
-  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Päiviä, esim. 30 (vihje: valitse ”Tallenna ja lajittele Desktop nyt”, jos haluat käyttää sääntöä jo olemassa oleviin kohteisiin)</value></data>
+  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Päiviä, esim. 30 (vihje: valitse ”Tallenna ja lajittele {0} nyt”, jos haluat käyttää sääntöä jo olemassa oleviin kohteisiin)</value></data>
   <data name="Rules_DeleteRule" xml:space="preserve"><value>Poista sääntö</value></data>
   <data name="Rules_FenceToPutMatchingItemsIn" xml:space="preserve"><value>Kehys, johon vastaavat kohteet laitetaan</value></data>
   <data name="Rules_FileTypesEGPngJpg" xml:space="preserve"><value>Tiedostotyypit, esim. .png .jpg .gif</value></data>
@@ -602,11 +603,11 @@ Jos haluat ohittaa viikonloput, kirjoita: 9:00 weekdays</value></data>
   <data name="Rules_ResetToDefaults" xml:space="preserve"><value>Palauta oletukset</value></data>
   <data name="Rules_Rule" xml:space="preserve"><value>Sääntö {0} {1}.</value></data>
   <data name="Rules_RuleNeedsAFenceToPut" xml:space="preserve"><value>Sääntö {0} tarvitsee kehyksen, johon kohteet laitetaan.</value></data>
-  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Tallenna ja lajittele Desktop nyt</value></data>
-  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Tallenna ja siirrä sitten Desktop-kehyksessä jo olevat kohteet sinne, minne säännöt ne ohjaavat</value></data>
+  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Tallenna ja lajittele {0} nyt</value></data>
+  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Tallenna ja siirrä sitten {0}-kehyksessä jo olevat kohteet sinne, minne säännöt ne ohjaavat</value></data>
   <data name="Rules_SizeInMBEG100" xml:space="preserve"><value>Koko megatavuina (MB), esim. 100</value></data>
   <data name="Rules_WhatThisRuleMatches" xml:space="preserve"><value>Mitä sääntö koskee</value></data>
-  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>Kun työpöydälle ilmestyy jotain uutta, nämä säännöt ratkaisevat, mihin kehykseen se menee. Säännöt käydään läpi ylhäältä alas, ja ensimmäinen sopiva ratkaisee. Kohteet, joihin mikään sääntö ei sovi, menevät Desktop-kehykseen. Jos kehystä ei vielä ole, se luodaan.</value></data>
+  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>Kun työpöydälle ilmestyy jotain uutta, nämä säännöt ratkaisevat, mihin kehykseen se menee. Säännöt käydään läpi ylhäältä alas, ja ensimmäinen sopiva ratkaisee. Kohteet, joihin mikään sääntö ei sovi, menevät {0}-kehykseen. Jos kehystä ei vielä ole, se luodaan.</value></data>
   <data name="Search_ChooseEnterOpenEscClose" xml:space="preserve"><value>↑↓ valitse · Enter avaa · Esc sulje</value></data>
   <data name="Search_NoMatches" xml:space="preserve"><value>Ei tuloksia</value></data>
   <data name="Search_Title" xml:space="preserve"><value>Hae kehyksistä</value></data>
@@ -742,5 +743,5 @@ Saat tavallisen työpöydän takaisin lopettamalla Picketsin ilmaisinalueen kuva
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>niin kehys kutistuu. Kurkista sen sisään pitämällä osoitinta sen päällä. Napsauta otsikkoa hiiren oikealla painikkeella, niin löydät värin, lajittelun ja muuta.</value></data>
   <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Haluatko nopean alun? Pickets voi lajitella työpöydän kehyksiin Apps, Documents ja System. Voit järjestellä kaiken uudelleen jälkeenpäin.</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Työpöytäsi kehyksiin järjestettynä.</value></data>
-  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Työpöytä pysyy ennallaan, kunnes laitat kohteita kehykseen tai annat Picketsin lajitella sen. Siitä lähtien työpöydän kohteet näkyvät kehyksissä (ne, jotka eivät ole muussa kehyksessä, näkyvät Desktop-kehyksessä). Mitään ei siirretä eikä kopioida, ja tavalliset työpöytäkuvakkeet palaavat, kun lopetat.</value></data>
+  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Työpöytä pysyy ennallaan, kunnes laitat kohteita kehykseen tai annat Picketsin lajitella sen. Siitä lähtien työpöydän kohteet näkyvät kehyksissä (ne, jotka eivät ole muussa kehyksessä, näkyvät {0}-kehyksessä). Mitään ei siirretä eikä kopioida, ja tavalliset työpöytäkuvakkeet palaavat, kun lopetat.</value></data>
 </root>

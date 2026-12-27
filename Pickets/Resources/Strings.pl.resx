@@ -56,6 +56,7 @@
   <data name="Desktop_CreateFenceHere" xml:space="preserve"><value>Utwórz tu ramkę</value></data>
   <data name="Desktop_CreateFolderPortalHere" xml:space="preserve"><value>Utwórz tu portal folderu…</value></data>
   <data name="Desktop_CreateSystemMonitorHere" xml:space="preserve"><value>Utwórz tu monitor systemu</value></data>
+  <data name="Desktop_Label" xml:space="preserve"><value>Pulpit</value></data>
   <data name="Desktop_Network" xml:space="preserve"><value>Sieć</value></data>
   <data name="Desktop_RecycleBin" xml:space="preserve"><value>Kosz</value></data>
   <data name="Desktop_ThisPC" xml:space="preserve"><value>Ten komputer</value></data>
@@ -359,7 +360,7 @@ System: {2}</value></data>
   <data name="Main_BeforeAutoImport" xml:space="preserve"><value>Przed autoimportem</value></data>
   <data name="Main_BeforeDeletingAllFences" xml:space="preserve"><value>Przed usunięciem wszystkich ramek</value></data>
   <data name="Main_BeforeRestoring" xml:space="preserve"><value>Przed przywróceniem „{0}”</value></data>
-  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>Przed uporządkowaniem ramki Desktop</value></data>
+  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>Przed uporządkowaniem ramki {0}</value></data>
   <data name="Main_ChooseAFolderToMirrorAs" xml:space="preserve"><value>Wybierz folder, który ma pokazywać portal</value></data>
   <data name="Main_CouldntCheckForUpdates" xml:space="preserve"><value>Nie można sprawdzić dostępności aktualizacji:
 </value></data>
@@ -381,10 +382,10 @@ Nic nie zniknie z pulpitu – elementy zostaną przeniesione do ramki „{1}”.
   <data name="Main_Layout" xml:space="preserve"><value>Układ {0:m}</value></data>
   <data name="Main_Move1ItemToANew" xml:space="preserve"><value>Przenieś 1 element do nowej ramki</value></data>
   <data name="Main_MoveItemsToANewFence" xml:space="preserve"><value>Przenieś elementy ({0}) do nowej ramki</value></data>
-  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>Elementy przeniesione z ramki Desktop: {0}. Ramki docelowe: {1}.</value></data>
+  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>Elementy przeniesione z ramki {2}: {0}. Ramki docelowe: {1}.</value></data>
   <data name="Main_NameThisLayout" xml:space="preserve"><value>Nazwij ten układ:</value></data>
   <data name="Main_NoDesktopItemsWereFoundTo" xml:space="preserve"><value>Nie znaleziono na pulpicie elementów do uporządkowania.</value></data>
-  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>Żaden element w ramce Desktop nie pasuje do reguł.</value></data>
+  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>Żaden element w ramce {0} nie pasuje do reguł.</value></data>
   <data name="Main_Portal" xml:space="preserve"><value>Portal</value></data>
   <data name="Main_RemovePortal" xml:space="preserve"><value>Usuń portal „{0}”</value></data>
   <data name="Main_RemovePortalLabel" xml:space="preserve"><value>Usuwanie portalu</value></data>
@@ -400,7 +401,7 @@ Bieżące ramki zostaną zastąpione ramkami z tego układu. Nic nie zniknie z p
 
 Bieżące ramki i reguły porządkowania zostaną zastąpione ramkami i regułami z tego układu. Nic nie zniknie z pulpitu, a bieżący układ zostanie najpierw zapisany, więc możesz do niego wrócić.</value></data>
   <data name="Main_SaveLayout" xml:space="preserve"><value>Zapisywanie układu</value></data>
-  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Uporządkuj ramkę Desktop</value></data>
+  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Uporządkuj ramkę {0}</value></data>
   <data name="Main_MonitorName" xml:space="preserve"><value>System</value></data>
   <data name="Main_System" xml:space="preserve"><value>System ({0})</value></data>
   <data name="Main_TheDamagedFileWasKeptAs" xml:space="preserve"><value>
@@ -580,7 +581,7 @@ Aby pominąć weekendy, dopisz weekdays: 9:00 weekdays</value></data>
   <data name="Rules_AutoOrganizeNewDesktopItemsUsing" xml:space="preserve"><value>Automatycznie porządkuj nowe elementy pulpitu według tych reguł</value></data>
   <data name="Rules_AutoOrganizeRules" xml:space="preserve"><value>Reguły porządkowania</value></data>
   <data name="Rules_ChooseAnExistingFence" xml:space="preserve"><value>Wybierz istniejącą ramkę</value></data>
-  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Dni, np. 30 (wskazówka: aby objąć tym obecne elementy, użyj przycisku „Zapisz i uporządkuj ramkę Desktop”)</value></data>
+  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Dni, np. 30 (wskazówka: aby objąć tym obecne elementy, użyj przycisku „Zapisz i uporządkuj ramkę {0}”)</value></data>
   <data name="Rules_DeleteRule" xml:space="preserve"><value>Usuń regułę</value></data>
   <data name="Rules_FenceToPutMatchingItemsIn" xml:space="preserve"><value>Ramka, do której trafią pasujące elementy</value></data>
   <data name="Rules_FileTypesEGPngJpg" xml:space="preserve"><value>Typy plików, np. .png .jpg .gif</value></data>
@@ -602,11 +603,11 @@ Aby pominąć weekendy, dopisz weekdays: 9:00 weekdays</value></data>
   <data name="Rules_ResetToDefaults" xml:space="preserve"><value>Przywróć domyślne</value></data>
   <data name="Rules_Rule" xml:space="preserve"><value>Reguła {0} {1}.</value></data>
   <data name="Rules_RuleNeedsAFenceToPut" xml:space="preserve"><value>Reguła {0} wymaga ramki, do której trafią elementy.</value></data>
-  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Zapisz i uporządkuj ramkę Desktop</value></data>
-  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Zapisz, a następnie przenieś elementy z ramki Desktop tam, gdzie kierują je te reguły</value></data>
+  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Zapisz i uporządkuj ramkę {0}</value></data>
+  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Zapisz, a następnie przenieś elementy z ramki {0} tam, gdzie kierują je te reguły</value></data>
   <data name="Rules_SizeInMBEG100" xml:space="preserve"><value>Rozmiar w MB, np. 100</value></data>
   <data name="Rules_WhatThisRuleMatches" xml:space="preserve"><value>Do czego pasuje ta reguła</value></data>
-  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>Gdy na pulpicie pojawi się coś nowego, te reguły decydują, do której ramki trafi. Są sprawdzane od góry do dołu i obowiązuje pierwsza pasująca; to, do czego nie pasuje żadna reguła, trafia do ramki Desktop. Jeśli ramka jeszcze nie istnieje, zostanie utworzona.</value></data>
+  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>Gdy na pulpicie pojawi się coś nowego, te reguły decydują, do której ramki trafi. Są sprawdzane od góry do dołu i obowiązuje pierwsza pasująca; to, do czego nie pasuje żadna reguła, trafia do ramki {0}. Jeśli ramka jeszcze nie istnieje, zostanie utworzona.</value></data>
   <data name="Search_ChooseEnterOpenEscClose" xml:space="preserve"><value>↑↓ wybierz · Enter otwórz · Esc zamknij</value></data>
   <data name="Search_NoMatches" xml:space="preserve"><value>Brak wyników</value></data>
   <data name="Search_Title" xml:space="preserve"><value>Szukaj w ramkach</value></data>
@@ -742,5 +743,5 @@ Aby wrócić do zwykłego pulpitu, zakończ Pickets za pomocą ikony w zasobniku
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>aby ją zwinąć; wskaż ją, aby zajrzeć do środka. Kliknij tytuł prawym przyciskiem, aby zmienić kolor, sortowanie i inne opcje.</value></data>
   <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Chcesz zacząć szybciej? Pickets może podzielić pulpit na ramki Apps, Documents i System. Potem możesz wszystko zmienić.</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Twój pulpit uporządkowany w ramkach.</value></data>
-  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Pulpit pozostaje taki, jaki jest, dopóki nie umieścisz elementów w ramce lub nie pozwolisz, aby Pickets je uporządkował. Od tej chwili elementy pulpitu są widoczne w ramkach (to, czego nie ma w innej ramce, trafia do ramki Desktop). Nic nie jest przenoszone ani kopiowane, a po zakończeniu programu wracają zwykłe ikony pulpitu.</value></data>
+  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Pulpit pozostaje taki, jaki jest, dopóki nie umieścisz elementów w ramce lub nie pozwolisz, aby Pickets je uporządkował. Od tej chwili elementy pulpitu są widoczne w ramkach (to, czego nie ma w innej ramce, trafia do ramki {0}). Nic nie jest przenoszone ani kopiowane, a po zakończeniu programu wracają zwykłe ikony pulpitu.</value></data>
 </root>

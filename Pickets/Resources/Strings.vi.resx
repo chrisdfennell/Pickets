@@ -56,6 +56,7 @@
   <data name="Desktop_CreateFenceHere" xml:space="preserve"><value>Tạo khung tại đây</value></data>
   <data name="Desktop_CreateFolderPortalHere" xml:space="preserve"><value>Tạo khung thư mục tại đây…</value></data>
   <data name="Desktop_CreateSystemMonitorHere" xml:space="preserve"><value>Tạo trình theo dõi hệ thống tại đây</value></data>
+  <data name="Desktop_Label" xml:space="preserve"><value>Màn hình nền</value></data>
   <data name="Desktop_Network" xml:space="preserve"><value>Mạng</value></data>
   <data name="Desktop_RecycleBin" xml:space="preserve"><value>Thùng rác</value></data>
   <data name="Desktop_ThisPC" xml:space="preserve"><value>PC này</value></data>
@@ -359,7 +360,7 @@ System: {2}</value></data>
   <data name="Main_BeforeAutoImport" xml:space="preserve"><value>Trước khi tự động nhập</value></data>
   <data name="Main_BeforeDeletingAllFences" xml:space="preserve"><value>Trước khi xóa tất cả khung</value></data>
   <data name="Main_BeforeRestoring" xml:space="preserve"><value>Trước khi khôi phục “{0}”</value></data>
-  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>Trước khi sắp xếp khung Desktop</value></data>
+  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>Trước khi sắp xếp khung {0}</value></data>
   <data name="Main_ChooseAFolderToMirrorAs" xml:space="preserve"><value>Chọn thư mục để hiện dưới dạng khung</value></data>
   <data name="Main_CouldntCheckForUpdates" xml:space="preserve"><value>Không thể kiểm tra bản cập nhật:
 </value></data>
@@ -381,10 +382,10 @@ Không có gì bị xóa khỏi màn hình nền — các mục trong đó sẽ 
   <data name="Main_Layout" xml:space="preserve"><value>Bố cục {0:m}</value></data>
   <data name="Main_Move1ItemToANew" xml:space="preserve"><value>Chuyển 1 mục đến khung mới</value></data>
   <data name="Main_MoveItemsToANewFence" xml:space="preserve"><value>Chuyển {0} mục đến khung mới</value></data>
-  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>Đã chuyển {0} mục từ khung Desktop sang {1} khung.</value></data>
+  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>Đã chuyển {0} mục từ khung {2} sang {1} khung.</value></data>
   <data name="Main_NameThisLayout" xml:space="preserve"><value>Đặt tên cho bố cục này:</value></data>
   <data name="Main_NoDesktopItemsWereFoundTo" xml:space="preserve"><value>Không tìm thấy mục nào trên màn hình nền để sắp xếp.</value></data>
-  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>Không có mục nào trong khung Desktop khớp với quy tắc.</value></data>
+  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>Không có mục nào trong khung {0} khớp với quy tắc.</value></data>
   <data name="Main_Portal" xml:space="preserve"><value>Khung thư mục</value></data>
   <data name="Main_RemovePortal" xml:space="preserve"><value>Gỡ khung thư mục “{0}”</value></data>
   <data name="Main_RemovePortalLabel" xml:space="preserve"><value>Gỡ khung thư mục</value></data>
@@ -400,7 +401,7 @@ Các khung hiện tại sẽ được thay bằng các khung trong bố cục n�
 
 Các khung hiện tại sẽ được thay bằng các khung trong bố cục này, và các quy tắc tự động sắp xếp cũng được thay bằng quy tắc của bố cục. Không có gì trên màn hình nền bị xóa, và bố cục hiện tại được lưu trước để bạn có thể quay lại.</value></data>
   <data name="Main_SaveLayout" xml:space="preserve"><value>Lưu bố cục</value></data>
-  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Sắp xếp khung Desktop</value></data>
+  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Sắp xếp khung {0}</value></data>
   <data name="Main_MonitorName" xml:space="preserve"><value>Hệ thống</value></data>
   <data name="Main_System" xml:space="preserve"><value>Hệ thống ({0})</value></data>
   <data name="Main_TheDamagedFileWasKeptAs" xml:space="preserve"><value>
@@ -580,7 +581,7 @@ Không có gì trên màn hình nền bị xóa.</value></data>
   <data name="Rules_AutoOrganizeNewDesktopItemsUsing" xml:space="preserve"><value>Tự động sắp xếp các mục mới trên màn hình nền theo những quy tắc này</value></data>
   <data name="Rules_AutoOrganizeRules" xml:space="preserve"><value>Quy tắc tự động sắp xếp</value></data>
   <data name="Rules_ChooseAnExistingFence" xml:space="preserve"><value>Chọn khung có sẵn</value></data>
-  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Số ngày, ví dụ 30 (mẹo: dùng “Lưu và sắp xếp khung Desktop ngay” để áp dụng cho các mục đã có)</value></data>
+  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Số ngày, ví dụ 30 (mẹo: dùng “Lưu và sắp xếp khung {0} ngay” để áp dụng cho các mục đã có)</value></data>
   <data name="Rules_DeleteRule" xml:space="preserve"><value>Xóa quy tắc</value></data>
   <data name="Rules_FenceToPutMatchingItemsIn" xml:space="preserve"><value>Khung chứa các mục khớp</value></data>
   <data name="Rules_FileTypesEGPngJpg" xml:space="preserve"><value>Loại tệp, ví dụ .png .jpg .gif</value></data>
@@ -602,11 +603,11 @@ Không có gì trên màn hình nền bị xóa.</value></data>
   <data name="Rules_ResetToDefaults" xml:space="preserve"><value>Đặt lại về mặc định</value></data>
   <data name="Rules_Rule" xml:space="preserve"><value>Quy tắc {0} {1}.</value></data>
   <data name="Rules_RuleNeedsAFenceToPut" xml:space="preserve"><value>Quy tắc {0} cần có khung để đặt các mục vào.</value></data>
-  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Lưu và sắp xếp khung Desktop ngay</value></data>
-  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Lưu, rồi chuyển các mục đã có trong khung Desktop đến nơi các quy tắc này chỉ định</value></data>
+  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Lưu và sắp xếp khung {0} ngay</value></data>
+  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Lưu, rồi chuyển các mục đã có trong khung {0} đến nơi các quy tắc này chỉ định</value></data>
   <data name="Rules_SizeInMBEG100" xml:space="preserve"><value>Kích thước (MB), ví dụ 100</value></data>
   <data name="Rules_WhatThisRuleMatches" xml:space="preserve"><value>Quy tắc này khớp với gì</value></data>
-  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>Khi có mục mới xuất hiện trên màn hình nền, các quy tắc này quyết định mục đó vào khung nào. Quy tắc được kiểm tra từ trên xuống dưới và quy tắc khớp đầu tiên được áp dụng; mục không khớp quy tắc nào sẽ vào khung Desktop. Khung chưa có sẽ được tạo.</value></data>
+  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>Khi có mục mới xuất hiện trên màn hình nền, các quy tắc này quyết định mục đó vào khung nào. Quy tắc được kiểm tra từ trên xuống dưới và quy tắc khớp đầu tiên được áp dụng; mục không khớp quy tắc nào sẽ vào khung {0}. Khung chưa có sẽ được tạo.</value></data>
   <data name="Search_ChooseEnterOpenEscClose" xml:space="preserve"><value>↑↓ chọn · Enter mở · Esc đóng</value></data>
   <data name="Search_NoMatches" xml:space="preserve"><value>Không có kết quả</value></data>
   <data name="Search_Title" xml:space="preserve"><value>Tìm trong khung</value></data>
@@ -742,5 +743,5 @@ Chi tiết nằm trong nhật ký lỗi:
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>để thu gọn; di chuột qua để xem nhanh bên trong. Bấm chuột phải vào tiêu đề để chọn màu, cách sắp xếp và nhiều tùy chọn khác.</value></data>
   <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Muốn bắt đầu nhanh? Pickets có thể sắp xếp màn hình nền của bạn thành các khung Apps, Documents và System. Sau đó bạn có thể sắp xếp lại mọi thứ.</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Màn hình nền của bạn, gọn gàng trong từng khung.</value></data>
-  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Màn hình nền vẫn giữ nguyên cho đến khi bạn đặt các mục vào khung hoặc để Pickets sắp xếp. Từ lúc đó, các mục trên màn hình nền sẽ hiện trong khung (mục nào không thuộc khung khác sẽ hiện trong khung Desktop). Không có gì bị di chuyển hay sao chép, và các biểu tượng màn hình nền bình thường sẽ hiện lại khi bạn thoát.</value></data>
+  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Màn hình nền vẫn giữ nguyên cho đến khi bạn đặt các mục vào khung hoặc để Pickets sắp xếp. Từ lúc đó, các mục trên màn hình nền sẽ hiện trong khung (mục nào không thuộc khung khác sẽ hiện trong khung {0}). Không có gì bị di chuyển hay sao chép, và các biểu tượng màn hình nền bình thường sẽ hiện lại khi bạn thoát.</value></data>
 </root>

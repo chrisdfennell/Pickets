@@ -1,6 +1,6 @@
 # Feature Specification: 25 more interface languages
 
-**Feature Branch**: `058-more-languages`
+**Feature Branch**: `059-more-languages`
 **Created**: 2026-12-27
 **Status**: In progress
 **Input**: Offer Pickets in the languages players of Farming Simulator know from their game, next to US English and Simplified Chinese.

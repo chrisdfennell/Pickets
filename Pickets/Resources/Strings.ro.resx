@@ -56,6 +56,7 @@
   <data name="Desktop_CreateFenceHere" xml:space="preserve"><value>Creare casetă aici</value></data>
   <data name="Desktop_CreateFolderPortalHere" xml:space="preserve"><value>Creare portal de folder aici…</value></data>
   <data name="Desktop_CreateSystemMonitorHere" xml:space="preserve"><value>Creare monitor de sistem aici</value></data>
+  <data name="Desktop_Label" xml:space="preserve"><value>Desktop</value></data>
   <data name="Desktop_Network" xml:space="preserve"><value>Rețea</value></data>
   <data name="Desktop_RecycleBin" xml:space="preserve"><value>Coș de reciclare</value></data>
   <data name="Desktop_ThisPC" xml:space="preserve"><value>Acest PC</value></data>
@@ -359,7 +360,7 @@ System: {2}</value></data>
   <data name="Main_BeforeAutoImport" xml:space="preserve"><value>Înainte de importul automat</value></data>
   <data name="Main_BeforeDeletingAllFences" xml:space="preserve"><value>Înainte de ștergerea tuturor casetelor</value></data>
   <data name="Main_BeforeRestoring" xml:space="preserve"><value>Înainte de restaurarea „{0}”</value></data>
-  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>Înainte de sortarea casetei Desktop</value></data>
+  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>Înainte de sortarea casetei {0}</value></data>
   <data name="Main_ChooseAFolderToMirrorAs" xml:space="preserve"><value>Alegeți un folder de afișat ca portal</value></data>
   <data name="Main_CouldntCheckForUpdates" xml:space="preserve"><value>Nu s-a putut verifica dacă există actualizări:
 </value></data>
@@ -381,10 +382,10 @@ Nu se șterge nimic de pe desktop: elementele ei trec în caseta „{1}”.</val
   <data name="Main_Layout" xml:space="preserve"><value>Aranjament {0:m}</value></data>
   <data name="Main_Move1ItemToANew" xml:space="preserve"><value>Mutare 1 element într-o casetă nouă</value></data>
   <data name="Main_MoveItemsToANewFence" xml:space="preserve"><value>Mutare elemente ({0}) într-o casetă nouă</value></data>
-  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>Elemente mutate din caseta Desktop: {0}. Casete de destinație: {1}.</value></data>
+  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>Elemente mutate din caseta {2}: {0}. Casete de destinație: {1}.</value></data>
   <data name="Main_NameThisLayout" xml:space="preserve"><value>Numele acestui aranjament:</value></data>
   <data name="Main_NoDesktopItemsWereFoundTo" xml:space="preserve"><value>Nu s-au găsit elemente de organizat pe desktop.</value></data>
-  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>Nimic din caseta Desktop nu s-a potrivit cu vreo regulă.</value></data>
+  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>Nimic din caseta {0} nu s-a potrivit cu vreo regulă.</value></data>
   <data name="Main_Portal" xml:space="preserve"><value>Portal</value></data>
   <data name="Main_RemovePortal" xml:space="preserve"><value>Eliminare portal „{0}”</value></data>
   <data name="Main_RemovePortalLabel" xml:space="preserve"><value>Eliminare portal</value></data>
@@ -400,7 +401,7 @@ Casetele curente sunt înlocuite cu cele din acest aranjament. Nu se șterge nim
 
 Casetele curente sunt înlocuite cu cele din acest aranjament, iar regulile de organizare automată, cu regulile lui. Nu se șterge nimic de pe desktop, iar aranjamentul curent se salvează mai întâi, ca să puteți reveni.</value></data>
   <data name="Main_SaveLayout" xml:space="preserve"><value>Salvare aranjament</value></data>
-  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Sortare casetă Desktop</value></data>
+  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Sortare casetă {0}</value></data>
   <data name="Main_MonitorName" xml:space="preserve"><value>Sistem</value></data>
   <data name="Main_System" xml:space="preserve"><value>Sistem ({0})</value></data>
   <data name="Main_TheDamagedFileWasKeptAs" xml:space="preserve"><value>
@@ -580,7 +581,7 @@ Pentru a sări peste weekend, adăugați cuvântul weekdays: 9:00 weekdays</valu
   <data name="Rules_AutoOrganizeNewDesktopItemsUsing" xml:space="preserve"><value>Organizare automată a elementelor noi de pe desktop după aceste reguli</value></data>
   <data name="Rules_AutoOrganizeRules" xml:space="preserve"><value>Reguli de organizare automată</value></data>
   <data name="Rules_ChooseAnExistingFence" xml:space="preserve"><value>Alegeți o casetă existentă</value></data>
-  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Zile, de exemplu 30 (sfat: utilizați „Salvare și sortare casetă Desktop” pentru a aplica regula la ce există deja acolo)</value></data>
+  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Zile, de exemplu 30 (sfat: utilizați „Salvare și sortare casetă {0}” pentru a aplica regula la ce există deja acolo)</value></data>
   <data name="Rules_DeleteRule" xml:space="preserve"><value>Ștergere regulă</value></data>
   <data name="Rules_FenceToPutMatchingItemsIn" xml:space="preserve"><value>Caseta în care se pun elementele potrivite</value></data>
   <data name="Rules_FileTypesEGPngJpg" xml:space="preserve"><value>Tipuri de fișiere, de exemplu .png .jpg .gif</value></data>
@@ -602,11 +603,11 @@ Pentru a sări peste weekend, adăugați cuvântul weekdays: 9:00 weekdays</valu
   <data name="Rules_ResetToDefaults" xml:space="preserve"><value>Resetare la valorile implicite</value></data>
   <data name="Rules_Rule" xml:space="preserve"><value>Regula {0} {1}.</value></data>
   <data name="Rules_RuleNeedsAFenceToPut" xml:space="preserve"><value>Regula {0} are nevoie de o casetă în care să pună elementele.</value></data>
-  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Salvare și sortare casetă Desktop</value></data>
-  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Salvează, apoi mută elementele aflate deja în caseta Desktop acolo unde le trimit aceste reguli</value></data>
+  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Salvare și sortare casetă {0}</value></data>
+  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Salvează, apoi mută elementele aflate deja în caseta {0} acolo unde le trimit aceste reguli</value></data>
   <data name="Rules_SizeInMBEG100" xml:space="preserve"><value>Dimensiune în MB, de exemplu 100</value></data>
   <data name="Rules_WhatThisRuleMatches" xml:space="preserve"><value>Cu ce se potrivește această regulă</value></data>
-  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>Când apare ceva nou pe desktop, aceste reguli hotărăsc în ce casetă ajunge. Sunt verificate de sus în jos și se aplică prima care se potrivește; ce nu se potrivește cu nicio regulă ajunge în caseta Desktop. Dacă o casetă nu există încă, este creată.</value></data>
+  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>Când apare ceva nou pe desktop, aceste reguli hotărăsc în ce casetă ajunge. Sunt verificate de sus în jos și se aplică prima care se potrivește; ce nu se potrivește cu nicio regulă ajunge în caseta {0}. Dacă o casetă nu există încă, este creată.</value></data>
   <data name="Search_ChooseEnterOpenEscClose" xml:space="preserve"><value>↑↓ alegere · Enter deschidere · Esc închidere</value></data>
   <data name="Search_NoMatches" xml:space="preserve"><value>Niciun rezultat</value></data>
   <data name="Search_Title" xml:space="preserve"><value>Căutare în casete</value></data>
@@ -742,5 +743,5 @@ Pentru a reveni la desktopul obișnuit, ieșiți din Pickets de la pictograma di
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>pentru a o restrânge; țineți mouse-ul pe ea pentru a arunca o privire înăuntru. Faceți clic dreapta pe titlu pentru culoare, sortare și altele.</value></data>
   <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Doriți un punct de plecare? Pickets vă poate sorta desktopul în casetele Apps, Documents și System. Puteți rearanja totul după aceea.</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Desktopul dvs., sortat în casete.</value></data>
-  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Desktopul rămâne așa cum este până când puneți elemente într-o casetă sau lăsați Pickets să îl sorteze. De atunci, elementele de pe desktop apar în casete (ce nu este în altă casetă apare în caseta Desktop). Nu se mută și nu se copiază nimic, iar pictogramele obișnuite reapar când ieșiți din Pickets.</value></data>
+  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Desktopul rămâne așa cum este până când puneți elemente într-o casetă sau lăsați Pickets să îl sorteze. De atunci, elementele de pe desktop apar în casete (ce nu este în altă casetă apare în caseta {0}). Nu se mută și nu se copiază nimic, iar pictogramele obișnuite reapar când ieșiți din Pickets.</value></data>
 </root>

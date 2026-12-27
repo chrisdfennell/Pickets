@@ -56,6 +56,7 @@
   <data name="Desktop_CreateFenceHere" xml:space="preserve"><value>在此建立圍欄</value></data>
   <data name="Desktop_CreateFolderPortalHere" xml:space="preserve"><value>在此建立資料夾圍欄…</value></data>
   <data name="Desktop_CreateSystemMonitorHere" xml:space="preserve"><value>在此建立系統監視器</value></data>
+  <data name="Desktop_Label" xml:space="preserve"><value>桌面</value></data>
   <data name="Desktop_Network" xml:space="preserve"><value>網路</value></data>
   <data name="Desktop_RecycleBin" xml:space="preserve"><value>資源回收筒</value></data>
   <data name="Desktop_ThisPC" xml:space="preserve"><value>本機</value></data>
@@ -359,7 +360,7 @@ System：{2}</value></data>
   <data name="Main_BeforeAutoImport" xml:space="preserve"><value>自動匯入前</value></data>
   <data name="Main_BeforeDeletingAllFences" xml:space="preserve"><value>刪除所有圍欄前</value></data>
   <data name="Main_BeforeRestoring" xml:space="preserve"><value>還原「{0}」前</value></data>
-  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>整理 Desktop 圍欄前</value></data>
+  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>整理 {0} 圍欄前</value></data>
   <data name="Main_ChooseAFolderToMirrorAs" xml:space="preserve"><value>選擇要顯示為圍欄的資料夾</value></data>
   <data name="Main_CouldntCheckForUpdates" xml:space="preserve"><value>無法檢查更新：
 </value></data>
@@ -381,10 +382,10 @@ System：{2}</value></data>
   <data name="Main_Layout" xml:space="preserve"><value>版面配置 {0:m}</value></data>
   <data name="Main_Move1ItemToANew" xml:space="preserve"><value>將 1 個項目移至新圍欄</value></data>
   <data name="Main_MoveItemsToANewFence" xml:space="preserve"><value>將 {0} 個項目移至新圍欄</value></data>
-  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>已將 {0} 個項目從 Desktop 圍欄移至 {1} 個圍欄。</value></data>
+  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>已將 {0} 個項目從 {2} 圍欄移至 {1} 個圍欄。</value></data>
   <data name="Main_NameThisLayout" xml:space="preserve"><value>為此版面配置命名：</value></data>
   <data name="Main_NoDesktopItemsWereFoundTo" xml:space="preserve"><value>找不到可整理的桌面項目。</value></data>
-  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>Desktop 圍欄中沒有符合規則的項目。</value></data>
+  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>{0} 圍欄中沒有符合規則的項目。</value></data>
   <data name="Main_Portal" xml:space="preserve"><value>資料夾圍欄</value></data>
   <data name="Main_RemovePortal" xml:space="preserve"><value>移除資料夾圍欄「{0}」</value></data>
   <data name="Main_RemovePortalLabel" xml:space="preserve"><value>移除資料夾圍欄</value></data>
@@ -400,7 +401,7 @@ System：{2}</value></data>
 
 您目前的圍欄會由此版面配置中的圍欄取代，自動整理規則也會由其中的規則取代。桌面上的任何項目都不會被刪除，而且會先儲存目前的版面配置，方便您日後還原。</value></data>
   <data name="Main_SaveLayout" xml:space="preserve"><value>儲存版面配置</value></data>
-  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>整理 Desktop 圍欄</value></data>
+  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>整理 {0} 圍欄</value></data>
   <data name="Main_MonitorName" xml:space="preserve"><value>系統</value></data>
   <data name="Main_System" xml:space="preserve"><value>系統 ({0})</value></data>
   <data name="Main_TheDamagedFileWasKeptAs" xml:space="preserve"><value>
@@ -580,7 +581,7 @@ System：{2}</value></data>
   <data name="Rules_AutoOrganizeNewDesktopItemsUsing" xml:space="preserve"><value>使用這些規則自動整理新的桌面項目</value></data>
   <data name="Rules_AutoOrganizeRules" xml:space="preserve"><value>自動整理規則</value></data>
   <data name="Rules_ChooseAnExistingFence" xml:space="preserve"><value>選擇現有的圍欄</value></data>
-  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>天數，例如 30 (提示：使用「儲存並立即整理 Desktop 圍欄」可套用到現有項目)</value></data>
+  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>天數，例如 30 (提示：使用「儲存並立即整理 {0} 圍欄」可套用到現有項目)</value></data>
   <data name="Rules_DeleteRule" xml:space="preserve"><value>刪除規則</value></data>
   <data name="Rules_FenceToPutMatchingItemsIn" xml:space="preserve"><value>符合的項目要放入的圍欄</value></data>
   <data name="Rules_FileTypesEGPngJpg" xml:space="preserve"><value>檔案類型，例如 .png .jpg .gif</value></data>
@@ -602,11 +603,11 @@ System：{2}</value></data>
   <data name="Rules_ResetToDefaults" xml:space="preserve"><value>重設為預設值</value></data>
   <data name="Rules_Rule" xml:space="preserve"><value>規則 {0}：{1}。</value></data>
   <data name="Rules_RuleNeedsAFenceToPut" xml:space="preserve"><value>規則 {0} 需要指定放置項目的圍欄。</value></data>
-  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>儲存並立即整理 Desktop 圍欄</value></data>
-  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>儲存後，依這些規則移動 Desktop 圍欄中現有的項目</value></data>
+  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>儲存並立即整理 {0} 圍欄</value></data>
+  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>儲存後，依這些規則移動 {0} 圍欄中現有的項目</value></data>
   <data name="Rules_SizeInMBEG100" xml:space="preserve"><value>大小 (MB)，例如 100</value></data>
   <data name="Rules_WhatThisRuleMatches" xml:space="preserve"><value>此規則的比對條件</value></data>
-  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>桌面上出現新項目時，這些規則會決定放入哪個圍欄。規則由上而下檢查，並採用第一個符合的規則；不符合任何規則的項目會放入 Desktop 圍欄。若圍欄尚不存在，則會自動建立。</value></data>
+  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>桌面上出現新項目時，這些規則會決定放入哪個圍欄。規則由上而下檢查，並採用第一個符合的規則；不符合任何規則的項目會放入 {0} 圍欄。若圍欄尚不存在，則會自動建立。</value></data>
   <data name="Search_ChooseEnterOpenEscClose" xml:space="preserve"><value>↑↓ 選擇 · Enter 開啟 · Esc 關閉</value></data>
   <data name="Search_NoMatches" xml:space="preserve"><value>沒有相符的項目</value></data>
   <data name="Search_Title" xml:space="preserve"><value>搜尋圍欄</value></data>
@@ -742,5 +743,5 @@ System：{2}</value></data>
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>可將其收合；將滑鼠停留在上方可查看內容。以滑鼠右鍵按一下標題，可設定色彩、排序等。</value></data>
   <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>想要快速上手嗎？Pickets 可將您的桌面整理成 Apps、Documents 和 System 圍欄。之後您可以隨意重新排列。</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>您的桌面，以圍欄整理得井然有序。</value></data>
-  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>在您將項目放入圍欄或讓 Pickets 整理之前，桌面會維持原狀。之後，您的桌面項目會顯示在圍欄中 (不在其他圍欄中的項目會顯示在 Desktop 圍欄)。不會移動或複製任何項目，結束 Pickets 後，一般的桌面圖示就會恢復。</value></data>
+  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>在您將項目放入圍欄或讓 Pickets 整理之前，桌面會維持原狀。之後，您的桌面項目會顯示在圍欄中 (不在其他圍欄中的項目會顯示在 {0} 圍欄)。不會移動或複製任何項目，結束 Pickets 後，一般的桌面圖示就會恢復。</value></data>
 </root>

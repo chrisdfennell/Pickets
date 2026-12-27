@@ -56,6 +56,7 @@
   <data name="Desktop_CreateFenceHere" xml:space="preserve"><value>Opprett ramme her</value></data>
   <data name="Desktop_CreateFolderPortalHere" xml:space="preserve"><value>Opprett mappeportal her…</value></data>
   <data name="Desktop_CreateSystemMonitorHere" xml:space="preserve"><value>Opprett systemmonitor her</value></data>
+  <data name="Desktop_Label" xml:space="preserve"><value>Skrivebord</value></data>
   <data name="Desktop_Network" xml:space="preserve"><value>Nettverk</value></data>
   <data name="Desktop_RecycleBin" xml:space="preserve"><value>Papirkurv</value></data>
   <data name="Desktop_ThisPC" xml:space="preserve"><value>Denne PC-en</value></data>
@@ -359,7 +360,7 @@ System: {2}</value></data>
   <data name="Main_BeforeAutoImport" xml:space="preserve"><value>Før autoimport</value></data>
   <data name="Main_BeforeDeletingAllFences" xml:space="preserve"><value>Før sletting av alle rammer</value></data>
   <data name="Main_BeforeRestoring" xml:space="preserve"><value>Før gjenoppretting av «{0}»</value></data>
-  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>Før sortering av rammen Desktop</value></data>
+  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>Før sortering av rammen {0}</value></data>
   <data name="Main_ChooseAFolderToMirrorAs" xml:space="preserve"><value>Velg en mappe som skal vises som portal</value></data>
   <data name="Main_CouldntCheckForUpdates" xml:space="preserve"><value>Kan ikke se etter oppdateringer:
 </value></data>
@@ -381,10 +382,10 @@ Ingenting slettes fra skrivebordet – elementene flyttes til rammen «{1}».</v
   <data name="Main_Layout" xml:space="preserve"><value>Oppsett {0:m}</value></data>
   <data name="Main_Move1ItemToANew" xml:space="preserve"><value>Flytt 1 element til en ny ramme</value></data>
   <data name="Main_MoveItemsToANewFence" xml:space="preserve"><value>Flytt {0} elementer til en ny ramme</value></data>
-  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>Rammen Desktop er sortert. Elementer flyttet: {0}. Rammer de ble flyttet til: {1}.</value></data>
+  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>Rammen {2} er sortert. Elementer flyttet: {0}. Rammer de ble flyttet til: {1}.</value></data>
   <data name="Main_NameThisLayout" xml:space="preserve"><value>Gi oppsettet et navn:</value></data>
   <data name="Main_NoDesktopItemsWereFoundTo" xml:space="preserve"><value>Fant ingen elementer på skrivebordet å ordne.</value></data>
-  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>Ingenting i rammen Desktop samsvarte med en regel.</value></data>
+  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>Ingenting i rammen {0} samsvarte med en regel.</value></data>
   <data name="Main_Portal" xml:space="preserve"><value>Portal</value></data>
   <data name="Main_RemovePortal" xml:space="preserve"><value>Fjern portalen «{0}»</value></data>
   <data name="Main_RemovePortalLabel" xml:space="preserve"><value>Fjern portal</value></data>
@@ -400,7 +401,7 @@ Rammene du har nå, erstattes med rammene i dette oppsettet. Ingenting på skriv
 
 Rammene du har nå, erstattes med rammene i dette oppsettet, og sorteringsreglene dine med reglene i det. Ingenting på skrivebordet slettes, og det gjeldende oppsettet lagres først, så du kan gå tilbake.</value></data>
   <data name="Main_SaveLayout" xml:space="preserve"><value>Lagre oppsett</value></data>
-  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Sorter rammen Desktop</value></data>
+  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Sorter rammen {0}</value></data>
   <data name="Main_MonitorName" xml:space="preserve"><value>System</value></data>
   <data name="Main_System" xml:space="preserve"><value>System ({0})</value></data>
   <data name="Main_TheDamagedFileWasKeptAs" xml:space="preserve"><value>
@@ -580,7 +581,7 @@ Skriv slik for å hoppe over helger: 9:00 weekdays</value></data>
   <data name="Rules_AutoOrganizeNewDesktopItemsUsing" xml:space="preserve"><value>Sorter nye skrivebordselementer automatisk med disse reglene</value></data>
   <data name="Rules_AutoOrganizeRules" xml:space="preserve"><value>Sorteringsregler</value></data>
   <data name="Rules_ChooseAnExistingFence" xml:space="preserve"><value>Velg en eksisterende ramme</value></data>
-  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Dager, f.eks. 30 (tips: bruk «Lagre og sorter Desktop nå» for å bruke regelen på det som allerede er der)</value></data>
+  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Dager, f.eks. 30 (tips: bruk «Lagre og sorter {0} nå» for å bruke regelen på det som allerede er der)</value></data>
   <data name="Rules_DeleteRule" xml:space="preserve"><value>Slett regel</value></data>
   <data name="Rules_FenceToPutMatchingItemsIn" xml:space="preserve"><value>Ramme for elementer som samsvarer</value></data>
   <data name="Rules_FileTypesEGPngJpg" xml:space="preserve"><value>Filtyper, f.eks. .png .jpg .gif</value></data>
@@ -602,11 +603,11 @@ Skriv slik for å hoppe over helger: 9:00 weekdays</value></data>
   <data name="Rules_ResetToDefaults" xml:space="preserve"><value>Tilbakestill til standard</value></data>
   <data name="Rules_Rule" xml:space="preserve"><value>Regel {0} {1}.</value></data>
   <data name="Rules_RuleNeedsAFenceToPut" xml:space="preserve"><value>Regel {0} trenger en ramme å legge elementene i.</value></data>
-  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Lagre og sorter Desktop nå</value></data>
-  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Lagre, og flytt deretter elementene i rammen Desktop dit disse reglene sier</value></data>
+  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Lagre og sorter {0} nå</value></data>
+  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Lagre, og flytt deretter elementene i rammen {0} dit disse reglene sier</value></data>
   <data name="Rules_SizeInMBEG100" xml:space="preserve"><value>Størrelse i MB, f.eks. 100</value></data>
   <data name="Rules_WhatThisRuleMatches" xml:space="preserve"><value>Hva regelen gjelder for</value></data>
-  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>Når noe nytt dukker opp på skrivebordet, avgjør disse reglene hvilken ramme det havner i. De sjekkes ovenfra og ned, og den første som passer, gjelder. Det ingen regel passer for, havner i rammen Desktop. En ramme som ikke finnes ennå, blir opprettet.</value></data>
+  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>Når noe nytt dukker opp på skrivebordet, avgjør disse reglene hvilken ramme det havner i. De sjekkes ovenfra og ned, og den første som passer, gjelder. Det ingen regel passer for, havner i rammen {0}. En ramme som ikke finnes ennå, blir opprettet.</value></data>
   <data name="Search_ChooseEnterOpenEscClose" xml:space="preserve"><value>↑↓ velg · Enter åpne · Esc lukk</value></data>
   <data name="Search_NoMatches" xml:space="preserve"><value>Ingen treff</value></data>
   <data name="Search_Title" xml:space="preserve"><value>Søk i rammer</value></data>
@@ -742,5 +743,5 @@ Avslutt Pickets fra ikonet i systemstatusfeltet for å få tilbake det vanlige s
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>for å folde den sammen. Hold musepekeren over den for å kikke inn. Høyreklikk på tittelen for farge, sortering og mer.</value></data>
   <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Vil du ha en rask start? Pickets kan sortere skrivebordet i rammene Apps, Documents og System. Du kan flytte på alt etterpå.</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Skrivebordet ditt, sortert i rammer.</value></data>
-  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Skrivebordet forblir som det er til du legger elementer i en ramme eller lar Pickets sortere det. Fra da av vises skrivebordselementene i rammer (det som ikke er i en annen ramme, vises i rammen Desktop). Ingenting flyttes eller kopieres, og de vanlige skrivebordsikonene kommer tilbake når du avslutter.</value></data>
+  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Skrivebordet forblir som det er til du legger elementer i en ramme eller lar Pickets sortere det. Fra da av vises skrivebordselementene i rammer (det som ikke er i en annen ramme, vises i rammen {0}). Ingenting flyttes eller kopieres, og de vanlige skrivebordsikonene kommer tilbake når du avslutter.</value></data>
 </root>

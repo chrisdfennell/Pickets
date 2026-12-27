@@ -43,12 +43,47 @@ namespace Pickets.UiTests.Specs
                 Click(Retry(() => FindWindow(app.Id, "Pickets", HasButton(FirstRun.Text("Dialog_OK")))), FirstRun.Text("Dialog_OK"));
                 WaitForWindow(app.Id, FirstRun.Fence("Apps"));
                 Thread.Sleep(1000);
-                Assert.True(FindWindow(app.Id, FirstRun.Fence("Desktop")) == null, "DESK-041 other fences hold everything: no Desktop fence");
+                Assert.True(FindWindow(app.Id, FirstRun.Fence(FirstRun.Text("Desktop_Label"))) == null, "DESK-041 other fences hold everything: no Desktop fence");
 
                 Quit(app);
                 using var saved = ReadConfig(data);
                 Assert.True(saved.RootElement.GetProperty("Options").GetProperty("DesktopTakenOver").GetBoolean(),
                     "DESK-004 Auto-Import from the welcome takes over and saves DesktopTakenOver true");
+            }
+            finally { Cleanup(app); }
+        }
+
+        [Theory]
+        [InlineData("Work", "桌面")]
+        [InlineData("桌面", "Desktop")]
+        public void Desktop_label_keeps_unassigned_items_in_the_original_fence(string other, string label)
+        {
+            var (sandbox, desktop, data) = NewSandbox();
+            var mine = Write(desktop, "Mine.txt");
+            var loose = Write(desktop, "Loose.txt");
+            WriteConfig(data, new
+            {
+                Fences = new[]
+                {
+                    new { Name = "Desktop", ItemPaths = Array.Empty<string>() },
+                    new { Name = other, ItemPaths = new[] { mine } },
+                },
+                Options = new { Language = "zh-Hans", CheckForUpdates = false, DesktopTakenOver = true, AutoOrganize = false },
+            });
+
+            using var app = Start(sandbox);
+            try
+            {
+                var window = WaitForWindow(app.Id, label + " 分区");
+                // DESK-042 the list uses the visible label and still holds unassigned items
+                Assert.Equal(new[] { "Loose.txt" }, TileNames(window, label));
+                Assert.Equal(new[] { "Mine.txt" }, TileNames(WaitForWindow(app.Id, other + " 分区"), other));
+                Quit(app);
+                using var saved = ReadConfig(data);
+                var fences = saved.RootElement.GetProperty("Fences").EnumerateArray().ToDictionary(f => f.GetProperty("Name").GetString()!, Items);
+                Assert.Equal(new[] { loose }, fences["Desktop"]);
+                Assert.Equal(new[] { mine }, fences[other]);
+                Assert.True(File.Exists(mine) && File.Exists(loose));
             }
             finally { Cleanup(app); }
         }
@@ -292,7 +327,7 @@ namespace Pickets.UiTests.Specs
                 var text = Text(box);
                 Assert.True(text.Contains(CouldNot),
                     "DESK-020 / DESK-022 in a sandbox it leaves the real desktop alone and says it couldn't: " + text);
-                Assert.True(FindWindow(app.Id, FirstRun.Fence("Desktop")) == null && FindWindow(app.Id, FirstRun.Text("Welcome_Title")) == null,
+                Assert.True(FindWindow(app.Id, FirstRun.Fence(FirstRun.Text("Desktop_Label"))) == null && FindWindow(app.Id, FirstRun.Text("Welcome_Title")) == null,
                     "DESK-020 no fences, no welcome");
                 Click(box, "OK");
                 Assert.True(app.WaitForExit(20000), "DESK-020 it quits after the message");
@@ -1077,6 +1112,8 @@ namespace Pickets.UiTests.Specs
         private static AutomationElement WaitForWindow(int processId, string name) =>
             Retry(() => AutomationElement.RootElement.FindFirst(TreeScope.Children, new AndCondition(
                 new PropertyCondition(AutomationElement.ProcessIdProperty, processId),
+                // At startup the same handle can first appear as a Win32 window with no children.
+                new PropertyCondition(AutomationElement.FrameworkIdProperty, "WPF"),
                 new PropertyCondition(AutomationElement.NameProperty, name))), timeoutMs: 30000);
 
         private static T Retry<T>(Func<T?> attempt, int timeoutMs = 10000) where T : class

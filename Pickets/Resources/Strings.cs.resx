@@ -56,6 +56,7 @@
   <data name="Desktop_CreateFenceHere" xml:space="preserve"><value>Vytvořit rámeček zde</value></data>
   <data name="Desktop_CreateFolderPortalHere" xml:space="preserve"><value>Vytvořit portál složky zde…</value></data>
   <data name="Desktop_CreateSystemMonitorHere" xml:space="preserve"><value>Vytvořit monitor systému zde</value></data>
+  <data name="Desktop_Label" xml:space="preserve"><value>Plocha</value></data>
   <data name="Desktop_Network" xml:space="preserve"><value>Síť</value></data>
   <data name="Desktop_RecycleBin" xml:space="preserve"><value>Koš</value></data>
   <data name="Desktop_ThisPC" xml:space="preserve"><value>Tento počítač</value></data>
@@ -359,7 +360,7 @@ System: {2}</value></data>
   <data name="Main_BeforeAutoImport" xml:space="preserve"><value>Před automatickým importem</value></data>
   <data name="Main_BeforeDeletingAllFences" xml:space="preserve"><value>Před odstraněním všech rámečků</value></data>
   <data name="Main_BeforeRestoring" xml:space="preserve"><value>Před obnovením „{0}“</value></data>
-  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>Před roztříděním rámečku Desktop</value></data>
+  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>Před roztříděním rámečku {0}</value></data>
   <data name="Main_ChooseAFolderToMirrorAs" xml:space="preserve"><value>Zvolte složku, kterou má portál zobrazovat</value></data>
   <data name="Main_CouldntCheckForUpdates" xml:space="preserve"><value>Aktualizace se nepodařilo vyhledat:
 </value></data>
@@ -381,10 +382,10 @@ Z plochy se nic neodstraní – položky se přesunou do rámečku „{1}“.</v
   <data name="Main_Layout" xml:space="preserve"><value>Rozložení {0:m}</value></data>
   <data name="Main_Move1ItemToANew" xml:space="preserve"><value>Přesunout 1 položku do nového rámečku</value></data>
   <data name="Main_MoveItemsToANewFence" xml:space="preserve"><value>Přesunout položky ({0}) do nového rámečku</value></data>
-  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>Položky přesunuté z rámečku Desktop: {0}. Cílové rámečky: {1}.</value></data>
+  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>Položky přesunuté z rámečku {2}: {0}. Cílové rámečky: {1}.</value></data>
   <data name="Main_NameThisLayout" xml:space="preserve"><value>Pojmenujte toto rozložení:</value></data>
   <data name="Main_NoDesktopItemsWereFoundTo" xml:space="preserve"><value>Na ploše nebyly nalezeny žádné položky k uspořádání.</value></data>
-  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>Žádná položka v rámečku Desktop neodpovídá pravidlům.</value></data>
+  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>Žádná položka v rámečku {0} neodpovídá pravidlům.</value></data>
   <data name="Main_Portal" xml:space="preserve"><value>Portál</value></data>
   <data name="Main_RemovePortal" xml:space="preserve"><value>Odebrat portál „{0}“</value></data>
   <data name="Main_RemovePortalLabel" xml:space="preserve"><value>Odebrat portál</value></data>
@@ -400,7 +401,7 @@ Aktuální rámečky se nahradí rámečky z tohoto rozložení. Z plochy se nic
 
 Aktuální rámečky a pravidla uspořádání se nahradí rámečky a pravidly z tohoto rozložení. Z plochy se nic neodstraní a aktuální rozložení se nejdřív uloží, takže se k němu můžete vrátit.</value></data>
   <data name="Main_SaveLayout" xml:space="preserve"><value>Uložit rozložení</value></data>
-  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Roztřídit rámeček Desktop</value></data>
+  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Roztřídit rámeček {0}</value></data>
   <data name="Main_MonitorName" xml:space="preserve"><value>Systém</value></data>
   <data name="Main_System" xml:space="preserve"><value>Systém ({0})</value></data>
   <data name="Main_TheDamagedFileWasKeptAs" xml:space="preserve"><value>
@@ -580,7 +581,7 @@ Pro vynechání víkendů připište weekdays: 9:00 weekdays</value></data>
   <data name="Rules_AutoOrganizeNewDesktopItemsUsing" xml:space="preserve"><value>Automaticky uspořádat nové položky plochy podle těchto pravidel</value></data>
   <data name="Rules_AutoOrganizeRules" xml:space="preserve"><value>Pravidla uspořádání</value></data>
   <data name="Rules_ChooseAnExistingFence" xml:space="preserve"><value>Zvolit existující rámeček</value></data>
-  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Dny, např. 30 (tip: na stávající položky pravidlo použijete tlačítkem „Uložit a roztřídit rámeček Desktop“)</value></data>
+  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Dny, např. 30 (tip: na stávající položky pravidlo použijete tlačítkem „Uložit a roztřídit rámeček {0}“)</value></data>
   <data name="Rules_DeleteRule" xml:space="preserve"><value>Odstranit pravidlo</value></data>
   <data name="Rules_FenceToPutMatchingItemsIn" xml:space="preserve"><value>Rámeček, do kterého přijdou odpovídající položky</value></data>
   <data name="Rules_FileTypesEGPngJpg" xml:space="preserve"><value>Typy souborů, např. .png .jpg .gif</value></data>
@@ -602,11 +603,11 @@ Pro vynechání víkendů připište weekdays: 9:00 weekdays</value></data>
   <data name="Rules_ResetToDefaults" xml:space="preserve"><value>Obnovit výchozí</value></data>
   <data name="Rules_Rule" xml:space="preserve"><value>Pravidlo {0} {1}.</value></data>
   <data name="Rules_RuleNeedsAFenceToPut" xml:space="preserve"><value>Pravidlo {0} potřebuje rámeček, do kterého má položky dávat.</value></data>
-  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Uložit a roztřídit rámeček Desktop</value></data>
-  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Uložit a potom přesunout položky z rámečku Desktop tam, kam patří podle těchto pravidel</value></data>
+  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Uložit a roztřídit rámeček {0}</value></data>
+  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Uložit a potom přesunout položky z rámečku {0} tam, kam patří podle těchto pravidel</value></data>
   <data name="Rules_SizeInMBEG100" xml:space="preserve"><value>Velikost v MB, např. 100</value></data>
   <data name="Rules_WhatThisRuleMatches" xml:space="preserve"><value>Čemu pravidlo odpovídá</value></data>
-  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>Když se na ploše objeví něco nového, tato pravidla určí, do kterého rámečku to přijde. Procházejí se shora dolů a platí první, které odpovídá; co neodpovídá žádnému, přijde do rámečku Desktop. Rámeček, který ještě neexistuje, se vytvoří.</value></data>
+  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>Když se na ploše objeví něco nového, tato pravidla určí, do kterého rámečku to přijde. Procházejí se shora dolů a platí první, které odpovídá; co neodpovídá žádnému, přijde do rámečku {0}. Rámeček, který ještě neexistuje, se vytvoří.</value></data>
   <data name="Search_ChooseEnterOpenEscClose" xml:space="preserve"><value>↑↓ vybrat · Enter otevřít · Esc zavřít</value></data>
   <data name="Search_NoMatches" xml:space="preserve"><value>Nic nenalezeno</value></data>
   <data name="Search_Title" xml:space="preserve"><value>Hledat v rámečcích</value></data>
@@ -742,5 +743,5 @@ Pokud chcete zpět normální plochu, ukončete Pickets pomocí ikony v oznamova
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>ho sbalíte; najetím myší nahlédnete dovnitř. Kliknutím pravým tlačítkem na název nastavíte barvu, řazení a další.</value></data>
   <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Chcete začít rychleji? Pickets může plochu roztřídit do rámečků Apps, Documents a System. Potom si můžete všechno přeskládat.</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Vaše plocha, roztříděná do rámečků.</value></data>
-  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Plocha zůstane, jak je, dokud nedáte položky do rámečku nebo je nenecháte Pickets roztřídit. Od té chvíle se položky plochy zobrazují v rámečcích (co není v jiném rámečku, najdete v rámečku Desktop). Nic se nepřesouvá ani nekopíruje a po ukončení se vrátí běžné ikony plochy.</value></data>
+  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Plocha zůstane, jak je, dokud nedáte položky do rámečku nebo je nenecháte Pickets roztřídit. Od té chvíle se položky plochy zobrazují v rámečcích (co není v jiném rámečku, najdete v rámečku {0}). Nic se nepřesouvá ani nekopíruje a po ukončení se vrátí běžné ikony plochy.</value></data>
 </root>

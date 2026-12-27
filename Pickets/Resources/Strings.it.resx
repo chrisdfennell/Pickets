@@ -56,6 +56,7 @@
   <data name="Desktop_CreateFenceHere" xml:space="preserve"><value>Crea riquadro qui</value></data>
   <data name="Desktop_CreateFolderPortalHere" xml:space="preserve"><value>Crea portale cartella qui…</value></data>
   <data name="Desktop_CreateSystemMonitorHere" xml:space="preserve"><value>Crea monitor di sistema qui</value></data>
+  <data name="Desktop_Label" xml:space="preserve"><value>Desktop</value></data>
   <data name="Desktop_Network" xml:space="preserve"><value>Rete</value></data>
   <data name="Desktop_RecycleBin" xml:space="preserve"><value>Cestino</value></data>
   <data name="Desktop_ThisPC" xml:space="preserve"><value>Questo PC</value></data>
@@ -359,7 +360,7 @@ Sistema: {2}</value></data>
   <data name="Main_BeforeAutoImport" xml:space="preserve"><value>Prima dell’importazione automatica</value></data>
   <data name="Main_BeforeDeletingAllFences" xml:space="preserve"><value>Prima di eliminare tutti i riquadri</value></data>
   <data name="Main_BeforeRestoring" xml:space="preserve"><value>Prima di ripristinare “{0}”</value></data>
-  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>Prima di ordinare il riquadro Desktop</value></data>
+  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>Prima di ordinare il riquadro {0}</value></data>
   <data name="Main_ChooseAFolderToMirrorAs" xml:space="preserve"><value>Scegli una cartella da mostrare in un portale</value></data>
   <data name="Main_CouldntCheckForUpdates" xml:space="preserve"><value>Non è stato possibile verificare gli aggiornamenti:
 </value></data>
@@ -381,10 +382,10 @@ Dal desktop non viene eliminato nulla: i suoi elementi passano al riquadro “{1
   <data name="Main_Layout" xml:space="preserve"><value>Layout {0:m}</value></data>
   <data name="Main_Move1ItemToANew" xml:space="preserve"><value>Sposta 1 elemento in un nuovo riquadro</value></data>
   <data name="Main_MoveItemsToANewFence" xml:space="preserve"><value>Sposta {0} elementi in un nuovo riquadro</value></data>
-  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>Elementi spostati dal riquadro Desktop: {0}. Riquadri di destinazione: {1}.</value></data>
+  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>Elementi spostati dal riquadro {2}: {0}. Riquadri di destinazione: {1}.</value></data>
   <data name="Main_NameThisLayout" xml:space="preserve"><value>Nome del layout:</value></data>
   <data name="Main_NoDesktopItemsWereFoundTo" xml:space="preserve"><value>Sul desktop non ci sono elementi da organizzare.</value></data>
-  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>Nel riquadro Desktop nulla corrisponde a una regola.</value></data>
+  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>Nel riquadro {0} nulla corrisponde a una regola.</value></data>
   <data name="Main_Portal" xml:space="preserve"><value>Portale</value></data>
   <data name="Main_RemovePortal" xml:space="preserve"><value>Rimuovi il portale “{0}”</value></data>
   <data name="Main_RemovePortalLabel" xml:space="preserve"><value>Rimuovi portale</value></data>
@@ -400,7 +401,7 @@ I riquadri attuali vengono sostituiti da quelli di questo layout. Dal desktop no
 
 I riquadri attuali vengono sostituiti da quelli di questo layout, e le regole di organizzazione automatica dalle sue. Dal desktop non viene eliminato nulla e prima viene salvato il layout attuale, così puoi tornare indietro.</value></data>
   <data name="Main_SaveLayout" xml:space="preserve"><value>Salva layout</value></data>
-  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Ordina il riquadro Desktop</value></data>
+  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Ordina il riquadro {0}</value></data>
   <data name="Main_MonitorName" xml:space="preserve"><value>Sistema</value></data>
   <data name="Main_System" xml:space="preserve"><value>Sistema ({0})</value></data>
   <data name="Main_TheDamagedFileWasKeptAs" xml:space="preserve"><value>
@@ -580,7 +581,7 @@ Per escludere i fine settimana aggiungi la parola weekdays: 9:00 weekdays</value
   <data name="Rules_AutoOrganizeNewDesktopItemsUsing" xml:space="preserve"><value>Organizza automaticamente i nuovi elementi del desktop con queste regole</value></data>
   <data name="Rules_AutoOrganizeRules" xml:space="preserve"><value>Regole di organizzazione automatica</value></data>
   <data name="Rules_ChooseAnExistingFence" xml:space="preserve"><value>Scegli un riquadro esistente</value></data>
-  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Giorni, ad esempio 30 (suggerimento: “Salva e ordina il riquadro Desktop” applica la regola a ciò che c’è già)</value></data>
+  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Giorni, ad esempio 30 (suggerimento: “Salva e ordina il riquadro {0}” applica la regola a ciò che c’è già)</value></data>
   <data name="Rules_DeleteRule" xml:space="preserve"><value>Elimina regola</value></data>
   <data name="Rules_FenceToPutMatchingItemsIn" xml:space="preserve"><value>Riquadro in cui mettere gli elementi corrispondenti</value></data>
   <data name="Rules_FileTypesEGPngJpg" xml:space="preserve"><value>Tipi di file, ad esempio .png .jpg .gif</value></data>
@@ -602,11 +603,11 @@ Per escludere i fine settimana aggiungi la parola weekdays: 9:00 weekdays</value
   <data name="Rules_ResetToDefaults" xml:space="preserve"><value>Ripristina predefinite</value></data>
   <data name="Rules_Rule" xml:space="preserve"><value>La regola {0} {1}.</value></data>
   <data name="Rules_RuleNeedsAFenceToPut" xml:space="preserve"><value>La regola {0} richiede un riquadro in cui mettere gli elementi.</value></data>
-  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Salva e ordina il riquadro Desktop</value></data>
-  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Salva, poi sposta gli elementi già presenti nel riquadro Desktop dove indicano queste regole</value></data>
+  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Salva e ordina il riquadro {0}</value></data>
+  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Salva, poi sposta gli elementi già presenti nel riquadro {0} dove indicano queste regole</value></data>
   <data name="Rules_SizeInMBEG100" xml:space="preserve"><value>Dimensione in MB, ad esempio 100</value></data>
   <data name="Rules_WhatThisRuleMatches" xml:space="preserve"><value>A cosa si applica la regola</value></data>
-  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>Quando sul desktop compare qualcosa di nuovo, queste regole decidono in quale riquadro va. Vengono lette dall’alto in basso e vale la prima che corrisponde; ciò che non corrisponde a nessuna regola va nel riquadro Desktop. Se un riquadro non esiste ancora, viene creato.</value></data>
+  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>Quando sul desktop compare qualcosa di nuovo, queste regole decidono in quale riquadro va. Vengono lette dall’alto in basso e vale la prima che corrisponde; ciò che non corrisponde a nessuna regola va nel riquadro {0}. Se un riquadro non esiste ancora, viene creato.</value></data>
   <data name="Search_ChooseEnterOpenEscClose" xml:space="preserve"><value>↑↓ scegli · Invio apri · Esc chiudi</value></data>
   <data name="Search_NoMatches" xml:space="preserve"><value>Nessun risultato</value></data>
   <data name="Search_Title" xml:space="preserve"><value>Cerca nei riquadri</value></data>
@@ -742,5 +743,5 @@ Per riavere il desktop normale, esci da Pickets dalla sua icona nell’area di n
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>per comprimerlo; passaci sopra con il mouse per sbirciare all’interno. Fai clic destro sul titolo per colore, ordinamento e altro.</value></data>
   <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Vuoi partire avvantaggiato? Pickets può ordinare il desktop nei riquadri Apps, Documents e System. Potrai risistemare tutto in seguito.</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Il tuo desktop, ordinato in riquadri.</value></data>
-  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Il desktop resta com’è finché non metti elementi in un riquadro o lasci che sia Pickets a ordinarlo. Da quel momento gli elementi del desktop vengono mostrati nei riquadri (ciò che non è in un altro riquadro compare nel riquadro Desktop). Nulla viene spostato o copiato, e quando esci da Pickets tornano le normali icone.</value></data>
+  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Il desktop resta com’è finché non metti elementi in un riquadro o lasci che sia Pickets a ordinarlo. Da quel momento gli elementi del desktop vengono mostrati nei riquadri (ciò che non è in un altro riquadro compare nel riquadro {0}). Nulla viene spostato o copiato, e quando esci da Pickets tornano le normali icone.</value></data>
 </root>

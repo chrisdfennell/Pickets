@@ -56,6 +56,7 @@
   <data name="Desktop_CreateFenceHere" xml:space="preserve"><value>Créer un cadre ici</value></data>
   <data name="Desktop_CreateFolderPortalHere" xml:space="preserve"><value>Créer un portail de dossier ici…</value></data>
   <data name="Desktop_CreateSystemMonitorHere" xml:space="preserve"><value>Créer un moniteur système ici</value></data>
+  <data name="Desktop_Label" xml:space="preserve"><value>Bureau</value></data>
   <data name="Desktop_Network" xml:space="preserve"><value>Réseau</value></data>
   <data name="Desktop_RecycleBin" xml:space="preserve"><value>Corbeille</value></data>
   <data name="Desktop_ThisPC" xml:space="preserve"><value>Ce PC</value></data>
@@ -359,7 +360,7 @@ Système : {2}</value></data>
   <data name="Main_BeforeAutoImport" xml:space="preserve"><value>Avant l’importation automatique</value></data>
   <data name="Main_BeforeDeletingAllFences" xml:space="preserve"><value>Avant la suppression de tous les cadres</value></data>
   <data name="Main_BeforeRestoring" xml:space="preserve"><value>Avant la restauration de « {0} »</value></data>
-  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>Avant le tri du cadre Desktop</value></data>
+  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>Avant le tri du cadre {0}</value></data>
   <data name="Main_ChooseAFolderToMirrorAs" xml:space="preserve"><value>Choisir un dossier à afficher dans un portail</value></data>
   <data name="Main_CouldntCheckForUpdates" xml:space="preserve"><value>Impossible de rechercher les mises à jour :
 </value></data>
@@ -381,10 +382,10 @@ Rien n’est supprimé de votre Bureau : ses éléments passent dans le cadre 
   <data name="Main_Layout" xml:space="preserve"><value>Disposition {0:m}</value></data>
   <data name="Main_Move1ItemToANew" xml:space="preserve"><value>Déplacer 1 élément vers un nouveau cadre</value></data>
   <data name="Main_MoveItemsToANewFence" xml:space="preserve"><value>Déplacer {0} éléments vers un nouveau cadre</value></data>
-  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>Éléments sortis du cadre Desktop : {0}. Cadres de destination : {1}.</value></data>
+  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>Éléments sortis du cadre {2} : {0}. Cadres de destination : {1}.</value></data>
   <data name="Main_NameThisLayout" xml:space="preserve"><value>Nom de cette disposition :</value></data>
   <data name="Main_NoDesktopItemsWereFoundTo" xml:space="preserve"><value>Aucun élément à ranger sur le Bureau.</value></data>
-  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>Rien dans le cadre Desktop ne correspond à une règle.</value></data>
+  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>Rien dans le cadre {0} ne correspond à une règle.</value></data>
   <data name="Main_Portal" xml:space="preserve"><value>Portail</value></data>
   <data name="Main_RemovePortal" xml:space="preserve"><value>Retirer le portail « {0} »</value></data>
   <data name="Main_RemovePortalLabel" xml:space="preserve"><value>Retirer le portail</value></data>
@@ -400,7 +401,7 @@ Vos cadres actuels sont remplacés par ceux de cette disposition. Rien n’est s
 
 Vos cadres actuels sont remplacés par ceux de cette disposition, et vos règles de rangement automatique par les siennes. Rien n’est supprimé de votre Bureau, et la disposition actuelle est d’abord enregistrée pour que vous puissiez y revenir.</value></data>
   <data name="Main_SaveLayout" xml:space="preserve"><value>Enregistrer la disposition</value></data>
-  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Trier le cadre Desktop</value></data>
+  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Trier le cadre {0}</value></data>
   <data name="Main_MonitorName" xml:space="preserve"><value>Système</value></data>
   <data name="Main_System" xml:space="preserve"><value>Système ({0})</value></data>
   <data name="Main_TheDamagedFileWasKeptAs" xml:space="preserve"><value>
@@ -580,7 +581,7 @@ Pour exclure les week-ends, ajoutez le mot weekdays : 9:00 weekdays</value></d
   <data name="Rules_AutoOrganizeNewDesktopItemsUsing" xml:space="preserve"><value>Ranger automatiquement les nouveaux éléments du Bureau selon ces règles</value></data>
   <data name="Rules_AutoOrganizeRules" xml:space="preserve"><value>Règles de rangement automatique</value></data>
   <data name="Rules_ChooseAnExistingFence" xml:space="preserve"><value>Choisir un cadre existant</value></data>
-  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Jours, par exemple 30 (astuce : « Enregistrer et trier le cadre Desktop » applique la règle à ce qui s’y trouve déjà)</value></data>
+  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Jours, par exemple 30 (astuce : « Enregistrer et trier le cadre {0} » applique la règle à ce qui s’y trouve déjà)</value></data>
   <data name="Rules_DeleteRule" xml:space="preserve"><value>Supprimer la règle</value></data>
   <data name="Rules_FenceToPutMatchingItemsIn" xml:space="preserve"><value>Cadre où placer les éléments correspondants</value></data>
   <data name="Rules_FileTypesEGPngJpg" xml:space="preserve"><value>Types de fichiers, par exemple .png .jpg .gif</value></data>
@@ -602,11 +603,11 @@ Pour exclure les week-ends, ajoutez le mot weekdays : 9:00 weekdays</value></d
   <data name="Rules_ResetToDefaults" xml:space="preserve"><value>Rétablir les valeurs par défaut</value></data>
   <data name="Rules_Rule" xml:space="preserve"><value>La règle {0} {1}.</value></data>
   <data name="Rules_RuleNeedsAFenceToPut" xml:space="preserve"><value>La règle {0} demande un cadre où placer les éléments.</value></data>
-  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Enregistrer et trier le cadre Desktop</value></data>
-  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Enregistrer, puis déplacer les éléments déjà présents dans le cadre Desktop là où ces règles les envoient</value></data>
+  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Enregistrer et trier le cadre {0}</value></data>
+  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Enregistrer, puis déplacer les éléments déjà présents dans le cadre {0} là où ces règles les envoient</value></data>
   <data name="Rules_SizeInMBEG100" xml:space="preserve"><value>Taille en Mo, par exemple 100</value></data>
   <data name="Rules_WhatThisRuleMatches" xml:space="preserve"><value>Ce que vise cette règle</value></data>
-  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>Quand un nouvel élément apparaît sur votre Bureau, ces règles décident dans quel cadre il va. Elles sont lues de haut en bas et la première qui convient l’emporte ; ce qu’aucune règle ne vise va dans le cadre Desktop. Un cadre qui n’existe pas encore est créé.</value></data>
+  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>Quand un nouvel élément apparaît sur votre Bureau, ces règles décident dans quel cadre il va. Elles sont lues de haut en bas et la première qui convient l’emporte ; ce qu’aucune règle ne vise va dans le cadre {0}. Un cadre qui n’existe pas encore est créé.</value></data>
   <data name="Search_ChooseEnterOpenEscClose" xml:space="preserve"><value>↑↓ choisir · Entrée ouvrir · Échap fermer</value></data>
   <data name="Search_NoMatches" xml:space="preserve"><value>Aucun résultat</value></data>
   <data name="Search_Title" xml:space="preserve"><value>Rechercher dans les cadres</value></data>
@@ -742,5 +743,5 @@ Pour retrouver votre Bureau habituel, quittez Pickets depuis son icône de la zo
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>pour le replier ; survolez-le pour jeter un œil à l’intérieur. Clic droit sur le titre pour la couleur, le tri et plus encore.</value></data>
   <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Envie d’un coup de pouce ? Pickets peut trier votre Bureau dans les cadres Apps, Documents et System. Vous pourrez tout réorganiser ensuite.</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Votre Bureau, rangé dans des cadres.</value></data>
-  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Votre Bureau reste tel quel jusqu’à ce que vous placiez des éléments dans un cadre ou que vous laissiez Pickets les trier. Ensuite, les éléments de votre Bureau s’affichent dans des cadres (tout ce qui n’est pas dans un autre cadre apparaît dans le cadre Desktop). Rien n’est déplacé ni copié, et vos icônes habituelles reviennent quand vous quittez Pickets.</value></data>
+  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Votre Bureau reste tel quel jusqu’à ce que vous placiez des éléments dans un cadre ou que vous laissiez Pickets les trier. Ensuite, les éléments de votre Bureau s’affichent dans des cadres (tout ce qui n’est pas dans un autre cadre apparaît dans le cadre {0}). Rien n’est déplacé ni copié, et vos icônes habituelles reviennent quand vous quittez Pickets.</value></data>
 </root>
