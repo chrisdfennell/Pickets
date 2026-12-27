@@ -29,6 +29,10 @@ namespace Pickets.Services
 
         internal static CultureInfo CatalogFor(CultureInfo culture)
         {
+            // .NET goes from es-MX straight to es, the Spanish of Spain.
+            if (culture.TwoLetterISOLanguageName == "es" && !culture.IsNeutralCulture
+                && culture.Name is not ("es-ES" or "es-GQ") && Languages.Contains("es-419"))
+                return CultureInfo.GetCultureInfo("es-419");
             for (; culture.Name.Length > 0; culture = culture.Parent)
                 if (Languages.Contains(culture.Name)) return culture;
             return CultureInfo.GetCultureInfo(English);

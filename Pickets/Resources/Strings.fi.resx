@@ -1,0 +1,746 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language_Name" xml:space="preserve"><value>Suomi</value></data>
+  <data name="Language_System" xml:space="preserve"><value>Järjestelmän oletus</value></data>
+  <data name="Language_Label" xml:space="preserve"><value>Kieli</value></data>
+  <data name="Language_Restart" xml:space="preserve"><value>Muutos tulee voimaan, kun lopetat Picketsin ja avaat sen uudelleen.</value></data>
+  <data name="Language_Choice" xml:space="preserve"><value>Kieli, {0}</value></data>
+  <data name="Nav_Home" xml:space="preserve"><value>Aloitus</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Asetukset</value></data>
+  <data name="Nav_About" xml:space="preserve"><value>Tietoja</value></data>
+  <data name="Nav_Hide" xml:space="preserve"><value>Piilota ikkuna</value></data>
+  <data name="Nav_HideHint" xml:space="preserve"><value>Pidä Pickets käynnissä ilmaisinalueella</value></data>
+  <data name="Settings_Saved" xml:space="preserve"><value>Muutokset tallennetaan automaattisesti.</value></data>
+  <data name="Settings_General" xml:space="preserve"><value>Yleiset</value></data>
+  <data name="Theme_Label" xml:space="preserve"><value>Teema</value></data>
+  <data name="Theme_Hint" xml:space="preserve"><value>Tämän ikkunan, valikoiden ja kehysten vaalea tai tumma ulkoasu. Järjestelmä noudattaa Windowsin asetusta.</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Vaalea</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Tumma</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Järjestelmä</value></data>
+  <data name="Startup_Label" xml:space="preserve"><value>Käynnistä Windowsin mukana</value></data>
+  <data name="Startup_Hint" xml:space="preserve"><value>Avaa Pickets, kun kirjaudut sisään.</value></data>
+  <data name="Peek_Label" xml:space="preserve"><value>Piilota kehykset kaksoisnapsauttamalla työpöytää</value></data>
+  <data name="Peek_Hint" xml:space="preserve"><value>Piilota tai näytä kaikki kehykset kaksoisnapsauttamalla työpöydän tyhjää kohtaa.</value></data>
+  <data name="Icons_Label" xml:space="preserve"><value>Näytä työpöydän kuvakkeet kaksoisnapsauttamalla työpöytää</value></data>
+  <data name="Icons_Hint" xml:space="preserve"><value>Näyttää tai piilottaa myös Windowsin omat työpöytäkuvakkeet kehysten takana.</value></data>
+  <data name="Tray_Restore" xml:space="preserve"><value>Palauta Pickets</value></data>
+  <data name="App_Version" xml:space="preserve"><value>Versio {0}</value></data>
+  <data name="About_AFreeOpenSourceAppThat" xml:space="preserve"><value>Ilmainen avoimen lähdekoodin sovellus, joka järjestää Windowsin työpöydän siirrettäviin kehyksiin, joiden kokoa voi muuttaa. Tiedostot pysyvät paikoillaan: kehykset määräävät vain, missä kukin kohde näkyy.</value></data>
+  <data name="About_ChristopherFennellMITLicenseNotAffiliated" xml:space="preserve"><value>© Christopher Fennell · MIT-lisenssi · Ei yhteyttä Stardockiin eikä sen hyväksymä. ”Fences” on omistajansa tavaramerkki.</value></data>
+  <data name="About_CopyASummaryForABug" xml:space="preserve"><value>Kopioi yhteenveto vikailmoitusta varten: versio, Windows, näytöt, asetukset ja viimeisimmät virheet. Nimeäsi ja kehysten nimiä ei oteta mukaan.</value></data>
+  <data name="About_CopyDiagnostics" xml:space="preserve"><value>Kopioi vianmääritystiedot</value></data>
+  <data name="About_PrivacyPolicy" xml:space="preserve"><value>Tietosuojakäytäntö</value></data>
+  <data name="About_ReportAProblem" xml:space="preserve"><value>Ilmoita ongelmasta</value></data>
+  <data name="About_SourceCodeOnGitHub" xml:space="preserve"><value>Lähdekoodi GitHubissa</value></data>
+  <data name="About_Website" xml:space="preserve"><value>Verkkosivusto</value></data>
+  <data name="About_WelcomeTour" xml:space="preserve"><value>Esittely</value></data>
+  <data name="Command_Close" xml:space="preserve"><value>Sulje</value></data>
+  <data name="Command_Delete" xml:space="preserve"><value>Poista</value></data>
+  <data name="Command_DeleteFence" xml:space="preserve"><value>Poista kehys</value></data>
+  <data name="Command_NewFence" xml:space="preserve"><value>Uusi kehys</value></data>
+  <data name="Command_Rename" xml:space="preserve"><value>Nimeä uudelleen</value></data>
+  <data name="Command_Restore" xml:space="preserve"><value>Palauta</value></data>
+  <data name="Command_Search" xml:space="preserve"><value>Hae kehyksistä…</value></data>
+  <data name="Command_Undo" xml:space="preserve"><value>Kumoa</value></data>
+  <data name="Count_Fences" xml:space="preserve"><value>{0} kehystä</value></data>
+  <data name="Count_Files" xml:space="preserve"><value>{0} tiedostoa</value></data>
+  <data name="Count_Items" xml:space="preserve"><value>{0} kohdetta</value></data>
+  <data name="Count_OneFence" xml:space="preserve"><value>1 kehys</value></data>
+  <data name="Count_OneItem" xml:space="preserve"><value>1 kohde</value></data>
+  <data name="Count_Selected" xml:space="preserve"><value>{0} valittua kohdetta</value></data>
+  <data name="Desktop_ControlPanel" xml:space="preserve"><value>Ohjauspaneeli</value></data>
+  <data name="Desktop_CreateFenceHere" xml:space="preserve"><value>Luo kehys tähän</value></data>
+  <data name="Desktop_CreateFolderPortalHere" xml:space="preserve"><value>Luo kansioportaali tähän…</value></data>
+  <data name="Desktop_CreateSystemMonitorHere" xml:space="preserve"><value>Luo järjestelmämittari tähän</value></data>
+  <data name="Desktop_Network" xml:space="preserve"><value>Verkko</value></data>
+  <data name="Desktop_RecycleBin" xml:space="preserve"><value>Roskakori</value></data>
+  <data name="Desktop_ThisPC" xml:space="preserve"><value>Tämä tietokone</value></data>
+  <data name="Desktop_UsersFiles" xml:space="preserve"><value>Käyttäjän tiedostot</value></data>
+  <data name="Dialog_Cancel" xml:space="preserve"><value>Peruuta</value></data>
+  <data name="Dialog_No" xml:space="preserve"><value>Ei</value></data>
+  <data name="Dialog_OK" xml:space="preserve"><value>OK</value></data>
+  <data name="Dialog_Yes" xml:space="preserve"><value>Kyllä</value></data>
+  <data name="Fence_ANameCantContainAnyOf" xml:space="preserve"><value>Nimessä ei voi olla mitään näistä merkeistä:
+\ / : * ? " &lt; &gt; |</value></data>
+  <data name="Fence_AddRemoveRenameAndReorderTiles" xml:space="preserve"><value>Lisää, poista, nimeä ja järjestä ruutuja asetuksissa</value></data>
+  <data name="Fence_AddSystemShortcuts" xml:space="preserve"><value>Lisää järjestelmän pikakuvakkeet</value></data>
+  <data name="Fence_AddTab" xml:space="preserve"><value>Lisää välilehti</value></data>
+  <data name="Fence_AddTabEllipsis" xml:space="preserve"><value>Lisää välilehti…</value></data>
+  <data name="Fence_AddTabLabel" xml:space="preserve"><value>Lisää välilehti</value></data>
+  <data name="Fence_AddedSystemItemsToThisFence" xml:space="preserve"><value>Kehykseen lisättiin järjestelmän kohteita.</value></data>
+  <data name="Fence_Amber" xml:space="preserve"><value>Meripihka</value></data>
+  <data name="Fence_AndMore" xml:space="preserve"><value>
+…ja {0} muuta</value></data>
+  <data name="Fence_Back" xml:space="preserve"><value>Takaisin</value></data>
+  <data name="Fence_BackBackspace" xml:space="preserve"><value>Takaisin (Askelpalautin)</value></data>
+  <data name="Fence_Background" xml:space="preserve"><value>Tausta</value></data>
+  <data name="Fence_Blue" xml:space="preserve"><value>Sininen</value></data>
+  <data name="Fence_ChangeFolder" xml:space="preserve"><value>Vaihda kansio…</value></data>
+  <data name="Fence_ChooseABackgroundPictureOrVideo" xml:space="preserve"><value>Valitse taustakuva tai -video</value></data>
+  <data name="Fence_ChooseImageOrVideo" xml:space="preserve"><value>Valitse kuva tai video…</value></data>
+  <data name="Fence_ChooseTheFolderThisPortalShows" xml:space="preserve"><value>Valitse portaalissa näytettävä kansio</value></data>
+  <data name="Fence_ClickToShowDropTilesHere" xml:space="preserve"><value>Näytä napsauttamalla · siirrä kohteita tähän välilehteen pudottamalla ne tähän · avaa valikko hiiren oikealla painikkeella</value></data>
+  <data name="Fence_Close" xml:space="preserve"><value>Sulje kehys</value></data>
+  <data name="Fence_CloseAll" xml:space="preserve"><value>Sulje kaikki</value></data>
+  <data name="Fence_CloseAllIn" xml:space="preserve"><value>Sulje kaikki: ”{0}”</value></data>
+  <data name="Fence_CloseApps" xml:space="preserve"><value>Suljetaanko {0}?
+
+{1}
+
+Jos sovelluksessa on tallentamatonta työtä, se pyytää ensin tallentamaan sen.</value></data>
+  <data name="Fence_CloseFence" xml:space="preserve"><value>Sulje kehys</value></data>
+  <data name="Fence_CloseFenceReopenItFromThe" xml:space="preserve"><value>Sulje kehys (voit avata sen uudelleen Pickets-ikkunasta)</value></data>
+  <data name="Fence_CloseTheRunningAppsThisFence" xml:space="preserve"><value>Sulje käynnissä olevat sovellukset, jotka avataan tästä kehyksestä (tai välilehdestä). Sovellukset pyytävät silti tallentamaan työsi</value></data>
+  <data name="Fence_Closed" xml:space="preserve"><value> (suljettu)</value></data>
+  <data name="Fence_CollapseExpand" xml:space="preserve"><value>Kutista / laajenna</value></data>
+  <data name="Fence_Color" xml:space="preserve"><value>Väri</value></data>
+  <data name="Fence_CreateAShortcutOnTheDesktop" xml:space="preserve"><value>Luo pikakuvake työpöydälle</value></data>
+  <data name="Fence_Custom" xml:space="preserve"><value>Mukautettu…</value></data>
+  <data name="Fence_Darken" xml:space="preserve"><value>Tummennus</value></data>
+  <data name="Fence_DarkenLight" xml:space="preserve"><value>Kevyt</value></data>
+  <data name="Fence_DateModified" xml:space="preserve"><value>Muokkauspäivä</value></data>
+  <data name="Fence_Default" xml:space="preserve"><value>Oletus</value></data>
+  <data name="Fence_DeleteFence" xml:space="preserve"><value>Poista kehys…</value></data>
+  <data name="Fence_DeleteRecycleBin" xml:space="preserve"><value>Poista (roskakoriin)</value></data>
+  <data name="Fence_DeleteTab" xml:space="preserve"><value>Poista välilehti ”{0}”</value></data>
+  <data name="Fence_DeleteTabItemsMoveToThe" xml:space="preserve"><value>Poista välilehti (kohteet siirtyvät ensimmäiseen välilehteen)</value></data>
+  <data name="Fence_DeleteTabLabel" xml:space="preserve"><value>Poista välilehti</value></data>
+  <data name="Fence_DeleteTheTabItsItemsMove" xml:space="preserve"><value>Poistetaanko välilehti ”{0}”?
+
+Sen kohteet siirtyvät välilehteen ”{1}”. Työpöydältä ei poisteta mitään.</value></data>
+  <data name="Fence_DragItemsHere" xml:space="preserve"><value>Vedä kohteita tähän</value></data>
+  <data name="Fence_EditManageFenceRenameSortDelete" xml:space="preserve"><value>Muokkaa ja hallitse kehystä (nimeä, lajittele, poista…)</value></data>
+  <data name="Fence_EnterANewNameForThis" xml:space="preserve"><value>Anna kehykselle uusi nimi:</value></data>
+  <data name="Fence_ExtraLarge" xml:space="preserve"><value>Erittäin suuri</value></data>
+  <data name="Fence_FillCropToCover" xml:space="preserve"><value>Täytä (rajaa reunat)</value></data>
+  <data name="Fence_Filter" xml:space="preserve"><value>Suodata…</value></data>
+  <data name="Fence_Fit" xml:space="preserve"><value>Sovitus</value></data>
+  <data name="Fence_FitShowAll" xml:space="preserve"><value>Sovita (näytä koko kuva)</value></data>
+  <data name="Fence_FitToContents" xml:space="preserve"><value>Sovita sisältöön</value></data>
+  <data name="Fence_FoldersCantBeMovedOntoThe" xml:space="preserve"><value>Kansioita ei voi siirtää työpöydälle: valitse Luo pikakuvake</value></data>
+  <data name="Fence_FrostedGlass" xml:space="preserve"><value>Huurrelasi</value></data>
+  <data name="Fence_Glass20" xml:space="preserve"><value>Lasi (20 %)</value></data>
+  <data name="Fence_Green" xml:space="preserve"><value>Vihreä</value></data>
+  <data name="Fence_GrowAndShrinkWithTheItems" xml:space="preserve"><value>Kehys kasvaa ja pienenee sisältönsä mukaan. Poistuu käytöstä, jos valitset korkeuden itse</value></data>
+  <data name="Fence_High60" xml:space="preserve"><value>Suuri (60 %)</value></data>
+  <data name="Fence_IconSize" xml:space="preserve"><value>Kuvakkeiden koko</value></data>
+  <data name="Fence_Icons" xml:space="preserve"><value>Kuvakkeet</value></data>
+  <data name="Fence_InvalidName" xml:space="preserve"><value>Virheellinen nimi</value></data>
+  <data name="Fence_Invisible0" xml:space="preserve"><value>Näkymätön (0 %)</value></data>
+  <data name="Fence_KeepFittedToContents" xml:space="preserve"><value>Pidä sisällön kokoisena</value></data>
+  <data name="Fence_Large" xml:space="preserve"><value>Suuri</value></data>
+  <data name="Fence_List" xml:space="preserve"><value>Luettelo</value></data>
+  <data name="Fence_LockPositionAndSize" xml:space="preserve"><value>Lukitse sijainti ja koko</value></data>
+  <data name="Fence_LockedCantBeMovedOrResized" xml:space="preserve"><value>Lukittu: ei voi siirtää, eikä kokoa voi muuttaa</value></data>
+  <data name="Fence_Manual" xml:space="preserve"><value>Oma järjestys</value></data>
+  <data name="Fence_Medium" xml:space="preserve"><value>Keskisuuri</value></data>
+  <data name="Fence_Medium75" xml:space="preserve"><value>Keskitaso (75 %)</value></data>
+  <data name="Fence_Menu" xml:space="preserve"><value>Kehyksen valikko</value></data>
+  <data name="Fence_MoveOneTo" xml:space="preserve"><value>Siirrä 1 kohde paikkaan {0}</value></data>
+  <data name="Fence_MoveItemsTo" xml:space="preserve"><value>Siirrä {0} kohdetta paikkaan {1}</value></data>
+  <data name="Fence_MoveToFence" xml:space="preserve"><value>Siirrä kehykseen…</value></data>
+  <data name="Fence_MoveToNewFence" xml:space="preserve"><value>Siirrä uuteen kehykseen</value></data>
+  <data name="Fence_MoveToTheDesktop" xml:space="preserve"><value>Siirrä työpöydälle: {0}</value></data>
+  <data name="Fence_MoveToTheRecycleBinThis" xml:space="preserve"><value>Siirretäänkö {0} roskakoriin?
+
+Tämä poistaa itse tiedostot tai kansiot tietokoneesta, ei vain kehyksestä.</value></data>
+  <data name="Fence_MuteVideoSound" xml:space="preserve"><value>Mykistä videon ääni</value></data>
+  <data name="Fence_Name" xml:space="preserve"><value>Nimi</value></data>
+  <data name="Fence_NameForTheNewTab" xml:space="preserve"><value>Uuden välilehden nimi:</value></data>
+  <data name="Fence_NewFence" xml:space="preserve"><value>Uusi kehys…</value></data>
+  <data name="Fence_NewName" xml:space="preserve"><value>Uusi nimi:</value></data>
+  <data name="Fence_NewNameForThisTab" xml:space="preserve"><value>Välilehden uusi nimi:</value></data>
+  <data name="Fence_None" xml:space="preserve"><value>Ei mitään</value></data>
+  <data name="Fence_NoneOfTheAppsInThis" xml:space="preserve"><value>Mikään tämän kehyksen sovelluksista ei ole käynnissä.</value></data>
+  <data name="Fence_Normal" xml:space="preserve"><value>Normaali</value></data>
+  <data name="Fence_NothingMatchesTheFilter" xml:space="preserve"><value>Mikään ei vastaa suodatinta</value></data>
+  <data name="Fence_OneRowPerItemWithIts" xml:space="preserve"><value>Yksi rivi kohdetta kohti, mukana koko ja päivämäärä</value></data>
+  <data name="Fence_Opaque" xml:space="preserve"><value>Peittävä</value></data>
+  <data name="Fence_OpenAll" xml:space="preserve"><value>Avaa kaikki</value></data>
+  <data name="Fence_OpenAllIn" xml:space="preserve"><value>Avaa kaikki: ”{0}”</value></data>
+  <data name="Fence_OpenAllItems" xml:space="preserve"><value>Avataanko kaikki {0} kohdetta?</value></data>
+  <data name="Fence_OpenEveryItemInThisFence" xml:space="preserve"><value>Avaa kaikki kehyksen (tai välilehden) kohteet kerralla</value></data>
+  <data name="Fence_OpenFileLocation" xml:space="preserve"><value>Avaa tiedostosijainti</value></data>
+  <data name="Fence_OpenFolder" xml:space="preserve"><value>Avaa kansio</value></data>
+  <data name="Fence_Opened" xml:space="preserve"><value>Avattu</value></data>
+  <data name="Fence_PickWhatToShowFenceMenu" xml:space="preserve"><value>Valitse näytettävät tiedot: kehyksen valikko → Lisää ruutu</value></data>
+  <data name="Fence_PicturesAndVideosJpgJpegPng" xml:space="preserve"><value>Kuvat ja videot|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.webp;*.tif;*.tiff;*.mp4;*.m4v;*.mov;*.wmv;*.avi;*.mkv;*.webm|Kuvat|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.webp;*.tif;*.tiff|Videot|*.mp4;*.m4v;*.mov;*.wmv;*.avi;*.mkv;*.webm</value></data>
+  <data name="Fence_Pink" xml:space="preserve"><value>Pinkki</value></data>
+  <data name="Fence_Purple" xml:space="preserve"><value>Violetti</value></data>
+  <data name="Fence_QuickLookSpace" xml:space="preserve"><value>Pikakatselu	Välilyönti</value></data>
+  <data name="Fence_RearrangeItems" xml:space="preserve"><value>Järjestä kohteita</value></data>
+  <data name="Fence_Red" xml:space="preserve"><value>Punainen</value></data>
+  <data name="Fence_RemoveBackground" xml:space="preserve"><value>Poista tausta</value></data>
+  <data name="Fence_RemoveFromFence" xml:space="preserve"><value>Poista kehyksestä</value></data>
+  <data name="Fence_Rename" xml:space="preserve"><value>Nimeä kehys</value></data>
+  <data name="Fence_RenameEllipsis" xml:space="preserve"><value>Nimeä uudelleen…</value></data>
+  <data name="Fence_RenameTab" xml:space="preserve"><value>Nimeä välilehti</value></data>
+  <data name="Fence_RenameTabEllipsis" xml:space="preserve"><value>Nimeä välilehti…</value></data>
+  <data name="Fence_RenameTabLabel" xml:space="preserve"><value>Nimeä välilehti</value></data>
+  <data name="Fence_ResizeTheFenceSoAllIts" xml:space="preserve"><value>Muuta kehyksen kokoa niin, että koko sisältö mahtuu näkyviin vierittämättä</value></data>
+  <data name="Fence_RollUpOrOpen" xml:space="preserve"><value>Kutista tai avaa</value></data>
+  <data name="Fence_RolledUp" xml:space="preserve"><value>Kutistettu, {0}</value></data>
+  <data name="Fence_ShowInThisPortal" xml:space="preserve"><value>Näytä tässä portaalissa: ”{0}”</value></data>
+  <data name="Fence_Showing" xml:space="preserve"><value>{0}
+Näytetään: {1}</value></data>
+  <data name="Fence_Size" xml:space="preserve"><value>Koko</value></data>
+  <data name="Fence_Slight90" xml:space="preserve"><value>Vähäinen (90 %)</value></data>
+  <data name="Fence_Small" xml:space="preserve"><value>Pieni</value></data>
+  <data name="Fence_SortBy" xml:space="preserve"><value>Lajitteluperuste</value></data>
+  <data name="Fence_Stretch" xml:space="preserve"><value>Venytä</value></data>
+  <data name="Fence_Strong" xml:space="preserve"><value>Voimakas</value></data>
+  <data name="Fence_Tab" xml:space="preserve"><value>Välilehti {0}</value></data>
+  <data name="Fence_TabOf" xml:space="preserve"><value>Välilehti {0}, {1}/{2}, </value></data>
+  <data name="Fence_Teal" xml:space="preserve"><value>Sinivihreä</value></data>
+  <data name="Fence_ThatFileCouldntBeUsedAs" xml:space="preserve"><value>Tiedostoa ei voitu käyttää taustana.</value></data>
+  <data name="Fence_ThatNameContainsInvalidCharactersFor" xml:space="preserve"><value>Nimessä on merkkejä, joita kansion nimessä ei voi käyttää. Valitse toinen nimi.</value></data>
+  <data name="Fence_TheItemCouldntBeRenamed" xml:space="preserve"><value>Kohdetta ei voitu nimetä uudelleen:
+</value></data>
+  <data name="Fence_TheSelectedItem" xml:space="preserve"><value>valittu kohde</value></data>
+  <data name="Fence_TheresAlreadyAnItemCalledThere" xml:space="preserve"><value>Siellä on jo kohde nimeltä ”{0}”.</value></data>
+  <data name="Fence_TheseApps" xml:space="preserve"><value>nämä {0} sovellusta</value></data>
+  <data name="Fence_DeleteFailed" xml:space="preserve"><value>Näitä kohteita ei voitu poistaa (ne voivat olla käytössä tai vaatia järjestelmänvalvojan oikeudet, tai poistaminen peruutettiin):
+
+{0}</value></data>
+  <data name="Fence_ThisFence" xml:space="preserve"><value>Tämä kehys › {0}</value></data>
+  <data name="Fence_ThisFolderCantBeReachedIt" xml:space="preserve"><value>Kansioon ei saada yhteyttä:
+{0}
+
+Se tulee itsestään takaisin näkyviin, kun asema on yhdistetty (tai kansio on taas paikallaan).</value></data>
+  <data name="Fence_ThisFolderIsEmpty" xml:space="preserve"><value>Tämä kansio on tyhjä</value></data>
+  <data name="Fence_TileSize" xml:space="preserve"><value>Ruutujen koko</value></data>
+  <data name="Fence_TitleSize" xml:space="preserve"><value>Otsikon koko</value></data>
+  <data name="Fence_ToOnlyTakeItemsOutOf" xml:space="preserve"><value>
+
+Jos haluat vain ottaa kohteita pois kehyksestä, napsauta niitä hiiren oikealla painikkeella ja valitse ”Poista kehyksestä”.</value></data>
+  <data name="Fence_Transparency" xml:space="preserve"><value>Läpinäkyvyys</value></data>
+  <data name="Fence_Type" xml:space="preserve"><value>Tyyppi</value></data>
+  <data name="Fence_Unavailable" xml:space="preserve"><value> (ei käytettävissä)</value></data>
+  <data name="Fence_VeryHigh40" xml:space="preserve"><value>Erittäin suuri (40 %)</value></data>
+  <data name="Fence_View" xml:space="preserve"><value>Näytä</value></data>
+  <data name="Fence_WindowTitle" xml:space="preserve"><value>{0} – kehys</value></data>
+  <data name="Home_AFenceOfWhatYouOpened" xml:space="preserve"><value>Kehys äskettäin avaamistasi tiedostoista</value></data>
+  <data name="Home_ALiveViewOfAnyFolder" xml:space="preserve"><value>Ajantasainen näkymä kansioon</value></data>
+  <data name="Home_AnEmptyFenceAtYourMouse" xml:space="preserve"><value>Tyhjä kehys hiiren osoittimen kohdalle</value></data>
+  <data name="Home_AutoImportDesktop" xml:space="preserve"><value>Tuo työpöytä</value></data>
+  <data name="Home_DeleteFence" xml:space="preserve"><value>Poista kehys…</value></data>
+  <data name="Home_FindAnyItem" xml:space="preserve"><value>Etsi kohteita</value></data>
+  <data name="Home_LiveCPUGPUMemoryNetworkAnd" xml:space="preserve"><value>Suoritin, grafiikkasuoritin, muisti, verkko ja muuta reaaliajassa</value></data>
+  <data name="Home_LocateOnScreen" xml:space="preserve"><value>Etsi näytöltä</value></data>
+  <data name="Home_NewFence" xml:space="preserve"><value>Uusi kehys</value></data>
+  <data name="Home_NewFolderPortal" xml:space="preserve"><value>Uusi kansioportaali</value></data>
+  <data name="Home_QuitPickets" xml:space="preserve"><value>Lopeta Pickets</value></data>
+  <data name="Home_RecentFiles" xml:space="preserve"><value>Viimeisimmät tiedostot</value></data>
+  <data name="Home_RightDragOnEmptyDesktopTo" xml:space="preserve"><value>piirrä kehys vetämällä hiiren oikealla painikkeella työpöydän tyhjässä kohdassa · kutista kehys kaksoisnapsauttamalla sen otsikkoa · napsauta otsikkoa hiiren oikealla painikkeella, niin löydät värit, taustat ja muuta.</value></data>
+  <data name="Home_ShowDesktopIcons" xml:space="preserve"><value>Näytä työpöydän kuvakkeet</value></data>
+  <data name="Home_ShowOrHideWindowsOwnDesktop" xml:space="preserve"><value>Näytä tai piilota Windowsin omat työpöytäkuvakkeet kehysten takana</value></data>
+  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Lajittele kehyksiin Apps, Documents ja System</value></data>
+  <data name="Home_Tips" xml:space="preserve"><value>Vihjeitä:</value></data>
+  <data name="Home_YourFences" xml:space="preserve"><value>Omat kehykset</value></data>
+  <data name="Hotkey_IsAlreadyUsedFor" xml:space="preserve"><value>{0} on jo käytössä: ”{1}”.</value></data>
+  <data name="Hub_ClosePickets" xml:space="preserve"><value>Sulje Pickets</value></data>
+  <data name="Hub_Closed" xml:space="preserve"><value> · suljettuja: {0}</value></data>
+  <data name="Hub_ClosedLabel" xml:space="preserve"><value>Suljettu</value></data>
+  <data name="Hub_DeleteTheSavedLayout" xml:space="preserve"><value>Poistetaanko tallennettu asettelu ”{0}”?</value></data>
+  <data name="Hub_DesktopItems" xml:space="preserve"><value> · työpöydän kohteita: {0}</value></data>
+  <data name="Hub_DiagnosticsCopiedPasteThemIntoYour" xml:space="preserve"><value>Vianmääritystiedot on kopioitu. Liitä ne vikailmoitukseen.
+
+Käyttäjänimesi ja tietokoneesi nimi on korvattu, eikä kehysten ja tiedostojen nimiä ole mukana, mutta silmäile teksti läpi ennen kuin jaat sen.</value></data>
+  <data name="Hub_ExportYourPicketsLayout" xml:space="preserve"><value>Vie Pickets-asettelu</value></data>
+  <data name="Hub_FindAnyItem" xml:space="preserve"><value>Etsi kohteita ({0})</value></data>
+  <data name="Hub_FindAnyItemInAnyFence" xml:space="preserve"><value>Etsi kohteita kaikista kehyksistä</value></data>
+  <data name="Hub_FolderPortal" xml:space="preserve"><value>Kansioportaali · {0} · {1}</value></data>
+  <data name="Hub_Hidden" xml:space="preserve"><value>Piilotettu</value></data>
+  <data name="Hub_ImportAPicketsLayout" xml:space="preserve"><value>Tuo Pickets-asettelu</value></data>
+  <data name="Hub_ImportLayout" xml:space="preserve"><value>Tuo asettelu</value></data>
+  <data name="Hub_Maximize" xml:space="preserve"><value>Suurenna</value></data>
+  <data name="Hub_MinimizePicketsToTheTrayOr" xml:space="preserve"><value>Pienennetäänkö Pickets ilmaisinalueelle vai lopetetaanko se?
+
+Kehykset ovat työpöydällä vain, kun Pickets on käynnissä.</value></data>
+  <data name="Hub_MinimizeToTray" xml:space="preserve"><value>Pienennä ilmaisinalueelle</value></data>
+  <data name="Hub_PickADifferentShortcut" xml:space="preserve"><value> Valitse toinen pikanäppäin.</value></data>
+  <data name="Hub_PicketsLayout" xml:space="preserve"><value>Pickets-asettelu {0:yyyy-MM-dd}</value></data>
+  <data name="Hub_PicketsLayoutJson" xml:space="preserve"><value>Pickets-asettelu|*.json</value></data>
+  <data name="Hub_PicketsLayoutJsonAllFiles" xml:space="preserve"><value>Pickets-asettelu|*.json|Kaikki tiedostot|*.*</value></data>
+  <data name="Hub_PressAShortcut" xml:space="preserve"><value>Paina näppäimiä…</value></data>
+  <data name="Hub_RolledUp" xml:space="preserve"><value>Kutistettu</value></data>
+  <data name="Hub_Sandbox" xml:space="preserve"><value> · sandbox</value></data>
+  <data name="Hub_ShowAllFences" xml:space="preserve"><value>Näytä kaikki kehykset</value></data>
+  <data name="Hub_Shown" xml:space="preserve"><value>Näkyvissä</value></data>
+  <data name="Hub_SystemMonitor" xml:space="preserve"><value>Järjestelmämittari · </value></data>
+  <data name="Hub_Tabs" xml:space="preserve"><value>{0} · {1} välilehteä</value></data>
+  <data name="Hub_ThatFileCouldntBeImported" xml:space="preserve"><value>Tiedostoa ei voitu tuoda:
+</value></data>
+  <data name="Hub_TheDiagnosticsCouldntBeCopied" xml:space="preserve"><value>Vianmääritystietoja ei voitu kopioida:
+</value></data>
+  <data name="Hub_TheLayoutCouldntBeExported" xml:space="preserve"><value>Asettelua ei voitu viedä:
+</value></data>
+  <data name="Hub_KeepNetworkPortals" xml:space="preserve"><value>Tässä asettelussa on kansioportaaleja, jotka näyttävät muiden tietokoneiden kansioita:
+
+{0}
+
+Niiden avaaminen muodostaa yhteyden näihin tietokoneisiin. Säilytä portaalit vain, jos tunnet tietokoneet.
+
+Säilytetäänkö portaalit?</value></data>
+  <data name="Import_Summary" xml:space="preserve"><value>Tuonti on valmis.
+
+Apps: {0}
+Documents: {1}
+System: {2}</value></data>
+  <data name="Input_Input" xml:space="preserve"><value>Syöte</value></data>
+  <data name="Item_1Byte" xml:space="preserve"><value>1 tavu</value></data>
+  <data name="Item_Bytes" xml:space="preserve"><value>{0:N0} tavua</value></data>
+  <data name="Keyboard_ALetterOrNumber" xml:space="preserve"><value>Kirjain tai numero</value></data>
+  <data name="Keyboard_AltWhileDragging" xml:space="preserve"><value>Alt vedettäessä</value></data>
+  <data name="Keyboard_Anywhere" xml:space="preserve"><value>Kaikkialla</value></data>
+  <data name="Keyboard_ArrowKeysHomeEnd" xml:space="preserve"><value>Nuolinäppäimet, Home, End</value></data>
+  <data name="Keyboard_BackspaceAltLeft" xml:space="preserve"><value>Askelpalautin, Alt+Vasen</value></data>
+  <data name="Keyboard_BiggerOrSmallerIcons" xml:space="preserve"><value>Suuremmat tai pienemmät kuvakkeet</value></data>
+  <data name="Keyboard_BringFencesInFrontOfYour" xml:space="preserve"><value>Tuo kehykset ikkunoiden eteen (Esc tai napsautus muualla vie ne takaisin)</value></data>
+  <data name="Keyboard_ClearTheSelection" xml:space="preserve"><value>Poista valinta</value></data>
+  <data name="Keyboard_CloseThePreview" xml:space="preserve"><value>Sulje esikatselu</value></data>
+  <data name="Keyboard_CtrlDoubleClick" xml:space="preserve"><value>Ctrl+kaksoisnapsautus</value></data>
+  <data name="Keyboard_CtrlMouseWheel" xml:space="preserve"><value>Ctrl+hiiren rulla</value></data>
+  <data name="Keyboard_DoubleClickAMonitorTile" xml:space="preserve"><value>Mittarin ruudun kaksoisnapsautus</value></data>
+  <data name="Keyboard_DoubleClickATitle" xml:space="preserve"><value>Otsikon kaksoisnapsautus</value></data>
+  <data name="Keyboard_DragATitle" xml:space="preserve"><value>Otsikon vetäminen</value></data>
+  <data name="Keyboard_DragOnTheDesktop" xml:space="preserve"><value>Vetäminen työpöydällä</value></data>
+  <data name="Keyboard_EscSpace" xml:space="preserve"><value>Esc, Välilyönti</value></data>
+  <data name="Keyboard_F6ShiftF6" xml:space="preserve"><value>F6, Shift+F6</value></data>
+  <data name="Keyboard_HideOrShowAllFences" xml:space="preserve"><value>Piilota tai näytä kaikki kehykset</value></data>
+  <data name="Keyboard_InAFence" xml:space="preserve"><value>Kehyksessä</value></data>
+  <data name="Keyboard_InASystemMonitor" xml:space="preserve"><value>Järjestelmämittarissa</value></data>
+  <data name="Keyboard_JumpToTheNextItemStarting" xml:space="preserve"><value>Siirry seuraavaan sillä alkavaan kohteeseen</value></data>
+  <data name="Keyboard_LeftRightUpDown" xml:space="preserve"><value>Vasen, Oikea, Ylös, Alas</value></data>
+  <data name="Keyboard_MenuKey" xml:space="preserve"><value>Valikkonäppäin</value></data>
+  <data name="Keyboard_MoveBetweenItems" xml:space="preserve"><value>Siirry kohteesta toiseen</value></data>
+  <data name="Keyboard_MoveBetweenTiles" xml:space="preserve"><value>Siirry ruudusta toiseen</value></data>
+  <data name="Keyboard_MoveFreelyNoSnappingAndOut" xml:space="preserve"><value>Siirrä vapaasti: ilman kohdistusta ja irti pinosta</value></data>
+  <data name="Keyboard_MoveTheFenceAndTheFences" xml:space="preserve"><value>Siirrä kehystä (ja samassa pinossa olevia kehyksiä)</value></data>
+  <data name="Keyboard_MoveTheSelectedItemsToThe" xml:space="preserve"><value>Siirrä valitut kohteet roskakoriin</value></data>
+  <data name="Keyboard_NextOrPreviousFence" xml:space="preserve"><value>Seuraava tai edellinen kehys</value></data>
+  <data name="Keyboard_NextOrPreviousTab" xml:space="preserve"><value>Seuraava tai edellinen välilehti</value></data>
+  <data name="Keyboard_OpenAFolderInAPortal" xml:space="preserve"><value>Avaa portaalin kansio Resurssienhallinnassa</value></data>
+  <data name="Keyboard_OpenDetailsForThatReading" xml:space="preserve"><value>Avaa lukeman tiedot</value></data>
+  <data name="Keyboard_OpenDetailsTaskManagerTheDrive" xml:space="preserve"><value>Avaa tiedot: Tehtävienhallinta, asema tai Windowsin asetukset</value></data>
+  <data name="Keyboard_OpenTheItem" xml:space="preserve"><value>Avaa kohde</value></data>
+  <data name="Keyboard_OpenTheSelectedItems" xml:space="preserve"><value>Avaa valitut kohteet</value></data>
+  <data name="Keyboard_PressF1InAFenceOr" xml:space="preserve"><value>Saat tämän luettelon näkyviin painamalla F1 kehyksessä tai Pickets-ikkunassa. Kaikkialla toimivat pikanäppäimet voi vaihtaa asetuksissa.</value></data>
+  <data name="Keyboard_PreviousOrNextItemInThe" xml:space="preserve"><value>Kehyksen edellinen tai seuraava kohde</value></data>
+  <data name="Keyboard_QuickLookALargePreview" xml:space="preserve"><value>Pikakatselu: suuri esikatselu</value></data>
+  <data name="Keyboard_RemoveTheTile" xml:space="preserve"><value>Poista ruutu</value></data>
+  <data name="Keyboard_RenameGraphOnOrOffMove" xml:space="preserve"><value>Nimeä, siirrä, poista tai lisää ruutuja, näytä tai piilota kaavio</value></data>
+  <data name="Keyboard_RenameTheSelectedItemOrThe" xml:space="preserve"><value>Nimeä valittu kohde uudelleen (tai kehys, jos mitään ei ole valittu)</value></data>
+  <data name="Keyboard_RightClickAMonitorTile" xml:space="preserve"><value>Mittarin ruudun napsautus oikealla painikkeella</value></data>
+  <data name="Keyboard_RollTheFenceUpOrOpen" xml:space="preserve"><value>Kutista kehys tai avaa se uudelleen</value></data>
+  <data name="Keyboard_SearchEveryFence" xml:space="preserve"><value>Hae kaikista kehyksistä</value></data>
+  <data name="Keyboard_SelectEverythingInTheFence" xml:space="preserve"><value>Valitse kaikki kehyksen kohteet</value></data>
+  <data name="Keyboard_SelectItemsAcrossFencesRightDrag" xml:space="preserve"><value>Valitse kohteita useista kehyksistä (hiiren oikealla painikkeella vetäminen piirtää uuden kehyksen)</value></data>
+  <data name="Keyboard_SelectMoreItems" xml:space="preserve"><value>Valitse lisää kohteita</value></data>
+  <data name="Keyboard_ShiftArrowKeys" xml:space="preserve"><value>Shift+nuolinäppäimet</value></data>
+  <data name="Keyboard_SwitchToTheNextDesktopProfile" xml:space="preserve"><value>Vaihda seuraavaan työpöytäprofiiliin</value></data>
+  <data name="Keyboard_TheTilesMenuRenameGraphOn" xml:space="preserve"><value>Ruudun valikko: nimeä, siirrä tai lisää ruutu, näytä tai piilota kaavio</value></data>
+  <data name="Keyboard_ThisList" xml:space="preserve"><value>Tämä luettelo</value></data>
+  <data name="Keyboard_Title" xml:space="preserve"><value>Pikanäppäimet</value></data>
+  <data name="Keyboard_TurnedOffInSettings" xml:space="preserve"><value> (poistettu käytöstä asetuksissa)</value></data>
+  <data name="Keyboard_UndoTheLastMoveRemovalTab" xml:space="preserve"><value>Kumoa viimeisin siirto, poisto, välilehden muutos tai kehyksen poisto</value></data>
+  <data name="Keyboard_UpOneFolderInAFolder" xml:space="preserve"><value>Kansioportaalissa yksi kansio ylöspäin</value></data>
+  <data name="Keyboard_WithTheMouse" xml:space="preserve"><value>Hiirellä</value></data>
+  <data name="Layout_Automatic" xml:space="preserve"><value>Tallennettu automaattisesti · </value></data>
+  <data name="Layout_Details" xml:space="preserve"><value>{0:g} · {1}</value></data>
+  <data name="Layout_ThisFileDoesntContainAPickets" xml:space="preserve"><value>Tiedostossa ei ole Pickets-asettelua.</value></data>
+  <data name="Main_AutoImport" xml:space="preserve"><value>Automaattinen tuonti</value></data>
+  <data name="Main_AutoImportFailed" xml:space="preserve"><value>Automaattinen tuonti epäonnistui:
+</value></data>
+  <data name="Main_BeforeAutoImport" xml:space="preserve"><value>Ennen automaattista tuontia</value></data>
+  <data name="Main_BeforeDeletingAllFences" xml:space="preserve"><value>Ennen kaikkien kehysten poistoa</value></data>
+  <data name="Main_BeforeRestoring" xml:space="preserve"><value>Ennen palautusta: ”{0}”</value></data>
+  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>Ennen Desktop-kehyksen lajittelua</value></data>
+  <data name="Main_ChooseAFolderToMirrorAs" xml:space="preserve"><value>Valitse portaalina näytettävä kansio</value></data>
+  <data name="Main_CouldntCheckForUpdates" xml:space="preserve"><value>Päivityksiä ei voitu tarkistaa:
+</value></data>
+  <data name="Main_DeleteAllFences" xml:space="preserve"><value>Poista kaikki kehykset</value></data>
+  <data name="Main_DeleteAllFencesAndPortalsNothing" xml:space="preserve"><value>Poistetaanko kaikki kehykset ja portaalit?
+
+Työpöydältä ei poisteta mitään: tavalliset työpöytäkuvakkeet palaavat. Portaalit poistetaan, mutta niiden kansioihin ei kosketa.
+
+Nykyinen asettelu tallennetaan ensin, joten voit palauttaa sen kohdasta Asetukset → Asettelut.</value></data>
+  <data name="Main_DeleteFence" xml:space="preserve"><value>Poista kehys ”{0}”</value></data>
+  <data name="Main_DeleteFenceLabel" xml:space="preserve"><value>Poistetaanko kehys ”{0}”?
+
+Työpöydältä ei poisteta mitään – kohteet siirtyvät kehykseen ”{1}”.</value></data>
+  <data name="Main_DeleteSystemMonitor" xml:space="preserve"><value>Poista järjestelmämittari ”{0}”</value></data>
+  <data name="Main_DeleteTheSystemMonitor" xml:space="preserve"><value>Poistetaanko järjestelmämittari ”{0}”?</value></data>
+  <data name="Main_Fence" xml:space="preserve"><value>Kehys</value></data>
+  <data name="Main_IsAlreadyUsedByAnotherApp" xml:space="preserve"><value>{0} on jo toisen sovelluksen käytössä.</value></data>
+  <data name="Main_IsntAValidShortcut" xml:space="preserve"><value>”{0}” ei ole kelvollinen pikanäppäin.</value></data>
+  <data name="Main_Layout" xml:space="preserve"><value>Asettelu {0:m}</value></data>
+  <data name="Main_Move1ItemToANew" xml:space="preserve"><value>Siirrä 1 kohde uuteen kehykseen</value></data>
+  <data name="Main_MoveItemsToANewFence" xml:space="preserve"><value>Siirrä {0} kohdetta uuteen kehykseen</value></data>
+  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>Desktop-kehys on lajiteltu. Siirrettyjä kohteita: {0}. Kehyksiä, joihin niitä siirrettiin: {1}.</value></data>
+  <data name="Main_NameThisLayout" xml:space="preserve"><value>Anna asettelulle nimi:</value></data>
+  <data name="Main_NoDesktopItemsWereFoundTo" xml:space="preserve"><value>Työpöydältä ei löytynyt järjestettäviä kohteita.</value></data>
+  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>Mikään Desktop-kehyksessä ei vastannut sääntöjä.</value></data>
+  <data name="Main_Portal" xml:space="preserve"><value>Portaali</value></data>
+  <data name="Main_RemovePortal" xml:space="preserve"><value>Poista portaali ”{0}”</value></data>
+  <data name="Main_RemovePortalLabel" xml:space="preserve"><value>Poista portaali</value></data>
+  <data name="Main_RemoveThePortalThisOnlyRemoves" xml:space="preserve"><value>Poistetaanko portaali ”{0}”?
+
+Vain kehys poistetaan. Kansiota ei poisteta:
+{1}</value></data>
+  <data name="Main_RestoreLayout" xml:space="preserve"><value>Palauta asettelu</value></data>
+  <data name="Main_RestoreFences" xml:space="preserve"><value>Palautetaanko asettelu ”{0}”?
+
+Nykyiset kehykset korvataan tämän asettelun kehyksillä. Työpöydältä ei poisteta mitään, ja nykyinen asettelu tallennetaan ensin, joten voit palata siihen.</value></data>
+  <data name="Main_RestoreFencesAndRules" xml:space="preserve"><value>Palautetaanko asettelu ”{0}”?
+
+Nykyiset kehykset ja lajittelusäännöt korvataan tämän asettelun kehyksillä ja säännöillä. Työpöydältä ei poisteta mitään, ja nykyinen asettelu tallennetaan ensin, joten voit palata siihen.</value></data>
+  <data name="Main_SaveLayout" xml:space="preserve"><value>Tallenna asettelu</value></data>
+  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Lajittele Desktop-kehys</value></data>
+  <data name="Main_MonitorName" xml:space="preserve"><value>Järjestelmä</value></data>
+  <data name="Main_System" xml:space="preserve"><value>Järjestelmä ({0})</value></data>
+  <data name="Main_TheDamagedFileWasKeptAs" xml:space="preserve"><value>
+
+Vioittunut tiedosto säilytettiin nimellä:
+{0}</value></data>
+  <data name="Main_TheFenceHoldsTheDesktopItem" xml:space="preserve"><value>Kehyksessä ”{0}” ovat ne työpöydän kohteet ({1}), jotka eivät ole missään muussa kehyksessä. Siksi sitä ei voi poistaa, mutta sen voi piilottaa.
+
+Piilotetaanko se? Se pysyy piilossa myös uudelleenkäynnistyksen jälkeen. Kohteet pysyvät työpöydällä: Ctrl+Alt+F löytää ne edelleen, ja saat kehyksen takaisin Pickets-ikkunasta (Aloitus).</value></data>
+  <data name="Main_TheLayoutCouldntBeSaved" xml:space="preserve"><value>Asettelua ei voitu tallentaa:
+</value></data>
+  <data name="Main_TheUpdateCouldntBeStarted" xml:space="preserve"><value>Päivitystä ei voitu käynnistää:
+</value></data>
+  <data name="Main_YourPicketsSettingsFileCouldntBe" xml:space="preserve"><value>Picketsin asetustiedostoa ei voitu lukea eikä varmuuskopiota ollut, joten Pickets aloittaa uudella asettelulla.</value></data>
+  <data name="Main_YourPicketsSettingsFileWasDamaged" xml:space="preserve"><value>Picketsin asetustiedosto oli vioittunut, joten kehykset palautettiin viimeisimmästä varmuuskopiosta.</value></data>
+  <data name="Main_YoureUpToDateVersion" xml:space="preserve"><value>Sinulla on uusin versio ({0}).</value></data>
+  <data name="Monitor_1Core" xml:space="preserve"><value>1 ydin</value></data>
+  <data name="Monitor_1Minute" xml:space="preserve"><value>1 minuutti</value></data>
+  <data name="Monitor_1Second" xml:space="preserve"><value>1 sekunti</value></data>
+  <data name="Monitor_AddRemoveRenameAndReorderThis" xml:space="preserve"><value>Lisää, poista, nimeä ja järjestä tämän mittarin ruutuja.</value></data>
+  <data name="Monitor_AddTile" xml:space="preserve"><value>Lisää ruutu</value></data>
+  <data name="Monitor_Added" xml:space="preserve"><value>Lisätty: {0}</value></data>
+  <data name="Monitor_AlmostFull" xml:space="preserve"><value>, lähes täynnä</value></data>
+  <data name="Monitor_AsksCloudflaresIcanhazipComForThe" xml:space="preserve"><value>Kysyy Cloudflaren icanhazip.com-palvelusta osoitteen, jonka internet näkee (myös palvelu näkee osoitteesi)</value></data>
+  <data name="Monitor_Bar" xml:space="preserve"><value>Palkki</value></data>
+  <data name="Monitor_Battery" xml:space="preserve"><value>Akku</value></data>
+  <data name="Monitor_CPUCores" xml:space="preserve"><value>Suoritinytimet</value></data>
+  <data name="Monitor_ChargeAndTimeLeft" xml:space="preserve"><value>Akun varaus ja jäljellä oleva aika</value></data>
+  <data name="Monitor_Charging" xml:space="preserve"><value>Ladataan</value></data>
+  <data name="Monitor_ChooseAMonitorThenAddRemove" xml:space="preserve"><value>Valitse mittari ja lisää, poista, nimeä ja järjestä sitten sen ruutuja.</value></data>
+  <data name="Monitor_Clock" xml:space="preserve"><value>Kello</value></data>
+  <data name="Monitor_ConnectionNameAndIPAddress" xml:space="preserve"><value>Yhteyden nimi ja IP-osoite</value></data>
+  <data name="Monitor_DH" xml:space="preserve"><value>{0} pv {1} t</value></data>
+  <data name="Monitor_Disk" xml:space="preserve"><value>Levy {0}</value></data>
+  <data name="Monitor_DiskActivity" xml:space="preserve"><value>Levyn käyttö</value></data>
+  <data name="Monitor_DiskSpace" xml:space="preserve"><value>Levytila</value></data>
+  <data name="Monitor_DoubleClickForMoreDetails" xml:space="preserve"><value>Lisätietoja kaksoisnapsauttamalla</value></data>
+  <data name="Monitor_DownloadAndUploadSpeed" xml:space="preserve"><value>Lataus- ja lähetysnopeus</value></data>
+  <data name="Monitor_EditTiles" xml:space="preserve"><value>Muokkaa ruutuja…</value></data>
+  <data name="Monitor_Free" xml:space="preserve"><value>{0} vapaana</value></data>
+  <data name="Monitor_FreeOf" xml:space="preserve"><value>{0}, vapaana {1}, yhteensä {2}</value></data>
+  <data name="Monitor_FreeSpaceOnADrive" xml:space="preserve"><value>Aseman vapaa tila</value></data>
+  <data name="Monitor_Graph" xml:space="preserve"><value>Kaavio</value></data>
+  <data name="Monitor_Graphics" xml:space="preserve"><value>Grafiikka</value></data>
+  <data name="Monitor_GraphicsProcessorUsage" xml:space="preserve"><value>Grafiikkasuorittimen käyttö</value></data>
+  <data name="Monitor_H" xml:space="preserve"><value>{0} t</value></data>
+  <data name="Monitor_HMin" xml:space="preserve"><value>{0} t {1} min</value></data>
+  <data name="Monitor_High" xml:space="preserve"><value>, suuri</value></data>
+  <data name="Monitor_Left" xml:space="preserve"><value>{0} jäljellä</value></data>
+  <data name="Monitor_LessThanAMinute" xml:space="preserve"><value>alle minuutti</value></data>
+  <data name="Monitor_LocalAddress" xml:space="preserve"><value>{0}, {1}, paikallinen osoite {2}</value></data>
+  <data name="Monitor_LogicalCores" xml:space="preserve"><value>{0} loogista ydintä</value></data>
+  <data name="Monitor_LookingUp" xml:space="preserve"><value>haetaan…</value></data>
+  <data name="Monitor_Low" xml:space="preserve"><value>, vähissä</value></data>
+  <data name="Monitor_Memory" xml:space="preserve"><value>Muisti</value></data>
+  <data name="Monitor_MemoryInUse" xml:space="preserve"><value>Käytössä oleva muisti</value></data>
+  <data name="Monitor_Min" xml:space="preserve"><value>{0} min</value></data>
+  <data name="Monitor_Minutes" xml:space="preserve"><value>{0} minuuttia</value></data>
+  <data name="Monitor_MoveDown" xml:space="preserve"><value>Siirrä alas: {0}</value></data>
+  <data name="Monitor_MoveEarlier" xml:space="preserve"><value>Siirrä edellisen eteen</value></data>
+  <data name="Monitor_MoveLater" xml:space="preserve"><value>Siirrä seuraavan jälkeen</value></data>
+  <data name="Monitor_MoveUp" xml:space="preserve"><value>Siirrä ylös: {0}</value></data>
+  <data name="Monitor_NameLeaveEmptyForTheUsual" xml:space="preserve"><value>Nimi (tyhjä = tavallinen nimi):</value></data>
+  <data name="Monitor_NearlyFull" xml:space="preserve"><value>, melkein täynnä</value></data>
+  <data name="Monitor_NetworkInfo" xml:space="preserve"><value>Verkon tiedot</value></data>
+  <data name="Monitor_NoInternetConnection" xml:space="preserve"><value>Ei internetyhteyttä</value></data>
+  <data name="Monitor_NoTiles" xml:space="preserve"><value>ei ruutuja</value></data>
+  <data name="Monitor_NotAvailableOnThisPC" xml:space="preserve"><value>ei käytettävissä tässä tietokoneessa</value></data>
+  <data name="Monitor_NotOnThisPC" xml:space="preserve"><value> (ei tässä tietokoneessa)</value></data>
+  <data name="Monitor_Of" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Monitor_OfUsed" xml:space="preserve"><value>Käytössä {0:0} % / {1}</value></data>
+  <data name="Monitor_Offline" xml:space="preserve"><value>{0}, ei yhteyttä</value></data>
+  <data name="Monitor_OfflineLabel" xml:space="preserve"><value>Ei yhteyttä</value></data>
+  <data name="Monitor_OnBattery" xml:space="preserve"><value>Akkuvirralla</value></data>
+  <data name="Monitor_OpenDetails" xml:space="preserve"><value>Avaa tiedot</value></data>
+  <data name="Monitor_Percent" xml:space="preserve"><value>{0}, {1:0} prosenttia, {2}</value></data>
+  <data name="Monitor_PercentAcrossCoresBusiestPercent" xml:space="preserve"><value>{0}, {1:0} prosenttia, ytimiä {2}, kuormitetuin {3:0} prosenttia</value></data>
+  <data name="Monitor_PercentLabel" xml:space="preserve"><value>{0}, {1:0} prosenttia</value></data>
+  <data name="Monitor_PercentUsed" xml:space="preserve"><value>{0}, {1:0} prosenttia käytössä, {2}</value></data>
+  <data name="Monitor_PluggedIn" xml:space="preserve"><value>Verkkovirrassa</value></data>
+  <data name="Monitor_PressEnterToOpenMoreDetails" xml:space="preserve"><value>Avaa lisätiedot painamalla Enter</value></data>
+  <data name="Monitor_ProcessorUsage" xml:space="preserve"><value>Suorittimen käyttö</value></data>
+  <data name="Monitor_Public" xml:space="preserve"><value>Julkinen: {0}</value></data>
+  <data name="Monitor_PublicAddress" xml:space="preserve"><value>, julkinen osoite {0}</value></data>
+  <data name="Monitor_PutTheUsualTilesBackOn" xml:space="preserve"><value>Palautetaanko tavalliset ruudut mittariin ”{0}”?
+
+Tälle mittarille antamasi ruutujen nimet ja valinnat menetetään.</value></data>
+  <data name="Monitor_RW" xml:space="preserve"><value>L {0} · K {1}</value></data>
+  <data name="Monitor_ReadAndWriteSpeedOfYour" xml:space="preserve"><value>Asemien luku- ja kirjoitusnopeus</value></data>
+  <data name="Monitor_ReadingWriting" xml:space="preserve"><value>{0}, luku {1}, kirjoitus {2}</value></data>
+  <data name="Monitor_TransferRate" xml:space="preserve"><value>{0}, vastaanotto {1}, lähetys {2}</value></data>
+  <data name="Monitor_Remove" xml:space="preserve"><value>Poista: {0}</value></data>
+  <data name="Monitor_RemoveTile" xml:space="preserve"><value>Poista ruutu</value></data>
+  <data name="Monitor_Removed" xml:space="preserve"><value>Poistettu: {0}</value></data>
+  <data name="Monitor_Rename" xml:space="preserve"><value>Nimeä uudelleen: {0}</value></data>
+  <data name="Monitor_RenameTile" xml:space="preserve"><value>Nimeä ruutu…</value></data>
+  <data name="Monitor_RenameTileLabel" xml:space="preserve"><value>Nimeä ruutu</value></data>
+  <data name="Monitor_ResetTiles" xml:space="preserve"><value>Palauta ruudut</value></data>
+  <data name="Monitor_Seconds" xml:space="preserve"><value>{0} sekuntia</value></data>
+  <data name="Monitor_ShowBar" xml:space="preserve"><value>Näytä palkki</value></data>
+  <data name="Monitor_ShowFor" xml:space="preserve"><value>Näytä {0}: {1}</value></data>
+  <data name="Monitor_ShowGraph" xml:space="preserve"><value>Näytä kaavio</value></data>
+  <data name="Monitor_ShowPublicIP" xml:space="preserve"><value>Näytä julkinen IP</value></data>
+  <data name="Monitor_ShowSpeedsInBits" xml:space="preserve"><value>Näytä nopeudet bitteinä</value></data>
+  <data name="Monitor_TimeAndDate" xml:space="preserve"><value>Aika ja päivämäärä</value></data>
+  <data name="Monitor_Unavailable" xml:space="preserve"><value>ei saatavilla</value></data>
+  <data name="Monitor_Up" xml:space="preserve"><value>Käynnissä {0}</value></data>
+  <data name="Monitor_UsageOfEachProcessorCore" xml:space="preserve"><value>Kunkin suoritinytimen käyttö</value></data>
+  <data name="Monitor_VeryHigh" xml:space="preserve"><value>, erittäin suuri</value></data>
+  <data name="Monitor_VeryLow" xml:space="preserve"><value>, hyvin vähissä</value></data>
+  <data name="Monitor_WindowTitle" xml:space="preserve"><value>{0} – järjestelmämittari</value></data>
+  <data name="Monitor_YouDontHaveASystemMonitor" xml:space="preserve"><value>Sinulla ei ole vielä järjestelmämittaria. Lisää se valitsemalla ”Uusi järjestelmämittari”.</value></data>
+  <data name="Portal_AnyTime" xml:space="preserve"><value>Milloin tahansa</value></data>
+  <data name="Portal_ChangedWithin" xml:space="preserve"><value>Muokattu</value></data>
+  <data name="Portal_FileNames" xml:space="preserve"><value>Tiedostonimet</value></data>
+  <data name="Portal_FilterPortal" xml:space="preserve"><value>Suodata portaali</value></data>
+  <data name="Portal_FilterThisPortal" xml:space="preserve"><value>Suodata tämä portaali</value></data>
+  <data name="Portal_ForExamplePdfDocxOrScreenshot" xml:space="preserve"><value>Esimerkiksi: .pdf .docx  tai  näyttökuva*  tai  lasku. Alikansiot ovat piilossa, kun nimisuodatin on käytössä.</value></data>
+  <data name="Portal_Last24Hours" xml:space="preserve"><value>Viimeiset 24 tuntia</value></data>
+  <data name="Portal_Last30Days" xml:space="preserve"><value>Viimeiset 30 päivää</value></data>
+  <data name="Portal_Last7Days" xml:space="preserve"><value>Viimeiset 7 päivää</value></data>
+  <data name="Portal_Last90Days" xml:space="preserve"><value>Viimeiset 90 päivää</value></data>
+  <data name="Portal_LastDays" xml:space="preserve"><value>Viimeiset {0} päivää</value></data>
+  <data name="Portal_LastYear" xml:space="preserve"><value>Viimeinen vuosi</value></data>
+  <data name="Portal_Save" xml:space="preserve"><value>Tallenna</value></data>
+  <data name="Portal_ShowEverything" xml:space="preserve"><value>Näytä kaikki</value></data>
+  <data name="Portal_ShowOnlySomeOfTheFolders" xml:space="preserve"><value>Näytä vain osa kansion sisällöstä, esim. vain PDF-tiedostot tai vain uudet. Jos haluat nähdä kaiken, jätä molemmat ennalleen.</value></data>
+  <data name="Portal_WindowTitle" xml:space="preserve"><value>{0} – kansioportaali</value></data>
+  <data name="Preview_CloseSpaceOrEsc" xml:space="preserve"><value>Sulje (Välilyönti tai Esc)</value></data>
+  <data name="Preview_File" xml:space="preserve"><value>{0}-tiedosto</value></data>
+  <data name="Preview_FileLabel" xml:space="preserve"><value>Tiedosto</value></data>
+  <data name="Preview_FolderModified" xml:space="preserve"><value>Kansio · muokattu {0:g} · {1}</value></data>
+  <data name="Preview_Modified" xml:space="preserve"><value>{0} · {1} · muokattu {2:g} · {3}</value></data>
+  <data name="Preview_Next" xml:space="preserve"><value>Seuraava (→)</value></data>
+  <data name="Preview_NoPreviewForThisKindOf" xml:space="preserve"><value>Tätä tiedostotyyppiä ei voi esikatsella. Avaa tiedosto painamalla Enter.</value></data>
+  <data name="Preview_Open" xml:space="preserve"><value>Avaa</value></data>
+  <data name="Preview_OpenEnter" xml:space="preserve"><value>Avaa (Enter)</value></data>
+  <data name="Preview_PlayPause" xml:space="preserve"><value>Toista / keskeytä</value></data>
+  <data name="Preview_PressEnterToOpenIt" xml:space="preserve"><value>Avaa painamalla Enter.</value></data>
+  <data name="Preview_PreviewShowsTheFirst256KB" xml:space="preserve"><value>
+
+… (esikatselussa näkyvät ensimmäiset 256 KB)</value></data>
+  <data name="Preview_Previous" xml:space="preserve"><value>Edellinen (←)</value></data>
+  <data name="Preview_Title" xml:space="preserve"><value>Pikakatselu</value></data>
+  <data name="Preview_WindowsItem" xml:space="preserve"><value>Windowsin kohde</value></data>
+  <data name="Profile_At" xml:space="preserve"><value>klo {0}</value></data>
+  <data name="Profile_AtOnWeekdays" xml:space="preserve"><value>klo {0} arkisin</value></data>
+  <data name="Profile_DeleteTheProfileAndItsFence" xml:space="preserve"><value>Poistetaanko profiili ”{0}” ja sen kehykset?
+
+Työpöydältä ei poisteta mitään.</value></data>
+  <data name="Profile_GoesToTheNextOne" xml:space="preserve"><value> ({0} vaihtaa seuraavaan)</value></data>
+  <data name="Profile_IsntATimeUse24Hour" xml:space="preserve"><value>”{0}” ei ole kellonaika. Kirjoita aika muodossa 9:00 tai 17:30.</value></data>
+  <data name="Profile_KeepSeveralFenceArrangementsLikeWork" xml:space="preserve"><value>Pidä useita kehysjärjestelyjä, kuten Työ ja Koti, ja vaihda niiden välillä</value></data>
+  <data name="Profile_Main" xml:space="preserve"><value>Pääprofiili</value></data>
+  <data name="Profile_MakeAProfile" xml:space="preserve"><value>Luo profiili…</value></data>
+  <data name="Profile_Name" xml:space="preserve"><value>Nimi:</value></data>
+  <data name="Profile_NameYourCurrentFences" xml:space="preserve"><value>Anna nykyisille kehyksille nimi</value></data>
+  <data name="Profile_NewProfile" xml:space="preserve"><value>Uusi profiili…</value></data>
+  <data name="Profile_NewProfileLabel" xml:space="preserve"><value>Uusi profiili</value></data>
+  <data name="Profile_Profile" xml:space="preserve"><value>Profiili {0}</value></data>
+  <data name="Profile_Profiles" xml:space="preserve"><value>Profiilit</value></data>
+  <data name="Profile_Rename" xml:space="preserve"><value>Nimeä ”{0}” uudelleen…</value></data>
+  <data name="Profile_RenameProfile" xml:space="preserve"><value>Nimeä profiili</value></data>
+  <data name="Profile_StartsAsACopyOfYour" xml:space="preserve"><value>”{0}” on aluksi kopio nykyisistä kehyksistä. Järjestä se haluamallasi tavalla. Kukin profiili säilyttää omat kehyksensä, kun vaihdat profiilia.</value></data>
+  <data name="Profile_SwitchAutomatically" xml:space="preserve"><value>Vaihda automaattisesti</value></data>
+  <data name="Profile_SwitchBetweenYourFenceArrangements" xml:space="preserve"><value>Vaihda kehysjärjestelyjen välillä</value></data>
+  <data name="Profile_SwitchToAutomatically" xml:space="preserve"><value>Automaattinen vaihto: ”{0}”</value></data>
+  <data name="Profile_SwitchedToYourFences" xml:space="preserve"><value>Käytössä ovat nyt profiilin ”{0}” kehykset.</value></data>
+  <data name="Profile_Switches" xml:space="preserve"><value>vaihtuu {0}</value></data>
+  <data name="Profile_TheresAlreadyAProfileCalled" xml:space="preserve"><value>Profiili nimeltä ”{0}” on jo olemassa.</value></data>
+  <data name="Profile_TimeOfDayEG9" xml:space="preserve"><value>Kellonaika, esim. 9:00 tai 17:30 (tyhjä = ei koskaan).
+Jos haluat ohittaa viikonloput, kirjoita: 9:00 weekdays</value></data>
+  <data name="Profile_Work" xml:space="preserve"><value>Työ</value></data>
+  <data name="Rules_AddRule" xml:space="preserve"><value>＋  Lisää sääntö</value></data>
+  <data name="Rules_AnythingElse" xml:space="preserve"><value>Kaikki muu</value></data>
+  <data name="Rules_AppsAndAppShortcuts" xml:space="preserve"><value>Sovellukset ja niiden pikakuvakkeet</value></data>
+  <data name="Rules_AutoOrganizeNewDesktopItemsUsing" xml:space="preserve"><value>Lajittele työpöydän uudet kohteet automaattisesti näillä säännöillä</value></data>
+  <data name="Rules_AutoOrganizeRules" xml:space="preserve"><value>Lajittelusäännöt</value></data>
+  <data name="Rules_ChooseAnExistingFence" xml:space="preserve"><value>Valitse olemassa oleva kehys</value></data>
+  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Päiviä, esim. 30 (vihje: valitse ”Tallenna ja lajittele Desktop nyt”, jos haluat käyttää sääntöä jo olemassa oleviin kohteisiin)</value></data>
+  <data name="Rules_DeleteRule" xml:space="preserve"><value>Poista sääntö</value></data>
+  <data name="Rules_FenceToPutMatchingItemsIn" xml:space="preserve"><value>Kehys, johon vastaavat kohteet laitetaan</value></data>
+  <data name="Rules_FileTypesEGPngJpg" xml:space="preserve"><value>Tiedostotyypit, esim. .png .jpg .gif</value></data>
+  <data name="Rules_FilesOfType" xml:space="preserve"><value>Tiedostotyypit…</value></data>
+  <data name="Rules_Folders" xml:space="preserve"><value>Kansiot</value></data>
+  <data name="Rules_LargerThanMB" xml:space="preserve"><value>Suurempi kuin (MB)…</value></data>
+  <data name="Rules_MoveDown" xml:space="preserve"><value>Siirrä alas</value></data>
+  <data name="Rules_MoveUp" xml:space="preserve"><value>Siirrä ylös</value></data>
+  <data name="Rules_NamesEGInvoiceScreenshotAnything" xml:space="preserve"><value>Nimet, esim. lasku* näyttökuva* (* = mitä tahansa)</value></data>
+  <data name="Rules_NamesLike" xml:space="preserve"><value>Nimet, kuten…</value></data>
+  <data name="Rules_NeedsANumberOfDaysLike" xml:space="preserve"><value>tarvitsee päivien määrän, esimerkiksi 30</value></data>
+  <data name="Rules_NeedsANumberOfDaysUp" xml:space="preserve"><value>tarvitsee päivien määrän, enintään {0}</value></data>
+  <data name="Rules_NeedsASizeInMBLike" xml:space="preserve"><value>tarvitsee koon megatavuina, esimerkiksi 100</value></data>
+  <data name="Rules_NeedsASizeInMBUp" xml:space="preserve"><value>tarvitsee koon megatavuina, enintään {0}</value></data>
+  <data name="Rules_NeedsAtLeastOneFileType" xml:space="preserve"><value>tarvitsee vähintään yhden tiedostotyypin, esimerkiksi .png tai .pdf</value></data>
+  <data name="Rules_NeedsAtLeastOneNameLike" xml:space="preserve"><value>tarvitsee vähintään yhden nimen, esimerkiksi lasku* tai näyttökuva*</value></data>
+  <data name="Rules_NoFencesYetTypeAName" xml:space="preserve"><value>(ei vielä kehyksiä – kirjoita nimi)</value></data>
+  <data name="Rules_NotChangedInDays" xml:space="preserve"><value>Muuttumaton (päivää)…</value></data>
+  <data name="Rules_ResetToDefaults" xml:space="preserve"><value>Palauta oletukset</value></data>
+  <data name="Rules_Rule" xml:space="preserve"><value>Sääntö {0} {1}.</value></data>
+  <data name="Rules_RuleNeedsAFenceToPut" xml:space="preserve"><value>Sääntö {0} tarvitsee kehyksen, johon kohteet laitetaan.</value></data>
+  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Tallenna ja lajittele Desktop nyt</value></data>
+  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Tallenna ja siirrä sitten Desktop-kehyksessä jo olevat kohteet sinne, minne säännöt ne ohjaavat</value></data>
+  <data name="Rules_SizeInMBEG100" xml:space="preserve"><value>Koko megatavuina (MB), esim. 100</value></data>
+  <data name="Rules_WhatThisRuleMatches" xml:space="preserve"><value>Mitä sääntö koskee</value></data>
+  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>Kun työpöydälle ilmestyy jotain uutta, nämä säännöt ratkaisevat, mihin kehykseen se menee. Säännöt käydään läpi ylhäältä alas, ja ensimmäinen sopiva ratkaisee. Kohteet, joihin mikään sääntö ei sovi, menevät Desktop-kehykseen. Jos kehystä ei vielä ole, se luodaan.</value></data>
+  <data name="Search_ChooseEnterOpenEscClose" xml:space="preserve"><value>↑↓ valitse · Enter avaa · Esc sulje</value></data>
+  <data name="Search_NoMatches" xml:space="preserve"><value>Ei tuloksia</value></data>
+  <data name="Search_Title" xml:space="preserve"><value>Hae kehyksistä</value></data>
+  <data name="Settings_AddATile" xml:space="preserve"><value>Lisää ruutu</value></data>
+  <data name="Settings_AddTile" xml:space="preserve"><value>Lisää ruutu  ▾</value></data>
+  <data name="Settings_AsksGitHubForNewVersionsAt" xml:space="preserve"><value>Kysyy GitHubista uusia versioita käynnistettäessä ja kerran päivässä.</value></data>
+  <data name="Settings_AutoOrganizeNewDesktopItems" xml:space="preserve"><value>Lajittele työpöydän uudet kohteet automaattisesti</value></data>
+  <data name="Settings_BringFencesInFrontOfWindows" xml:space="preserve"><value>Tuo kehykset ikkunoiden eteen</value></data>
+  <data name="Settings_CheckForUpdatesAutomatically" xml:space="preserve"><value>Tarkista päivitykset automaattisesti</value></data>
+  <data name="Settings_ChooseWhichFenceAppsFoldersAnd" xml:space="preserve"><value>Valitse, mihin kehykseen sovellukset, kansiot ja tiedostotyypit menevät.</value></data>
+  <data name="Settings_ClickTheBoxThenPressThe" xml:space="preserve"><value>Napsauta kenttää ja paina sitten uutta pikanäppäintä.</value></data>
+  <data name="Settings_CurrentVersion" xml:space="preserve"><value>Nykyinen versio</value></data>
+  <data name="Settings_DeleteAllFences" xml:space="preserve"><value>Poista kaikki kehykset</value></data>
+  <data name="Settings_DeleteAllFencesEllipsis" xml:space="preserve"><value>Poista kaikki kehykset…</value></data>
+  <data name="Settings_DeleteThisLayout" xml:space="preserve"><value>Poista tämä asettelu</value></data>
+  <data name="Settings_DragTheWholeStack" xml:space="preserve"><value>Vedä koko pinoa</value></data>
+  <data name="Settings_DraggingATitleBarMovesEvery" xml:space="preserve"><value>Otsikkorivin vetäminen siirtää kaikkia pinon kehyksiä. Jos haluat siirtää vain yhtä, pidä Alt painettuna. Toimii, kun ”Pidä pinotut kehykset yhdessä” on käytössä.</value></data>
+  <data name="Settings_EditRules" xml:space="preserve"><value>Muokkaa sääntöjä…</value></data>
+  <data name="Settings_Export" xml:space="preserve"><value>Vie…</value></data>
+  <data name="Settings_ExportYourFencesAndRulesTo" xml:space="preserve"><value>Vie kehykset ja säännöt tiedostoon ja tuo se toisessa tietokoneessa. Työpöydällä ja käyttäjäkansioissa olevat kohteet löytyvät sielläkin.</value></data>
+  <data name="Settings_Fences" xml:space="preserve"><value>Kehykset</value></data>
+  <data name="Settings_FencesSnappedOneUnderAnotherForm" xml:space="preserve"><value>Allekkain kohdistetut kehykset muodostavat pinon: kun yksi kutistetaan, sen alla olevat nousevat ylöspäin. Voit siirtää koko pinoa pitämällä Alt-näppäintä painettuna, kun vedät otsikkoriviä.</value></data>
+  <data name="Settings_GoBackToTheUsualTiles" xml:space="preserve"><value>Palaa tavallisiin ruutuihin</value></data>
+  <data name="Settings_GraphLength" xml:space="preserve"><value>Kaavion pituus</value></data>
+  <data name="Settings_HideFileExtensions" xml:space="preserve"><value>Piilota tiedostotunnisteet</value></data>
+  <data name="Settings_HoldAltWhileDraggingToMove" xml:space="preserve"><value>Siirrä vapaasti pitämällä Alt painettuna vetäessäsi.</value></data>
+  <data name="Settings_HowMuchRecentHistoryTheGraphs" xml:space="preserve"><value>Kuinka pitkältä ajalta kaaviot näyttävät tietoja.</value></data>
+  <data name="Settings_HowOftenMonitorsTakeNewReadings" xml:space="preserve"><value>Kuinka usein mittarit lukevat uudet arvot. Harvempi päivitys kuluttaa hieman vähemmän virtaa.</value></data>
+  <data name="Settings_Import" xml:space="preserve"><value>Tuo…</value></data>
+  <data name="Settings_KeepStackedFencesTogether" xml:space="preserve"><value>Pidä pinotut kehykset yhdessä</value></data>
+  <data name="Settings_Layouts" xml:space="preserve"><value>Asettelut</value></data>
+  <data name="Settings_LineFencesUpOnA20" xml:space="preserve"><value>Kohdista kehykset 20 kuvapisteen ruudukkoon.</value></data>
+  <data name="Settings_MonitorToEdit" xml:space="preserve"><value>Muokattava mittari</value></data>
+  <data name="Settings_MoveToAnotherPC" xml:space="preserve"><value>Siirrä toiseen tietokoneeseen</value></data>
+  <data name="Settings_NetworkAndDiskSpeedsInMbps" xml:space="preserve"><value>Verkon ja levyjen nopeudet yksikössä Mbps, kuten internetliittymissä, eikä MB/s.</value></data>
+  <data name="Settings_NetworkInfoTilesAlsoShowThe" xml:space="preserve"><value>Verkon tiedot -ruudut näyttävät myös osoitteen, jonka internet näkee. Pickets kysyy sen Cloudflaren icanhazip.com-palvelusta, joka näkee myös osoitteesi: kun otat tämän käyttöön, kun yhteys muuttuu ja enintään 15 minuutin välein.</value></data>
+  <data name="Settings_NewFilesGoToAFence" xml:space="preserve"><value>Uudet tiedostot menevät sääntöjesi mukaiseen kehykseen.</value></data>
+  <data name="Settings_NewSystemMonitor" xml:space="preserve"><value>Uusi järjestelmämittari</value></data>
+  <data name="Settings_NextDesktopProfile" xml:space="preserve"><value>Seuraava työpöytäprofiili</value></data>
+  <data name="Settings_NoSavedLayoutsYetPicketsAlso" xml:space="preserve"><value>Ei vielä tallennettuja asetteluja. Pickets tallentaa asettelun myös automaattisesti ennen suuria muutoksia.</value></data>
+  <data name="Settings_OneOpenFencePerStack" xml:space="preserve"><value>Yksi avoin kehys pinoa kohti</value></data>
+  <data name="Settings_OpenFolder" xml:space="preserve"><value>Avaa kansio</value></data>
+  <data name="Settings_OpenRolledUpFencesOnHover" xml:space="preserve"><value>Avaa kutistetut kehykset osoitettaessa</value></data>
+  <data name="Settings_OpeningAFenceInAStack" xml:space="preserve"><value>Kun pinosta avataan kehys, muut kutistuvat. Toimii, kun ”Pidä pinotut kehykset yhdessä” on käytössä.</value></data>
+  <data name="Settings_Organizing" xml:space="preserve"><value>Lajittelu</value></data>
+  <data name="Settings_PreviewsInsteadOfGenericFileIcons" xml:space="preserve"><value>Esikatselukuvat tavallisten tiedostokuvakkeiden sijaan.</value></data>
+  <data name="Settings_ReadingsThisPCCantGiveAre" xml:space="preserve"><value>Lukemat, joita tästä tietokoneesta ei saa, näkyvät harmaina. Voit myös napsauttaa mittarin ruutua hiiren oikealla painikkeella.</value></data>
+  <data name="Settings_ReadingsTurnAmberThenRedWhen" xml:space="preserve"><value>Lukemat muuttuvat oransseiksi ja sitten punaisiksi, kun suoritin, grafiikkasuoritin tai muisti on kuormittunut, asema on melkein täynnä tai akku on vähissä.</value></data>
+  <data name="Settings_Reset" xml:space="preserve"><value>Palauta</value></data>
+  <data name="Settings_RestTheMouseOnARolled" xml:space="preserve"><value>Kurkista kutistettuun kehykseen pitämällä hiiren osoitinta sen päällä.</value></data>
+  <data name="Settings_Rules" xml:space="preserve"><value>Säännöt</value></data>
+  <data name="Settings_SaveCurrentLayout" xml:space="preserve"><value>Tallenna nykyinen asettelu…</value></data>
+  <data name="Settings_ShowBudgetInsteadOfBudgetXlsx" xml:space="preserve"><value>Näytä ”Budjetti” eikä ”Budjetti.xlsx”.</value></data>
+  <data name="Settings_ShowPictureAndVideoThumbnails" xml:space="preserve"><value>Näytä kuvien ja videoiden pikkukuvat</value></data>
+  <data name="Settings_SnapToAGrid" xml:space="preserve"><value>Kohdista ruudukkoon</value></data>
+  <data name="Settings_SnapToScreenEdgesAndOther" xml:space="preserve"><value>Kohdista näytön reunoihin ja muihin kehyksiin</value></data>
+  <data name="Settings_StartOver" xml:space="preserve"><value>Aloita alusta</value></data>
+  <data name="Settings_SwitchToYourNextSetOf" xml:space="preserve"><value>Vaihda seuraaviin kehyksiin (profiilit ovat Aloitus-sivulla).</value></data>
+  <data name="Settings_SystemMonitor" xml:space="preserve"><value>Järjestelmämittari</value></data>
+  <data name="Settings_TheyWorkFromAnyAppEven" xml:space="preserve"><value>Ne toimivat kaikissa sovelluksissa, myös kun Pickets on ilmaisinalueella.</value></data>
+  <data name="Settings_Tiles" xml:space="preserve"><value>Ruudut</value></data>
+  <data name="Settings_UpdateEvery" xml:space="preserve"><value>Päivitysväli</value></data>
+  <data name="Settings_Updates" xml:space="preserve"><value>Päivitykset</value></data>
+  <data name="Settings_UseCtrlAltShiftOrWin" xml:space="preserve"><value>Käytä Ctrl-, Alt-, Shift- tai Win-näppäintä yhdessä toisen näppäimen kanssa.</value></data>
+  <data name="Settings_UseGlobalShortcuts" xml:space="preserve"><value>Käytä yleisiä pikanäppäimiä</value></data>
+  <data name="Settings_UseYourFencesWithoutMinimizingAnything" xml:space="preserve"><value>Käytä kehyksiä pienentämättä mitään. Ne palaavat taakse, kun napsautat toista ikkunaa tai painat Esc.</value></data>
+  <data name="Settings_WarningColors" xml:space="preserve"><value>Varoitusvärit</value></data>
+  <data name="Settings_YourNormalDesktopIconsComeBack" xml:space="preserve"><value>Tavalliset työpöytäkuvakkeet palaavat. Nykyinen asettelu tallennetaan ensin.</value></data>
+  <data name="Shortcuts_AddedSystemShortcutS" xml:space="preserve"><value>Lisättyjä järjestelmän pikakuvakkeita: {0}.</value></data>
+  <data name="Shortcuts_CouldNotFindTheFolder" xml:space="preserve"><value>Kansiota ”{0}” ei löytynyt.</value></data>
+  <data name="Shortcuts_TheSystemShortcutsCouldntBeAdded" xml:space="preserve"><value>Järjestelmän pikakuvakkeita ei voitu lisätä.
+
+</value></data>
+  <data name="Shortcuts_ThisFolderCantBeReachedSo" xml:space="preserve"><value>Kansioon ei saada yhteyttä, joten pikakuvakkeita ei lisätty.</value></data>
+  <data name="Startup_AnotherCopyOfPicketsIsStuck" xml:space="preserve"><value>Toinen käynnissä oleva Pickets on jumissa eikä vastaa. Jos Tehtävienhallintakaan ei saa sitä lopetettua, käynnistä Windows uudelleen ennen kuin avaat Picketsin.</value></data>
+  <data name="Startup_PicketsCouldntBringYourDesktopIcons" xml:space="preserve"><value>Pickets ei saanut työpöydän kuvakkeita takaisin näkyviin.
+
+Napsauta työpöydän tyhjää kohtaa hiiren oikealla painikkeella ja valitse Näytä → Näytä työpöydän kuvakkeet.</value></data>
+  <data name="Startup_PicketsCouldntStartTheDetailsAre" xml:space="preserve"><value>Pickets ei käynnistynyt: {0}
+
+Tiedot ovat virhelokissa:
+{1}</value></data>
+  <data name="Startup_PicketsIsRunningWhileItRuns" xml:space="preserve"><value>Pickets on käynnissä. Sinä aikana työpöydän kohteet näkyvät kehyksissä eivätkä työpöytäkuvakkeina.
+
+Saat tavallisen työpöydän takaisin lopettamalla Picketsin ilmaisinalueen kuvakkeesta.</value></data>
+  <data name="Startup_UnexpectedErrorUIThreadDetailsWere" xml:space="preserve"><value>Odottamaton virhe (käyttöliittymäsäie). Tiedot kirjattiin lokiin.
+</value></data>
+  <data name="Startup_YourDesktopIconsAreBack" xml:space="preserve"><value>Työpöydän kuvakkeet ovat taas näkyvissä.</value></data>
+  <data name="Tray_CheckForUpdates" xml:space="preserve"><value>Tarkista päivitykset…</value></data>
+  <data name="Tray_DeleteAllFences" xml:space="preserve"><value>Poista kaikki kehykset…</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Lopeta</value></data>
+  <data name="Tray_HideAllFences" xml:space="preserve"><value>Piilota kaikki kehykset</value></data>
+  <data name="Tray_NewFolderPortal" xml:space="preserve"><value>Uusi kansioportaali…</value></data>
+  <data name="Tray_NewSystemMonitor" xml:space="preserve"><value>Uusi järjestelmämittari</value></data>
+  <data name="Tray_SearchFences" xml:space="preserve"><value>Hae kehyksistä…</value></data>
+  <data name="Tray_ShowAllFences" xml:space="preserve"><value>Näytä kaikki kehykset</value></data>
+  <data name="Tray_StillRunningDoubleClickTheTray" xml:space="preserve"><value>Edelleen käynnissä. Palauta ikkuna kaksoisnapsauttamalla ilmaisinalueen kuvaketta.</value></data>
+  <data name="Tray_ToggleDesktopIcons" xml:space="preserve"><value>Näytä/piilota työpöydän kuvakkeet</value></data>
+  <data name="Undo_NothingToUndo" xml:space="preserve"><value>Ei kumottavaa</value></data>
+  <data name="Undo_Undo" xml:space="preserve"><value>Kumoa: {0}</value></data>
+  <data name="Undo_Undone" xml:space="preserve"><value>Kumottu: {0}</value></data>
+  <data name="Updates_CheckNow" xml:space="preserve"><value>Tarkista nyt</value></data>
+  <data name="Updates_DownloadingUpdate" xml:space="preserve"><value>Ladataan päivitystä…</value></data>
+  <data name="Updates_InstallNow" xml:space="preserve"><value>Asenna nyt</value></data>
+  <data name="Updates_Install" xml:space="preserve"><value>Asennus sulkee Picketsin, päivittää sen ja käynnistää sen uudelleen. Kehykset säilyvät.</value></data>
+  <data name="Updates_InstallForEveryone" xml:space="preserve"><value>Asennus sulkee Picketsin, päivittää sen (Windows pyytää lupaa) ja käynnistää sen uudelleen. Kehykset säilyvät.</value></data>
+  <data name="Updates_Later" xml:space="preserve"><value>Myöhemmin</value></data>
+  <data name="Updates_NoReleaseNotes" xml:space="preserve"><value>Ei julkaisutietoja.</value></data>
+  <data name="Updates_NothingArrivedFromTheServerFor" xml:space="preserve"><value>Palvelimelta ei tullut mitään 60 sekuntiin.</value></data>
+  <data name="Updates_OpenDownloadPage" xml:space="preserve"><value>Avaa lataussivu</value></data>
+  <data name="Updates_PicketsIsAvailable" xml:space="preserve"><value>Pickets {0} on saatavilla</value></data>
+  <data name="Updates_PicketsUpdate" xml:space="preserve"><value>Pickets-päivitys</value></data>
+  <data name="Updates_SkipThisVersion" xml:space="preserve"><value>Ohita tämä versio</value></data>
+  <data name="Updates_TheDownloadedUpdateDidntMatchIts" xml:space="preserve"><value>Ladattu päivitys ei vastannut julkaistua tarkistussummaa, joten sitä ei asennettu.</value></data>
+  <data name="Updates_TheUpdateCouldntBeDownloaded" xml:space="preserve"><value>Päivitystä ei voitu ladata: </value></data>
+  <data name="Updates_Portable" xml:space="preserve"><value>Tätä kopiota ei ole asennettu asennusohjelmalla, joten lataa uusi versio julkaisusivulta.</value></data>
+  <data name="Updates_NoInstaller" xml:space="preserve"><value>Tässä julkaisussa ei ole asennusohjelmaa tälle kopiolle, joten lataa uusi versio julkaisusivulta.</value></data>
+  <data name="Updates_ThisReleaseHasNoInstallerForThisPC" xml:space="preserve"><value>Tässä julkaisussa ei ole asennusohjelmaa tälle tietokoneelle.</value></data>
+  <data name="Updates_WhatsNew" xml:space="preserve"><value>Uutta</value></data>
+  <data name="Updates_YouHave" xml:space="preserve"><value>Nykyinen versiosi on {0}. </value></data>
+  <data name="Welcome_DoubleClickAFencesTitle" xml:space="preserve"><value>Kaksoisnapsauta kehyksen otsikkoa,</value></data>
+  <data name="Welcome_HideAllFences" xml:space="preserve"><value>Piilota kaikki kehykset</value></data>
+  <data name="Welcome_HidesOrShowsAllFences" xml:space="preserve"><value>piilottaa tai näyttää kaikki kehykset.</value></data>
+  <data name="Welcome_Manual" xml:space="preserve"><value>Teen sen itse</value></data>
+  <data name="Welcome_NothingChangesUntilYouSaySo" xml:space="preserve"><value>Mikään ei muutu ennen kuin sanot niin.</value></data>
+  <data name="Welcome_OnTheHomePageHidesOr" xml:space="preserve"><value>Aloitus-sivulla piilottaa tai näyttää ne.</value></data>
+  <data name="Welcome_OnTheHomePageSearchesEvery" xml:space="preserve"><value>Aloitus-sivulla hakee kaikista kehyksistä. </value></data>
+  <data name="Welcome_Organize" xml:space="preserve"><value>Järjestä työpöytä puolestani</value></data>
+  <data name="Welcome_RightDragOnEmptyDesktop" xml:space="preserve"><value>Vedä hiiren oikealla painikkeella työpöydän tyhjässä kohdassa,</value></data>
+  <data name="Welcome_SearchesEveryFence" xml:space="preserve"><value>hakee kaikista kehyksistä. </value></data>
+  <data name="Welcome_Title" xml:space="preserve"><value>Tervetuloa Picketsiin</value></data>
+  <data name="Welcome_ToDrawANewFenceThen" xml:space="preserve"><value>niin piirrät uuden kehyksen, johon voit sitten vetää kohteita. Vasemmalla painikkeella vetämällä valitset kohteita useista kehyksistä.</value></data>
+  <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>niin kehys kutistuu. Kurkista sen sisään pitämällä osoitinta sen päällä. Napsauta otsikkoa hiiren oikealla painikkeella, niin löydät värin, lajittelun ja muuta.</value></data>
+  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Haluatko nopean alun? Pickets voi lajitella työpöydän kehyksiin Apps, Documents ja System. Voit järjestellä kaiken uudelleen jälkeenpäin.</value></data>
+  <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Työpöytäsi kehyksiin järjestettynä.</value></data>
+  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Työpöytä pysyy ennallaan, kunnes laitat kohteita kehykseen tai annat Picketsin lajitella sen. Siitä lähtien työpöydän kohteet näkyvät kehyksissä (ne, jotka eivät ole muussa kehyksessä, näkyvät Desktop-kehyksessä). Mitään ei siirretä eikä kopioida, ja tavalliset työpöytäkuvakkeet palaavat, kun lopetat.</value></data>
+</root>

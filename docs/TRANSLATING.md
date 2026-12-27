@@ -4,8 +4,9 @@ Choose **Settings → General → Language**, then quit and reopen Pickets. Mini
 keeps the same session. A new installation follows the Windows display language. Existing settings
 keep English (US) until you choose a language.
 
-Simplified Chinese covers the main window, tray, fences, dialogs, system monitors and screen-reader
-labels. Windows shell menus, release notes and messages from other software may use other languages.
+The bundled translations cover the main window, tray, fences, dialogs, system monitors and
+screen-reader labels. If a text reads wrong in your language, please open an issue or correct it in
+`Pickets/Resources/Strings.<culture>.resx`. Windows shell menus, release notes and messages from other software may use other languages.
 Switching languages leaves existing names, paths and rule targets alone. Pickets still uses the
 names Desktop, Apps, Documents and System when sorting items.
 
@@ -29,10 +30,17 @@ $env:PICKETS_SANDBOX = Join-Path $env:TEMP ("Pickets-" + [guid]::NewGuid())
 dotnet run --project Pickets -c Release
 ```
 
+## Dates and keys
+
+Use `{0:g}` for a date with a time and `{0:m}` for a day, so they follow the Windows regional settings.
+Write Ctrl, Alt, Shift and Win as Pickets shows them. The switch time of a profile only knows the English
+word `weekdays`.
+
 ## Add a message
 
-Add a meaningful key and US English text to the neutral catalog first. Include the matching
-Simplified Chinese entry in the same change. Other languages can be partial. Use
+Add a meaningful key and US English text to the neutral catalog first. Include the text for every
+bundled language in the same change: a test names each one that is missing (APP-131). A language you add
+later can start out partial. Use
 `Text="{controls:Tr Nav_Settings}"` in the main window, `Loc.Get("Tray_Restore")` in C# or
 `Loc.Format("App_Version", version)` for a complete sentence with an argument. Explain arguments
 in a resource comment. Include accessible names and hints. Keep stored identifiers, file paths

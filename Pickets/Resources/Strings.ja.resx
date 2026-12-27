@@ -1,0 +1,746 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language_Name" xml:space="preserve"><value>日本語</value></data>
+  <data name="Language_System" xml:space="preserve"><value>システムの既定値</value></data>
+  <data name="Language_Label" xml:space="preserve"><value>言語</value></data>
+  <data name="Language_Restart" xml:space="preserve"><value>変更を適用するには、Pickets を終了してからもう一度開いてください。</value></data>
+  <data name="Language_Choice" xml:space="preserve"><value>言語、{0}</value></data>
+  <data name="Nav_Home" xml:space="preserve"><value>ホーム</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>設定</value></data>
+  <data name="Nav_About" xml:space="preserve"><value>バージョン情報</value></data>
+  <data name="Nav_Hide" xml:space="preserve"><value>トレイに格納</value></data>
+  <data name="Nav_HideHint" xml:space="preserve"><value>Pickets をシステム トレイで実行し続けます</value></data>
+  <data name="Settings_Saved" xml:space="preserve"><value>変更は自動的に保存されます。</value></data>
+  <data name="Settings_General" xml:space="preserve"><value>全般</value></data>
+  <data name="Theme_Label" xml:space="preserve"><value>テーマ</value></data>
+  <data name="Theme_Hint" xml:space="preserve"><value>このウィンドウ、メニュー、フェンスをライトまたはダークで表示します。［システム］を選ぶと、Windows の設定に従います。</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>ライト</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>ダーク</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>システム</value></data>
+  <data name="Startup_Label" xml:space="preserve"><value>Windows の起動時に開始する</value></data>
+  <data name="Startup_Hint" xml:space="preserve"><value>サインインすると Pickets が開きます。</value></data>
+  <data name="Peek_Label" xml:space="preserve"><value>デスクトップのダブルクリックでフェンスを隠す</value></data>
+  <data name="Peek_Hint" xml:space="preserve"><value>デスクトップの何もない場所をダブルクリックすると、すべてのフェンスの表示/非表示が切り替わります。</value></data>
+  <data name="Icons_Label" xml:space="preserve"><value>デスクトップのダブルクリックでデスクトップ アイコンを表示する</value></data>
+  <data name="Icons_Hint" xml:space="preserve"><value>フェンスの後ろにある Windows 標準のデスクトップ アイコンの表示も切り替えます。</value></data>
+  <data name="Tray_Restore" xml:space="preserve"><value>Pickets を開く</value></data>
+  <data name="App_Version" xml:space="preserve"><value>バージョン {0}</value></data>
+  <data name="About_AFreeOpenSourceAppThat" xml:space="preserve"><value>Windows のデスクトップを「フェンス」で整理する、無料のオープンソース アプリです。フェンスはアイコンをまとめる枠で、移動もサイズ変更も自由にできます。ファイルは元の場所に置かれたままで、フェンスが決めるのは各項目を表示する場所だけです。</value></data>
+  <data name="About_ChristopherFennellMITLicenseNotAffiliated" xml:space="preserve"><value>© Christopher Fennell · MIT ライセンス · Stardock との提携関係はなく、同社の承認を受けたものでもありません。「Fences」は、その権利者の商標です。</value></data>
+  <data name="About_CopyASummaryForABug" xml:space="preserve"><value>不具合の報告に使う概要（バージョン、Windows、ディスプレイ、設定、最近のエラー）をコピーします。ユーザー名とフェンス名は含まれません。</value></data>
+  <data name="About_CopyDiagnostics" xml:space="preserve"><value>診断情報をコピー</value></data>
+  <data name="About_PrivacyPolicy" xml:space="preserve"><value>プライバシー ポリシー</value></data>
+  <data name="About_ReportAProblem" xml:space="preserve"><value>問題を報告</value></data>
+  <data name="About_SourceCodeOnGitHub" xml:space="preserve"><value>GitHub のソース コード</value></data>
+  <data name="About_Website" xml:space="preserve"><value>Web サイト</value></data>
+  <data name="About_WelcomeTour" xml:space="preserve"><value>使い方の紹介</value></data>
+  <data name="Command_Close" xml:space="preserve"><value>閉じる</value></data>
+  <data name="Command_Delete" xml:space="preserve"><value>削除</value></data>
+  <data name="Command_DeleteFence" xml:space="preserve"><value>フェンスの削除</value></data>
+  <data name="Command_NewFence" xml:space="preserve"><value>新しいフェンス</value></data>
+  <data name="Command_Rename" xml:space="preserve"><value>名前の変更</value></data>
+  <data name="Command_Restore" xml:space="preserve"><value>復元</value></data>
+  <data name="Command_Search" xml:space="preserve"><value>フェンスを検索…</value></data>
+  <data name="Command_Undo" xml:space="preserve"><value>元に戻す</value></data>
+  <data name="Count_Fences" xml:space="preserve"><value>{0} 個のフェンス</value></data>
+  <data name="Count_Files" xml:space="preserve"><value>{0} 個のファイル</value></data>
+  <data name="Count_Items" xml:space="preserve"><value>{0} 個の項目</value></data>
+  <data name="Count_OneFence" xml:space="preserve"><value>1 個のフェンス</value></data>
+  <data name="Count_OneItem" xml:space="preserve"><value>1 個の項目</value></data>
+  <data name="Count_Selected" xml:space="preserve"><value>選択した {0} 個の項目</value></data>
+  <data name="Desktop_ControlPanel" xml:space="preserve"><value>コントロール パネル</value></data>
+  <data name="Desktop_CreateFenceHere" xml:space="preserve"><value>ここにフェンスを作成</value></data>
+  <data name="Desktop_CreateFolderPortalHere" xml:space="preserve"><value>ここにフォルダー ポータルを作成…</value></data>
+  <data name="Desktop_CreateSystemMonitorHere" xml:space="preserve"><value>ここにシステム モニターを作成</value></data>
+  <data name="Desktop_Network" xml:space="preserve"><value>ネットワーク</value></data>
+  <data name="Desktop_RecycleBin" xml:space="preserve"><value>ごみ箱</value></data>
+  <data name="Desktop_ThisPC" xml:space="preserve"><value>PC</value></data>
+  <data name="Desktop_UsersFiles" xml:space="preserve"><value>ユーザーのファイル</value></data>
+  <data name="Dialog_Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="Dialog_No" xml:space="preserve"><value>いいえ</value></data>
+  <data name="Dialog_OK" xml:space="preserve"><value>OK</value></data>
+  <data name="Dialog_Yes" xml:space="preserve"><value>はい</value></data>
+  <data name="Fence_ANameCantContainAnyOf" xml:space="preserve"><value>名前には次の文字は使えません：
+\ / : * ? " &lt; &gt; |</value></data>
+  <data name="Fence_AddRemoveRenameAndReorderTiles" xml:space="preserve"><value>設定で、タイルの追加、削除、名前の変更、並べ替えを行います</value></data>
+  <data name="Fence_AddSystemShortcuts" xml:space="preserve"><value>システムのショートカットを追加</value></data>
+  <data name="Fence_AddTab" xml:space="preserve"><value>タブの追加</value></data>
+  <data name="Fence_AddTabEllipsis" xml:space="preserve"><value>タブを追加…</value></data>
+  <data name="Fence_AddTabLabel" xml:space="preserve"><value>タブの追加</value></data>
+  <data name="Fence_AddedSystemItemsToThisFence" xml:space="preserve"><value>システムの項目をこのフェンスに追加しました。</value></data>
+  <data name="Fence_Amber" xml:space="preserve"><value>オレンジ</value></data>
+  <data name="Fence_AndMore" xml:space="preserve"><value>
+…他 {0} 個</value></data>
+  <data name="Fence_Back" xml:space="preserve"><value>戻る</value></data>
+  <data name="Fence_BackBackspace" xml:space="preserve"><value>戻る（Backspace）</value></data>
+  <data name="Fence_Background" xml:space="preserve"><value>背景</value></data>
+  <data name="Fence_Blue" xml:space="preserve"><value>青</value></data>
+  <data name="Fence_ChangeFolder" xml:space="preserve"><value>フォルダーを変更…</value></data>
+  <data name="Fence_ChooseABackgroundPictureOrVideo" xml:space="preserve"><value>背景にする画像またはビデオの選択</value></data>
+  <data name="Fence_ChooseImageOrVideo" xml:space="preserve"><value>画像またはビデオを選択…</value></data>
+  <data name="Fence_ChooseTheFolderThisPortalShows" xml:space="preserve"><value>このポータルに表示するフォルダーの選択</value></data>
+  <data name="Fence_ClickToShowDropTilesHere" xml:space="preserve"><value>クリックで表示 · 項目をここにドロップするとこのタブに移動 · 右クリックでオプション</value></data>
+  <data name="Fence_Close" xml:space="preserve"><value>フェンスを閉じる</value></data>
+  <data name="Fence_CloseAll" xml:space="preserve"><value>すべて閉じる</value></data>
+  <data name="Fence_CloseAllIn" xml:space="preserve"><value>「{0}」のアプリをすべて閉じる</value></data>
+  <data name="Fence_CloseApps" xml:space="preserve"><value>{0}を閉じますか？
+
+{1}
+
+保存していない作業があるアプリでは、閉じる前に保存の確認が表示されます。</value></data>
+  <data name="Fence_CloseFence" xml:space="preserve"><value>フェンスを閉じる</value></data>
+  <data name="Fence_CloseFenceReopenItFromThe" xml:space="preserve"><value>フェンスを閉じる（Pickets のウィンドウからもう一度開けます）</value></data>
+  <data name="Fence_CloseTheRunningAppsThisFence" xml:space="preserve"><value>このフェンス（またはこのタブ）から起動する実行中のアプリを閉じます。保存していない作業があれば、各アプリが確認します</value></data>
+  <data name="Fence_Closed" xml:space="preserve"><value> （閉じています）</value></data>
+  <data name="Fence_CollapseExpand" xml:space="preserve"><value>折りたたむ/展開する</value></data>
+  <data name="Fence_Color" xml:space="preserve"><value>色</value></data>
+  <data name="Fence_CreateAShortcutOnTheDesktop" xml:space="preserve"><value>デスクトップにショートカットを作成</value></data>
+  <data name="Fence_Custom" xml:space="preserve"><value>カスタム…</value></data>
+  <data name="Fence_Darken" xml:space="preserve"><value>暗くする</value></data>
+  <data name="Fence_DarkenLight" xml:space="preserve"><value>弱</value></data>
+  <data name="Fence_DateModified" xml:space="preserve"><value>更新日時</value></data>
+  <data name="Fence_Default" xml:space="preserve"><value>既定</value></data>
+  <data name="Fence_DeleteFence" xml:space="preserve"><value>フェンスを削除…</value></data>
+  <data name="Fence_DeleteRecycleBin" xml:space="preserve"><value>削除（ごみ箱へ移動）</value></data>
+  <data name="Fence_DeleteTab" xml:space="preserve"><value>タブ「{0}」の削除</value></data>
+  <data name="Fence_DeleteTabItemsMoveToThe" xml:space="preserve"><value>タブを削除（項目は最初のタブに移動）</value></data>
+  <data name="Fence_DeleteTabLabel" xml:space="preserve"><value>タブの削除</value></data>
+  <data name="Fence_DeleteTheTabItsItemsMove" xml:space="preserve"><value>タブ「{0}」を削除しますか？
+
+このタブの項目は「{1}」タブに移動します。デスクトップからは何も削除されません。</value></data>
+  <data name="Fence_DragItemsHere" xml:space="preserve"><value>ここに項目をドラッグ</value></data>
+  <data name="Fence_EditManageFenceRenameSortDelete" xml:space="preserve"><value>フェンスの編集と管理（名前の変更、並べ替え、削除など）</value></data>
+  <data name="Fence_EnterANewNameForThis" xml:space="preserve"><value>このフェンスの新しい名前：</value></data>
+  <data name="Fence_ExtraLarge" xml:space="preserve"><value>特大</value></data>
+  <data name="Fence_FillCropToCover" xml:space="preserve"><value>全体を覆う（はみ出しは切り取り）</value></data>
+  <data name="Fence_Filter" xml:space="preserve"><value>フィルター…</value></data>
+  <data name="Fence_Fit" xml:space="preserve"><value>表示方法</value></data>
+  <data name="Fence_FitShowAll" xml:space="preserve"><value>全体を表示</value></data>
+  <data name="Fence_FitToContents" xml:space="preserve"><value>内容に合わせる</value></data>
+  <data name="Fence_FoldersCantBeMovedOntoThe" xml:space="preserve"><value>フォルダーはデスクトップに移動できません。ショートカットを作成してください</value></data>
+  <data name="Fence_FrostedGlass" xml:space="preserve"><value>すりガラス</value></data>
+  <data name="Fence_Glass20" xml:space="preserve"><value>ガラス（20%）</value></data>
+  <data name="Fence_Green" xml:space="preserve"><value>緑</value></data>
+  <data name="Fence_GrowAndShrinkWithTheItems" xml:space="preserve"><value>中の項目に合わせて高さが変わります。高さを手動で変更するとオフになります</value></data>
+  <data name="Fence_High60" xml:space="preserve"><value>高（60%）</value></data>
+  <data name="Fence_IconSize" xml:space="preserve"><value>アイコンのサイズ</value></data>
+  <data name="Fence_Icons" xml:space="preserve"><value>アイコン</value></data>
+  <data name="Fence_InvalidName" xml:space="preserve"><value>無効な名前</value></data>
+  <data name="Fence_Invisible0" xml:space="preserve"><value>透明（0%）</value></data>
+  <data name="Fence_KeepFittedToContents" xml:space="preserve"><value>常に内容に合わせる</value></data>
+  <data name="Fence_Large" xml:space="preserve"><value>大</value></data>
+  <data name="Fence_List" xml:space="preserve"><value>一覧</value></data>
+  <data name="Fence_LockPositionAndSize" xml:space="preserve"><value>位置とサイズを固定</value></data>
+  <data name="Fence_LockedCantBeMovedOrResized" xml:space="preserve"><value>固定中：移動やサイズ変更はできません</value></data>
+  <data name="Fence_Manual" xml:space="preserve"><value>手動</value></data>
+  <data name="Fence_Medium" xml:space="preserve"><value>中</value></data>
+  <data name="Fence_Medium75" xml:space="preserve"><value>中（75%）</value></data>
+  <data name="Fence_Menu" xml:space="preserve"><value>フェンスのメニュー</value></data>
+  <data name="Fence_MoveOneTo" xml:space="preserve"><value>1 個の項目を{0}に移動</value></data>
+  <data name="Fence_MoveItemsTo" xml:space="preserve"><value>{0} 個の項目を{1}に移動</value></data>
+  <data name="Fence_MoveToFence" xml:space="preserve"><value>フェンスに移動…</value></data>
+  <data name="Fence_MoveToNewFence" xml:space="preserve"><value>新しいフェンスに移動</value></data>
+  <data name="Fence_MoveToTheDesktop" xml:space="preserve"><value>{0}をデスクトップに移動</value></data>
+  <data name="Fence_MoveToTheRecycleBinThis" xml:space="preserve"><value>{0}をごみ箱に移動しますか？
+
+フェンスから外れるだけでなく、ファイルやフォルダーそのものがコンピューターから削除されます。</value></data>
+  <data name="Fence_MuteVideoSound" xml:space="preserve"><value>ビデオをミュート</value></data>
+  <data name="Fence_Name" xml:space="preserve"><value>名前</value></data>
+  <data name="Fence_NameForTheNewTab" xml:space="preserve"><value>新しいタブの名前：</value></data>
+  <data name="Fence_NewFence" xml:space="preserve"><value>新しいフェンス…</value></data>
+  <data name="Fence_NewName" xml:space="preserve"><value>新しい名前：</value></data>
+  <data name="Fence_NewNameForThisTab" xml:space="preserve"><value>このタブの新しい名前：</value></data>
+  <data name="Fence_None" xml:space="preserve"><value>なし</value></data>
+  <data name="Fence_NoneOfTheAppsInThis" xml:space="preserve"><value>このフェンスのアプリは、どれも実行されていません。</value></data>
+  <data name="Fence_Normal" xml:space="preserve"><value>標準</value></data>
+  <data name="Fence_NothingMatchesTheFilter" xml:space="preserve"><value>フィルターに一致する項目はありません</value></data>
+  <data name="Fence_OneRowPerItemWithIts" xml:space="preserve"><value>項目を 1 行ずつ、サイズと日付付きで表示します</value></data>
+  <data name="Fence_Opaque" xml:space="preserve"><value>不透明</value></data>
+  <data name="Fence_OpenAll" xml:space="preserve"><value>すべて開く</value></data>
+  <data name="Fence_OpenAllIn" xml:space="preserve"><value>「{0}」の項目をすべて開く</value></data>
+  <data name="Fence_OpenAllItems" xml:space="preserve"><value>{0} 個の項目をすべて開きますか？</value></data>
+  <data name="Fence_OpenEveryItemInThisFence" xml:space="preserve"><value>このフェンス（またはこのタブ）の項目をまとめて開きます</value></data>
+  <data name="Fence_OpenFileLocation" xml:space="preserve"><value>ファイルの場所を開く</value></data>
+  <data name="Fence_OpenFolder" xml:space="preserve"><value>フォルダーを開く</value></data>
+  <data name="Fence_Opened" xml:space="preserve"><value>展開しました</value></data>
+  <data name="Fence_PickWhatToShowFenceMenu" xml:space="preserve"><value>表示する内容を選択：フェンスのメニュー → タイルを追加</value></data>
+  <data name="Fence_PicturesAndVideosJpgJpegPng" xml:space="preserve"><value>画像とビデオ|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.webp;*.tif;*.tiff;*.mp4;*.m4v;*.mov;*.wmv;*.avi;*.mkv;*.webm|画像|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.webp;*.tif;*.tiff|ビデオ|*.mp4;*.m4v;*.mov;*.wmv;*.avi;*.mkv;*.webm</value></data>
+  <data name="Fence_Pink" xml:space="preserve"><value>ピンク</value></data>
+  <data name="Fence_Purple" xml:space="preserve"><value>紫</value></data>
+  <data name="Fence_QuickLookSpace" xml:space="preserve"><value>クイック プレビュー	Space</value></data>
+  <data name="Fence_RearrangeItems" xml:space="preserve"><value>項目の並べ替え</value></data>
+  <data name="Fence_Red" xml:space="preserve"><value>赤</value></data>
+  <data name="Fence_RemoveBackground" xml:space="preserve"><value>背景を削除</value></data>
+  <data name="Fence_RemoveFromFence" xml:space="preserve"><value>フェンスから外す</value></data>
+  <data name="Fence_Rename" xml:space="preserve"><value>フェンスの名前の変更</value></data>
+  <data name="Fence_RenameEllipsis" xml:space="preserve"><value>名前の変更…</value></data>
+  <data name="Fence_RenameTab" xml:space="preserve"><value>タブの名前の変更</value></data>
+  <data name="Fence_RenameTabEllipsis" xml:space="preserve"><value>タブの名前の変更…</value></data>
+  <data name="Fence_RenameTabLabel" xml:space="preserve"><value>タブの名前の変更</value></data>
+  <data name="Fence_ResizeTheFenceSoAllIts" xml:space="preserve"><value>スクロールしなくてもすべての項目が見えるように、フェンスのサイズを変更します</value></data>
+  <data name="Fence_RollUpOrOpen" xml:space="preserve"><value>折りたたむ/展開する</value></data>
+  <data name="Fence_RolledUp" xml:space="preserve"><value>折りたたみました、{0}</value></data>
+  <data name="Fence_ShowInThisPortal" xml:space="preserve"><value>「{0}」をこのポータルに表示</value></data>
+  <data name="Fence_Showing" xml:space="preserve"><value>{0}
+表示対象：{1}</value></data>
+  <data name="Fence_Size" xml:space="preserve"><value>サイズ</value></data>
+  <data name="Fence_Slight90" xml:space="preserve"><value>低（90%）</value></data>
+  <data name="Fence_Small" xml:space="preserve"><value>小</value></data>
+  <data name="Fence_SortBy" xml:space="preserve"><value>並べ替え</value></data>
+  <data name="Fence_Stretch" xml:space="preserve"><value>引き伸ばす</value></data>
+  <data name="Fence_Strong" xml:space="preserve"><value>強</value></data>
+  <data name="Fence_Tab" xml:space="preserve"><value>タブ {0}</value></data>
+  <data name="Fence_TabOf" xml:space="preserve"><value>タブ {0}、{2} 個中 {1} 個目、 </value></data>
+  <data name="Fence_Teal" xml:space="preserve"><value>青緑</value></data>
+  <data name="Fence_ThatFileCouldntBeUsedAs" xml:space="preserve"><value>このファイルは背景に使えませんでした。</value></data>
+  <data name="Fence_ThatNameContainsInvalidCharactersFor" xml:space="preserve"><value>フォルダー名に使えない文字が含まれています。別の名前を入力してください。</value></data>
+  <data name="Fence_TheItemCouldntBeRenamed" xml:space="preserve"><value>項目の名前を変更できませんでした：
+</value></data>
+  <data name="Fence_TheSelectedItem" xml:space="preserve"><value>選択した項目</value></data>
+  <data name="Fence_TheresAlreadyAnItemCalledThere" xml:space="preserve"><value>「{0}」という名前の項目が既にあります。</value></data>
+  <data name="Fence_TheseApps" xml:space="preserve"><value>これら {0} 個のアプリ</value></data>
+  <data name="Fence_DeleteFailed" xml:space="preserve"><value>次の項目を削除できませんでした（使用中か、管理者権限が必要か、削除がキャンセルされた可能性があります）：
+
+{0}</value></data>
+  <data name="Fence_ThisFence" xml:space="preserve"><value>このフェンス › {0}</value></data>
+  <data name="Fence_ThisFolderCantBeReachedIt" xml:space="preserve"><value>このフォルダーにアクセスできません：
+{0}
+
+ドライブが接続されるか、フォルダーが元に戻ると、自動的に再び表示されます。</value></data>
+  <data name="Fence_ThisFolderIsEmpty" xml:space="preserve"><value>このフォルダーは空です</value></data>
+  <data name="Fence_TileSize" xml:space="preserve"><value>タイルのサイズ</value></data>
+  <data name="Fence_TitleSize" xml:space="preserve"><value>タイトルのサイズ</value></data>
+  <data name="Fence_ToOnlyTakeItemsOutOf" xml:space="preserve"><value>
+
+フェンスから外すだけの場合は、右クリックして［フェンスから外す］を選んでください。</value></data>
+  <data name="Fence_Transparency" xml:space="preserve"><value>透明度</value></data>
+  <data name="Fence_Type" xml:space="preserve"><value>種類</value></data>
+  <data name="Fence_Unavailable" xml:space="preserve"><value> （利用できません）</value></data>
+  <data name="Fence_VeryHigh40" xml:space="preserve"><value>非常に高い（40%）</value></data>
+  <data name="Fence_View" xml:space="preserve"><value>表示</value></data>
+  <data name="Fence_WindowTitle" xml:space="preserve"><value>フェンス「{0}」</value></data>
+  <data name="Home_AFenceOfWhatYouOpened" xml:space="preserve"><value>最近開いたファイルを集めたフェンス</value></data>
+  <data name="Home_ALiveViewOfAnyFolder" xml:space="preserve"><value>フォルダーの中身を常に最新の状態で表示</value></data>
+  <data name="Home_AnEmptyFenceAtYourMouse" xml:space="preserve"><value>マウス ポインターの位置に空のフェンスを作成</value></data>
+  <data name="Home_AutoImportDesktop" xml:space="preserve"><value>デスクトップの自動取り込み</value></data>
+  <data name="Home_DeleteFence" xml:space="preserve"><value>フェンスを削除…</value></data>
+  <data name="Home_FindAnyItem" xml:space="preserve"><value>どの項目もすぐに検索</value></data>
+  <data name="Home_LiveCPUGPUMemoryNetworkAnd" xml:space="preserve"><value>CPU、GPU、メモリ、ネットワークなどをリアルタイムで表示</value></data>
+  <data name="Home_LocateOnScreen" xml:space="preserve"><value>画面上の位置を表示</value></data>
+  <data name="Home_NewFence" xml:space="preserve"><value>新しいフェンス</value></data>
+  <data name="Home_NewFolderPortal" xml:space="preserve"><value>新しいフォルダー ポータル</value></data>
+  <data name="Home_QuitPickets" xml:space="preserve"><value>Pickets を終了</value></data>
+  <data name="Home_RecentFiles" xml:space="preserve"><value>最近使ったファイル</value></data>
+  <data name="Home_RightDragOnEmptyDesktopTo" xml:space="preserve"><value>デスクトップの何もない場所を右ドラッグするとフェンスを描けます · タイトルをダブルクリックすると折りたためます · タイトルを右クリックすると色や背景などを変更できます。</value></data>
+  <data name="Home_ShowDesktopIcons" xml:space="preserve"><value>デスクトップ アイコンの表示</value></data>
+  <data name="Home_ShowOrHideWindowsOwnDesktop" xml:space="preserve"><value>フェンスの後ろにある Windows 標準のデスクトップ アイコンの表示/非表示を切り替えます</value></data>
+  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Apps、Documents、System に振り分け</value></data>
+  <data name="Home_Tips" xml:space="preserve"><value>ヒント：</value></data>
+  <data name="Home_YourFences" xml:space="preserve"><value>フェンスの一覧</value></data>
+  <data name="Hotkey_IsAlreadyUsedFor" xml:space="preserve"><value>{0} は「{1}」で既に使われています。</value></data>
+  <data name="Hub_ClosePickets" xml:space="preserve"><value>Pickets を閉じる</value></data>
+  <data name="Hub_Closed" xml:space="preserve"><value> · {0} 個は閉じています</value></data>
+  <data name="Hub_ClosedLabel" xml:space="preserve"><value>閉じています</value></data>
+  <data name="Hub_DeleteTheSavedLayout" xml:space="preserve"><value>保存したレイアウト「{0}」を削除しますか？</value></data>
+  <data name="Hub_DesktopItems" xml:space="preserve"><value> · {0} 個のデスクトップ項目</value></data>
+  <data name="Hub_DiagnosticsCopiedPasteThemIntoYour" xml:space="preserve"><value>診断情報をコピーしました。不具合の報告に貼り付けてください。
+
+ユーザー名と PC 名は置き換えられ、フェンスやファイルの名前は含まれませんが、共有する前に念のため内容をご確認ください。</value></data>
+  <data name="Hub_ExportYourPicketsLayout" xml:space="preserve"><value>Pickets のレイアウトのエクスポート</value></data>
+  <data name="Hub_FindAnyItem" xml:space="preserve"><value>どの項目もすぐに検索（{0}）</value></data>
+  <data name="Hub_FindAnyItemInAnyFence" xml:space="preserve"><value>すべてのフェンスから項目を検索</value></data>
+  <data name="Hub_FolderPortal" xml:space="preserve"><value>フォルダー ポータル · {0} · {1}</value></data>
+  <data name="Hub_Hidden" xml:space="preserve"><value>非表示</value></data>
+  <data name="Hub_ImportAPicketsLayout" xml:space="preserve"><value>Pickets のレイアウトのインポート</value></data>
+  <data name="Hub_ImportLayout" xml:space="preserve"><value>レイアウトのインポート</value></data>
+  <data name="Hub_Maximize" xml:space="preserve"><value>最大化</value></data>
+  <data name="Hub_MinimizePicketsToTheTrayOr" xml:space="preserve"><value>Pickets をトレイに最小化しますか？ それとも終了しますか？
+
+デスクトップにフェンスが表示されるのは、Pickets の実行中だけです。</value></data>
+  <data name="Hub_MinimizeToTray" xml:space="preserve"><value>トレイに最小化</value></data>
+  <data name="Hub_PickADifferentShortcut" xml:space="preserve"><value> 別のショートカット キーを選んでください。</value></data>
+  <data name="Hub_PicketsLayout" xml:space="preserve"><value>Pickets レイアウト {0:yyyy-MM-dd}</value></data>
+  <data name="Hub_PicketsLayoutJson" xml:space="preserve"><value>Pickets のレイアウト|*.json</value></data>
+  <data name="Hub_PicketsLayoutJsonAllFiles" xml:space="preserve"><value>Pickets のレイアウト|*.json|すべてのファイル|*.*</value></data>
+  <data name="Hub_PressAShortcut" xml:space="preserve"><value>キーを押してください…</value></data>
+  <data name="Hub_RolledUp" xml:space="preserve"><value>折りたたみ</value></data>
+  <data name="Hub_Sandbox" xml:space="preserve"><value> · sandbox</value></data>
+  <data name="Hub_ShowAllFences" xml:space="preserve"><value>すべてのフェンスを表示</value></data>
+  <data name="Hub_Shown" xml:space="preserve"><value>表示中</value></data>
+  <data name="Hub_SystemMonitor" xml:space="preserve"><value>システム モニター · </value></data>
+  <data name="Hub_Tabs" xml:space="preserve"><value>{0} · {1} 個のタブ</value></data>
+  <data name="Hub_ThatFileCouldntBeImported" xml:space="preserve"><value>このファイルをインポートできませんでした：
+</value></data>
+  <data name="Hub_TheDiagnosticsCouldntBeCopied" xml:space="preserve"><value>診断情報をコピーできませんでした：
+</value></data>
+  <data name="Hub_TheLayoutCouldntBeExported" xml:space="preserve"><value>レイアウトをエクスポートできませんでした：
+</value></data>
+  <data name="Hub_KeepNetworkPortals" xml:space="preserve"><value>このレイアウトには、他のコンピューターのフォルダーを表示するフォルダー ポータルが含まれています：
+
+{0}
+
+これらを開くと、そのコンピューターに接続します。心当たりがある場合にのみ残してください。
+
+これらのポータルを残しますか？</value></data>
+  <data name="Import_Summary" xml:space="preserve"><value>自動取り込みが完了しました。
+
+Apps：{0}
+Documents：{1}
+System：{2}</value></data>
+  <data name="Input_Input" xml:space="preserve"><value>入力</value></data>
+  <data name="Item_1Byte" xml:space="preserve"><value>1 バイト</value></data>
+  <data name="Item_Bytes" xml:space="preserve"><value>{0:N0} バイト</value></data>
+  <data name="Keyboard_ALetterOrNumber" xml:space="preserve"><value>文字または数字</value></data>
+  <data name="Keyboard_AltWhileDragging" xml:space="preserve"><value>Alt を押しながらドラッグ</value></data>
+  <data name="Keyboard_Anywhere" xml:space="preserve"><value>どこでも</value></data>
+  <data name="Keyboard_ArrowKeysHomeEnd" xml:space="preserve"><value>方向キー、Home、End</value></data>
+  <data name="Keyboard_BackspaceAltLeft" xml:space="preserve"><value>Backspace、Alt+←</value></data>
+  <data name="Keyboard_BiggerOrSmallerIcons" xml:space="preserve"><value>アイコンを大きくする、または小さくする</value></data>
+  <data name="Keyboard_BringFencesInFrontOfYour" xml:space="preserve"><value>フェンスをウィンドウの前面に表示する（Esc キーを押すか、他の場所をクリックすると背面に戻る）</value></data>
+  <data name="Keyboard_ClearTheSelection" xml:space="preserve"><value>選択を解除する</value></data>
+  <data name="Keyboard_CloseThePreview" xml:space="preserve"><value>プレビューを閉じる</value></data>
+  <data name="Keyboard_CtrlDoubleClick" xml:space="preserve"><value>Ctrl+ダブルクリック</value></data>
+  <data name="Keyboard_CtrlMouseWheel" xml:space="preserve"><value>Ctrl+マウス ホイール</value></data>
+  <data name="Keyboard_DoubleClickAMonitorTile" xml:space="preserve"><value>タイルをダブルクリック</value></data>
+  <data name="Keyboard_DoubleClickATitle" xml:space="preserve"><value>タイトルをダブルクリック</value></data>
+  <data name="Keyboard_DragATitle" xml:space="preserve"><value>タイトルをドラッグ</value></data>
+  <data name="Keyboard_DragOnTheDesktop" xml:space="preserve"><value>デスクトップ上でドラッグ</value></data>
+  <data name="Keyboard_EscSpace" xml:space="preserve"><value>Esc、Space</value></data>
+  <data name="Keyboard_F6ShiftF6" xml:space="preserve"><value>F6、Shift+F6</value></data>
+  <data name="Keyboard_HideOrShowAllFences" xml:space="preserve"><value>すべてのフェンスの表示/非表示を切り替える</value></data>
+  <data name="Keyboard_InAFence" xml:space="preserve"><value>フェンス</value></data>
+  <data name="Keyboard_InASystemMonitor" xml:space="preserve"><value>システム モニター</value></data>
+  <data name="Keyboard_JumpToTheNextItemStarting" xml:space="preserve"><value>その文字で始まる次の項目に移動する</value></data>
+  <data name="Keyboard_LeftRightUpDown" xml:space="preserve"><value>方向キー</value></data>
+  <data name="Keyboard_MenuKey" xml:space="preserve"><value>メニュー キー</value></data>
+  <data name="Keyboard_MoveBetweenItems" xml:space="preserve"><value>項目間を移動する</value></data>
+  <data name="Keyboard_MoveBetweenTiles" xml:space="preserve"><value>タイル間を移動する</value></data>
+  <data name="Keyboard_MoveFreelyNoSnappingAndOut" xml:space="preserve"><value>スナップせずに自由に動かし、スタックから切り離す</value></data>
+  <data name="Keyboard_MoveTheFenceAndTheFences" xml:space="preserve"><value>フェンスを（スタックになっている他のフェンスと一緒に）移動する</value></data>
+  <data name="Keyboard_MoveTheSelectedItemsToThe" xml:space="preserve"><value>選択した項目をごみ箱に移動する</value></data>
+  <data name="Keyboard_NextOrPreviousFence" xml:space="preserve"><value>次または前のフェンスに移動する</value></data>
+  <data name="Keyboard_NextOrPreviousTab" xml:space="preserve"><value>次または前のタブに移動する</value></data>
+  <data name="Keyboard_OpenAFolderInAPortal" xml:space="preserve"><value>ポータル内のフォルダーをエクスプローラーで開く</value></data>
+  <data name="Keyboard_OpenDetailsForThatReading" xml:space="preserve"><value>システム モニターで、その測定値の詳細を開く</value></data>
+  <data name="Keyboard_OpenDetailsTaskManagerTheDrive" xml:space="preserve"><value>詳細を開く（タスク マネージャー、ドライブ、または Windows の設定）</value></data>
+  <data name="Keyboard_OpenTheItem" xml:space="preserve"><value>項目を開く</value></data>
+  <data name="Keyboard_OpenTheSelectedItems" xml:space="preserve"><value>選択した項目を開く</value></data>
+  <data name="Keyboard_PressF1InAFenceOr" xml:space="preserve"><value>フェンスまたは Pickets のウィンドウで F1 キーを押すと、この一覧が表示されます。どこでも使えるショートカット キーは、設定で変更できます。</value></data>
+  <data name="Keyboard_PreviousOrNextItemInThe" xml:space="preserve"><value>フェンス内の前または次の項目に移動する</value></data>
+  <data name="Keyboard_QuickLookALargePreview" xml:space="preserve"><value>クイック プレビュー（大きく表示）を開く</value></data>
+  <data name="Keyboard_RemoveTheTile" xml:space="preserve"><value>タイルを削除する</value></data>
+  <data name="Keyboard_RenameGraphOnOrOffMove" xml:space="preserve"><value>タイルの名前の変更、グラフのオン/オフ、移動、削除、追加を行う</value></data>
+  <data name="Keyboard_RenameTheSelectedItemOrThe" xml:space="preserve"><value>選択した項目の名前を変更する（何も選択していないときはフェンスの名前）</value></data>
+  <data name="Keyboard_RightClickAMonitorTile" xml:space="preserve"><value>タイルを右クリック</value></data>
+  <data name="Keyboard_RollTheFenceUpOrOpen" xml:space="preserve"><value>フェンスを折りたたむ、または展開する</value></data>
+  <data name="Keyboard_SearchEveryFence" xml:space="preserve"><value>すべてのフェンスを検索する</value></data>
+  <data name="Keyboard_SelectEverythingInTheFence" xml:space="preserve"><value>フェンス内の項目をすべて選択する</value></data>
+  <data name="Keyboard_SelectItemsAcrossFencesRightDrag" xml:space="preserve"><value>複数のフェンスにまたがって項目を選択する（右ドラッグで新しいフェンスを描く）</value></data>
+  <data name="Keyboard_SelectMoreItems" xml:space="preserve"><value>選択範囲を広げる</value></data>
+  <data name="Keyboard_ShiftArrowKeys" xml:space="preserve"><value>Shift+方向キー</value></data>
+  <data name="Keyboard_SwitchToTheNextDesktopProfile" xml:space="preserve"><value>次のデスクトップ プロファイルに切り替える</value></data>
+  <data name="Keyboard_TheTilesMenuRenameGraphOn" xml:space="preserve"><value>タイルのメニューを開く（名前の変更、グラフのオン/オフ、移動、タイルの追加）</value></data>
+  <data name="Keyboard_ThisList" xml:space="preserve"><value>この一覧を表示する</value></data>
+  <data name="Keyboard_Title" xml:space="preserve"><value>キーボード ショートカット</value></data>
+  <data name="Keyboard_TurnedOffInSettings" xml:space="preserve"><value> （設定でオフになっています）</value></data>
+  <data name="Keyboard_UndoTheLastMoveRemovalTab" xml:space="preserve"><value>直前の移動、フェンスからの取り外し、タブの変更、フェンスの削除を元に戻す</value></data>
+  <data name="Keyboard_UpOneFolderInAFolder" xml:space="preserve"><value>フォルダー ポータルで 1 つ上のフォルダーに移動する</value></data>
+  <data name="Keyboard_WithTheMouse" xml:space="preserve"><value>マウス操作</value></data>
+  <data name="Layout_Automatic" xml:space="preserve"><value>自動保存 · </value></data>
+  <data name="Layout_Details" xml:space="preserve"><value>{0:g} · {1}</value></data>
+  <data name="Layout_ThisFileDoesntContainAPickets" xml:space="preserve"><value>このファイルには Pickets のレイアウトが含まれていません。</value></data>
+  <data name="Main_AutoImport" xml:space="preserve"><value>自動取り込み</value></data>
+  <data name="Main_AutoImportFailed" xml:space="preserve"><value>自動取り込みに失敗しました：
+</value></data>
+  <data name="Main_BeforeAutoImport" xml:space="preserve"><value>自動取り込みの前</value></data>
+  <data name="Main_BeforeDeletingAllFences" xml:space="preserve"><value>すべてのフェンスを削除する前</value></data>
+  <data name="Main_BeforeRestoring" xml:space="preserve"><value>「{0}」を復元する前</value></data>
+  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>Desktop フェンスを整理する前</value></data>
+  <data name="Main_ChooseAFolderToMirrorAs" xml:space="preserve"><value>ポータルとして表示するフォルダーの選択</value></data>
+  <data name="Main_CouldntCheckForUpdates" xml:space="preserve"><value>更新プログラムを確認できませんでした：
+</value></data>
+  <data name="Main_DeleteAllFences" xml:space="preserve"><value>すべてのフェンスの削除</value></data>
+  <data name="Main_DeleteAllFencesAndPortalsNothing" xml:space="preserve"><value>すべてのフェンスとポータルを削除しますか？
+
+デスクトップからは何も削除されず、通常のデスクトップ アイコンが再び表示されます。ポータルは削除されますが、元のフォルダーには影響しません。
+
+現在のレイアウトを先に保存するので、設定 → レイアウトから復元できます。</value></data>
+  <data name="Main_DeleteFence" xml:space="preserve"><value>フェンス「{0}」の削除</value></data>
+  <data name="Main_DeleteFenceLabel" xml:space="preserve"><value>フェンス「{0}」を削除しますか？
+
+デスクトップからは何も削除されません。このフェンスの項目は「{1}」フェンスに移動します。</value></data>
+  <data name="Main_DeleteSystemMonitor" xml:space="preserve"><value>システム モニター「{0}」の削除</value></data>
+  <data name="Main_DeleteTheSystemMonitor" xml:space="preserve"><value>システム モニター「{0}」を削除しますか？</value></data>
+  <data name="Main_Fence" xml:space="preserve"><value>フェンス</value></data>
+  <data name="Main_IsAlreadyUsedByAnotherApp" xml:space="preserve"><value>{0} は別のアプリで既に使われています。</value></data>
+  <data name="Main_IsntAValidShortcut" xml:space="preserve"><value>「{0}」はショートカット キーとして使えません。</value></data>
+  <data name="Main_Layout" xml:space="preserve"><value>レイアウト {0:m}</value></data>
+  <data name="Main_Move1ItemToANew" xml:space="preserve"><value>1 個の項目を新しいフェンスに移動</value></data>
+  <data name="Main_MoveItemsToANewFence" xml:space="preserve"><value>{0} 個の項目を新しいフェンスに移動</value></data>
+  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>{0} 個の項目を Desktop フェンスから {1} 個のフェンスに移動しました。</value></data>
+  <data name="Main_NameThisLayout" xml:space="preserve"><value>このレイアウトの名前：</value></data>
+  <data name="Main_NoDesktopItemsWereFoundTo" xml:space="preserve"><value>整理するデスクトップの項目が見つかりませんでした。</value></data>
+  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>Desktop フェンスには、ルールに一致する項目がありませんでした。</value></data>
+  <data name="Main_Portal" xml:space="preserve"><value>ポータル</value></data>
+  <data name="Main_RemovePortal" xml:space="preserve"><value>ポータル「{0}」の削除</value></data>
+  <data name="Main_RemovePortalLabel" xml:space="preserve"><value>ポータルの削除</value></data>
+  <data name="Main_RemoveThePortalThisOnlyRemoves" xml:space="preserve"><value>ポータル「{0}」を削除しますか？
+
+削除されるのはフェンスだけです。次のフォルダーは削除されません：
+{1}</value></data>
+  <data name="Main_RestoreLayout" xml:space="preserve"><value>レイアウトの復元</value></data>
+  <data name="Main_RestoreFences" xml:space="preserve"><value>レイアウト「{0}」を復元しますか？
+
+現在のフェンスは、このレイアウトのフェンスに置き換えられます。デスクトップからは何も削除されません。現在のレイアウトを先に保存するので、後で元に戻せます。</value></data>
+  <data name="Main_RestoreFencesAndRules" xml:space="preserve"><value>レイアウト「{0}」を復元しますか？
+
+現在のフェンスと自動整理ルールは、このレイアウトのものに置き換えられます。デスクトップからは何も削除されません。現在のレイアウトを先に保存するので、後で元に戻せます。</value></data>
+  <data name="Main_SaveLayout" xml:space="preserve"><value>レイアウトの保存</value></data>
+  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Desktop フェンスの整理</value></data>
+  <data name="Main_MonitorName" xml:space="preserve"><value>システム</value></data>
+  <data name="Main_System" xml:space="preserve"><value>システム（{0}）</value></data>
+  <data name="Main_TheDamagedFileWasKeptAs" xml:space="preserve"><value>
+
+破損したファイルは次の場所に残してあります：
+{0}</value></data>
+  <data name="Main_TheFenceHoldsTheDesktopItem" xml:space="preserve"><value>「{0}」フェンスには、他のどのフェンスにも入っていないデスクトップの項目が {1} 個あります。そのため削除はできませんが、非表示にすることはできます。
+
+非表示にしますか？ 再起動しても非表示のままになります。項目はデスクトップに残り、Ctrl+Alt+F で検索できます。フェンスは、Pickets のウィンドウ（ホーム）から再び表示できます。</value></data>
+  <data name="Main_TheLayoutCouldntBeSaved" xml:space="preserve"><value>レイアウトを保存できませんでした：
+</value></data>
+  <data name="Main_TheUpdateCouldntBeStarted" xml:space="preserve"><value>更新を開始できませんでした：
+</value></data>
+  <data name="Main_YourPicketsSettingsFileCouldntBe" xml:space="preserve"><value>Pickets の設定ファイルを読み込めず、バックアップもなかったため、新しいレイアウトで開始します。</value></data>
+  <data name="Main_YourPicketsSettingsFileWasDamaged" xml:space="preserve"><value>Pickets の設定ファイルが破損していたため、最後のバックアップからフェンスを復元しました。</value></data>
+  <data name="Main_YoureUpToDateVersion" xml:space="preserve"><value>最新の状態です（バージョン {0}）。</value></data>
+  <data name="Monitor_1Core" xml:space="preserve"><value>1 コア</value></data>
+  <data name="Monitor_1Minute" xml:space="preserve"><value>1 分</value></data>
+  <data name="Monitor_1Second" xml:space="preserve"><value>1 秒</value></data>
+  <data name="Monitor_AddRemoveRenameAndReorderThis" xml:space="preserve"><value>このシステム モニターのタイルの追加、削除、名前の変更、並べ替えを行います。</value></data>
+  <data name="Monitor_AddTile" xml:space="preserve"><value>タイルを追加</value></data>
+  <data name="Monitor_Added" xml:space="preserve"><value>{0} を追加しました</value></data>
+  <data name="Monitor_AlmostFull" xml:space="preserve"><value>、空きがほとんどありません</value></data>
+  <data name="Monitor_AsksCloudflaresIcanhazipComForThe" xml:space="preserve"><value>インターネット側から見える IP アドレスを Cloudflare の icanhazip.com に問い合わせます（相手にもこのアドレスが伝わります）</value></data>
+  <data name="Monitor_Bar" xml:space="preserve"><value>バー</value></data>
+  <data name="Monitor_Battery" xml:space="preserve"><value>バッテリー</value></data>
+  <data name="Monitor_CPUCores" xml:space="preserve"><value>CPU コア</value></data>
+  <data name="Monitor_ChargeAndTimeLeft" xml:space="preserve"><value>バッテリー残量と残り時間</value></data>
+  <data name="Monitor_Charging" xml:space="preserve"><value>充電中</value></data>
+  <data name="Monitor_ChooseAMonitorThenAddRemove" xml:space="preserve"><value>システム モニターを選び、タイルの追加、削除、名前の変更、並べ替えを行います。</value></data>
+  <data name="Monitor_Clock" xml:space="preserve"><value>時計</value></data>
+  <data name="Monitor_ConnectionNameAndIPAddress" xml:space="preserve"><value>接続名と IP アドレス</value></data>
+  <data name="Monitor_DH" xml:space="preserve"><value>{0} 日 {1} 時間</value></data>
+  <data name="Monitor_Disk" xml:space="preserve"><value>ディスク {0}</value></data>
+  <data name="Monitor_DiskActivity" xml:space="preserve"><value>ディスクの読み書き</value></data>
+  <data name="Monitor_DiskSpace" xml:space="preserve"><value>ディスクの空き領域</value></data>
+  <data name="Monitor_DoubleClickForMoreDetails" xml:space="preserve"><value>ダブルクリックで詳細を表示</value></data>
+  <data name="Monitor_DownloadAndUploadSpeed" xml:space="preserve"><value>ダウンロードとアップロードの速度</value></data>
+  <data name="Monitor_EditTiles" xml:space="preserve"><value>タイルを編集…</value></data>
+  <data name="Monitor_Free" xml:space="preserve"><value>空き {0}</value></data>
+  <data name="Monitor_FreeOf" xml:space="preserve"><value>{0}、{2} 中 {1} の空き</value></data>
+  <data name="Monitor_FreeSpaceOnADrive" xml:space="preserve"><value>ドライブの空き領域</value></data>
+  <data name="Monitor_Graph" xml:space="preserve"><value>グラフ</value></data>
+  <data name="Monitor_Graphics" xml:space="preserve"><value>グラフィックス</value></data>
+  <data name="Monitor_GraphicsProcessorUsage" xml:space="preserve"><value>GPU の使用率</value></data>
+  <data name="Monitor_H" xml:space="preserve"><value>{0} 時間</value></data>
+  <data name="Monitor_HMin" xml:space="preserve"><value>{0} 時間 {1} 分</value></data>
+  <data name="Monitor_High" xml:space="preserve"><value>、高い</value></data>
+  <data name="Monitor_Left" xml:space="preserve"><value>残り {0}</value></data>
+  <data name="Monitor_LessThanAMinute" xml:space="preserve"><value>1 分未満</value></data>
+  <data name="Monitor_LocalAddress" xml:space="preserve"><value>{0}、{1}、ローカル アドレス {2}</value></data>
+  <data name="Monitor_LogicalCores" xml:space="preserve"><value>{0} 個の論理コア</value></data>
+  <data name="Monitor_LookingUp" xml:space="preserve"><value>確認中…</value></data>
+  <data name="Monitor_Low" xml:space="preserve"><value>、残量が少なくなっています</value></data>
+  <data name="Monitor_Memory" xml:space="preserve"><value>メモリ</value></data>
+  <data name="Monitor_MemoryInUse" xml:space="preserve"><value>使用中のメモリ</value></data>
+  <data name="Monitor_Min" xml:space="preserve"><value>{0} 分</value></data>
+  <data name="Monitor_Minutes" xml:space="preserve"><value>{0} 分</value></data>
+  <data name="Monitor_MoveDown" xml:space="preserve"><value>{0} を下へ移動</value></data>
+  <data name="Monitor_MoveEarlier" xml:space="preserve"><value>前へ移動</value></data>
+  <data name="Monitor_MoveLater" xml:space="preserve"><value>後ろへ移動</value></data>
+  <data name="Monitor_MoveUp" xml:space="preserve"><value>{0} を上へ移動</value></data>
+  <data name="Monitor_NameLeaveEmptyForTheUsual" xml:space="preserve"><value>名前（空欄にすると標準の名前）：</value></data>
+  <data name="Monitor_NearlyFull" xml:space="preserve"><value>、空きが少なくなっています</value></data>
+  <data name="Monitor_NetworkInfo" xml:space="preserve"><value>ネットワーク情報</value></data>
+  <data name="Monitor_NoInternetConnection" xml:space="preserve"><value>インターネット接続なし</value></data>
+  <data name="Monitor_NoTiles" xml:space="preserve"><value>タイルなし</value></data>
+  <data name="Monitor_NotAvailableOnThisPC" xml:space="preserve"><value>この PC では利用できません</value></data>
+  <data name="Monitor_NotOnThisPC" xml:space="preserve"><value> （この PC では利用不可）</value></data>
+  <data name="Monitor_Of" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Monitor_OfUsed" xml:space="preserve"><value>{1} の {0:0}% を使用</value></data>
+  <data name="Monitor_Offline" xml:space="preserve"><value>{0}、オフライン</value></data>
+  <data name="Monitor_OfflineLabel" xml:space="preserve"><value>オフライン</value></data>
+  <data name="Monitor_OnBattery" xml:space="preserve"><value>バッテリー使用中</value></data>
+  <data name="Monitor_OpenDetails" xml:space="preserve"><value>詳細を開く</value></data>
+  <data name="Monitor_Percent" xml:space="preserve"><value>{0}、{1:0} パーセント、{2}</value></data>
+  <data name="Monitor_PercentAcrossCoresBusiestPercent" xml:space="preserve"><value>{0}、{2} 個のコアの平均 {1:0} パーセント、最大 {3:0} パーセント</value></data>
+  <data name="Monitor_PercentLabel" xml:space="preserve"><value>{0}、{1:0} パーセント</value></data>
+  <data name="Monitor_PercentUsed" xml:space="preserve"><value>{0}、{1:0} パーセント使用中、{2}</value></data>
+  <data name="Monitor_PluggedIn" xml:space="preserve"><value>電源に接続</value></data>
+  <data name="Monitor_PressEnterToOpenMoreDetails" xml:space="preserve"><value>Enter キーで詳細を開きます</value></data>
+  <data name="Monitor_ProcessorUsage" xml:space="preserve"><value>CPU の使用率</value></data>
+  <data name="Monitor_Public" xml:space="preserve"><value>パブリック {0}</value></data>
+  <data name="Monitor_PublicAddress" xml:space="preserve"><value>、パブリック アドレス {0}</value></data>
+  <data name="Monitor_PutTheUsualTilesBackOn" xml:space="preserve"><value>「{0}」のタイルを標準の状態に戻しますか？
+
+このシステム モニターで変更したタイルの名前と設定は失われます。</value></data>
+  <data name="Monitor_RW" xml:space="preserve"><value>R {0} · W {1}</value></data>
+  <data name="Monitor_ReadAndWriteSpeedOfYour" xml:space="preserve"><value>ドライブの読み取りと書き込みの速度</value></data>
+  <data name="Monitor_ReadingWriting" xml:space="preserve"><value>{0}、読み取り {1}、書き込み {2}</value></data>
+  <data name="Monitor_TransferRate" xml:space="preserve"><value>{0}、受信 {1}、送信 {2}</value></data>
+  <data name="Monitor_Remove" xml:space="preserve"><value>{0} を削除</value></data>
+  <data name="Monitor_RemoveTile" xml:space="preserve"><value>タイルを削除</value></data>
+  <data name="Monitor_Removed" xml:space="preserve"><value>{0} を削除しました</value></data>
+  <data name="Monitor_Rename" xml:space="preserve"><value>{0} の名前の変更</value></data>
+  <data name="Monitor_RenameTile" xml:space="preserve"><value>タイルの名前の変更…</value></data>
+  <data name="Monitor_RenameTileLabel" xml:space="preserve"><value>タイルの名前の変更</value></data>
+  <data name="Monitor_ResetTiles" xml:space="preserve"><value>タイルのリセット</value></data>
+  <data name="Monitor_Seconds" xml:space="preserve"><value>{0} 秒</value></data>
+  <data name="Monitor_ShowBar" xml:space="preserve"><value>バーを表示</value></data>
+  <data name="Monitor_ShowFor" xml:space="preserve"><value>{1} の{0}を表示</value></data>
+  <data name="Monitor_ShowGraph" xml:space="preserve"><value>グラフを表示</value></data>
+  <data name="Monitor_ShowPublicIP" xml:space="preserve"><value>パブリック IP を表示</value></data>
+  <data name="Monitor_ShowSpeedsInBits" xml:space="preserve"><value>速度をビットで表示</value></data>
+  <data name="Monitor_TimeAndDate" xml:space="preserve"><value>時刻と日付</value></data>
+  <data name="Monitor_Unavailable" xml:space="preserve"><value>取得できません</value></data>
+  <data name="Monitor_Up" xml:space="preserve"><value>稼働時間 {0}</value></data>
+  <data name="Monitor_UsageOfEachProcessorCore" xml:space="preserve"><value>CPU の各コアの使用率</value></data>
+  <data name="Monitor_VeryHigh" xml:space="preserve"><value>、非常に高い</value></data>
+  <data name="Monitor_VeryLow" xml:space="preserve"><value>、残量がごくわずかです</value></data>
+  <data name="Monitor_WindowTitle" xml:space="preserve"><value>システム モニター「{0}」</value></data>
+  <data name="Monitor_YouDontHaveASystemMonitor" xml:space="preserve"><value>システム モニターはまだありません。［新しいシステム モニター］で追加できます。</value></data>
+  <data name="Portal_AnyTime" xml:space="preserve"><value>すべての期間</value></data>
+  <data name="Portal_ChangedWithin" xml:space="preserve"><value>更新日時</value></data>
+  <data name="Portal_FileNames" xml:space="preserve"><value>ファイル名</value></data>
+  <data name="Portal_FilterPortal" xml:space="preserve"><value>ポータルのフィルター</value></data>
+  <data name="Portal_FilterThisPortal" xml:space="preserve"><value>このポータルのフィルター</value></data>
+  <data name="Portal_ForExamplePdfDocxOrScreenshot" xml:space="preserve"><value>例：.pdf .docx、screenshot*、invoice など。名前で絞り込んでいる間、サブフォルダーは表示されません。</value></data>
+  <data name="Portal_Last24Hours" xml:space="preserve"><value>過去 24 時間</value></data>
+  <data name="Portal_Last30Days" xml:space="preserve"><value>過去 30 日間</value></data>
+  <data name="Portal_Last7Days" xml:space="preserve"><value>過去 7 日間</value></data>
+  <data name="Portal_Last90Days" xml:space="preserve"><value>過去 90 日間</value></data>
+  <data name="Portal_LastDays" xml:space="preserve"><value>過去 {0} 日間</value></data>
+  <data name="Portal_LastYear" xml:space="preserve"><value>過去 1 年間</value></data>
+  <data name="Portal_Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Portal_ShowEverything" xml:space="preserve"><value>すべて表示</value></data>
+  <data name="Portal_ShowOnlySomeOfTheFolders" xml:space="preserve"><value>PDF だけ、新しいものだけなど、フォルダーの中身の一部だけを表示します。どちらも変更しなければ、すべて表示されます。</value></data>
+  <data name="Portal_WindowTitle" xml:space="preserve"><value>フォルダー ポータル「{0}」</value></data>
+  <data name="Preview_CloseSpaceOrEsc" xml:space="preserve"><value>閉じる（Space または Esc）</value></data>
+  <data name="Preview_File" xml:space="preserve"><value>{0} ファイル</value></data>
+  <data name="Preview_FileLabel" xml:space="preserve"><value>ファイル</value></data>
+  <data name="Preview_FolderModified" xml:space="preserve"><value>フォルダー · 更新日時 {0:g} · {1}</value></data>
+  <data name="Preview_Modified" xml:space="preserve"><value>{0} · {1} · 更新日時 {2:g} · {3}</value></data>
+  <data name="Preview_Next" xml:space="preserve"><value>次へ（→）</value></data>
+  <data name="Preview_NoPreviewForThisKindOf" xml:space="preserve"><value>この種類のファイルはプレビューできません。Enter キーを押すと開きます。</value></data>
+  <data name="Preview_Open" xml:space="preserve"><value>開く</value></data>
+  <data name="Preview_OpenEnter" xml:space="preserve"><value>開く（Enter）</value></data>
+  <data name="Preview_PlayPause" xml:space="preserve"><value>再生/一時停止</value></data>
+  <data name="Preview_PressEnterToOpenIt" xml:space="preserve"><value>Enter キーを押すと開きます。</value></data>
+  <data name="Preview_PreviewShowsTheFirst256KB" xml:space="preserve"><value>
+
+…（プレビューに表示されるのは先頭の 256 KB です）</value></data>
+  <data name="Preview_Previous" xml:space="preserve"><value>前へ（←）</value></data>
+  <data name="Preview_Title" xml:space="preserve"><value>クイック プレビュー</value></data>
+  <data name="Preview_WindowsItem" xml:space="preserve"><value>Windows の項目</value></data>
+  <data name="Profile_At" xml:space="preserve"><value>{0}</value></data>
+  <data name="Profile_AtOnWeekdays" xml:space="preserve"><value>平日の {0}</value></data>
+  <data name="Profile_DeleteTheProfileAndItsFence" xml:space="preserve"><value>プロファイル「{0}」とそのフェンスの配置を削除しますか？
+
+デスクトップからは何も削除されません。</value></data>
+  <data name="Profile_GoesToTheNextOne" xml:space="preserve"><value> （{0} で次に切り替え）</value></data>
+  <data name="Profile_IsntATimeUse24Hour" xml:space="preserve"><value>「{0}」は時刻として認識できません。9:00 や 17:30 のように 24 時間形式で入力してください。</value></data>
+  <data name="Profile_KeepSeveralFenceArrangementsLikeWork" xml:space="preserve"><value>「仕事」や「自宅」など、フェンスの配置をいくつか用意して切り替えられます</value></data>
+  <data name="Profile_Main" xml:space="preserve"><value>メイン</value></data>
+  <data name="Profile_MakeAProfile" xml:space="preserve"><value>プロファイルを作成…</value></data>
+  <data name="Profile_Name" xml:space="preserve"><value>名前：</value></data>
+  <data name="Profile_NameYourCurrentFences" xml:space="preserve"><value>現在のフェンスに名前を付ける</value></data>
+  <data name="Profile_NewProfile" xml:space="preserve"><value>新しいプロファイル…</value></data>
+  <data name="Profile_NewProfileLabel" xml:space="preserve"><value>新しいプロファイル</value></data>
+  <data name="Profile_Profile" xml:space="preserve"><value>プロファイル {0}</value></data>
+  <data name="Profile_Profiles" xml:space="preserve"><value>プロファイル</value></data>
+  <data name="Profile_Rename" xml:space="preserve"><value>「{0}」の名前の変更…</value></data>
+  <data name="Profile_RenameProfile" xml:space="preserve"><value>プロファイルの名前の変更</value></data>
+  <data name="Profile_StartsAsACopyOfYour" xml:space="preserve"><value>「{0}」は、現在のフェンスをコピーして作成されます。自由に配置してください。フェンスの配置はプロファイルごとに保存されます。</value></data>
+  <data name="Profile_SwitchAutomatically" xml:space="preserve"><value>自動的に切り替え</value></data>
+  <data name="Profile_SwitchBetweenYourFenceArrangements" xml:space="preserve"><value>フェンスの配置を切り替えます</value></data>
+  <data name="Profile_SwitchToAutomatically" xml:space="preserve"><value>「{0}」に自動的に切り替え</value></data>
+  <data name="Profile_SwitchedToYourFences" xml:space="preserve"><value>「{0}」のフェンスに切り替えました。</value></data>
+  <data name="Profile_Switches" xml:space="preserve"><value>{0} に切り替え</value></data>
+  <data name="Profile_TheresAlreadyAProfileCalled" xml:space="preserve"><value>「{0}」という名前のプロファイルが既にあります。</value></data>
+  <data name="Profile_TimeOfDayEG9" xml:space="preserve"><value>時刻（例：9:00、17:30。空欄にすると切り替えません）。
+週末を除くには、9:00 weekdays のように入力します</value></data>
+  <data name="Profile_Work" xml:space="preserve"><value>仕事</value></data>
+  <data name="Rules_AddRule" xml:space="preserve"><value>＋  ルールを追加</value></data>
+  <data name="Rules_AnythingElse" xml:space="preserve"><value>その他すべて</value></data>
+  <data name="Rules_AppsAndAppShortcuts" xml:space="preserve"><value>アプリとそのショートカット</value></data>
+  <data name="Rules_AutoOrganizeNewDesktopItemsUsing" xml:space="preserve"><value>これらのルールを使って、デスクトップの新しい項目を自動的に整理する</value></data>
+  <data name="Rules_AutoOrganizeRules" xml:space="preserve"><value>自動整理ルール</value></data>
+  <data name="Rules_ChooseAnExistingFence" xml:space="preserve"><value>既存のフェンスを選択</value></data>
+  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>日数（例：30）。ヒント：今ある項目にも適用するには、［保存して Desktop フェンスを今すぐ整理］を使います</value></data>
+  <data name="Rules_DeleteRule" xml:space="preserve"><value>ルールを削除</value></data>
+  <data name="Rules_FenceToPutMatchingItemsIn" xml:space="preserve"><value>一致した項目を入れるフェンス</value></data>
+  <data name="Rules_FileTypesEGPngJpg" xml:space="preserve"><value>ファイルの種類（例：.png .jpg .gif）</value></data>
+  <data name="Rules_FilesOfType" xml:space="preserve"><value>ファイルの種類…</value></data>
+  <data name="Rules_Folders" xml:space="preserve"><value>フォルダー</value></data>
+  <data name="Rules_LargerThanMB" xml:space="preserve"><value>サイズが次より大きい（MB）…</value></data>
+  <data name="Rules_MoveDown" xml:space="preserve"><value>下へ移動</value></data>
+  <data name="Rules_MoveUp" xml:space="preserve"><value>上へ移動</value></data>
+  <data name="Rules_NamesEGInvoiceScreenshotAnything" xml:space="preserve"><value>名前（例：invoice* screenshot*）。* は任意の文字列を表します</value></data>
+  <data name="Rules_NamesLike" xml:space="preserve"><value>名前のパターン…</value></data>
+  <data name="Rules_NeedsANumberOfDaysLike" xml:space="preserve"><value>日数（例：30）を入力してください</value></data>
+  <data name="Rules_NeedsANumberOfDaysUp" xml:space="preserve"><value>日数は {0} 以下で入力してください</value></data>
+  <data name="Rules_NeedsASizeInMBLike" xml:space="preserve"><value>サイズを MB 単位（例：100）で入力してください</value></data>
+  <data name="Rules_NeedsASizeInMBUp" xml:space="preserve"><value>サイズは {0} MB 以下で入力してください</value></data>
+  <data name="Rules_NeedsAtLeastOneFileType" xml:space="preserve"><value>ファイルの種類（例：.png、.pdf）を 1 つ以上入力してください</value></data>
+  <data name="Rules_NeedsAtLeastOneNameLike" xml:space="preserve"><value>名前（例：invoice*、screenshot*）を 1 つ以上入力してください</value></data>
+  <data name="Rules_NoFencesYetTypeAName" xml:space="preserve"><value>（フェンスはまだありません。名前を入力してください）</value></data>
+  <data name="Rules_NotChangedInDays" xml:space="preserve"><value>更新されていない期間（日）…</value></data>
+  <data name="Rules_ResetToDefaults" xml:space="preserve"><value>既定値に戻す</value></data>
+  <data name="Rules_Rule" xml:space="preserve"><value>ルール {0}：{1}。</value></data>
+  <data name="Rules_RuleNeedsAFenceToPut" xml:space="preserve"><value>ルール {0}：項目を入れるフェンスを指定してください。</value></data>
+  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>保存して Desktop フェンスを今すぐ整理</value></data>
+  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>保存した後、Desktop フェンスに既にある項目を、これらのルールで決まるフェンスに移動します</value></data>
+  <data name="Rules_SizeInMBEG100" xml:space="preserve"><value>サイズ（MB、例：100）</value></data>
+  <data name="Rules_WhatThisRuleMatches" xml:space="preserve"><value>このルールの対象</value></data>
+  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>デスクトップに新しい項目が追加されたときに、どのフェンスに入れるかをこれらのルールで決めます。ルールは上から順に確認され、最初に一致したものが適用されます。どのルールにも一致しない項目は Desktop フェンスに入ります。まだないフェンスは自動的に作成されます。</value></data>
+  <data name="Search_ChooseEnterOpenEscClose" xml:space="preserve"><value>↑↓ 選択 · Enter 開く · Esc 閉じる</value></data>
+  <data name="Search_NoMatches" xml:space="preserve"><value>一致する項目はありません</value></data>
+  <data name="Search_Title" xml:space="preserve"><value>フェンスを検索</value></data>
+  <data name="Settings_AddATile" xml:space="preserve"><value>タイルの追加</value></data>
+  <data name="Settings_AddTile" xml:space="preserve"><value>タイルを追加  ▾</value></data>
+  <data name="Settings_AsksGitHubForNewVersionsAt" xml:space="preserve"><value>起動時と 1 日 1 回、新しいバージョンがあるかを GitHub で確認します。</value></data>
+  <data name="Settings_AutoOrganizeNewDesktopItems" xml:space="preserve"><value>デスクトップの新しい項目を自動的に整理する</value></data>
+  <data name="Settings_BringFencesInFrontOfWindows" xml:space="preserve"><value>フェンスをウィンドウの前面に表示</value></data>
+  <data name="Settings_CheckForUpdatesAutomatically" xml:space="preserve"><value>更新プログラムを自動的に確認する</value></data>
+  <data name="Settings_ChooseWhichFenceAppsFoldersAnd" xml:space="preserve"><value>アプリ、フォルダー、ファイルの種類ごとに、入れるフェンスを選びます。</value></data>
+  <data name="Settings_ClickTheBoxThenPressThe" xml:space="preserve"><value>ボックスをクリックし、新しいショートカット キーを押してください。</value></data>
+  <data name="Settings_CurrentVersion" xml:space="preserve"><value>現在のバージョン</value></data>
+  <data name="Settings_DeleteAllFences" xml:space="preserve"><value>すべてのフェンスを削除</value></data>
+  <data name="Settings_DeleteAllFencesEllipsis" xml:space="preserve"><value>すべてのフェンスを削除…</value></data>
+  <data name="Settings_DeleteThisLayout" xml:space="preserve"><value>このレイアウトを削除</value></data>
+  <data name="Settings_DragTheWholeStack" xml:space="preserve"><value>スタック全体をドラッグする</value></data>
+  <data name="Settings_DraggingATitleBarMovesEvery" xml:space="preserve"><value>タイトル バーをドラッグすると、スタックのすべてのフェンスが一緒に動きます。1 つだけ動かすには、Alt キーを押しながらドラッグします。［スタックのフェンスをまとめて扱う］がオンのときに使えます。</value></data>
+  <data name="Settings_EditRules" xml:space="preserve"><value>ルールを編集…</value></data>
+  <data name="Settings_Export" xml:space="preserve"><value>エクスポート…</value></data>
+  <data name="Settings_ExportYourFencesAndRulesTo" xml:space="preserve"><value>フェンスとルールをファイルにエクスポートし、別の PC でインポートします。デスクトップとユーザー フォルダーの項目は、移行先の PC でも認識されます。</value></data>
+  <data name="Settings_Fences" xml:space="preserve"><value>フェンス</value></data>
+  <data name="Settings_FencesSnappedOneUnderAnotherForm" xml:space="preserve"><value>上下にスナップしたフェンスは「スタック」になり、1 つを折りたたむと下のフェンスが上に詰まります。スタック全体を動かすには、Alt キーを押しながらタイトル バーをドラッグします。</value></data>
+  <data name="Settings_GoBackToTheUsualTiles" xml:space="preserve"><value>標準のタイルに戻します</value></data>
+  <data name="Settings_GraphLength" xml:space="preserve"><value>グラフの長さ</value></data>
+  <data name="Settings_HideFileExtensions" xml:space="preserve"><value>ファイル拡張子を表示しない</value></data>
+  <data name="Settings_HoldAltWhileDraggingToMove" xml:space="preserve"><value>Alt キーを押しながらドラッグすると、自由に動かせます。</value></data>
+  <data name="Settings_HowMuchRecentHistoryTheGraphs" xml:space="preserve"><value>グラフに表示する、直近の履歴の長さです。</value></data>
+  <data name="Settings_HowOftenMonitorsTakeNewReadings" xml:space="preserve"><value>システム モニターが測定値を更新する間隔です。間隔を長くすると、消費電力が少し減ります。</value></data>
+  <data name="Settings_Import" xml:space="preserve"><value>インポート…</value></data>
+  <data name="Settings_KeepStackedFencesTogether" xml:space="preserve"><value>スタックのフェンスをまとめて扱う</value></data>
+  <data name="Settings_Layouts" xml:space="preserve"><value>レイアウト</value></data>
+  <data name="Settings_LineFencesUpOnA20" xml:space="preserve"><value>フェンスを 20 ピクセル間隔のグリッドに揃えます。</value></data>
+  <data name="Settings_MonitorToEdit" xml:space="preserve"><value>編集するシステム モニター</value></data>
+  <data name="Settings_MoveToAnotherPC" xml:space="preserve"><value>別の PC への移行</value></data>
+  <data name="Settings_NetworkAndDiskSpeedsInMbps" xml:space="preserve"><value>ネットワークとディスクの速度を、MB/s ではなく、インターネット回線の表記と同じ Mbps で表示します。</value></data>
+  <data name="Settings_NetworkInfoTilesAlsoShowThe" xml:space="preserve"><value>ネットワーク情報のタイルに、インターネット側から見える IP アドレスも表示します。Pickets は Cloudflare の icanhazip.com に問い合わせてこのアドレスを確認するため、相手にもアドレスが伝わります。問い合わせるのは、この設定をオンにしたときと接続が変わったとき、それ以外は多くても 15 分に 1 回です。</value></data>
+  <data name="Settings_NewFilesGoToAFence" xml:space="preserve"><value>新しいファイルは、ルールで決まるフェンスに入ります。</value></data>
+  <data name="Settings_NewSystemMonitor" xml:space="preserve"><value>新しいシステム モニター</value></data>
+  <data name="Settings_NextDesktopProfile" xml:space="preserve"><value>次のデスクトップ プロファイル</value></data>
+  <data name="Settings_NoSavedLayoutsYetPicketsAlso" xml:space="preserve"><value>保存したレイアウトはまだありません。大きな変更の前には、Pickets が自動的に保存します。</value></data>
+  <data name="Settings_OneOpenFencePerStack" xml:space="preserve"><value>スタックごとに 1 つだけ展開する</value></data>
+  <data name="Settings_OpenFolder" xml:space="preserve"><value>フォルダーを開く</value></data>
+  <data name="Settings_OpenRolledUpFencesOnHover" xml:space="preserve"><value>ポイントしたときに折りたたんだフェンスを展開する</value></data>
+  <data name="Settings_OpeningAFenceInAStack" xml:space="preserve"><value>スタックのフェンスを 1 つ展開すると、他のフェンスは折りたたまれます。［スタックのフェンスをまとめて扱う］がオンのときに使えます。</value></data>
+  <data name="Settings_Organizing" xml:space="preserve"><value>整理</value></data>
+  <data name="Settings_PreviewsInsteadOfGenericFileIcons" xml:space="preserve"><value>標準のファイル アイコンの代わりに、縮小版を表示します。</value></data>
+  <data name="Settings_ReadingsThisPCCantGiveAre" xml:space="preserve"><value>この PC で取得できない測定値は淡色で表示されます。システム モニターのタイルを右クリックして変更することもできます。</value></data>
+  <data name="Settings_ReadingsTurnAmberThenRedWhen" xml:space="preserve"><value>CPU、GPU、メモリの使用率が高いとき、ドライブの空きが少ないとき、バッテリー残量が少ないときに、測定値がオレンジ色、さらに赤色に変わります。</value></data>
+  <data name="Settings_Reset" xml:space="preserve"><value>リセット</value></data>
+  <data name="Settings_RestTheMouseOnARolled" xml:space="preserve"><value>折りたたんだフェンスにマウス ポインターを合わせると、中身をのぞけます。</value></data>
+  <data name="Settings_Rules" xml:space="preserve"><value>ルール</value></data>
+  <data name="Settings_SaveCurrentLayout" xml:space="preserve"><value>現在のレイアウトを保存…</value></data>
+  <data name="Settings_ShowBudgetInsteadOfBudgetXlsx" xml:space="preserve"><value>「予算.xlsx」を「予算」と表示します。</value></data>
+  <data name="Settings_ShowPictureAndVideoThumbnails" xml:space="preserve"><value>画像とビデオの縮小版を表示する</value></data>
+  <data name="Settings_SnapToAGrid" xml:space="preserve"><value>グリッドにスナップする</value></data>
+  <data name="Settings_SnapToScreenEdgesAndOther" xml:space="preserve"><value>画面の端や他のフェンスにスナップする</value></data>
+  <data name="Settings_StartOver" xml:space="preserve"><value>最初からやり直す</value></data>
+  <data name="Settings_SwitchToYourNextSetOf" xml:space="preserve"><value>次のプロファイルのフェンスに切り替えます（プロファイルは［ホーム］にあります）。</value></data>
+  <data name="Settings_SystemMonitor" xml:space="preserve"><value>システム モニター</value></data>
+  <data name="Settings_TheyWorkFromAnyAppEven" xml:space="preserve"><value>どのアプリを使っていても、Pickets がトレイにあるときでも使えます。</value></data>
+  <data name="Settings_Tiles" xml:space="preserve"><value>タイル</value></data>
+  <data name="Settings_UpdateEvery" xml:space="preserve"><value>更新間隔</value></data>
+  <data name="Settings_Updates" xml:space="preserve"><value>更新プログラム</value></data>
+  <data name="Settings_UseCtrlAltShiftOrWin" xml:space="preserve"><value>Ctrl、Alt、Shift、Win のいずれかと他のキーを組み合わせてください。</value></data>
+  <data name="Settings_UseGlobalShortcuts" xml:space="preserve"><value>どこでも使えるショートカット キーを有効にする</value></data>
+  <data name="Settings_UseYourFencesWithoutMinimizingAnything" xml:space="preserve"><value>ウィンドウを最小化せずにフェンスを使えます。他のウィンドウをクリックするか Esc キーを押すと、背面に戻ります。</value></data>
+  <data name="Settings_WarningColors" xml:space="preserve"><value>警告色</value></data>
+  <data name="Settings_YourNormalDesktopIconsComeBack" xml:space="preserve"><value>通常のデスクトップ アイコンが再び表示されます。現在のレイアウトは先に保存されます。</value></data>
+  <data name="Shortcuts_AddedSystemShortcutS" xml:space="preserve"><value>システムのショートカットを {0} 個追加しました。</value></data>
+  <data name="Shortcuts_CouldNotFindTheFolder" xml:space="preserve"><value>フォルダー「{0}」が見つかりませんでした。</value></data>
+  <data name="Shortcuts_TheSystemShortcutsCouldntBeAdded" xml:space="preserve"><value>システムのショートカットを追加できませんでした。
+
+</value></data>
+  <data name="Shortcuts_ThisFolderCantBeReachedSo" xml:space="preserve"><value>このフォルダーにアクセスできないため、ショートカットは追加されませんでした。</value></data>
+  <data name="Startup_AnotherCopyOfPicketsIsStuck" xml:space="preserve"><value>既に起動している Pickets が応答していません。タスク マネージャーでも終了できない場合は、Windows を再起動してから Pickets をもう一度起動してください。</value></data>
+  <data name="Startup_PicketsCouldntBringYourDesktopIcons" xml:space="preserve"><value>Pickets は、デスクトップ アイコンを自動的に元に戻すことができませんでした。
+
+デスクトップの何もない場所を右クリックし、［表示］→［デスクトップ アイコンの表示］を選んでください。</value></data>
+  <data name="Startup_PicketsCouldntStartTheDetailsAre" xml:space="preserve"><value>Pickets を起動できませんでした：{0}
+
+詳細はエラー ログに記録されています：
+{1}</value></data>
+  <data name="Startup_PicketsIsRunningWhileItRuns" xml:space="preserve"><value>Pickets は実行中です。実行中は、デスクトップの項目がデスクトップ アイコンとしてではなく、フェンスの中に表示されます。
+
+通常のデスクトップに戻すには、トレイ アイコンから Pickets を終了してください。</value></data>
+  <data name="Startup_UnexpectedErrorUIThreadDetailsWere" xml:space="preserve"><value>予期しないエラーが発生しました（UI スレッド）。詳細はログに記録されました。
+</value></data>
+  <data name="Startup_YourDesktopIconsAreBack" xml:space="preserve"><value>デスクトップ アイコンが元に戻りました。</value></data>
+  <data name="Tray_CheckForUpdates" xml:space="preserve"><value>更新プログラムを確認…</value></data>
+  <data name="Tray_DeleteAllFences" xml:space="preserve"><value>すべてのフェンスを削除…</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>終了</value></data>
+  <data name="Tray_HideAllFences" xml:space="preserve"><value>すべてのフェンスを隠す</value></data>
+  <data name="Tray_NewFolderPortal" xml:space="preserve"><value>新しいフォルダー ポータル…</value></data>
+  <data name="Tray_NewSystemMonitor" xml:space="preserve"><value>新しいシステム モニター</value></data>
+  <data name="Tray_SearchFences" xml:space="preserve"><value>フェンスを検索…</value></data>
+  <data name="Tray_ShowAllFences" xml:space="preserve"><value>すべてのフェンスを表示</value></data>
+  <data name="Tray_StillRunningDoubleClickTheTray" xml:space="preserve"><value>まだ実行中です。トレイ アイコンをダブルクリックすると開きます。</value></data>
+  <data name="Tray_ToggleDesktopIcons" xml:space="preserve"><value>デスクトップ アイコンの表示/非表示</value></data>
+  <data name="Undo_NothingToUndo" xml:space="preserve"><value>元に戻す操作はありません</value></data>
+  <data name="Undo_Undo" xml:space="preserve"><value>元に戻す：{0}</value></data>
+  <data name="Undo_Undone" xml:space="preserve"><value>元に戻しました：{0}</value></data>
+  <data name="Updates_CheckNow" xml:space="preserve"><value>今すぐ確認</value></data>
+  <data name="Updates_DownloadingUpdate" xml:space="preserve"><value>更新プログラムをダウンロード中…</value></data>
+  <data name="Updates_InstallNow" xml:space="preserve"><value>今すぐインストール</value></data>
+  <data name="Updates_Install" xml:space="preserve"><value>インストールすると、Pickets がいったん終了し、更新後に再び起動します。フェンスはそのまま残ります。</value></data>
+  <data name="Updates_InstallForEveryone" xml:space="preserve"><value>インストールすると、Pickets がいったん終了し、更新後に再び起動します（Windows が許可を求めます）。フェンスはそのまま残ります。</value></data>
+  <data name="Updates_Later" xml:space="preserve"><value>後で</value></data>
+  <data name="Updates_NoReleaseNotes" xml:space="preserve"><value>リリース ノートはありません。</value></data>
+  <data name="Updates_NothingArrivedFromTheServerFor" xml:space="preserve"><value>サーバーから 60 秒間応答がありませんでした。</value></data>
+  <data name="Updates_OpenDownloadPage" xml:space="preserve"><value>ダウンロード ページを開く</value></data>
+  <data name="Updates_PicketsIsAvailable" xml:space="preserve"><value>Pickets {0} が利用可能です</value></data>
+  <data name="Updates_PicketsUpdate" xml:space="preserve"><value>Pickets の更新</value></data>
+  <data name="Updates_SkipThisVersion" xml:space="preserve"><value>このバージョンをスキップ</value></data>
+  <data name="Updates_TheDownloadedUpdateDidntMatchIts" xml:space="preserve"><value>ダウンロードした更新プログラムが、公開されているチェックサムと一致しなかったため、インストールしませんでした。</value></data>
+  <data name="Updates_TheUpdateCouldntBeDownloaded" xml:space="preserve"><value>更新プログラムをダウンロードできませんでした： </value></data>
+  <data name="Updates_Portable" xml:space="preserve"><value>このアプリはインストーラーでインストールされていないため、リリース ページから新しいバージョンをダウンロードしてください。</value></data>
+  <data name="Updates_NoInstaller" xml:space="preserve"><value>このリリースには、お使いのアプリに対応するインストーラーがないため、リリース ページから新しいバージョンをダウンロードしてください。</value></data>
+  <data name="Updates_ThisReleaseHasNoInstallerForThisPC" xml:space="preserve"><value>このリリースには、この PC に対応するインストーラーがありません。</value></data>
+  <data name="Updates_WhatsNew" xml:space="preserve"><value>新機能</value></data>
+  <data name="Updates_YouHave" xml:space="preserve"><value>お使いのバージョンは {0} です。 </value></data>
+  <data name="Welcome_DoubleClickAFencesTitle" xml:space="preserve"><value>フェンスのタイトルをダブルクリック：</value></data>
+  <data name="Welcome_HideAllFences" xml:space="preserve"><value>すべてのフェンスを隠す</value></data>
+  <data name="Welcome_HidesOrShowsAllFences" xml:space="preserve"><value>すべてのフェンスの表示/非表示を切り替えます。</value></data>
+  <data name="Welcome_Manual" xml:space="preserve"><value>自分で設定する</value></data>
+  <data name="Welcome_NothingChangesUntilYouSaySo" xml:space="preserve"><value>許可なく変更されることはありません。</value></data>
+  <data name="Welcome_OnTheHomePageHidesOr" xml:space="preserve"><value>（［ホーム］のボタン）：フェンスの表示/非表示を切り替えます。</value></data>
+  <data name="Welcome_OnTheHomePageSearchesEvery" xml:space="preserve"><value>（［ホーム］のボタン）：すべてのフェンスを検索します。 </value></data>
+  <data name="Welcome_Organize" xml:space="preserve"><value>デスクトップの整理を任せる</value></data>
+  <data name="Welcome_RightDragOnEmptyDesktop" xml:space="preserve"><value>デスクトップの何もない場所を右ドラッグ：</value></data>
+  <data name="Welcome_SearchesEveryFence" xml:space="preserve"><value>すべてのフェンスを検索します。 </value></data>
+  <data name="Welcome_Title" xml:space="preserve"><value>Pickets へようこそ</value></data>
+  <data name="Welcome_ToDrawANewFenceThen" xml:space="preserve"><value>新しいフェンスを描いて、項目をドラッグして入れます。左ドラッグでは、複数のフェンスにまたがって項目を選択できます。</value></data>
+  <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>フェンスが折りたたまれます。マウス ポインターを合わせると中身をのぞけます。タイトルを右クリックすると、色や並べ替えなどを変更できます。</value></data>
+  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>すぐに使い始めたいですか？ Pickets がデスクトップの項目を Apps、Documents、System の各フェンスに振り分けることもできます。配置は後から自由に変えられます。</value></data>
+  <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>デスクトップをフェンスですっきり整理。</value></data>
+  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>項目をフェンスに入れるか、Pickets に整理を任せるまで、デスクトップは今のままです。その後は、デスクトップの項目がフェンスの中に表示されます（他のフェンスにない項目は Desktop フェンスに表示されます）。ファイルは移動もコピーもされず、Pickets を終了すると通常のデスクトップ アイコンに戻ります。</value></data>
+</root>

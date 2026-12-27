@@ -95,6 +95,7 @@
   <data name="Fence_CreateAShortcutOnTheDesktop" xml:space="preserve"><value>Create a shortcut on the desktop</value></data>
   <data name="Fence_Custom" xml:space="preserve"><value>Custom…</value></data>
   <data name="Fence_Darken" xml:space="preserve"><value>Darken</value></data>
+  <data name="Fence_DarkenLight" xml:space="preserve"><value>Light</value></data>
   <data name="Fence_DateModified" xml:space="preserve"><value>Date modified</value></data>
   <data name="Fence_Default" xml:space="preserve"><value>Default</value></data>
   <data name="Fence_DeleteFence" xml:space="preserve"><value>Delete Fence…</value></data>
@@ -314,6 +315,7 @@
   <data name="Keyboard_UpOneFolderInAFolder" xml:space="preserve"><value>Up one folder in a folder portal</value></data>
   <data name="Keyboard_WithTheMouse" xml:space="preserve"><value>With the mouse</value></data>
   <data name="Layout_Automatic" xml:space="preserve"><value>Saved automatically · </value></data>
+  <data name="Layout_Details" xml:space="preserve"><value>{0:MMM d, yyyy h:mm tt} · {1}</value><comment>{0} = s.Created, {1} = the number of fences</comment></data>
   <data name="Layout_ThisFileDoesntContainAPickets" xml:space="preserve"><value>This file doesn't contain a Pickets layout.</value></data>
   <data name="Main_AutoImport" xml:space="preserve"><value>Auto-Import</value></data>
   <data name="Main_AutoImportFailed" xml:space="preserve"><value>Auto-import failed:&#xA;</value></data>

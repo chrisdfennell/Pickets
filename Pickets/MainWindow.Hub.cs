@@ -451,7 +451,7 @@ namespace Pickets
             {
                 Title = s.Name,
                 Details = (s.Automatic ? Loc.Get("Layout_Automatic") : "") +
-                          $"{s.Created:MMM d, yyyy h:mm tt} · {LayoutSnapshots.FenceCount(s.Fences.Count)}",
+                          Loc.Format("Layout_Details", s.Created, LayoutSnapshots.FenceCount(s.Fences.Count)),
                 Snapshot = s
             }).ToList();
             LayoutList.ItemsSource = rows;

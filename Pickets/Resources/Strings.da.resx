@@ -1,0 +1,746 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language_Name" xml:space="preserve"><value>Dansk</value></data>
+  <data name="Language_System" xml:space="preserve"><value>Systemstandard</value></data>
+  <data name="Language_Label" xml:space="preserve"><value>Sprog</value></data>
+  <data name="Language_Restart" xml:space="preserve"><value>Afslut Pickets, og åbn det igen for at anvende ændringen.</value></data>
+  <data name="Language_Choice" xml:space="preserve"><value>Sprog, {0}</value></data>
+  <data name="Nav_Home" xml:space="preserve"><value>Startside</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Indstillinger</value></data>
+  <data name="Nav_About" xml:space="preserve"><value>Om</value></data>
+  <data name="Nav_Hide" xml:space="preserve"><value>Skjul i systembakken</value></data>
+  <data name="Nav_HideHint" xml:space="preserve"><value>Lad Pickets køre videre i systembakken</value></data>
+  <data name="Settings_Saved" xml:space="preserve"><value>Ændringer gemmes automatisk.</value></data>
+  <data name="Settings_General" xml:space="preserve"><value>Generelt</value></data>
+  <data name="Theme_Label" xml:space="preserve"><value>Tema</value></data>
+  <data name="Theme_Hint" xml:space="preserve"><value>Lyst eller mørkt udseende for dette vindue, menuer og bokse. System følger din Windows-indstilling.</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Lys</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Mørk</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>System</value></data>
+  <data name="Startup_Label" xml:space="preserve"><value>Start med Windows</value></data>
+  <data name="Startup_Hint" xml:space="preserve"><value>Åbn Pickets, når du logger på.</value></data>
+  <data name="Peek_Label" xml:space="preserve"><value>Dobbeltklik på skrivebordet for at skjule bokse</value></data>
+  <data name="Peek_Hint" xml:space="preserve"><value>Dobbeltklik på et tomt sted på skrivebordet for at skjule eller vise alle bokse.</value></data>
+  <data name="Icons_Label" xml:space="preserve"><value>Dobbeltklik på skrivebordet for at vise skrivebordsikoner</value></data>
+  <data name="Icons_Hint" xml:space="preserve"><value>Viser eller skjuler også Windows’ egne skrivebordsikoner bag boksene.</value></data>
+  <data name="Tray_Restore" xml:space="preserve"><value>Gendan Pickets</value></data>
+  <data name="App_Version" xml:space="preserve"><value>Version {0}</value></data>
+  <data name="About_AFreeOpenSourceAppThat" xml:space="preserve"><value>En gratis open source-app, der inddeler dit Windows-skrivebord i bokse, som du kan flytte og ændre størrelse på. Dine filer bliver, hvor de er. Boksene bestemmer kun, hvor hvert element vises.</value></data>
+  <data name="About_ChristopherFennellMITLicenseNotAffiliated" xml:space="preserve"><value>© Christopher Fennell · MIT-licens · Ikke tilknyttet eller godkendt af Stardock. “Fences” er et varemærke tilhørende den respektive ejer.</value></data>
+  <data name="About_CopyASummaryForABug" xml:space="preserve"><value>Kopiér en oversigt til en fejlrapport: version, Windows, skærme, indstillinger og seneste fejl. Dit navn og navnene på dine bokse er ikke med.</value></data>
+  <data name="About_CopyDiagnostics" xml:space="preserve"><value>Kopiér diagnosticeringsdata</value></data>
+  <data name="About_PrivacyPolicy" xml:space="preserve"><value>Privatlivspolitik</value></data>
+  <data name="About_ReportAProblem" xml:space="preserve"><value>Rapportér et problem</value></data>
+  <data name="About_SourceCodeOnGitHub" xml:space="preserve"><value>Kildekode på GitHub</value></data>
+  <data name="About_Website" xml:space="preserve"><value>Websted</value></data>
+  <data name="About_WelcomeTour" xml:space="preserve"><value>Introduktion</value></data>
+  <data name="Command_Close" xml:space="preserve"><value>Luk</value></data>
+  <data name="Command_Delete" xml:space="preserve"><value>Slet</value></data>
+  <data name="Command_DeleteFence" xml:space="preserve"><value>Slet boks</value></data>
+  <data name="Command_NewFence" xml:space="preserve"><value>Ny boks</value></data>
+  <data name="Command_Rename" xml:space="preserve"><value>Omdøb</value></data>
+  <data name="Command_Restore" xml:space="preserve"><value>Gendan</value></data>
+  <data name="Command_Search" xml:space="preserve"><value>Søg i bokse…</value></data>
+  <data name="Command_Undo" xml:space="preserve"><value>Fortryd</value></data>
+  <data name="Count_Fences" xml:space="preserve"><value>{0} bokse</value></data>
+  <data name="Count_Files" xml:space="preserve"><value>{0} filer</value></data>
+  <data name="Count_Items" xml:space="preserve"><value>{0} elementer</value></data>
+  <data name="Count_OneFence" xml:space="preserve"><value>1 boks</value></data>
+  <data name="Count_OneItem" xml:space="preserve"><value>1 element</value></data>
+  <data name="Count_Selected" xml:space="preserve"><value>{0} markerede elementer</value></data>
+  <data name="Desktop_ControlPanel" xml:space="preserve"><value>Kontrolpanel</value></data>
+  <data name="Desktop_CreateFenceHere" xml:space="preserve"><value>Opret boks her</value></data>
+  <data name="Desktop_CreateFolderPortalHere" xml:space="preserve"><value>Opret mappeportal her…</value></data>
+  <data name="Desktop_CreateSystemMonitorHere" xml:space="preserve"><value>Opret systemmonitor her</value></data>
+  <data name="Desktop_Network" xml:space="preserve"><value>Netværk</value></data>
+  <data name="Desktop_RecycleBin" xml:space="preserve"><value>Papirkurv</value></data>
+  <data name="Desktop_ThisPC" xml:space="preserve"><value>Denne pc</value></data>
+  <data name="Desktop_UsersFiles" xml:space="preserve"><value>Brugerens filer</value></data>
+  <data name="Dialog_Cancel" xml:space="preserve"><value>Annuller</value></data>
+  <data name="Dialog_No" xml:space="preserve"><value>Nej</value></data>
+  <data name="Dialog_OK" xml:space="preserve"><value>OK</value></data>
+  <data name="Dialog_Yes" xml:space="preserve"><value>Ja</value></data>
+  <data name="Fence_ANameCantContainAnyOf" xml:space="preserve"><value>Et navn må ikke indeholde nogen af disse tegn:
+\ / : * ? " &lt; &gt; |</value></data>
+  <data name="Fence_AddRemoveRenameAndReorderTiles" xml:space="preserve"><value>Tilføj, fjern, omdøb og flyt felter i Indstillinger</value></data>
+  <data name="Fence_AddSystemShortcuts" xml:space="preserve"><value>Tilføj systemgenveje</value></data>
+  <data name="Fence_AddTab" xml:space="preserve"><value>Tilføj fane</value></data>
+  <data name="Fence_AddTabEllipsis" xml:space="preserve"><value>Tilføj fane…</value></data>
+  <data name="Fence_AddTabLabel" xml:space="preserve"><value>Tilføj fane</value></data>
+  <data name="Fence_AddedSystemItemsToThisFence" xml:space="preserve"><value>Systemelementer er føjet til denne boks.</value></data>
+  <data name="Fence_Amber" xml:space="preserve"><value>Ravgul</value></data>
+  <data name="Fence_AndMore" xml:space="preserve"><value>
+…og {0} mere</value></data>
+  <data name="Fence_Back" xml:space="preserve"><value>Tilbage</value></data>
+  <data name="Fence_BackBackspace" xml:space="preserve"><value>Tilbage (Backspace)</value></data>
+  <data name="Fence_Background" xml:space="preserve"><value>Baggrund</value></data>
+  <data name="Fence_Blue" xml:space="preserve"><value>Blå</value></data>
+  <data name="Fence_ChangeFolder" xml:space="preserve"><value>Skift mappe…</value></data>
+  <data name="Fence_ChooseABackgroundPictureOrVideo" xml:space="preserve"><value>Vælg et billede eller en video som baggrund</value></data>
+  <data name="Fence_ChooseImageOrVideo" xml:space="preserve"><value>Vælg billede eller video…</value></data>
+  <data name="Fence_ChooseTheFolderThisPortalShows" xml:space="preserve"><value>Vælg den mappe, portalen skal vise</value></data>
+  <data name="Fence_ClickToShowDropTilesHere" xml:space="preserve"><value>Klik for at vise · træk elementer hertil for at flytte dem til denne fane · højreklik for at se flere muligheder</value></data>
+  <data name="Fence_Close" xml:space="preserve"><value>Luk boks</value></data>
+  <data name="Fence_CloseAll" xml:space="preserve"><value>Luk alle</value></data>
+  <data name="Fence_CloseAllIn" xml:space="preserve"><value>Luk alle i “{0}”</value></data>
+  <data name="Fence_CloseApps" xml:space="preserve"><value>Vil du lukke {0}?
+
+{1}
+
+Apps med ændringer, der ikke er gemt, spørger først, om du vil gemme.</value></data>
+  <data name="Fence_CloseFence" xml:space="preserve"><value>Luk boks</value></data>
+  <data name="Fence_CloseFenceReopenItFromThe" xml:space="preserve"><value>Luk boks (åbn den igen fra Pickets-vinduet)</value></data>
+  <data name="Fence_CloseTheRunningAppsThisFence" xml:space="preserve"><value>Luk de kørende apps, som startes fra denne boks (eller denne fane). Hver app spørger stadig, om du vil gemme dit arbejde</value></data>
+  <data name="Fence_Closed" xml:space="preserve"><value> (lukket)</value></data>
+  <data name="Fence_CollapseExpand" xml:space="preserve"><value>Fold sammen/ud</value></data>
+  <data name="Fence_Color" xml:space="preserve"><value>Farve</value></data>
+  <data name="Fence_CreateAShortcutOnTheDesktop" xml:space="preserve"><value>Opret en genvej på skrivebordet</value></data>
+  <data name="Fence_Custom" xml:space="preserve"><value>Brugerdefineret…</value></data>
+  <data name="Fence_Darken" xml:space="preserve"><value>Gør mørkere</value></data>
+  <data name="Fence_DarkenLight" xml:space="preserve"><value>Let</value></data>
+  <data name="Fence_DateModified" xml:space="preserve"><value>Ændringsdato</value></data>
+  <data name="Fence_Default" xml:space="preserve"><value>Standard</value></data>
+  <data name="Fence_DeleteFence" xml:space="preserve"><value>Slet boks…</value></data>
+  <data name="Fence_DeleteRecycleBin" xml:space="preserve"><value>Slet (papirkurv)</value></data>
+  <data name="Fence_DeleteTab" xml:space="preserve"><value>Slet fanen “{0}”</value></data>
+  <data name="Fence_DeleteTabItemsMoveToThe" xml:space="preserve"><value>Slet fane (elementer flyttes til den første fane)</value></data>
+  <data name="Fence_DeleteTabLabel" xml:space="preserve"><value>Slet fane</value></data>
+  <data name="Fence_DeleteTheTabItsItemsMove" xml:space="preserve"><value>Vil du slette fanen “{0}”?
+
+Dens elementer flyttes til fanen “{1}”. Intet slettes fra skrivebordet.</value></data>
+  <data name="Fence_DragItemsHere" xml:space="preserve"><value>Træk elementer hertil</value></data>
+  <data name="Fence_EditManageFenceRenameSortDelete" xml:space="preserve"><value>Rediger/administrer boks (omdøb, sortér, slet…)</value></data>
+  <data name="Fence_EnterANewNameForThis" xml:space="preserve"><value>Skriv et nyt navn til boksen:</value></data>
+  <data name="Fence_ExtraLarge" xml:space="preserve"><value>Ekstra stor</value></data>
+  <data name="Fence_FillCropToCover" xml:space="preserve"><value>Udfyld (beskær)</value></data>
+  <data name="Fence_Filter" xml:space="preserve"><value>Filtrer…</value></data>
+  <data name="Fence_Fit" xml:space="preserve"><value>Tilpasning</value></data>
+  <data name="Fence_FitShowAll" xml:space="preserve"><value>Tilpas (vis hele)</value></data>
+  <data name="Fence_FitToContents" xml:space="preserve"><value>Tilpas til indhold</value></data>
+  <data name="Fence_FoldersCantBeMovedOntoThe" xml:space="preserve"><value>Mapper kan ikke flyttes til skrivebordet. Opret en genvej i stedet</value></data>
+  <data name="Fence_FrostedGlass" xml:space="preserve"><value>Matteret glas</value></data>
+  <data name="Fence_Glass20" xml:space="preserve"><value>Glas (20 %)</value></data>
+  <data name="Fence_Green" xml:space="preserve"><value>Grøn</value></data>
+  <data name="Fence_GrowAndShrinkWithTheItems" xml:space="preserve"><value>Bliver større og mindre i takt med indholdet. Hvis du selv vælger en højde, slås dette fra</value></data>
+  <data name="Fence_High60" xml:space="preserve"><value>Høj (60 %)</value></data>
+  <data name="Fence_IconSize" xml:space="preserve"><value>Ikonstørrelse</value></data>
+  <data name="Fence_Icons" xml:space="preserve"><value>Ikoner</value></data>
+  <data name="Fence_InvalidName" xml:space="preserve"><value>Ugyldigt navn</value></data>
+  <data name="Fence_Invisible0" xml:space="preserve"><value>Usynlig (0 %)</value></data>
+  <data name="Fence_KeepFittedToContents" xml:space="preserve"><value>Tilpas altid til indhold</value></data>
+  <data name="Fence_Large" xml:space="preserve"><value>Stor</value></data>
+  <data name="Fence_List" xml:space="preserve"><value>Liste</value></data>
+  <data name="Fence_LockPositionAndSize" xml:space="preserve"><value>Lås placering og størrelse</value></data>
+  <data name="Fence_LockedCantBeMovedOrResized" xml:space="preserve"><value>Låst: kan ikke flyttes eller ændre størrelse</value></data>
+  <data name="Fence_Manual" xml:space="preserve"><value>Manuel</value></data>
+  <data name="Fence_Medium" xml:space="preserve"><value>Mellem</value></data>
+  <data name="Fence_Medium75" xml:space="preserve"><value>Mellem (75 %)</value></data>
+  <data name="Fence_Menu" xml:space="preserve"><value>Boksmenu</value></data>
+  <data name="Fence_MoveOneTo" xml:space="preserve"><value>Flyt 1 element til {0}</value></data>
+  <data name="Fence_MoveItemsTo" xml:space="preserve"><value>Flyt {0} elementer til {1}</value></data>
+  <data name="Fence_MoveToFence" xml:space="preserve"><value>Flyt til boks…</value></data>
+  <data name="Fence_MoveToNewFence" xml:space="preserve"><value>Flyt til ny boks</value></data>
+  <data name="Fence_MoveToTheDesktop" xml:space="preserve"><value>Flyt {0} til skrivebordet</value></data>
+  <data name="Fence_MoveToTheRecycleBinThis" xml:space="preserve"><value>Vil du flytte {0} til papirkurven?
+
+Det sletter selve filerne eller mapperne fra computeren, ikke kun fra boksen.</value></data>
+  <data name="Fence_MuteVideoSound" xml:space="preserve"><value>Slå videolyd fra</value></data>
+  <data name="Fence_Name" xml:space="preserve"><value>Navn</value></data>
+  <data name="Fence_NameForTheNewTab" xml:space="preserve"><value>Navn på den nye fane:</value></data>
+  <data name="Fence_NewFence" xml:space="preserve"><value>Ny boks…</value></data>
+  <data name="Fence_NewName" xml:space="preserve"><value>Nyt navn:</value></data>
+  <data name="Fence_NewNameForThisTab" xml:space="preserve"><value>Nyt navn til fanen:</value></data>
+  <data name="Fence_None" xml:space="preserve"><value>Ingen</value></data>
+  <data name="Fence_NoneOfTheAppsInThis" xml:space="preserve"><value>Ingen af appene i denne boks kører.</value></data>
+  <data name="Fence_Normal" xml:space="preserve"><value>Normal</value></data>
+  <data name="Fence_NothingMatchesTheFilter" xml:space="preserve"><value>Intet svarer til filteret</value></data>
+  <data name="Fence_OneRowPerItemWithIts" xml:space="preserve"><value>Én række pr. element med størrelse og dato</value></data>
+  <data name="Fence_Opaque" xml:space="preserve"><value>Ugennemsigtig</value></data>
+  <data name="Fence_OpenAll" xml:space="preserve"><value>Åbn alle</value></data>
+  <data name="Fence_OpenAllIn" xml:space="preserve"><value>Åbn alle i “{0}”</value></data>
+  <data name="Fence_OpenAllItems" xml:space="preserve"><value>Vil du åbne alle {0} elementer?</value></data>
+  <data name="Fence_OpenEveryItemInThisFence" xml:space="preserve"><value>Åbn alle elementer i denne boks (eller på denne fane) på én gang</value></data>
+  <data name="Fence_OpenFileLocation" xml:space="preserve"><value>Åbn filplacering</value></data>
+  <data name="Fence_OpenFolder" xml:space="preserve"><value>Åbn mappe</value></data>
+  <data name="Fence_Opened" xml:space="preserve"><value>Foldet ud</value></data>
+  <data name="Fence_PickWhatToShowFenceMenu" xml:space="preserve"><value>Vælg, hvad der skal vises: boksmenu → Tilføj felt</value></data>
+  <data name="Fence_PicturesAndVideosJpgJpegPng" xml:space="preserve"><value>Billeder og videoer|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.webp;*.tif;*.tiff;*.mp4;*.m4v;*.mov;*.wmv;*.avi;*.mkv;*.webm|Billeder|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.webp;*.tif;*.tiff|Videoer|*.mp4;*.m4v;*.mov;*.wmv;*.avi;*.mkv;*.webm</value></data>
+  <data name="Fence_Pink" xml:space="preserve"><value>Lyserød</value></data>
+  <data name="Fence_Purple" xml:space="preserve"><value>Lilla</value></data>
+  <data name="Fence_QuickLookSpace" xml:space="preserve"><value>Hurtig visning	Mellemrum</value></data>
+  <data name="Fence_RearrangeItems" xml:space="preserve"><value>Flyt rundt på elementer</value></data>
+  <data name="Fence_Red" xml:space="preserve"><value>Rød</value></data>
+  <data name="Fence_RemoveBackground" xml:space="preserve"><value>Fjern baggrund</value></data>
+  <data name="Fence_RemoveFromFence" xml:space="preserve"><value>Fjern fra boks</value></data>
+  <data name="Fence_Rename" xml:space="preserve"><value>Omdøb boks</value></data>
+  <data name="Fence_RenameEllipsis" xml:space="preserve"><value>Omdøb…</value></data>
+  <data name="Fence_RenameTab" xml:space="preserve"><value>Omdøb fane</value></data>
+  <data name="Fence_RenameTabEllipsis" xml:space="preserve"><value>Omdøb fane…</value></data>
+  <data name="Fence_RenameTabLabel" xml:space="preserve"><value>Omdøb fane</value></data>
+  <data name="Fence_ResizeTheFenceSoAllIts" xml:space="preserve"><value>Tilpas boksens størrelse, så der er plads til alle felter uden at rulle</value></data>
+  <data name="Fence_RollUpOrOpen" xml:space="preserve"><value>Fold sammen eller ud</value></data>
+  <data name="Fence_RolledUp" xml:space="preserve"><value>Foldet sammen, {0}</value></data>
+  <data name="Fence_ShowInThisPortal" xml:space="preserve"><value>Vis “{0}” i denne portal</value></data>
+  <data name="Fence_Showing" xml:space="preserve"><value>{0}
+Viser: {1}</value></data>
+  <data name="Fence_Size" xml:space="preserve"><value>Størrelse</value></data>
+  <data name="Fence_Slight90" xml:space="preserve"><value>Let (90 %)</value></data>
+  <data name="Fence_Small" xml:space="preserve"><value>Lille</value></data>
+  <data name="Fence_SortBy" xml:space="preserve"><value>Sortér efter</value></data>
+  <data name="Fence_Stretch" xml:space="preserve"><value>Stræk</value></data>
+  <data name="Fence_Strong" xml:space="preserve"><value>Kraftig</value></data>
+  <data name="Fence_Tab" xml:space="preserve"><value>Fane {0}</value></data>
+  <data name="Fence_TabOf" xml:space="preserve"><value>Fanen {0}, {1} af {2}, </value></data>
+  <data name="Fence_Teal" xml:space="preserve"><value>Blågrøn</value></data>
+  <data name="Fence_ThatFileCouldntBeUsedAs" xml:space="preserve"><value>Filen kunne ikke bruges som baggrund.</value></data>
+  <data name="Fence_ThatNameContainsInvalidCharactersFor" xml:space="preserve"><value>Navnet indeholder tegn, der ikke må bruges i et mappenavn. Vælg et andet navn.</value></data>
+  <data name="Fence_TheItemCouldntBeRenamed" xml:space="preserve"><value>Elementet kunne ikke omdøbes:
+</value></data>
+  <data name="Fence_TheSelectedItem" xml:space="preserve"><value>det markerede element</value></data>
+  <data name="Fence_TheresAlreadyAnItemCalledThere" xml:space="preserve"><value>Der findes allerede et element med navnet “{0}” dér.</value></data>
+  <data name="Fence_TheseApps" xml:space="preserve"><value>disse {0} apps</value></data>
+  <data name="Fence_DeleteFailed" xml:space="preserve"><value>Disse elementer kunne ikke slettes (de er måske i brug eller kræver administratorrettigheder, eller sletningen blev annulleret):
+
+{0}</value></data>
+  <data name="Fence_ThisFence" xml:space="preserve"><value>Denne boks › {0}</value></data>
+  <data name="Fence_ThisFolderCantBeReachedIt" xml:space="preserve"><value>Der er ikke adgang til denne mappe:
+{0}
+
+Den vises igen af sig selv, når drevet er tilsluttet (eller mappen er tilbage).</value></data>
+  <data name="Fence_ThisFolderIsEmpty" xml:space="preserve"><value>Denne mappe er tom</value></data>
+  <data name="Fence_TileSize" xml:space="preserve"><value>Feltstørrelse</value></data>
+  <data name="Fence_TitleSize" xml:space="preserve"><value>Titelstørrelse</value></data>
+  <data name="Fence_ToOnlyTakeItemsOutOf" xml:space="preserve"><value>
+
+Hvis du kun vil tage elementer ud af en boks, skal du højreklikke og vælge “Fjern fra boks” i stedet.</value></data>
+  <data name="Fence_Transparency" xml:space="preserve"><value>Gennemsigtighed</value></data>
+  <data name="Fence_Type" xml:space="preserve"><value>Type</value></data>
+  <data name="Fence_Unavailable" xml:space="preserve"><value> (ikke tilgængelig)</value></data>
+  <data name="Fence_VeryHigh40" xml:space="preserve"><value>Meget høj (40 %)</value></data>
+  <data name="Fence_View" xml:space="preserve"><value>Vis</value></data>
+  <data name="Fence_WindowTitle" xml:space="preserve"><value>Boksen {0}</value></data>
+  <data name="Home_AFenceOfWhatYouOpened" xml:space="preserve"><value>En boks med det, du har åbnet for nylig</value></data>
+  <data name="Home_ALiveViewOfAnyFolder" xml:space="preserve"><value>Viser altid en mappes aktuelle indhold</value></data>
+  <data name="Home_AnEmptyFenceAtYourMouse" xml:space="preserve"><value>En tom boks ved musemarkøren</value></data>
+  <data name="Home_AutoImportDesktop" xml:space="preserve"><value>Importér skrivebord</value></data>
+  <data name="Home_DeleteFence" xml:space="preserve"><value>Slet boks…</value></data>
+  <data name="Home_FindAnyItem" xml:space="preserve"><value>Find et element</value></data>
+  <data name="Home_LiveCPUGPUMemoryNetworkAnd" xml:space="preserve"><value>CPU, GPU, hukommelse, netværk og mere i realtid</value></data>
+  <data name="Home_LocateOnScreen" xml:space="preserve"><value>Find på skærmen</value></data>
+  <data name="Home_NewFence" xml:space="preserve"><value>Ny boks</value></data>
+  <data name="Home_NewFolderPortal" xml:space="preserve"><value>Ny mappeportal</value></data>
+  <data name="Home_QuitPickets" xml:space="preserve"><value>Afslut Pickets</value></data>
+  <data name="Home_RecentFiles" xml:space="preserve"><value>Seneste filer</value></data>
+  <data name="Home_RightDragOnEmptyDesktopTo" xml:space="preserve"><value>træk med højre museknap på et tomt sted på skrivebordet for at tegne en boks · dobbeltklik på en titel for at folde boksen sammen · højreklik på en titel for at vælge farver, baggrunde og mere.</value></data>
+  <data name="Home_ShowDesktopIcons" xml:space="preserve"><value>Vis skrivebordsikoner</value></data>
+  <data name="Home_ShowOrHideWindowsOwnDesktop" xml:space="preserve"><value>Vis eller skjul Windows’ egne skrivebordsikoner bag boksene</value></data>
+  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Sortér i Apps, Documents og System</value></data>
+  <data name="Home_Tips" xml:space="preserve"><value>Tip:</value></data>
+  <data name="Home_YourFences" xml:space="preserve"><value>Dine bokse</value></data>
+  <data name="Hotkey_IsAlreadyUsedFor" xml:space="preserve"><value>{0} bruges allerede til “{1}”.</value></data>
+  <data name="Hub_ClosePickets" xml:space="preserve"><value>Luk Pickets</value></data>
+  <data name="Hub_Closed" xml:space="preserve"><value> · lukkede: {0}</value></data>
+  <data name="Hub_ClosedLabel" xml:space="preserve"><value>Lukket</value></data>
+  <data name="Hub_DeleteTheSavedLayout" xml:space="preserve"><value>Vil du slette det gemte layout “{0}”?</value></data>
+  <data name="Hub_DesktopItems" xml:space="preserve"><value> · skrivebordselementer: {0}</value></data>
+  <data name="Hub_DiagnosticsCopiedPasteThemIntoYour" xml:space="preserve"><value>Diagnosticeringsdataene er kopieret. Indsæt dem i din fejlrapport.
+
+Dit brugernavn og pc’ens navn er erstattet, og navne på bokse og filer er ikke med, men kig teksten igennem, før du deler den.</value></data>
+  <data name="Hub_ExportYourPicketsLayout" xml:space="preserve"><value>Eksportér dit Pickets-layout</value></data>
+  <data name="Hub_FindAnyItem" xml:space="preserve"><value>Find et element ({0})</value></data>
+  <data name="Hub_FindAnyItemInAnyFence" xml:space="preserve"><value>Find et element i alle bokse</value></data>
+  <data name="Hub_FolderPortal" xml:space="preserve"><value>Mappeportal · {0} · {1}</value></data>
+  <data name="Hub_Hidden" xml:space="preserve"><value>Skjult</value></data>
+  <data name="Hub_ImportAPicketsLayout" xml:space="preserve"><value>Importér et Pickets-layout</value></data>
+  <data name="Hub_ImportLayout" xml:space="preserve"><value>Importér layout</value></data>
+  <data name="Hub_Maximize" xml:space="preserve"><value>Maksimer</value></data>
+  <data name="Hub_MinimizePicketsToTheTrayOr" xml:space="preserve"><value>Vil du minimere Pickets til systembakken eller afslutte?
+
+Dine bokse bliver kun på skrivebordet, mens Pickets kører.</value></data>
+  <data name="Hub_MinimizeToTray" xml:space="preserve"><value>Minimer til systembakken</value></data>
+  <data name="Hub_PickADifferentShortcut" xml:space="preserve"><value> Vælg en anden genvejstast.</value></data>
+  <data name="Hub_PicketsLayout" xml:space="preserve"><value>Pickets-layout {0:yyyy-MM-dd}</value></data>
+  <data name="Hub_PicketsLayoutJson" xml:space="preserve"><value>Pickets-layout|*.json</value></data>
+  <data name="Hub_PicketsLayoutJsonAllFiles" xml:space="preserve"><value>Pickets-layout|*.json|Alle filer|*.*</value></data>
+  <data name="Hub_PressAShortcut" xml:space="preserve"><value>Tryk på en genvejstast…</value></data>
+  <data name="Hub_RolledUp" xml:space="preserve"><value>Foldet sammen</value></data>
+  <data name="Hub_Sandbox" xml:space="preserve"><value> · sandbox</value></data>
+  <data name="Hub_ShowAllFences" xml:space="preserve"><value>Vis alle bokse</value></data>
+  <data name="Hub_Shown" xml:space="preserve"><value>Vist</value></data>
+  <data name="Hub_SystemMonitor" xml:space="preserve"><value>Systemmonitor · </value></data>
+  <data name="Hub_Tabs" xml:space="preserve"><value>{0} · {1} faner</value></data>
+  <data name="Hub_ThatFileCouldntBeImported" xml:space="preserve"><value>Filen kunne ikke importeres:
+</value></data>
+  <data name="Hub_TheDiagnosticsCouldntBeCopied" xml:space="preserve"><value>Diagnosticeringsdataene kunne ikke kopieres:
+</value></data>
+  <data name="Hub_TheLayoutCouldntBeExported" xml:space="preserve"><value>Layoutet kunne ikke eksporteres:
+</value></data>
+  <data name="Hub_KeepNetworkPortals" xml:space="preserve"><value>Dette layout har mappeportaler, der viser mapper på andre computere:
+
+{0}
+
+Når de åbnes, oprettes der forbindelse til disse computere. Behold dem kun, hvis du kender computerne.
+
+Vil du beholde disse portaler?</value></data>
+  <data name="Import_Summary" xml:space="preserve"><value>Den automatiske import er færdig.
+
+Apps: {0}
+Documents: {1}
+System: {2}</value></data>
+  <data name="Input_Input" xml:space="preserve"><value>Indtastning</value></data>
+  <data name="Item_1Byte" xml:space="preserve"><value>1 byte</value></data>
+  <data name="Item_Bytes" xml:space="preserve"><value>{0:N0} byte</value></data>
+  <data name="Keyboard_ALetterOrNumber" xml:space="preserve"><value>Et bogstav eller tal</value></data>
+  <data name="Keyboard_AltWhileDragging" xml:space="preserve"><value>Alt, mens du trækker</value></data>
+  <data name="Keyboard_Anywhere" xml:space="preserve"><value>Overalt</value></data>
+  <data name="Keyboard_ArrowKeysHomeEnd" xml:space="preserve"><value>Piletaster, Home, End</value></data>
+  <data name="Keyboard_BackspaceAltLeft" xml:space="preserve"><value>Backspace, Alt+Venstre pil</value></data>
+  <data name="Keyboard_BiggerOrSmallerIcons" xml:space="preserve"><value>Større eller mindre ikoner</value></data>
+  <data name="Keyboard_BringFencesInFrontOfYour" xml:space="preserve"><value>Bring boksene foran dine vinduer (Esc eller et klik et andet sted sender dem tilbage)</value></data>
+  <data name="Keyboard_ClearTheSelection" xml:space="preserve"><value>Ryd markeringen</value></data>
+  <data name="Keyboard_CloseThePreview" xml:space="preserve"><value>Luk eksempelvisningen</value></data>
+  <data name="Keyboard_CtrlDoubleClick" xml:space="preserve"><value>Ctrl+dobbeltklik</value></data>
+  <data name="Keyboard_CtrlMouseWheel" xml:space="preserve"><value>Ctrl+musehjul</value></data>
+  <data name="Keyboard_DoubleClickAMonitorTile" xml:space="preserve"><value>Dobbeltklik på et monitorfelt</value></data>
+  <data name="Keyboard_DoubleClickATitle" xml:space="preserve"><value>Dobbeltklik på en titel</value></data>
+  <data name="Keyboard_DragATitle" xml:space="preserve"><value>Træk i en titel</value></data>
+  <data name="Keyboard_DragOnTheDesktop" xml:space="preserve"><value>Træk på skrivebordet</value></data>
+  <data name="Keyboard_EscSpace" xml:space="preserve"><value>Esc, mellemrum</value></data>
+  <data name="Keyboard_F6ShiftF6" xml:space="preserve"><value>F6, Shift+F6</value></data>
+  <data name="Keyboard_HideOrShowAllFences" xml:space="preserve"><value>Skjul eller vis alle bokse</value></data>
+  <data name="Keyboard_InAFence" xml:space="preserve"><value>I en boks</value></data>
+  <data name="Keyboard_InASystemMonitor" xml:space="preserve"><value>I en systemmonitor</value></data>
+  <data name="Keyboard_JumpToTheNextItemStarting" xml:space="preserve"><value>Gå til det næste element, der begynder med tegnet</value></data>
+  <data name="Keyboard_LeftRightUpDown" xml:space="preserve"><value>Piletaster</value></data>
+  <data name="Keyboard_MenuKey" xml:space="preserve"><value>Menutast</value></data>
+  <data name="Keyboard_MoveBetweenItems" xml:space="preserve"><value>Flyt mellem elementer</value></data>
+  <data name="Keyboard_MoveBetweenTiles" xml:space="preserve"><value>Flyt mellem felter</value></data>
+  <data name="Keyboard_MoveFreelyNoSnappingAndOut" xml:space="preserve"><value>Flyt frit: uden fastgørelse og ud af stakken</value></data>
+  <data name="Keyboard_MoveTheFenceAndTheFences" xml:space="preserve"><value>Flyt boksen (og de bokse, den er stablet med)</value></data>
+  <data name="Keyboard_MoveTheSelectedItemsToThe" xml:space="preserve"><value>Flyt de markerede elementer til papirkurven</value></data>
+  <data name="Keyboard_NextOrPreviousFence" xml:space="preserve"><value>Næste eller forrige boks</value></data>
+  <data name="Keyboard_NextOrPreviousTab" xml:space="preserve"><value>Næste eller forrige fane</value></data>
+  <data name="Keyboard_OpenAFolderInAPortal" xml:space="preserve"><value>Åbn en mappe fra en portal i Stifinder</value></data>
+  <data name="Keyboard_OpenDetailsForThatReading" xml:space="preserve"><value>Åbn detaljer for den måling</value></data>
+  <data name="Keyboard_OpenDetailsTaskManagerTheDrive" xml:space="preserve"><value>Åbn detaljer: Jobliste, drevet eller Windows-indstillinger</value></data>
+  <data name="Keyboard_OpenTheItem" xml:space="preserve"><value>Åbn elementet</value></data>
+  <data name="Keyboard_OpenTheSelectedItems" xml:space="preserve"><value>Åbn de markerede elementer</value></data>
+  <data name="Keyboard_PressF1InAFenceOr" xml:space="preserve"><value>Tryk på F1 i en boks eller i Pickets-vinduet for at se denne liste. De genvejstaster, der virker overalt, kan ændres i Indstillinger.</value></data>
+  <data name="Keyboard_PreviousOrNextItemInThe" xml:space="preserve"><value>Forrige eller næste element i boksen</value></data>
+  <data name="Keyboard_QuickLookALargePreview" xml:space="preserve"><value>Hurtig visning: et stort eksempel</value></data>
+  <data name="Keyboard_RemoveTheTile" xml:space="preserve"><value>Fjern feltet</value></data>
+  <data name="Keyboard_RenameGraphOnOrOffMove" xml:space="preserve"><value>Omdøb, slå graf til eller fra, flyt, fjern eller tilføj felter</value></data>
+  <data name="Keyboard_RenameTheSelectedItemOrThe" xml:space="preserve"><value>Omdøb det markerede element (eller boksen, hvis intet er markeret)</value></data>
+  <data name="Keyboard_RightClickAMonitorTile" xml:space="preserve"><value>Højreklik på et monitorfelt</value></data>
+  <data name="Keyboard_RollTheFenceUpOrOpen" xml:space="preserve"><value>Fold boksen sammen eller ud igen</value></data>
+  <data name="Keyboard_SearchEveryFence" xml:space="preserve"><value>Søg i alle bokse</value></data>
+  <data name="Keyboard_SelectEverythingInTheFence" xml:space="preserve"><value>Markér alt i boksen</value></data>
+  <data name="Keyboard_SelectItemsAcrossFencesRightDrag" xml:space="preserve"><value>Markér elementer på tværs af bokse (træk med højre museknap for at tegne en ny boks)</value></data>
+  <data name="Keyboard_SelectMoreItems" xml:space="preserve"><value>Markér flere elementer</value></data>
+  <data name="Keyboard_ShiftArrowKeys" xml:space="preserve"><value>Shift+piletaster</value></data>
+  <data name="Keyboard_SwitchToTheNextDesktopProfile" xml:space="preserve"><value>Skift til næste skrivebordsprofil</value></data>
+  <data name="Keyboard_TheTilesMenuRenameGraphOn" xml:space="preserve"><value>Feltets menu: omdøb, slå graf til eller fra, flyt, tilføj et felt</value></data>
+  <data name="Keyboard_ThisList" xml:space="preserve"><value>Denne liste</value></data>
+  <data name="Keyboard_Title" xml:space="preserve"><value>Genvejstaster</value></data>
+  <data name="Keyboard_TurnedOffInSettings" xml:space="preserve"><value> (slået fra i Indstillinger)</value></data>
+  <data name="Keyboard_UndoTheLastMoveRemovalTab" xml:space="preserve"><value>Fortryd den seneste flytning, fjernelse eller faneændring eller en slettet boks</value></data>
+  <data name="Keyboard_UpOneFolderInAFolder" xml:space="preserve"><value>Gå én mappe op i en mappeportal</value></data>
+  <data name="Keyboard_WithTheMouse" xml:space="preserve"><value>Med musen</value></data>
+  <data name="Layout_Automatic" xml:space="preserve"><value>Gemt automatisk · </value></data>
+  <data name="Layout_Details" xml:space="preserve"><value>{0:g} · {1}</value></data>
+  <data name="Layout_ThisFileDoesntContainAPickets" xml:space="preserve"><value>Filen indeholder ikke et Pickets-layout.</value></data>
+  <data name="Main_AutoImport" xml:space="preserve"><value>Automatisk import</value></data>
+  <data name="Main_AutoImportFailed" xml:space="preserve"><value>Den automatiske import mislykkedes:
+</value></data>
+  <data name="Main_BeforeAutoImport" xml:space="preserve"><value>Før automatisk import</value></data>
+  <data name="Main_BeforeDeletingAllFences" xml:space="preserve"><value>Før sletning af alle bokse</value></data>
+  <data name="Main_BeforeRestoring" xml:space="preserve"><value>Før gendannelse af “{0}”</value></data>
+  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>Før sortering af boksen Desktop</value></data>
+  <data name="Main_ChooseAFolderToMirrorAs" xml:space="preserve"><value>Vælg den mappe, portalen skal vise</value></data>
+  <data name="Main_CouldntCheckForUpdates" xml:space="preserve"><value>Der kunne ikke søges efter opdateringer:
+</value></data>
+  <data name="Main_DeleteAllFences" xml:space="preserve"><value>Slet alle bokse</value></data>
+  <data name="Main_DeleteAllFencesAndPortalsNothing" xml:space="preserve"><value>Vil du slette alle bokse og portaler?
+
+Intet på skrivebordet slettes: Dine almindelige skrivebordsikoner kommer tilbage. Portaler fjernes, men deres mapper røres ikke.
+
+Det aktuelle layout gemmes først, så du kan hente det frem igen fra Indstillinger → Layout.</value></data>
+  <data name="Main_DeleteFence" xml:space="preserve"><value>Slet boksen “{0}”</value></data>
+  <data name="Main_DeleteFenceLabel" xml:space="preserve"><value>Vil du slette boksen “{0}”?
+
+Intet slettes fra skrivebordet – elementerne flyttes til boksen “{1}”.</value></data>
+  <data name="Main_DeleteSystemMonitor" xml:space="preserve"><value>Slet systemmonitoren “{0}”</value></data>
+  <data name="Main_DeleteTheSystemMonitor" xml:space="preserve"><value>Vil du slette systemmonitoren “{0}”?</value></data>
+  <data name="Main_Fence" xml:space="preserve"><value>Boks</value></data>
+  <data name="Main_IsAlreadyUsedByAnotherApp" xml:space="preserve"><value>{0} bruges allerede af en anden app.</value></data>
+  <data name="Main_IsntAValidShortcut" xml:space="preserve"><value>“{0}” er ikke en gyldig genvejstast.</value></data>
+  <data name="Main_Layout" xml:space="preserve"><value>Layout {0:m}</value></data>
+  <data name="Main_Move1ItemToANew" xml:space="preserve"><value>Flyt 1 element til en ny boks</value></data>
+  <data name="Main_MoveItemsToANewFence" xml:space="preserve"><value>Flyt {0} elementer til en ny boks</value></data>
+  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>Elementer flyttet ud af boksen Desktop: {0}. Antal bokse, de nu ligger i: {1}.</value></data>
+  <data name="Main_NameThisLayout" xml:space="preserve"><value>Giv layoutet et navn:</value></data>
+  <data name="Main_NoDesktopItemsWereFoundTo" xml:space="preserve"><value>Der blev ikke fundet nogen skrivebordselementer at organisere.</value></data>
+  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>Ingen regel passede på noget i boksen Desktop.</value></data>
+  <data name="Main_Portal" xml:space="preserve"><value>Portal</value></data>
+  <data name="Main_RemovePortal" xml:space="preserve"><value>Fjern portalen “{0}”</value></data>
+  <data name="Main_RemovePortalLabel" xml:space="preserve"><value>Fjern portal</value></data>
+  <data name="Main_RemoveThePortalThisOnlyRemoves" xml:space="preserve"><value>Vil du fjerne portalen “{0}”?
+
+Kun boksen fjernes. Mappen slettes ikke:
+{1}</value></data>
+  <data name="Main_RestoreLayout" xml:space="preserve"><value>Gendan layout</value></data>
+  <data name="Main_RestoreFences" xml:space="preserve"><value>Vil du gendanne layoutet “{0}”?
+
+Dine nuværende bokse erstattes af dem i dette layout. Intet på skrivebordet slettes, og det aktuelle layout gemmes først, så du kan gå tilbage.</value></data>
+  <data name="Main_RestoreFencesAndRules" xml:space="preserve"><value>Vil du gendanne layoutet “{0}”?
+
+Dine nuværende bokse og dine regler for automatisk organisering erstattes af dem i dette layout. Intet på skrivebordet slettes, og det aktuelle layout gemmes først, så du kan gå tilbage.</value></data>
+  <data name="Main_SaveLayout" xml:space="preserve"><value>Gem layout</value></data>
+  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Sortér boksen Desktop</value></data>
+  <data name="Main_MonitorName" xml:space="preserve"><value>System</value></data>
+  <data name="Main_System" xml:space="preserve"><value>System ({0})</value></data>
+  <data name="Main_TheDamagedFileWasKeptAs" xml:space="preserve"><value>
+
+Den beskadigede fil er gemt som:
+{0}</value></data>
+  <data name="Main_TheFenceHoldsTheDesktopItem" xml:space="preserve"><value>Boksen “{0}” indeholder alle de skrivebordselementer, der ikke ligger i en anden boks (antal: {1}). Den kan derfor ikke fjernes, men den kan skjules.
+
+Vil du skjule den? Den forbliver skjult efter genstart. Elementerne bliver på skrivebordet: Du kan stadig finde dem med Ctrl+Alt+F, og du kan hente boksen frem igen fra Pickets-vinduet (Startside).</value></data>
+  <data name="Main_TheLayoutCouldntBeSaved" xml:space="preserve"><value>Layoutet kunne ikke gemmes:
+</value></data>
+  <data name="Main_TheUpdateCouldntBeStarted" xml:space="preserve"><value>Opdateringen kunne ikke startes:
+</value></data>
+  <data name="Main_YourPicketsSettingsFileCouldntBe" xml:space="preserve"><value>Din indstillingsfil til Pickets kunne ikke læses, og der var ingen sikkerhedskopi. Pickets starter derfor med et nyt layout.</value></data>
+  <data name="Main_YourPicketsSettingsFileWasDamaged" xml:space="preserve"><value>Din indstillingsfil til Pickets var beskadiget, så dine bokse er gendannet fra den seneste sikkerhedskopi.</value></data>
+  <data name="Main_YoureUpToDateVersion" xml:space="preserve"><value>Du er opdateret (version {0}).</value></data>
+  <data name="Monitor_1Core" xml:space="preserve"><value>1 kerne</value></data>
+  <data name="Monitor_1Minute" xml:space="preserve"><value>1 minut</value></data>
+  <data name="Monitor_1Second" xml:space="preserve"><value>1 sekund</value></data>
+  <data name="Monitor_AddRemoveRenameAndReorderThis" xml:space="preserve"><value>Tilføj, fjern, omdøb og flyt felterne i denne monitor.</value></data>
+  <data name="Monitor_AddTile" xml:space="preserve"><value>Tilføj felt</value></data>
+  <data name="Monitor_Added" xml:space="preserve"><value>{0} er tilføjet</value></data>
+  <data name="Monitor_AlmostFull" xml:space="preserve"><value>, næsten helt fuld</value></data>
+  <data name="Monitor_AsksCloudflaresIcanhazipComForThe" xml:space="preserve"><value>Spørger Cloudflares icanhazip.com om den adresse, der kan ses på internettet (tjenesten ser også din adresse)</value></data>
+  <data name="Monitor_Bar" xml:space="preserve"><value>Søjle</value></data>
+  <data name="Monitor_Battery" xml:space="preserve"><value>Batteri</value></data>
+  <data name="Monitor_CPUCores" xml:space="preserve"><value>CPU-kerner</value></data>
+  <data name="Monitor_ChargeAndTimeLeft" xml:space="preserve"><value>Opladning og resterende tid</value></data>
+  <data name="Monitor_Charging" xml:space="preserve"><value>Lader op</value></data>
+  <data name="Monitor_ChooseAMonitorThenAddRemove" xml:space="preserve"><value>Vælg en systemmonitor. Derefter kan du tilføje, fjerne, omdøbe og flytte dens felter.</value></data>
+  <data name="Monitor_Clock" xml:space="preserve"><value>Ur</value></data>
+  <data name="Monitor_ConnectionNameAndIPAddress" xml:space="preserve"><value>Forbindelsens navn og IP-adresse</value></data>
+  <data name="Monitor_DH" xml:space="preserve"><value>{0} d {1} t</value></data>
+  <data name="Monitor_Disk" xml:space="preserve"><value>Drev {0}</value></data>
+  <data name="Monitor_DiskActivity" xml:space="preserve"><value>Diskaktivitet</value></data>
+  <data name="Monitor_DiskSpace" xml:space="preserve"><value>Diskplads</value></data>
+  <data name="Monitor_DoubleClickForMoreDetails" xml:space="preserve"><value>Dobbeltklik for at se flere detaljer</value></data>
+  <data name="Monitor_DownloadAndUploadSpeed" xml:space="preserve"><value>Download- og uploadhastighed</value></data>
+  <data name="Monitor_EditTiles" xml:space="preserve"><value>Rediger felter…</value></data>
+  <data name="Monitor_Free" xml:space="preserve"><value>{0} ledig</value></data>
+  <data name="Monitor_FreeOf" xml:space="preserve"><value>{0}, {1} ledig af {2}</value></data>
+  <data name="Monitor_FreeSpaceOnADrive" xml:space="preserve"><value>Ledig plads på et drev</value></data>
+  <data name="Monitor_Graph" xml:space="preserve"><value>Graf</value></data>
+  <data name="Monitor_Graphics" xml:space="preserve"><value>Grafik</value></data>
+  <data name="Monitor_GraphicsProcessorUsage" xml:space="preserve"><value>Forbrug af grafikprocessor</value></data>
+  <data name="Monitor_H" xml:space="preserve"><value>{0} t</value></data>
+  <data name="Monitor_HMin" xml:space="preserve"><value>{0} t {1} min.</value></data>
+  <data name="Monitor_High" xml:space="preserve"><value>, højt</value></data>
+  <data name="Monitor_Left" xml:space="preserve"><value>{0} tilbage</value></data>
+  <data name="Monitor_LessThanAMinute" xml:space="preserve"><value>under et minut</value></data>
+  <data name="Monitor_LocalAddress" xml:space="preserve"><value>{0}, {1}, lokal adresse {2}</value></data>
+  <data name="Monitor_LogicalCores" xml:space="preserve"><value>{0} logiske kerner</value></data>
+  <data name="Monitor_LookingUp" xml:space="preserve"><value>slår op…</value></data>
+  <data name="Monitor_Low" xml:space="preserve"><value>, lavt</value></data>
+  <data name="Monitor_Memory" xml:space="preserve"><value>Hukommelse</value></data>
+  <data name="Monitor_MemoryInUse" xml:space="preserve"><value>Hukommelse i brug</value></data>
+  <data name="Monitor_Min" xml:space="preserve"><value>{0} min.</value></data>
+  <data name="Monitor_Minutes" xml:space="preserve"><value>{0} minutter</value></data>
+  <data name="Monitor_MoveDown" xml:space="preserve"><value>Flyt {0} ned</value></data>
+  <data name="Monitor_MoveEarlier" xml:space="preserve"><value>Flyt frem</value></data>
+  <data name="Monitor_MoveLater" xml:space="preserve"><value>Flyt tilbage</value></data>
+  <data name="Monitor_MoveUp" xml:space="preserve"><value>Flyt {0} op</value></data>
+  <data name="Monitor_NameLeaveEmptyForTheUsual" xml:space="preserve"><value>Navn (lad stå tomt for at bruge standardnavnet):</value></data>
+  <data name="Monitor_NearlyFull" xml:space="preserve"><value>, næsten fuld</value></data>
+  <data name="Monitor_NetworkInfo" xml:space="preserve"><value>Netværksinfo</value></data>
+  <data name="Monitor_NoInternetConnection" xml:space="preserve"><value>Ingen internetforbindelse</value></data>
+  <data name="Monitor_NoTiles" xml:space="preserve"><value>ingen felter</value></data>
+  <data name="Monitor_NotAvailableOnThisPC" xml:space="preserve"><value>ikke tilgængelig på denne pc</value></data>
+  <data name="Monitor_NotOnThisPC" xml:space="preserve"><value> (ikke på denne pc)</value></data>
+  <data name="Monitor_Of" xml:space="preserve"><value>{0} af {1}</value></data>
+  <data name="Monitor_OfUsed" xml:space="preserve"><value>{0:0} % af {1} brugt</value></data>
+  <data name="Monitor_Offline" xml:space="preserve"><value>{0}, offline</value></data>
+  <data name="Monitor_OfflineLabel" xml:space="preserve"><value>Offline</value></data>
+  <data name="Monitor_OnBattery" xml:space="preserve"><value>På batteri</value></data>
+  <data name="Monitor_OpenDetails" xml:space="preserve"><value>Åbn detaljer</value></data>
+  <data name="Monitor_Percent" xml:space="preserve"><value>{0}, {1:0} procent, {2}</value></data>
+  <data name="Monitor_PercentAcrossCoresBusiestPercent" xml:space="preserve"><value>{0}, {1:0} procent på tværs af {2} kerner, mest belastede kerne {3:0} procent</value></data>
+  <data name="Monitor_PercentLabel" xml:space="preserve"><value>{0}, {1:0} procent</value></data>
+  <data name="Monitor_PercentUsed" xml:space="preserve"><value>{0}, {1:0} procent brugt, {2}</value></data>
+  <data name="Monitor_PluggedIn" xml:space="preserve"><value>Tilsluttet strøm</value></data>
+  <data name="Monitor_PressEnterToOpenMoreDetails" xml:space="preserve"><value>Tryk på Enter for at åbne flere detaljer</value></data>
+  <data name="Monitor_ProcessorUsage" xml:space="preserve"><value>Processorforbrug</value></data>
+  <data name="Monitor_Public" xml:space="preserve"><value>Offentlig: {0}</value></data>
+  <data name="Monitor_PublicAddress" xml:space="preserve"><value>, offentlig adresse {0}</value></data>
+  <data name="Monitor_PutTheUsualTilesBackOn" xml:space="preserve"><value>Vil du gendanne standardfelterne i “{0}”?
+
+Dine egne feltnavne og valg for denne monitor går tabt.</value></data>
+  <data name="Monitor_RW" xml:space="preserve"><value>L {0} · S {1}</value></data>
+  <data name="Monitor_ReadAndWriteSpeedOfYour" xml:space="preserve"><value>Læse- og skrivehastighed for dine drev</value></data>
+  <data name="Monitor_ReadingWriting" xml:space="preserve"><value>{0}, læser {1}, skriver {2}</value></data>
+  <data name="Monitor_TransferRate" xml:space="preserve"><value>{0}, modtager {1}, sender {2}</value></data>
+  <data name="Monitor_Remove" xml:space="preserve"><value>Fjern {0}</value></data>
+  <data name="Monitor_RemoveTile" xml:space="preserve"><value>Fjern felt</value></data>
+  <data name="Monitor_Removed" xml:space="preserve"><value>{0} er fjernet</value></data>
+  <data name="Monitor_Rename" xml:space="preserve"><value>Omdøb {0}</value></data>
+  <data name="Monitor_RenameTile" xml:space="preserve"><value>Omdøb felt…</value></data>
+  <data name="Monitor_RenameTileLabel" xml:space="preserve"><value>Omdøb felt</value></data>
+  <data name="Monitor_ResetTiles" xml:space="preserve"><value>Nulstil felter</value></data>
+  <data name="Monitor_Seconds" xml:space="preserve"><value>{0} sekunder</value></data>
+  <data name="Monitor_ShowBar" xml:space="preserve"><value>Vis søjle</value></data>
+  <data name="Monitor_ShowFor" xml:space="preserve"><value>Vis {0} for {1}</value></data>
+  <data name="Monitor_ShowGraph" xml:space="preserve"><value>Vis graf</value></data>
+  <data name="Monitor_ShowPublicIP" xml:space="preserve"><value>Vis offentlig IP-adresse</value></data>
+  <data name="Monitor_ShowSpeedsInBits" xml:space="preserve"><value>Vis hastigheder i bit</value></data>
+  <data name="Monitor_TimeAndDate" xml:space="preserve"><value>Klokkeslæt og dato</value></data>
+  <data name="Monitor_Unavailable" xml:space="preserve"><value>ikke tilgængelig</value></data>
+  <data name="Monitor_Up" xml:space="preserve"><value>Oppetid {0}</value></data>
+  <data name="Monitor_UsageOfEachProcessorCore" xml:space="preserve"><value>Forbrug for hver processorkerne</value></data>
+  <data name="Monitor_VeryHigh" xml:space="preserve"><value>, meget højt</value></data>
+  <data name="Monitor_VeryLow" xml:space="preserve"><value>, meget lavt</value></data>
+  <data name="Monitor_WindowTitle" xml:space="preserve"><value>Systemmonitoren {0}</value></data>
+  <data name="Monitor_YouDontHaveASystemMonitor" xml:space="preserve"><value>Du har ikke nogen systemmonitor endnu. Tilføj en med “Ny systemmonitor”.</value></data>
+  <data name="Portal_AnyTime" xml:space="preserve"><value>Når som helst</value></data>
+  <data name="Portal_ChangedWithin" xml:space="preserve"><value>Ændret</value></data>
+  <data name="Portal_FileNames" xml:space="preserve"><value>Filnavne</value></data>
+  <data name="Portal_FilterPortal" xml:space="preserve"><value>Filtrer portal</value></data>
+  <data name="Portal_FilterThisPortal" xml:space="preserve"><value>Filtrer denne portal</value></data>
+  <data name="Portal_ForExamplePdfDocxOrScreenshot" xml:space="preserve"><value>For eksempel: .pdf .docx  eller  skærmbillede*  eller  faktura. Undermapper er skjult, så længe der er angivet et navnefilter.</value></data>
+  <data name="Portal_Last24Hours" xml:space="preserve"><value>Seneste 24 timer</value></data>
+  <data name="Portal_Last30Days" xml:space="preserve"><value>Seneste 30 dage</value></data>
+  <data name="Portal_Last7Days" xml:space="preserve"><value>Seneste 7 dage</value></data>
+  <data name="Portal_Last90Days" xml:space="preserve"><value>Seneste 90 dage</value></data>
+  <data name="Portal_LastDays" xml:space="preserve"><value>Seneste {0} dage</value></data>
+  <data name="Portal_LastYear" xml:space="preserve"><value>Seneste år</value></data>
+  <data name="Portal_Save" xml:space="preserve"><value>Gem</value></data>
+  <data name="Portal_ShowEverything" xml:space="preserve"><value>Vis alt</value></data>
+  <data name="Portal_ShowOnlySomeOfTheFolders" xml:space="preserve"><value>Vis kun noget af mappens indhold, f.eks. kun PDF-filer eller kun det nyeste. Lad begge stå, som de er, for at vise alt.</value></data>
+  <data name="Portal_WindowTitle" xml:space="preserve"><value>Mappeportalen {0}</value></data>
+  <data name="Preview_CloseSpaceOrEsc" xml:space="preserve"><value>Luk (mellemrum eller Esc)</value></data>
+  <data name="Preview_File" xml:space="preserve"><value>{0}-fil</value></data>
+  <data name="Preview_FileLabel" xml:space="preserve"><value>Fil</value></data>
+  <data name="Preview_FolderModified" xml:space="preserve"><value>Mappe · ændret: {0:g} · {1}</value></data>
+  <data name="Preview_Modified" xml:space="preserve"><value>{0} · {1} · ændret: {2:g} · {3}</value></data>
+  <data name="Preview_Next" xml:space="preserve"><value>Næste (→)</value></data>
+  <data name="Preview_NoPreviewForThisKindOf" xml:space="preserve"><value>Denne filtype kan ikke vises som eksempel. Tryk på Enter for at åbne filen.</value></data>
+  <data name="Preview_Open" xml:space="preserve"><value>Åbn</value></data>
+  <data name="Preview_OpenEnter" xml:space="preserve"><value>Åbn (Enter)</value></data>
+  <data name="Preview_PlayPause" xml:space="preserve"><value>Afspil/pause</value></data>
+  <data name="Preview_PressEnterToOpenIt" xml:space="preserve"><value>Tryk på Enter for at åbne.</value></data>
+  <data name="Preview_PreviewShowsTheFirst256KB" xml:space="preserve"><value>
+
+… (eksemplet viser de første 256 KB)</value></data>
+  <data name="Preview_Previous" xml:space="preserve"><value>Forrige (←)</value></data>
+  <data name="Preview_Title" xml:space="preserve"><value>Hurtig visning</value></data>
+  <data name="Preview_WindowsItem" xml:space="preserve"><value>Windows-element</value></data>
+  <data name="Profile_At" xml:space="preserve"><value>kl. {0}</value></data>
+  <data name="Profile_AtOnWeekdays" xml:space="preserve"><value>kl. {0} på hverdage</value></data>
+  <data name="Profile_DeleteTheProfileAndItsFence" xml:space="preserve"><value>Vil du slette profilen “{0}” og dens opstilling af bokse?
+
+Intet på skrivebordet slettes.</value></data>
+  <data name="Profile_GoesToTheNextOne" xml:space="preserve"><value> ({0} skifter til den næste)</value></data>
+  <data name="Profile_IsntATimeUse24Hour" xml:space="preserve"><value>“{0}” er ikke et klokkeslæt. Brug 24-timers format, f.eks. 9:00 eller 17:30.</value></data>
+  <data name="Profile_KeepSeveralFenceArrangementsLikeWork" xml:space="preserve"><value>Hav flere opstillinger af bokse, f.eks. Arbejde og Hjemme, og skift mellem dem</value></data>
+  <data name="Profile_Main" xml:space="preserve"><value>Standard</value></data>
+  <data name="Profile_MakeAProfile" xml:space="preserve"><value>Opret en profil…</value></data>
+  <data name="Profile_Name" xml:space="preserve"><value>Navn:</value></data>
+  <data name="Profile_NameYourCurrentFences" xml:space="preserve"><value>Giv dine nuværende bokse et navn</value></data>
+  <data name="Profile_NewProfile" xml:space="preserve"><value>Ny profil…</value></data>
+  <data name="Profile_NewProfileLabel" xml:space="preserve"><value>Ny profil</value></data>
+  <data name="Profile_Profile" xml:space="preserve"><value>Profil {0}</value></data>
+  <data name="Profile_Profiles" xml:space="preserve"><value>Profiler</value></data>
+  <data name="Profile_Rename" xml:space="preserve"><value>Omdøb “{0}”…</value></data>
+  <data name="Profile_RenameProfile" xml:space="preserve"><value>Omdøb profil</value></data>
+  <data name="Profile_StartsAsACopyOfYour" xml:space="preserve"><value>“{0}” starter som en kopi af dine nuværende bokse. Indret den, som du vil. Hver profil beholder sine egne bokse, når du skifter.</value></data>
+  <data name="Profile_SwitchAutomatically" xml:space="preserve"><value>Skift automatisk</value></data>
+  <data name="Profile_SwitchBetweenYourFenceArrangements" xml:space="preserve"><value>Skift mellem dine opstillinger af bokse</value></data>
+  <data name="Profile_SwitchToAutomatically" xml:space="preserve"><value>Skift automatisk til “{0}”</value></data>
+  <data name="Profile_SwitchedToYourFences" xml:space="preserve"><value>Skiftet til boksene i “{0}”.</value></data>
+  <data name="Profile_Switches" xml:space="preserve"><value>skifter {0}</value></data>
+  <data name="Profile_TheresAlreadyAProfileCalled" xml:space="preserve"><value>Der findes allerede en profil med navnet “{0}”.</value></data>
+  <data name="Profile_TimeOfDayEG9" xml:space="preserve"><value>Klokkeslæt, f.eks. 9:00 eller 17:30 (tomt = aldrig).
+Skriv “weekdays” efter for at springe weekender over: 9:00 weekdays</value></data>
+  <data name="Profile_Work" xml:space="preserve"><value>Arbejde</value></data>
+  <data name="Rules_AddRule" xml:space="preserve"><value>＋  Tilføj regel</value></data>
+  <data name="Rules_AnythingElse" xml:space="preserve"><value>Alt andet</value></data>
+  <data name="Rules_AppsAndAppShortcuts" xml:space="preserve"><value>Apps og genveje til apps</value></data>
+  <data name="Rules_AutoOrganizeNewDesktopItemsUsing" xml:space="preserve"><value>Organiser automatisk nye skrivebordselementer efter disse regler</value></data>
+  <data name="Rules_AutoOrganizeRules" xml:space="preserve"><value>Regler for automatisk organisering</value></data>
+  <data name="Rules_ChooseAnExistingFence" xml:space="preserve"><value>Vælg en eksisterende boks</value></data>
+  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Dage, f.eks. 30 (tip: brug “Gem og sortér Desktop nu” for også at anvende reglen på det, der allerede er der)</value></data>
+  <data name="Rules_DeleteRule" xml:space="preserve"><value>Slet regel</value></data>
+  <data name="Rules_FenceToPutMatchingItemsIn" xml:space="preserve"><value>Boks til elementer, som reglen passer på</value></data>
+  <data name="Rules_FileTypesEGPngJpg" xml:space="preserve"><value>Filtyper, f.eks. .png .jpg .gif</value></data>
+  <data name="Rules_FilesOfType" xml:space="preserve"><value>Filer af typen…</value></data>
+  <data name="Rules_Folders" xml:space="preserve"><value>Mapper</value></data>
+  <data name="Rules_LargerThanMB" xml:space="preserve"><value>Større end (MB)…</value></data>
+  <data name="Rules_MoveDown" xml:space="preserve"><value>Flyt ned</value></data>
+  <data name="Rules_MoveUp" xml:space="preserve"><value>Flyt op</value></data>
+  <data name="Rules_NamesEGInvoiceScreenshotAnything" xml:space="preserve"><value>Navne, f.eks. faktura* skærmbillede* (* = hvad som helst)</value></data>
+  <data name="Rules_NamesLike" xml:space="preserve"><value>Navne som…</value></data>
+  <data name="Rules_NeedsANumberOfDaysLike" xml:space="preserve"><value>mangler et antal dage, f.eks. 30</value></data>
+  <data name="Rules_NeedsANumberOfDaysUp" xml:space="preserve"><value>skal have et antal dage på højst {0}</value></data>
+  <data name="Rules_NeedsASizeInMBLike" xml:space="preserve"><value>mangler en størrelse i MB, f.eks. 100</value></data>
+  <data name="Rules_NeedsASizeInMBUp" xml:space="preserve"><value>skal have en størrelse på højst {0} MB</value></data>
+  <data name="Rules_NeedsAtLeastOneFileType" xml:space="preserve"><value>mangler mindst én filtype, f.eks. .png eller .pdf</value></data>
+  <data name="Rules_NeedsAtLeastOneNameLike" xml:space="preserve"><value>mangler mindst ét navn, f.eks. faktura* eller skærmbillede*</value></data>
+  <data name="Rules_NoFencesYetTypeAName" xml:space="preserve"><value>(ingen bokse endnu – skriv et navn)</value></data>
+  <data name="Rules_NotChangedInDays" xml:space="preserve"><value>Ikke ændret i (dage)…</value></data>
+  <data name="Rules_ResetToDefaults" xml:space="preserve"><value>Nulstil til standard</value></data>
+  <data name="Rules_Rule" xml:space="preserve"><value>Regel {0} {1}.</value></data>
+  <data name="Rules_RuleNeedsAFenceToPut" xml:space="preserve"><value>Regel {0} mangler en boks at lægge elementer i.</value></data>
+  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Gem og sortér Desktop nu</value></data>
+  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Gem reglerne, og flyt derefter de elementer, der allerede ligger i boksen Desktop, derhen, hvor reglerne siger</value></data>
+  <data name="Rules_SizeInMBEG100" xml:space="preserve"><value>Størrelse i MB, f.eks. 100</value></data>
+  <data name="Rules_WhatThisRuleMatches" xml:space="preserve"><value>Det, reglen gælder for</value></data>
+  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>Når der dukker noget nyt op på skrivebordet, afgør disse regler, hvilken boks det havner i. De gennemgås oppefra og ned, og den første, der passer, gælder. Det, som ingen regel passer på, havner i boksen Desktop. En boks, der ikke findes endnu, bliver oprettet.</value></data>
+  <data name="Search_ChooseEnterOpenEscClose" xml:space="preserve"><value>↑↓ vælg · Enter åbn · Esc luk</value></data>
+  <data name="Search_NoMatches" xml:space="preserve"><value>Ingen resultater</value></data>
+  <data name="Search_Title" xml:space="preserve"><value>Søg i bokse</value></data>
+  <data name="Settings_AddATile" xml:space="preserve"><value>Tilføj et felt</value></data>
+  <data name="Settings_AddTile" xml:space="preserve"><value>Tilføj felt  ▾</value></data>
+  <data name="Settings_AsksGitHubForNewVersionsAt" xml:space="preserve"><value>Spørger GitHub om nye versioner ved start og én gang om dagen.</value></data>
+  <data name="Settings_AutoOrganizeNewDesktopItems" xml:space="preserve"><value>Organiser automatisk nye skrivebordselementer</value></data>
+  <data name="Settings_BringFencesInFrontOfWindows" xml:space="preserve"><value>Bring bokse foran vinduer</value></data>
+  <data name="Settings_CheckForUpdatesAutomatically" xml:space="preserve"><value>Søg automatisk efter opdateringer</value></data>
+  <data name="Settings_ChooseWhichFenceAppsFoldersAnd" xml:space="preserve"><value>Vælg, hvilken boks apps, mapper og filtyper skal havne i.</value></data>
+  <data name="Settings_ClickTheBoxThenPressThe" xml:space="preserve"><value>Klik i feltet, og tryk derefter på den nye genvejstast.</value></data>
+  <data name="Settings_CurrentVersion" xml:space="preserve"><value>Aktuel version</value></data>
+  <data name="Settings_DeleteAllFences" xml:space="preserve"><value>Slet alle bokse</value></data>
+  <data name="Settings_DeleteAllFencesEllipsis" xml:space="preserve"><value>Slet alle bokse…</value></data>
+  <data name="Settings_DeleteThisLayout" xml:space="preserve"><value>Slet dette layout</value></data>
+  <data name="Settings_DragTheWholeStack" xml:space="preserve"><value>Træk hele stakken</value></data>
+  <data name="Settings_DraggingATitleBarMovesEvery" xml:space="preserve"><value>Når du trækker i en titellinje, flyttes alle bokse i stakken. Hold Alt nede for kun at flytte den ene. Virker sammen med “Hold stablede bokse samlet”.</value></data>
+  <data name="Settings_EditRules" xml:space="preserve"><value>Rediger regler…</value></data>
+  <data name="Settings_Export" xml:space="preserve"><value>Eksportér…</value></data>
+  <data name="Settings_ExportYourFencesAndRulesTo" xml:space="preserve"><value>Eksportér dine bokse og regler til en fil, og importér den på den anden pc. Elementer på skrivebordet og i dine brugermapper bliver også fundet der.</value></data>
+  <data name="Settings_Fences" xml:space="preserve"><value>Bokse</value></data>
+  <data name="Settings_FencesSnappedOneUnderAnotherForm" xml:space="preserve"><value>Bokse, der er fastgjort under hinanden, danner en stak: Når du folder en sammen, rykker de nedenunder op. Hold Alt nede, mens du trækker i en titellinje, for at flytte hele stakken.</value></data>
+  <data name="Settings_GoBackToTheUsualTiles" xml:space="preserve"><value>Gå tilbage til standardfelterne</value></data>
+  <data name="Settings_GraphLength" xml:space="preserve"><value>Grafens tidsrum</value></data>
+  <data name="Settings_HideFileExtensions" xml:space="preserve"><value>Skjul filtypenavne</value></data>
+  <data name="Settings_HoldAltWhileDraggingToMove" xml:space="preserve"><value>Hold Alt nede, mens du trækker, for at flytte frit.</value></data>
+  <data name="Settings_HowMuchRecentHistoryTheGraphs" xml:space="preserve"><value>Hvor langt tilbage graferne viser.</value></data>
+  <data name="Settings_HowOftenMonitorsTakeNewReadings" xml:space="preserve"><value>Hvor ofte systemmonitorer måler igen. Sjældnere målinger bruger lidt mindre strøm.</value></data>
+  <data name="Settings_Import" xml:space="preserve"><value>Importér…</value></data>
+  <data name="Settings_KeepStackedFencesTogether" xml:space="preserve"><value>Hold stablede bokse samlet</value></data>
+  <data name="Settings_Layouts" xml:space="preserve"><value>Layout</value></data>
+  <data name="Settings_LineFencesUpOnA20" xml:space="preserve"><value>Justér bokse efter et gitter på 20 pixel.</value></data>
+  <data name="Settings_MonitorToEdit" xml:space="preserve"><value>Systemmonitor, der skal redigeres</value></data>
+  <data name="Settings_MoveToAnotherPC" xml:space="preserve"><value>Flyt til en anden pc</value></data>
+  <data name="Settings_NetworkAndDiskSpeedsInMbps" xml:space="preserve"><value>Netværks- og diskhastigheder i Mbps som i internetabonnementer i stedet for MB/s.</value></data>
+  <data name="Settings_NetworkInfoTilesAlsoShowThe" xml:space="preserve"><value>Felter med netværksinfo viser også den adresse, der kan ses på internettet. Pickets finder den ved at spørge Cloudflares icanhazip.com, som også ser din adresse: når du slår dette til, når din forbindelse ændres, og højst hvert 15. minut.</value></data>
+  <data name="Settings_NewFilesGoToAFence" xml:space="preserve"><value>Nye filer havner i en boks, som dine regler vælger.</value></data>
+  <data name="Settings_NewSystemMonitor" xml:space="preserve"><value>Ny systemmonitor</value></data>
+  <data name="Settings_NextDesktopProfile" xml:space="preserve"><value>Næste skrivebordsprofil</value></data>
+  <data name="Settings_NoSavedLayoutsYetPicketsAlso" xml:space="preserve"><value>Ingen gemte layout endnu. Pickets gemmer også et automatisk før store ændringer.</value></data>
+  <data name="Settings_OneOpenFencePerStack" xml:space="preserve"><value>Én åben boks pr. stak</value></data>
+  <data name="Settings_OpenFolder" xml:space="preserve"><value>Åbn mappe</value></data>
+  <data name="Settings_OpenRolledUpFencesOnHover" xml:space="preserve"><value>Åbn sammenfoldede bokse, når du peger på dem</value></data>
+  <data name="Settings_OpeningAFenceInAStack" xml:space="preserve"><value>Når du åbner en boks i en stak, foldes de andre sammen. Virker sammen med “Hold stablede bokse samlet”.</value></data>
+  <data name="Settings_Organizing" xml:space="preserve"><value>Organisering</value></data>
+  <data name="Settings_PreviewsInsteadOfGenericFileIcons" xml:space="preserve"><value>Miniaturer i stedet for almindelige filikoner.</value></data>
+  <data name="Settings_ReadingsThisPCCantGiveAre" xml:space="preserve"><value>Målinger, som denne pc ikke kan levere, er nedtonede. Du kan også højreklikke på et felt i monitoren.</value></data>
+  <data name="Settings_ReadingsTurnAmberThenRedWhen" xml:space="preserve"><value>Målinger bliver først gule og derefter røde, når CPU, GPU eller hukommelse er hårdt belastet, et drev er næsten fuldt, eller batteriniveauet er lavt.</value></data>
+  <data name="Settings_Reset" xml:space="preserve"><value>Nulstil</value></data>
+  <data name="Settings_RestTheMouseOnARolled" xml:space="preserve"><value>Peg på en sammenfoldet boks med musen for at kigge i den.</value></data>
+  <data name="Settings_Rules" xml:space="preserve"><value>Regler</value></data>
+  <data name="Settings_SaveCurrentLayout" xml:space="preserve"><value>Gem aktuelt layout…</value></data>
+  <data name="Settings_ShowBudgetInsteadOfBudgetXlsx" xml:space="preserve"><value>Vis “Budget” i stedet for “Budget.xlsx”.</value></data>
+  <data name="Settings_ShowPictureAndVideoThumbnails" xml:space="preserve"><value>Vis miniaturer af billeder og videoer</value></data>
+  <data name="Settings_SnapToAGrid" xml:space="preserve"><value>Justér efter gitter</value></data>
+  <data name="Settings_SnapToScreenEdgesAndOther" xml:space="preserve"><value>Fastgør til skærmkanter og andre bokse</value></data>
+  <data name="Settings_StartOver" xml:space="preserve"><value>Start forfra</value></data>
+  <data name="Settings_SwitchToYourNextSetOf" xml:space="preserve"><value>Skift til dit næste sæt bokse (du finder profilerne på startsiden).</value></data>
+  <data name="Settings_SystemMonitor" xml:space="preserve"><value>Systemmonitor</value></data>
+  <data name="Settings_TheyWorkFromAnyAppEven" xml:space="preserve"><value>De virker fra alle apps, også når Pickets er i systembakken.</value></data>
+  <data name="Settings_Tiles" xml:space="preserve"><value>Felter</value></data>
+  <data name="Settings_UpdateEvery" xml:space="preserve"><value>Måleinterval</value></data>
+  <data name="Settings_Updates" xml:space="preserve"><value>Opdateringer</value></data>
+  <data name="Settings_UseCtrlAltShiftOrWin" xml:space="preserve"><value>Brug Ctrl, Alt, Shift eller Win sammen med en anden tast.</value></data>
+  <data name="Settings_UseGlobalShortcuts" xml:space="preserve"><value>Brug globale genvejstaster</value></data>
+  <data name="Settings_UseYourFencesWithoutMinimizingAnything" xml:space="preserve"><value>Brug dine bokse uden at minimere noget. Klik på et andet vindue, eller tryk på Esc for at sende dem tilbage.</value></data>
+  <data name="Settings_WarningColors" xml:space="preserve"><value>Advarselsfarver</value></data>
+  <data name="Settings_YourNormalDesktopIconsComeBack" xml:space="preserve"><value>Dine almindelige skrivebordsikoner kommer tilbage. Det aktuelle layout gemmes først.</value></data>
+  <data name="Shortcuts_AddedSystemShortcutS" xml:space="preserve"><value>Tilføjede systemgenveje: {0}.</value></data>
+  <data name="Shortcuts_CouldNotFindTheFolder" xml:space="preserve"><value>Mappen “{0}” blev ikke fundet.</value></data>
+  <data name="Shortcuts_TheSystemShortcutsCouldntBeAdded" xml:space="preserve"><value>Systemgenvejene kunne ikke tilføjes.
+
+</value></data>
+  <data name="Shortcuts_ThisFolderCantBeReachedSo" xml:space="preserve"><value>Der er ikke adgang til denne mappe, så der blev ikke tilføjet nogen genveje.</value></data>
+  <data name="Startup_AnotherCopyOfPicketsIsStuck" xml:space="preserve"><value>Pickets kører allerede, men er gået i stå og svarer ikke. Hvis Jobliste heller ikke kan afslutte det, skal du genstarte Windows, før du starter Pickets igen.</value></data>
+  <data name="Startup_PicketsCouldntBringYourDesktopIcons" xml:space="preserve"><value>Pickets kunne ikke selv hente dine skrivebordsikoner tilbage.
+
+Højreklik på et tomt sted på skrivebordet, og vælg Vis → Vis skrivebordsikoner.</value></data>
+  <data name="Startup_PicketsCouldntStartTheDetailsAre" xml:space="preserve"><value>Pickets kunne ikke starte: {0}
+
+Detaljerne står i fejlloggen:
+{1}</value></data>
+  <data name="Startup_PicketsIsRunningWhileItRuns" xml:space="preserve"><value>Pickets kører. Så længe det kører, vises dine skrivebordselementer i bokse i stedet for som skrivebordsikoner.
+
+Vil du have dit almindelige skrivebord tilbage, skal du afslutte Pickets fra ikonet i systembakken.</value></data>
+  <data name="Startup_UnexpectedErrorUIThreadDetailsWere" xml:space="preserve"><value>Uventet fejl (UI-tråd). Detaljerne er skrevet i loggen.
+</value></data>
+  <data name="Startup_YourDesktopIconsAreBack" xml:space="preserve"><value>Dine skrivebordsikoner er tilbage.</value></data>
+  <data name="Tray_CheckForUpdates" xml:space="preserve"><value>Søg efter opdateringer…</value></data>
+  <data name="Tray_DeleteAllFences" xml:space="preserve"><value>Slet alle bokse…</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Afslut</value></data>
+  <data name="Tray_HideAllFences" xml:space="preserve"><value>Skjul alle bokse</value></data>
+  <data name="Tray_NewFolderPortal" xml:space="preserve"><value>Ny mappeportal…</value></data>
+  <data name="Tray_NewSystemMonitor" xml:space="preserve"><value>Ny systemmonitor</value></data>
+  <data name="Tray_SearchFences" xml:space="preserve"><value>Søg i bokse…</value></data>
+  <data name="Tray_ShowAllFences" xml:space="preserve"><value>Vis alle bokse</value></data>
+  <data name="Tray_StillRunningDoubleClickTheTray" xml:space="preserve"><value>Kører stadig. Dobbeltklik på ikonet i systembakken for at gendanne.</value></data>
+  <data name="Tray_ToggleDesktopIcons" xml:space="preserve"><value>Vis/skjul skrivebordsikoner</value></data>
+  <data name="Undo_NothingToUndo" xml:space="preserve"><value>Intet at fortryde</value></data>
+  <data name="Undo_Undo" xml:space="preserve"><value>Fortryd: {0}</value></data>
+  <data name="Undo_Undone" xml:space="preserve"><value>Fortrudt: {0}</value></data>
+  <data name="Updates_CheckNow" xml:space="preserve"><value>Søg nu</value></data>
+  <data name="Updates_DownloadingUpdate" xml:space="preserve"><value>Henter opdatering…</value></data>
+  <data name="Updates_InstallNow" xml:space="preserve"><value>Installer nu</value></data>
+  <data name="Updates_Install" xml:space="preserve"><value>Under installationen lukkes Pickets, opdateres og startes igen. Dine bokse bevares.</value></data>
+  <data name="Updates_InstallForEveryone" xml:space="preserve"><value>Under installationen lukkes Pickets, opdateres (Windows beder om tilladelse) og startes igen. Dine bokse bevares.</value></data>
+  <data name="Updates_Later" xml:space="preserve"><value>Senere</value></data>
+  <data name="Updates_NoReleaseNotes" xml:space="preserve"><value>Ingen produktbemærkninger.</value></data>
+  <data name="Updates_NothingArrivedFromTheServerFor" xml:space="preserve"><value>Der er ikke modtaget noget fra serveren i 60 sekunder.</value></data>
+  <data name="Updates_OpenDownloadPage" xml:space="preserve"><value>Åbn downloadside</value></data>
+  <data name="Updates_PicketsIsAvailable" xml:space="preserve"><value>Pickets {0} er tilgængelig</value></data>
+  <data name="Updates_PicketsUpdate" xml:space="preserve"><value>Pickets-opdatering</value></data>
+  <data name="Updates_SkipThisVersion" xml:space="preserve"><value>Spring denne version over</value></data>
+  <data name="Updates_TheDownloadedUpdateDidntMatchIts" xml:space="preserve"><value>Den hentede opdatering svarede ikke til den offentliggjorte kontrolsum, så den blev ikke installeret.</value></data>
+  <data name="Updates_TheUpdateCouldntBeDownloaded" xml:space="preserve"><value>Opdateringen kunne ikke hentes: </value></data>
+  <data name="Updates_Portable" xml:space="preserve"><value>Denne kopi er ikke installeret med installationsprogrammet, så hent den nye version fra downloadsiden.</value></data>
+  <data name="Updates_NoInstaller" xml:space="preserve"><value>Den nye version har ikke et installationsprogram til denne kopi, så hent den fra downloadsiden.</value></data>
+  <data name="Updates_ThisReleaseHasNoInstallerForThisPC" xml:space="preserve"><value>Denne version har ikke et installationsprogram til denne pc.</value></data>
+  <data name="Updates_WhatsNew" xml:space="preserve"><value>Nyheder</value></data>
+  <data name="Updates_YouHave" xml:space="preserve"><value>Du har {0}. </value></data>
+  <data name="Welcome_DoubleClickAFencesTitle" xml:space="preserve"><value>Dobbeltklik på titlen på en boks</value></data>
+  <data name="Welcome_HideAllFences" xml:space="preserve"><value>Skjul alle bokse</value></data>
+  <data name="Welcome_HidesOrShowsAllFences" xml:space="preserve"><value>skjuler eller viser alle bokse.</value></data>
+  <data name="Welcome_Manual" xml:space="preserve"><value>Jeg gør det selv</value></data>
+  <data name="Welcome_NothingChangesUntilYouSaySo" xml:space="preserve"><value>Intet ændres, før du siger til.</value></data>
+  <data name="Welcome_OnTheHomePageHidesOr" xml:space="preserve"><value>på startsiden skjuler eller viser dem.</value></data>
+  <data name="Welcome_OnTheHomePageSearchesEvery" xml:space="preserve"><value>på startsiden søger i alle bokse. </value></data>
+  <data name="Welcome_Organize" xml:space="preserve"><value>Organiser mit skrivebord</value></data>
+  <data name="Welcome_RightDragOnEmptyDesktop" xml:space="preserve"><value>Træk med højre museknap på et tomt sted på skrivebordet</value></data>
+  <data name="Welcome_SearchesEveryFence" xml:space="preserve"><value>søger i alle bokse. </value></data>
+  <data name="Welcome_Title" xml:space="preserve"><value>Velkommen til Pickets</value></data>
+  <data name="Welcome_ToDrawANewFenceThen" xml:space="preserve"><value>for at tegne en ny boks, og træk så elementer ind i den. Med venstre museknap markerer du elementer på tværs af bokse.</value></data>
+  <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>for at folde boksen sammen. Peg på den for at kigge i den. Højreklik på titlen for at vælge farve, sortering og mere.</value></data>
+  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Vil du hurtigt i gang? Pickets kan sortere dit skrivebord i boksene Apps, Documents og System. Du kan flytte rundt på det hele bagefter.</value></data>
+  <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Dit skrivebord, sorteret i bokse.</value></data>
+  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Dit skrivebord forbliver, som det er, indtil du lægger elementer i en boks eller lader Pickets sortere det. Derefter vises dine skrivebordselementer i bokse (det, der ikke ligger i en anden boks, vises i boksen Desktop). Intet flyttes eller kopieres, og dine almindelige skrivebordsikoner kommer tilbage, når du afslutter Pickets.</value></data>
+</root>

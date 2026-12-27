@@ -59,7 +59,7 @@
                                         FontWeight="Normal" Click="Kind_Click" ToolTip="{controls:Tr Rules_WhatThisRuleMatches}">
                                     <DockPanel Width="160">
                                         <TextBlock DockPanel.Dock="Right" Text="▾" Foreground="{DynamicResource Dlg.Subtle}"/>
-                                        <TextBlock Text="{Binding KindLabel}"/>
+                                        <TextBlock Text="{Binding KindLabel}" TextWrapping="Wrap"/>
                                     </DockPanel>
                                 </Button>
 

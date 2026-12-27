@@ -1,0 +1,746 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language_Name" xml:space="preserve"><value>Čeština</value></data>
+  <data name="Language_System" xml:space="preserve"><value>Podle systému</value></data>
+  <data name="Language_Label" xml:space="preserve"><value>Jazyk</value></data>
+  <data name="Language_Restart" xml:space="preserve"><value>Změna se projeví, až Pickets ukončíte a znovu otevřete.</value></data>
+  <data name="Language_Choice" xml:space="preserve"><value>Jazyk, {0}</value></data>
+  <data name="Nav_Home" xml:space="preserve"><value>Domů</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Nastavení</value></data>
+  <data name="Nav_About" xml:space="preserve"><value>O aplikaci</value></data>
+  <data name="Nav_Hide" xml:space="preserve"><value>Skrýt okno</value></data>
+  <data name="Nav_HideHint" xml:space="preserve"><value>Pickets poběží dál jako ikona v oznamovací oblasti</value></data>
+  <data name="Settings_Saved" xml:space="preserve"><value>Změny se ukládají automaticky.</value></data>
+  <data name="Settings_General" xml:space="preserve"><value>Obecné</value></data>
+  <data name="Theme_Label" xml:space="preserve"><value>Motiv</value></data>
+  <data name="Theme_Hint" xml:space="preserve"><value>Světlý nebo tmavý vzhled tohoto okna, nabídek a rámečků. Možnost Podle systému se řídí nastavením Windows.</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Světlý</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Tmavý</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Podle systému</value></data>
+  <data name="Startup_Label" xml:space="preserve"><value>Spouštět s Windows</value></data>
+  <data name="Startup_Hint" xml:space="preserve"><value>Otevřít Pickets po přihlášení.</value></data>
+  <data name="Peek_Label" xml:space="preserve"><value>Skrývat rámečky poklikáním na plochu</value></data>
+  <data name="Peek_Hint" xml:space="preserve"><value>Poklikáním na prázdné místo na ploše skryjete nebo zobrazíte všechny rámečky.</value></data>
+  <data name="Icons_Label" xml:space="preserve"><value>Zobrazovat ikony plochy poklikáním na plochu</value></data>
+  <data name="Icons_Hint" xml:space="preserve"><value>Přepíná také vlastní ikony plochy Windows za rámečky.</value></data>
+  <data name="Tray_Restore" xml:space="preserve"><value>Obnovit Pickets</value></data>
+  <data name="App_Version" xml:space="preserve"><value>Verze {0}</value></data>
+  <data name="About_AFreeOpenSourceAppThat" xml:space="preserve"><value>Bezplatná open source aplikace, která uspořádá plochu Windows do rámečků. Rámečky můžete přesouvat a měnit jejich velikost. Soubory zůstávají tam, kde jsou; rámečky jen určují, kde se která položka zobrazí.</value></data>
+  <data name="About_ChristopherFennellMITLicenseNotAffiliated" xml:space="preserve"><value>© Christopher Fennell · Licence MIT · Projekt není spojen se společností Stardock ani jí není podporován. „Fences“ je ochranná známka příslušného vlastníka.</value></data>
+  <data name="About_CopyASummaryForABug" xml:space="preserve"><value>Zkopíruje souhrn pro hlášení chyby: verzi, Windows, obrazovky, nastavení a poslední chyby. Vaše jméno a názvy rámečků neobsahuje.</value></data>
+  <data name="About_CopyDiagnostics" xml:space="preserve"><value>Kopírovat diagnostiku</value></data>
+  <data name="About_PrivacyPolicy" xml:space="preserve"><value>Zásady ochrany soukromí</value></data>
+  <data name="About_ReportAProblem" xml:space="preserve"><value>Nahlásit problém</value></data>
+  <data name="About_SourceCodeOnGitHub" xml:space="preserve"><value>Zdrojový kód na GitHubu</value></data>
+  <data name="About_Website" xml:space="preserve"><value>Web</value></data>
+  <data name="About_WelcomeTour" xml:space="preserve"><value>Úvodní prohlídka</value></data>
+  <data name="Command_Close" xml:space="preserve"><value>Zavřít</value></data>
+  <data name="Command_Delete" xml:space="preserve"><value>Odstranit</value></data>
+  <data name="Command_DeleteFence" xml:space="preserve"><value>Odstranit rámeček</value></data>
+  <data name="Command_NewFence" xml:space="preserve"><value>Nový rámeček</value></data>
+  <data name="Command_Rename" xml:space="preserve"><value>Přejmenovat</value></data>
+  <data name="Command_Restore" xml:space="preserve"><value>Obnovit</value></data>
+  <data name="Command_Search" xml:space="preserve"><value>Hledat v rámečcích…</value></data>
+  <data name="Command_Undo" xml:space="preserve"><value>Zpět</value></data>
+  <data name="Count_Fences" xml:space="preserve"><value>Rámečky: {0}</value></data>
+  <data name="Count_Files" xml:space="preserve"><value>soubory ({0})</value></data>
+  <data name="Count_Items" xml:space="preserve"><value>Položky: {0}</value></data>
+  <data name="Count_OneFence" xml:space="preserve"><value>1 rámeček</value></data>
+  <data name="Count_OneItem" xml:space="preserve"><value>1 položka</value></data>
+  <data name="Count_Selected" xml:space="preserve"><value>vybrané položky ({0})</value></data>
+  <data name="Desktop_ControlPanel" xml:space="preserve"><value>Ovládací panely</value></data>
+  <data name="Desktop_CreateFenceHere" xml:space="preserve"><value>Vytvořit rámeček zde</value></data>
+  <data name="Desktop_CreateFolderPortalHere" xml:space="preserve"><value>Vytvořit portál složky zde…</value></data>
+  <data name="Desktop_CreateSystemMonitorHere" xml:space="preserve"><value>Vytvořit monitor systému zde</value></data>
+  <data name="Desktop_Network" xml:space="preserve"><value>Síť</value></data>
+  <data name="Desktop_RecycleBin" xml:space="preserve"><value>Koš</value></data>
+  <data name="Desktop_ThisPC" xml:space="preserve"><value>Tento počítač</value></data>
+  <data name="Desktop_UsersFiles" xml:space="preserve"><value>Soubory uživatele</value></data>
+  <data name="Dialog_Cancel" xml:space="preserve"><value>Zrušit</value></data>
+  <data name="Dialog_No" xml:space="preserve"><value>Ne</value></data>
+  <data name="Dialog_OK" xml:space="preserve"><value>OK</value></data>
+  <data name="Dialog_Yes" xml:space="preserve"><value>Ano</value></data>
+  <data name="Fence_ANameCantContainAnyOf" xml:space="preserve"><value>Název nemůže obsahovat žádný z těchto znaků:
+\ / : * ? " &lt; &gt; |</value></data>
+  <data name="Fence_AddRemoveRenameAndReorderTiles" xml:space="preserve"><value>Přidávat, odebírat, přejmenovávat a řadit dlaždice můžete v Nastavení</value></data>
+  <data name="Fence_AddSystemShortcuts" xml:space="preserve"><value>Přidat systémové zástupce</value></data>
+  <data name="Fence_AddTab" xml:space="preserve"><value>Přidat kartu</value></data>
+  <data name="Fence_AddTabEllipsis" xml:space="preserve"><value>Přidat kartu…</value></data>
+  <data name="Fence_AddTabLabel" xml:space="preserve"><value>Přidat kartu</value></data>
+  <data name="Fence_AddedSystemItemsToThisFence" xml:space="preserve"><value>Do tohoto rámečku byly přidány systémové položky.</value></data>
+  <data name="Fence_Amber" xml:space="preserve"><value>Jantarová</value></data>
+  <data name="Fence_AndMore" xml:space="preserve"><value>
+…a ještě {0}</value></data>
+  <data name="Fence_Back" xml:space="preserve"><value>Zpět</value></data>
+  <data name="Fence_BackBackspace" xml:space="preserve"><value>Zpět (Backspace)</value></data>
+  <data name="Fence_Background" xml:space="preserve"><value>Pozadí</value></data>
+  <data name="Fence_Blue" xml:space="preserve"><value>Modrá</value></data>
+  <data name="Fence_ChangeFolder" xml:space="preserve"><value>Změnit složku…</value></data>
+  <data name="Fence_ChooseABackgroundPictureOrVideo" xml:space="preserve"><value>Zvolte obrázek nebo video na pozadí</value></data>
+  <data name="Fence_ChooseImageOrVideo" xml:space="preserve"><value>Zvolit obrázek nebo video…</value></data>
+  <data name="Fence_ChooseTheFolderThisPortalShows" xml:space="preserve"><value>Zvolte složku, kterou má portál zobrazovat</value></data>
+  <data name="Fence_ClickToShowDropTilesHere" xml:space="preserve"><value>Kliknutím zobrazíte · přetažením položek sem je přesunete na tuto kartu · pravým tlačítkem otevřete možnosti</value></data>
+  <data name="Fence_Close" xml:space="preserve"><value>Zavřít rámeček</value></data>
+  <data name="Fence_CloseAll" xml:space="preserve"><value>Zavřít vše</value></data>
+  <data name="Fence_CloseAllIn" xml:space="preserve"><value>Zavřít vše na kartě „{0}“</value></data>
+  <data name="Fence_CloseApps" xml:space="preserve"><value>Zavřít: {0}?
+
+{1}
+
+Aplikace s neuloženou prací vás nejdřív vyzvou k jejímu uložení.</value></data>
+  <data name="Fence_CloseFence" xml:space="preserve"><value>Zavřít rámeček</value></data>
+  <data name="Fence_CloseFenceReopenItFromThe" xml:space="preserve"><value>Zavřít rámeček (znovu ho otevřete v okně Pickets)</value></data>
+  <data name="Fence_CloseTheRunningAppsThisFence" xml:space="preserve"><value>Zavřít spuštěné aplikace z tohoto rámečku (nebo z této karty). Každá aplikace se ještě zeptá na uložení práce</value></data>
+  <data name="Fence_Closed" xml:space="preserve"><value> (zavřený)</value></data>
+  <data name="Fence_CollapseExpand" xml:space="preserve"><value>Sbalit / rozbalit</value></data>
+  <data name="Fence_Color" xml:space="preserve"><value>Barva</value></data>
+  <data name="Fence_CreateAShortcutOnTheDesktop" xml:space="preserve"><value>Vytvořit zástupce na ploše</value></data>
+  <data name="Fence_Custom" xml:space="preserve"><value>Vlastní…</value></data>
+  <data name="Fence_Darken" xml:space="preserve"><value>Stupeň ztmavení</value></data>
+  <data name="Fence_DarkenLight" xml:space="preserve"><value>Mírný</value></data>
+  <data name="Fence_DateModified" xml:space="preserve"><value>Datum změny</value></data>
+  <data name="Fence_Default" xml:space="preserve"><value>Výchozí</value></data>
+  <data name="Fence_DeleteFence" xml:space="preserve"><value>Odstranit rámeček…</value></data>
+  <data name="Fence_DeleteRecycleBin" xml:space="preserve"><value>Odstranit (do Koše)</value></data>
+  <data name="Fence_DeleteTab" xml:space="preserve"><value>Odstranit kartu „{0}“</value></data>
+  <data name="Fence_DeleteTabItemsMoveToThe" xml:space="preserve"><value>Odstranit kartu (položky se přesunou na první kartu)</value></data>
+  <data name="Fence_DeleteTabLabel" xml:space="preserve"><value>Odstranit kartu</value></data>
+  <data name="Fence_DeleteTheTabItsItemsMove" xml:space="preserve"><value>Odstranit kartu „{0}“?
+
+Její položky se přesunou na kartu „{1}“. Z plochy se nic neodstraní.</value></data>
+  <data name="Fence_DragItemsHere" xml:space="preserve"><value>Přetáhněte položky sem</value></data>
+  <data name="Fence_EditManageFenceRenameSortDelete" xml:space="preserve"><value>Upravit a spravovat rámeček (přejmenovat, seřadit, odstranit…)</value></data>
+  <data name="Fence_EnterANewNameForThis" xml:space="preserve"><value>Zadejte nový název rámečku:</value></data>
+  <data name="Fence_ExtraLarge" xml:space="preserve"><value>Velmi velká</value></data>
+  <data name="Fence_FillCropToCover" xml:space="preserve"><value>Vyplnit (oříznout)</value></data>
+  <data name="Fence_Filter" xml:space="preserve"><value>Filtrovat…</value></data>
+  <data name="Fence_Fit" xml:space="preserve"><value>Přizpůsobení</value></data>
+  <data name="Fence_FitShowAll" xml:space="preserve"><value>Přizpůsobit (zobrazit vše)</value></data>
+  <data name="Fence_FitToContents" xml:space="preserve"><value>Přizpůsobit obsahu</value></data>
+  <data name="Fence_FoldersCantBeMovedOntoThe" xml:space="preserve"><value>Složky nejde přesunout na plochu: použijte příkaz Vytvořit zástupce</value></data>
+  <data name="Fence_FrostedGlass" xml:space="preserve"><value>Matné sklo</value></data>
+  <data name="Fence_Glass20" xml:space="preserve"><value>Sklo (20 %)</value></data>
+  <data name="Fence_Green" xml:space="preserve"><value>Zelená</value></data>
+  <data name="Fence_GrowAndShrinkWithTheItems" xml:space="preserve"><value>Rámeček se zvětšuje a zmenšuje podle položek uvnitř. Ruční změna výšky tuto možnost vypne</value></data>
+  <data name="Fence_High60" xml:space="preserve"><value>Vysoká (60 %)</value></data>
+  <data name="Fence_IconSize" xml:space="preserve"><value>Velikost ikon</value></data>
+  <data name="Fence_Icons" xml:space="preserve"><value>Ikony</value></data>
+  <data name="Fence_InvalidName" xml:space="preserve"><value>Neplatný název</value></data>
+  <data name="Fence_Invisible0" xml:space="preserve"><value>Neviditelné (0 %)</value></data>
+  <data name="Fence_KeepFittedToContents" xml:space="preserve"><value>Vždy přizpůsobovat obsahu</value></data>
+  <data name="Fence_Large" xml:space="preserve"><value>Velká</value></data>
+  <data name="Fence_List" xml:space="preserve"><value>Seznam</value></data>
+  <data name="Fence_LockPositionAndSize" xml:space="preserve"><value>Uzamknout polohu a velikost</value></data>
+  <data name="Fence_LockedCantBeMovedOrResized" xml:space="preserve"><value>Uzamčeno: nejde přesunout ani změnit velikost</value></data>
+  <data name="Fence_Manual" xml:space="preserve"><value>Ručně</value></data>
+  <data name="Fence_Medium" xml:space="preserve"><value>Střední</value></data>
+  <data name="Fence_Medium75" xml:space="preserve"><value>Střední (75 %)</value></data>
+  <data name="Fence_Menu" xml:space="preserve"><value>Nabídka rámečku</value></data>
+  <data name="Fence_MoveOneTo" xml:space="preserve"><value>Přesunout 1 položku do {0}</value></data>
+  <data name="Fence_MoveItemsTo" xml:space="preserve"><value>Přesunout položky ({0}) do {1}</value></data>
+  <data name="Fence_MoveToFence" xml:space="preserve"><value>Přesunout do rámečku…</value></data>
+  <data name="Fence_MoveToNewFence" xml:space="preserve"><value>Přesunout do nového rámečku</value></data>
+  <data name="Fence_MoveToTheDesktop" xml:space="preserve"><value>Přesunout {0} na plochu</value></data>
+  <data name="Fence_MoveToTheRecycleBinThis" xml:space="preserve"><value>Přesunout {0} do Koše?
+
+Tím odstraníte samotné soubory nebo složky z počítače, nejen z rámečku.</value></data>
+  <data name="Fence_MuteVideoSound" xml:space="preserve"><value>Ztlumit zvuk videa</value></data>
+  <data name="Fence_Name" xml:space="preserve"><value>Název</value></data>
+  <data name="Fence_NameForTheNewTab" xml:space="preserve"><value>Název nové karty:</value></data>
+  <data name="Fence_NewFence" xml:space="preserve"><value>Nový rámeček…</value></data>
+  <data name="Fence_NewName" xml:space="preserve"><value>Nový název:</value></data>
+  <data name="Fence_NewNameForThisTab" xml:space="preserve"><value>Nový název této karty:</value></data>
+  <data name="Fence_None" xml:space="preserve"><value>Žádný</value></data>
+  <data name="Fence_NoneOfTheAppsInThis" xml:space="preserve"><value>Žádná aplikace z tohoto rámečku není spuštěná.</value></data>
+  <data name="Fence_Normal" xml:space="preserve"><value>Normální</value></data>
+  <data name="Fence_NothingMatchesTheFilter" xml:space="preserve"><value>Filtru nic neodpovídá</value></data>
+  <data name="Fence_OneRowPerItemWithIts" xml:space="preserve"><value>Každá položka na jednom řádku s velikostí a datem</value></data>
+  <data name="Fence_Opaque" xml:space="preserve"><value>Žádná</value></data>
+  <data name="Fence_OpenAll" xml:space="preserve"><value>Otevřít vše</value></data>
+  <data name="Fence_OpenAllIn" xml:space="preserve"><value>Otevřít vše na kartě „{0}“</value></data>
+  <data name="Fence_OpenAllItems" xml:space="preserve"><value>Otevřít všechny položky ({0})?</value></data>
+  <data name="Fence_OpenEveryItemInThisFence" xml:space="preserve"><value>Otevřít najednou všechny položky v rámečku (nebo na této kartě)</value></data>
+  <data name="Fence_OpenFileLocation" xml:space="preserve"><value>Otevřít umístění souboru</value></data>
+  <data name="Fence_OpenFolder" xml:space="preserve"><value>Otevřít složku</value></data>
+  <data name="Fence_Opened" xml:space="preserve"><value>Rozbaleno</value></data>
+  <data name="Fence_PickWhatToShowFenceMenu" xml:space="preserve"><value>Vyberte, co se má zobrazit: nabídka rámečku → Přidat dlaždici</value></data>
+  <data name="Fence_PicturesAndVideosJpgJpegPng" xml:space="preserve"><value>Obrázky a videa|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.webp;*.tif;*.tiff;*.mp4;*.m4v;*.mov;*.wmv;*.avi;*.mkv;*.webm|Obrázky|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.webp;*.tif;*.tiff|Videa|*.mp4;*.m4v;*.mov;*.wmv;*.avi;*.mkv;*.webm</value></data>
+  <data name="Fence_Pink" xml:space="preserve"><value>Růžová</value></data>
+  <data name="Fence_Purple" xml:space="preserve"><value>Fialová</value></data>
+  <data name="Fence_QuickLookSpace" xml:space="preserve"><value>Rychlý náhled	Mezerník</value></data>
+  <data name="Fence_RearrangeItems" xml:space="preserve"><value>Změnit pořadí položek</value></data>
+  <data name="Fence_Red" xml:space="preserve"><value>Červená</value></data>
+  <data name="Fence_RemoveBackground" xml:space="preserve"><value>Odebrat pozadí</value></data>
+  <data name="Fence_RemoveFromFence" xml:space="preserve"><value>Odebrat z rámečku</value></data>
+  <data name="Fence_Rename" xml:space="preserve"><value>Přejmenovat rámeček</value></data>
+  <data name="Fence_RenameEllipsis" xml:space="preserve"><value>Přejmenovat…</value></data>
+  <data name="Fence_RenameTab" xml:space="preserve"><value>Přejmenovat kartu</value></data>
+  <data name="Fence_RenameTabEllipsis" xml:space="preserve"><value>Přejmenovat kartu…</value></data>
+  <data name="Fence_RenameTabLabel" xml:space="preserve"><value>Přejmenovat kartu</value></data>
+  <data name="Fence_ResizeTheFenceSoAllIts" xml:space="preserve"><value>Upravit velikost rámečku tak, aby se celý obsah vešel bez posouvání</value></data>
+  <data name="Fence_RollUpOrOpen" xml:space="preserve"><value>Sbalit nebo rozbalit</value></data>
+  <data name="Fence_RolledUp" xml:space="preserve"><value>Sbaleno, {0}</value></data>
+  <data name="Fence_ShowInThisPortal" xml:space="preserve"><value>Zobrazit „{0}“ v tomto portálu</value></data>
+  <data name="Fence_Showing" xml:space="preserve"><value>{0}
+Zobrazeno: {1}</value></data>
+  <data name="Fence_Size" xml:space="preserve"><value>Velikost</value></data>
+  <data name="Fence_Slight90" xml:space="preserve"><value>Nízká (90 %)</value></data>
+  <data name="Fence_Small" xml:space="preserve"><value>Malá</value></data>
+  <data name="Fence_SortBy" xml:space="preserve"><value>Seřadit podle</value></data>
+  <data name="Fence_Stretch" xml:space="preserve"><value>Roztáhnout</value></data>
+  <data name="Fence_Strong" xml:space="preserve"><value>Silný</value></data>
+  <data name="Fence_Tab" xml:space="preserve"><value>Karta {0}</value></data>
+  <data name="Fence_TabOf" xml:space="preserve"><value>Karta {0}, {1} z celkem {2}, </value></data>
+  <data name="Fence_Teal" xml:space="preserve"><value>Modrozelená</value></data>
+  <data name="Fence_ThatFileCouldntBeUsedAs" xml:space="preserve"><value>Tento soubor nejde použít jako pozadí.</value></data>
+  <data name="Fence_ThatNameContainsInvalidCharactersFor" xml:space="preserve"><value>Tento název obsahuje znaky, které název složky obsahovat nesmí. Zvolte jiný.</value></data>
+  <data name="Fence_TheItemCouldntBeRenamed" xml:space="preserve"><value>Položku se nepodařilo přejmenovat:
+</value></data>
+  <data name="Fence_TheSelectedItem" xml:space="preserve"><value>vybranou položku</value></data>
+  <data name="Fence_TheresAlreadyAnItemCalledThere" xml:space="preserve"><value>Položka s názvem „{0}“ už tam existuje.</value></data>
+  <data name="Fence_TheseApps" xml:space="preserve"><value>aplikace ({0})</value></data>
+  <data name="Fence_DeleteFailed" xml:space="preserve"><value>Tyto položky se nepodařilo odstranit (možná se používají, vyžadují oprávnění správce nebo bylo odstranění zrušeno):
+
+{0}</value></data>
+  <data name="Fence_ThisFence" xml:space="preserve"><value>Tento rámeček › {0}</value></data>
+  <data name="Fence_ThisFolderCantBeReachedIt" xml:space="preserve"><value>Tato složka není dostupná:
+{0}
+
+Jakmile bude disk připojený (nebo se složka vrátí), zobrazí se sama.</value></data>
+  <data name="Fence_ThisFolderIsEmpty" xml:space="preserve"><value>Tato složka je prázdná</value></data>
+  <data name="Fence_TileSize" xml:space="preserve"><value>Velikost dlaždic</value></data>
+  <data name="Fence_TitleSize" xml:space="preserve"><value>Velikost názvu</value></data>
+  <data name="Fence_ToOnlyTakeItemsOutOf" xml:space="preserve"><value>
+
+Pokud chcete položky jen vyjmout z rámečku, klikněte na ně pravým tlačítkem a zvolte „Odebrat z rámečku“.</value></data>
+  <data name="Fence_Transparency" xml:space="preserve"><value>Průhlednost</value></data>
+  <data name="Fence_Type" xml:space="preserve"><value>Typ</value></data>
+  <data name="Fence_Unavailable" xml:space="preserve"><value> (nedostupný)</value></data>
+  <data name="Fence_VeryHigh40" xml:space="preserve"><value>Velmi vysoká (40 %)</value></data>
+  <data name="Fence_View" xml:space="preserve"><value>Zobrazení</value></data>
+  <data name="Fence_WindowTitle" xml:space="preserve"><value>Rámeček {0}</value></data>
+  <data name="Home_AFenceOfWhatYouOpened" xml:space="preserve"><value>Rámeček s tím, co jste nedávno otevřeli</value></data>
+  <data name="Home_ALiveViewOfAnyFolder" xml:space="preserve"><value>Živý pohled do libovolné složky</value></data>
+  <data name="Home_AnEmptyFenceAtYourMouse" xml:space="preserve"><value>Prázdný rámeček u ukazatele myši</value></data>
+  <data name="Home_AutoImportDesktop" xml:space="preserve"><value>Automatický import plochy</value></data>
+  <data name="Home_DeleteFence" xml:space="preserve"><value>Odstranit rámeček…</value></data>
+  <data name="Home_FindAnyItem" xml:space="preserve"><value>Najít libovolnou položku</value></data>
+  <data name="Home_LiveCPUGPUMemoryNetworkAnd" xml:space="preserve"><value>Živě CPU, GPU, paměť, síť a další</value></data>
+  <data name="Home_LocateOnScreen" xml:space="preserve"><value>Ukázat na obrazovce</value></data>
+  <data name="Home_NewFence" xml:space="preserve"><value>Nový rámeček</value></data>
+  <data name="Home_NewFolderPortal" xml:space="preserve"><value>Nový portál složky</value></data>
+  <data name="Home_QuitPickets" xml:space="preserve"><value>Ukončit Pickets</value></data>
+  <data name="Home_RecentFiles" xml:space="preserve"><value>Nedávné soubory</value></data>
+  <data name="Home_RightDragOnEmptyDesktopTo" xml:space="preserve"><value>tažením pravým tlačítkem po prázdné ploše nakreslíte rámeček · poklikáním na název ho sbalíte · kliknutím pravým tlačítkem na název nastavíte barvy, pozadí a další.</value></data>
+  <data name="Home_ShowDesktopIcons" xml:space="preserve"><value>Zobrazit ikony plochy</value></data>
+  <data name="Home_ShowOrHideWindowsOwnDesktop" xml:space="preserve"><value>Zobrazit nebo skrýt vlastní ikony plochy Windows za rámečky</value></data>
+  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Roztřídit do rámečků Apps, Documents a System</value></data>
+  <data name="Home_Tips" xml:space="preserve"><value>Tipy:</value></data>
+  <data name="Home_YourFences" xml:space="preserve"><value>Vaše rámečky</value></data>
+  <data name="Hotkey_IsAlreadyUsedFor" xml:space="preserve"><value>Zkratka {0} se už používá pro „{1}“.</value></data>
+  <data name="Hub_ClosePickets" xml:space="preserve"><value>Zavřít Pickets</value></data>
+  <data name="Hub_Closed" xml:space="preserve"><value> · zavřené: {0}</value></data>
+  <data name="Hub_ClosedLabel" xml:space="preserve"><value>Zavřený</value></data>
+  <data name="Hub_DeleteTheSavedLayout" xml:space="preserve"><value>Odstranit uložené rozložení „{0}“?</value></data>
+  <data name="Hub_DesktopItems" xml:space="preserve"><value> · položky plochy: {0}</value></data>
+  <data name="Hub_DiagnosticsCopiedPasteThemIntoYour" xml:space="preserve"><value>Diagnostika byla zkopírována. Vložte ji do hlášení chyby.
+
+Vaše uživatelské jméno a název počítače jsou nahrazené a názvy rámečků a souborů chybí, ale před sdílením ji raději projděte.</value></data>
+  <data name="Hub_ExportYourPicketsLayout" xml:space="preserve"><value>Exportovat rozložení Pickets</value></data>
+  <data name="Hub_FindAnyItem" xml:space="preserve"><value>Najít libovolnou položku ({0})</value></data>
+  <data name="Hub_FindAnyItemInAnyFence" xml:space="preserve"><value>Najít libovolnou položku ve všech rámečcích</value></data>
+  <data name="Hub_FolderPortal" xml:space="preserve"><value>Portál složky · {0} · {1}</value></data>
+  <data name="Hub_Hidden" xml:space="preserve"><value>Skrytý</value></data>
+  <data name="Hub_ImportAPicketsLayout" xml:space="preserve"><value>Importovat rozložení Pickets</value></data>
+  <data name="Hub_ImportLayout" xml:space="preserve"><value>Importovat rozložení</value></data>
+  <data name="Hub_Maximize" xml:space="preserve"><value>Maximalizovat</value></data>
+  <data name="Hub_MinimizePicketsToTheTrayOr" xml:space="preserve"><value>Minimalizovat Pickets do oznamovací oblasti, nebo ukončit?
+
+Rámečky zůstanou na ploše, jen dokud Pickets běží.</value></data>
+  <data name="Hub_MinimizeToTray" xml:space="preserve"><value>Do oznamovací oblasti</value></data>
+  <data name="Hub_PickADifferentShortcut" xml:space="preserve"><value> Zvolte jinou zkratku.</value></data>
+  <data name="Hub_PicketsLayout" xml:space="preserve"><value>Rozložení Pickets {0:yyyy-MM-dd}</value></data>
+  <data name="Hub_PicketsLayoutJson" xml:space="preserve"><value>Rozložení Pickets|*.json</value></data>
+  <data name="Hub_PicketsLayoutJsonAllFiles" xml:space="preserve"><value>Rozložení Pickets|*.json|Všechny soubory|*.*</value></data>
+  <data name="Hub_PressAShortcut" xml:space="preserve"><value>Stiskněte zkratku…</value></data>
+  <data name="Hub_RolledUp" xml:space="preserve"><value>Sbalený</value></data>
+  <data name="Hub_Sandbox" xml:space="preserve"><value> · sandbox</value></data>
+  <data name="Hub_ShowAllFences" xml:space="preserve"><value>Zobrazit všechny rámečky</value></data>
+  <data name="Hub_Shown" xml:space="preserve"><value>Zobrazený</value></data>
+  <data name="Hub_SystemMonitor" xml:space="preserve"><value>Monitor systému · </value></data>
+  <data name="Hub_Tabs" xml:space="preserve"><value>{0} · Karty: {1}</value></data>
+  <data name="Hub_ThatFileCouldntBeImported" xml:space="preserve"><value>Tento soubor se nepodařilo importovat:
+</value></data>
+  <data name="Hub_TheDiagnosticsCouldntBeCopied" xml:space="preserve"><value>Diagnostiku se nepodařilo zkopírovat:
+</value></data>
+  <data name="Hub_TheLayoutCouldntBeExported" xml:space="preserve"><value>Rozložení se nepodařilo exportovat:
+</value></data>
+  <data name="Hub_KeepNetworkPortals" xml:space="preserve"><value>Toto rozložení obsahuje portály, které zobrazují složky v jiných počítačích:
+
+{0}
+
+Jejich otevřením se k těmto počítačům připojíte. Ponechte je, jen pokud ty počítače znáte.
+
+Ponechat tyto portály?</value></data>
+  <data name="Import_Summary" xml:space="preserve"><value>Automatický import je hotový.
+
+Apps: {0}
+Documents: {1}
+System: {2}</value></data>
+  <data name="Input_Input" xml:space="preserve"><value>Zadání</value></data>
+  <data name="Item_1Byte" xml:space="preserve"><value>1 bajt</value></data>
+  <data name="Item_Bytes" xml:space="preserve"><value>{0:N0} B</value></data>
+  <data name="Keyboard_ALetterOrNumber" xml:space="preserve"><value>Písmeno nebo číslice</value></data>
+  <data name="Keyboard_AltWhileDragging" xml:space="preserve"><value>Alt při tažení</value></data>
+  <data name="Keyboard_Anywhere" xml:space="preserve"><value>Kdekoli</value></data>
+  <data name="Keyboard_ArrowKeysHomeEnd" xml:space="preserve"><value>Klávesy se šipkami, Home, End</value></data>
+  <data name="Keyboard_BackspaceAltLeft" xml:space="preserve"><value>Backspace, Alt+Šipka vlevo</value></data>
+  <data name="Keyboard_BiggerOrSmallerIcons" xml:space="preserve"><value>Větší nebo menší ikony</value></data>
+  <data name="Keyboard_BringFencesInFrontOfYour" xml:space="preserve"><value>Zobrazit rámečky před okny (Esc nebo kliknutí jinam je vrátí zpět)</value></data>
+  <data name="Keyboard_ClearTheSelection" xml:space="preserve"><value>Zrušit výběr</value></data>
+  <data name="Keyboard_CloseThePreview" xml:space="preserve"><value>Zavřít náhled</value></data>
+  <data name="Keyboard_CtrlDoubleClick" xml:space="preserve"><value>Ctrl+poklikání</value></data>
+  <data name="Keyboard_CtrlMouseWheel" xml:space="preserve"><value>Ctrl+kolečko myši</value></data>
+  <data name="Keyboard_DoubleClickAMonitorTile" xml:space="preserve"><value>Poklikání na dlaždici monitoru</value></data>
+  <data name="Keyboard_DoubleClickATitle" xml:space="preserve"><value>Poklikání na název</value></data>
+  <data name="Keyboard_DragATitle" xml:space="preserve"><value>Tažení za název</value></data>
+  <data name="Keyboard_DragOnTheDesktop" xml:space="preserve"><value>Tažení po ploše</value></data>
+  <data name="Keyboard_EscSpace" xml:space="preserve"><value>Esc, Mezerník</value></data>
+  <data name="Keyboard_F6ShiftF6" xml:space="preserve"><value>F6, Shift+F6</value></data>
+  <data name="Keyboard_HideOrShowAllFences" xml:space="preserve"><value>Skrýt nebo zobrazit všechny rámečky</value></data>
+  <data name="Keyboard_InAFence" xml:space="preserve"><value>V rámečku</value></data>
+  <data name="Keyboard_InASystemMonitor" xml:space="preserve"><value>V monitoru systému</value></data>
+  <data name="Keyboard_JumpToTheNextItemStarting" xml:space="preserve"><value>Přejít na další položku, která tak začíná</value></data>
+  <data name="Keyboard_LeftRightUpDown" xml:space="preserve"><value>Šipky vlevo, vpravo, nahoru, dolů</value></data>
+  <data name="Keyboard_MenuKey" xml:space="preserve"><value>Klávesa nabídky</value></data>
+  <data name="Keyboard_MoveBetweenItems" xml:space="preserve"><value>Pohyb mezi položkami</value></data>
+  <data name="Keyboard_MoveBetweenTiles" xml:space="preserve"><value>Pohyb mezi dlaždicemi</value></data>
+  <data name="Keyboard_MoveFreelyNoSnappingAndOut" xml:space="preserve"><value>Volný pohyb: bez přichytávání a mimo sloupec</value></data>
+  <data name="Keyboard_MoveTheFenceAndTheFences" xml:space="preserve"><value>Přesunout rámeček (i ostatní rámečky ve sloupci)</value></data>
+  <data name="Keyboard_MoveTheSelectedItemsToThe" xml:space="preserve"><value>Přesunout vybrané položky do Koše</value></data>
+  <data name="Keyboard_NextOrPreviousFence" xml:space="preserve"><value>Další nebo předchozí rámeček</value></data>
+  <data name="Keyboard_NextOrPreviousTab" xml:space="preserve"><value>Další nebo předchozí karta</value></data>
+  <data name="Keyboard_OpenAFolderInAPortal" xml:space="preserve"><value>Otevřít složku z portálu v Průzkumníkovi souborů</value></data>
+  <data name="Keyboard_OpenDetailsForThatReading" xml:space="preserve"><value>Otevřít podrobnosti o údaji</value></data>
+  <data name="Keyboard_OpenDetailsTaskManagerTheDrive" xml:space="preserve"><value>Otevřít podrobnosti: Správce úloh, disk nebo nastavení Windows</value></data>
+  <data name="Keyboard_OpenTheItem" xml:space="preserve"><value>Otevřít položku</value></data>
+  <data name="Keyboard_OpenTheSelectedItems" xml:space="preserve"><value>Otevřít vybrané položky</value></data>
+  <data name="Keyboard_PressF1InAFenceOr" xml:space="preserve"><value>Tento seznam zobrazíte klávesou F1 v rámečku nebo v okně Pickets. Zkratky, které fungují kdekoli, můžete změnit v Nastavení.</value></data>
+  <data name="Keyboard_PreviousOrNextItemInThe" xml:space="preserve"><value>Předchozí nebo další položka v rámečku</value></data>
+  <data name="Keyboard_QuickLookALargePreview" xml:space="preserve"><value>Rychlý náhled: velký náhled položky</value></data>
+  <data name="Keyboard_RemoveTheTile" xml:space="preserve"><value>Odebrat dlaždici</value></data>
+  <data name="Keyboard_RenameGraphOnOrOffMove" xml:space="preserve"><value>Přejmenovat, zapnout nebo vypnout graf, přesunout, odebrat nebo přidat dlaždice</value></data>
+  <data name="Keyboard_RenameTheSelectedItemOrThe" xml:space="preserve"><value>Přejmenovat vybranou položku (nebo rámeček, když není nic vybráno)</value></data>
+  <data name="Keyboard_RightClickAMonitorTile" xml:space="preserve"><value>Kliknutí pravým tlačítkem na dlaždici monitoru</value></data>
+  <data name="Keyboard_RollTheFenceUpOrOpen" xml:space="preserve"><value>Sbalit rámeček nebo ho znovu rozbalit</value></data>
+  <data name="Keyboard_SearchEveryFence" xml:space="preserve"><value>Hledat ve všech rámečcích</value></data>
+  <data name="Keyboard_SelectEverythingInTheFence" xml:space="preserve"><value>Vybrat vše v rámečku</value></data>
+  <data name="Keyboard_SelectItemsAcrossFencesRightDrag" xml:space="preserve"><value>Vybrat položky ve více rámečcích (tažením pravým tlačítkem nakreslíte nový rámeček)</value></data>
+  <data name="Keyboard_SelectMoreItems" xml:space="preserve"><value>Vybrat více položek</value></data>
+  <data name="Keyboard_ShiftArrowKeys" xml:space="preserve"><value>Shift+klávesy se šipkami</value></data>
+  <data name="Keyboard_SwitchToTheNextDesktopProfile" xml:space="preserve"><value>Přepnout na další profil plochy</value></data>
+  <data name="Keyboard_TheTilesMenuRenameGraphOn" xml:space="preserve"><value>Nabídka dlaždice: přejmenovat, zapnout nebo vypnout graf, přesunout, přidat dlaždici</value></data>
+  <data name="Keyboard_ThisList" xml:space="preserve"><value>Tento seznam</value></data>
+  <data name="Keyboard_Title" xml:space="preserve"><value>Klávesové zkratky</value></data>
+  <data name="Keyboard_TurnedOffInSettings" xml:space="preserve"><value> (vypnuto v Nastavení)</value></data>
+  <data name="Keyboard_UndoTheLastMoveRemovalTab" xml:space="preserve"><value>Vrátit poslední přesun, odebrání, změnu karty nebo odstranění rámečku</value></data>
+  <data name="Keyboard_UpOneFolderInAFolder" xml:space="preserve"><value>O složku výš v portálu složky</value></data>
+  <data name="Keyboard_WithTheMouse" xml:space="preserve"><value>Myší</value></data>
+  <data name="Layout_Automatic" xml:space="preserve"><value>Uloženo automaticky · </value></data>
+  <data name="Layout_Details" xml:space="preserve"><value>{0:g} · {1}</value></data>
+  <data name="Layout_ThisFileDoesntContainAPickets" xml:space="preserve"><value>Tento soubor neobsahuje rozložení Pickets.</value></data>
+  <data name="Main_AutoImport" xml:space="preserve"><value>Automatický import</value></data>
+  <data name="Main_AutoImportFailed" xml:space="preserve"><value>Automatický import se nezdařil:
+</value></data>
+  <data name="Main_BeforeAutoImport" xml:space="preserve"><value>Před automatickým importem</value></data>
+  <data name="Main_BeforeDeletingAllFences" xml:space="preserve"><value>Před odstraněním všech rámečků</value></data>
+  <data name="Main_BeforeRestoring" xml:space="preserve"><value>Před obnovením „{0}“</value></data>
+  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>Před roztříděním rámečku Desktop</value></data>
+  <data name="Main_ChooseAFolderToMirrorAs" xml:space="preserve"><value>Zvolte složku, kterou má portál zobrazovat</value></data>
+  <data name="Main_CouldntCheckForUpdates" xml:space="preserve"><value>Aktualizace se nepodařilo vyhledat:
+</value></data>
+  <data name="Main_DeleteAllFences" xml:space="preserve"><value>Odstranit všechny rámečky</value></data>
+  <data name="Main_DeleteAllFencesAndPortalsNothing" xml:space="preserve"><value>Odstranit všechny rámečky a portály?
+
+Z plochy se nic neodstraní: vrátí se běžné ikony plochy. Portály se odeberou, ale jejich složky zůstanou beze změny.
+
+Aktuální rozložení se nejdřív uloží, takže ho můžete vrátit v části Nastavení → Rozložení.</value></data>
+  <data name="Main_DeleteFence" xml:space="preserve"><value>Odstranit rámeček „{0}“</value></data>
+  <data name="Main_DeleteFenceLabel" xml:space="preserve"><value>Odstranit rámeček „{0}“?
+
+Z plochy se nic neodstraní – položky se přesunou do rámečku „{1}“.</value></data>
+  <data name="Main_DeleteSystemMonitor" xml:space="preserve"><value>Odstranit monitor systému „{0}“</value></data>
+  <data name="Main_DeleteTheSystemMonitor" xml:space="preserve"><value>Odstranit monitor systému „{0}“?</value></data>
+  <data name="Main_Fence" xml:space="preserve"><value>Rámeček</value></data>
+  <data name="Main_IsAlreadyUsedByAnotherApp" xml:space="preserve"><value>Zkratku {0} už používá jiná aplikace.</value></data>
+  <data name="Main_IsntAValidShortcut" xml:space="preserve"><value>„{0}“ není platná zkratka.</value></data>
+  <data name="Main_Layout" xml:space="preserve"><value>Rozložení {0:m}</value></data>
+  <data name="Main_Move1ItemToANew" xml:space="preserve"><value>Přesunout 1 položku do nového rámečku</value></data>
+  <data name="Main_MoveItemsToANewFence" xml:space="preserve"><value>Přesunout položky ({0}) do nového rámečku</value></data>
+  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>Položky přesunuté z rámečku Desktop: {0}. Cílové rámečky: {1}.</value></data>
+  <data name="Main_NameThisLayout" xml:space="preserve"><value>Pojmenujte toto rozložení:</value></data>
+  <data name="Main_NoDesktopItemsWereFoundTo" xml:space="preserve"><value>Na ploše nebyly nalezeny žádné položky k uspořádání.</value></data>
+  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>Žádná položka v rámečku Desktop neodpovídá pravidlům.</value></data>
+  <data name="Main_Portal" xml:space="preserve"><value>Portál</value></data>
+  <data name="Main_RemovePortal" xml:space="preserve"><value>Odebrat portál „{0}“</value></data>
+  <data name="Main_RemovePortalLabel" xml:space="preserve"><value>Odebrat portál</value></data>
+  <data name="Main_RemoveThePortalThisOnlyRemoves" xml:space="preserve"><value>Odebrat portál „{0}“?
+
+Odebere se jen rámeček. Vaše složka zůstane na místě:
+{1}</value></data>
+  <data name="Main_RestoreLayout" xml:space="preserve"><value>Obnovit rozložení</value></data>
+  <data name="Main_RestoreFences" xml:space="preserve"><value>Obnovit rozložení „{0}“?
+
+Aktuální rámečky se nahradí rámečky z tohoto rozložení. Z plochy se nic neodstraní a aktuální rozložení se nejdřív uloží, takže se k němu můžete vrátit.</value></data>
+  <data name="Main_RestoreFencesAndRules" xml:space="preserve"><value>Obnovit rozložení „{0}“?
+
+Aktuální rámečky a pravidla uspořádání se nahradí rámečky a pravidly z tohoto rozložení. Z plochy se nic neodstraní a aktuální rozložení se nejdřív uloží, takže se k němu můžete vrátit.</value></data>
+  <data name="Main_SaveLayout" xml:space="preserve"><value>Uložit rozložení</value></data>
+  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Roztřídit rámeček Desktop</value></data>
+  <data name="Main_MonitorName" xml:space="preserve"><value>Systém</value></data>
+  <data name="Main_System" xml:space="preserve"><value>Systém ({0})</value></data>
+  <data name="Main_TheDamagedFileWasKeptAs" xml:space="preserve"><value>
+
+Poškozený soubor zůstal uložený jako:
+{0}</value></data>
+  <data name="Main_TheFenceHoldsTheDesktopItem" xml:space="preserve"><value>Rámeček „{0}“ obsahuje položky plochy, které nejsou v žádném jiném rámečku ({1}), takže ho nejde odebrat, ale jde skrýt.
+
+Skrýt ho? Zůstane skrytý i po restartování. Jeho položky zůstanou na ploše: pořád je najdete pomocí Ctrl+Alt+F a rámeček vrátíte v okně Pickets (Domů).</value></data>
+  <data name="Main_TheLayoutCouldntBeSaved" xml:space="preserve"><value>Rozložení se nepodařilo uložit:
+</value></data>
+  <data name="Main_TheUpdateCouldntBeStarted" xml:space="preserve"><value>Aktualizaci se nepodařilo spustit:
+</value></data>
+  <data name="Main_YourPicketsSettingsFileCouldntBe" xml:space="preserve"><value>Soubor s nastavením Pickets se nepodařilo přečíst a záloha není k dispozici, takže Pickets začíná s novým rozložením.</value></data>
+  <data name="Main_YourPicketsSettingsFileWasDamaged" xml:space="preserve"><value>Soubor s nastavením Pickets byl poškozený, takže se rámečky obnovily z poslední zálohy.</value></data>
+  <data name="Main_YoureUpToDateVersion" xml:space="preserve"><value>Máte nejnovější verzi ({0}).</value></data>
+  <data name="Monitor_1Core" xml:space="preserve"><value>1 jádro</value></data>
+  <data name="Monitor_1Minute" xml:space="preserve"><value>1 minuta</value></data>
+  <data name="Monitor_1Second" xml:space="preserve"><value>1 sekunda</value></data>
+  <data name="Monitor_AddRemoveRenameAndReorderThis" xml:space="preserve"><value>Přidávejte, odebírejte, přejmenovávejte a řaďte dlaždice tohoto monitoru.</value></data>
+  <data name="Monitor_AddTile" xml:space="preserve"><value>Přidat dlaždici</value></data>
+  <data name="Monitor_Added" xml:space="preserve"><value>Přidáno: {0}</value></data>
+  <data name="Monitor_AlmostFull" xml:space="preserve"><value>, velmi málo místa</value></data>
+  <data name="Monitor_AsksCloudflaresIcanhazipComForThe" xml:space="preserve"><value>Zeptá se služby icanhazip.com společnosti Cloudflare na adresu, kterou vidí internet (služba vaši adresu uvidí také)</value></data>
+  <data name="Monitor_Bar" xml:space="preserve"><value>Pruh</value></data>
+  <data name="Monitor_Battery" xml:space="preserve"><value>Baterie</value></data>
+  <data name="Monitor_CPUCores" xml:space="preserve"><value>Jádra CPU</value></data>
+  <data name="Monitor_ChargeAndTimeLeft" xml:space="preserve"><value>Nabití a zbývající čas</value></data>
+  <data name="Monitor_Charging" xml:space="preserve"><value>Nabíjí se</value></data>
+  <data name="Monitor_ChooseAMonitorThenAddRemove" xml:space="preserve"><value>Zvolte monitor a pak přidávejte, odebírejte, přejmenovávejte a řaďte jeho dlaždice.</value></data>
+  <data name="Monitor_Clock" xml:space="preserve"><value>Hodiny</value></data>
+  <data name="Monitor_ConnectionNameAndIPAddress" xml:space="preserve"><value>Název připojení a IP adresa</value></data>
+  <data name="Monitor_DH" xml:space="preserve"><value>{0} d {1} h</value></data>
+  <data name="Monitor_Disk" xml:space="preserve"><value>Disk {0}</value></data>
+  <data name="Monitor_DiskActivity" xml:space="preserve"><value>Aktivita disku</value></data>
+  <data name="Monitor_DiskSpace" xml:space="preserve"><value>Místo na disku</value></data>
+  <data name="Monitor_DoubleClickForMoreDetails" xml:space="preserve"><value>Poklikáním zobrazíte podrobnosti</value></data>
+  <data name="Monitor_DownloadAndUploadSpeed" xml:space="preserve"><value>Rychlost stahování a odesílání</value></data>
+  <data name="Monitor_EditTiles" xml:space="preserve"><value>Upravit dlaždice…</value></data>
+  <data name="Monitor_Free" xml:space="preserve"><value>Volno: {0}</value></data>
+  <data name="Monitor_FreeOf" xml:space="preserve"><value>{0}, volno {1} z {2}</value></data>
+  <data name="Monitor_FreeSpaceOnADrive" xml:space="preserve"><value>Volné místo na disku</value></data>
+  <data name="Monitor_Graph" xml:space="preserve"><value>Graf</value></data>
+  <data name="Monitor_Graphics" xml:space="preserve"><value>Grafika</value></data>
+  <data name="Monitor_GraphicsProcessorUsage" xml:space="preserve"><value>Využití grafického procesoru</value></data>
+  <data name="Monitor_H" xml:space="preserve"><value>{0} h</value></data>
+  <data name="Monitor_HMin" xml:space="preserve"><value>{0} h {1} min</value></data>
+  <data name="Monitor_High" xml:space="preserve"><value>, vysoké využití</value></data>
+  <data name="Monitor_Left" xml:space="preserve"><value>Zbývá {0}</value></data>
+  <data name="Monitor_LessThanAMinute" xml:space="preserve"><value>méně než minuta</value></data>
+  <data name="Monitor_LocalAddress" xml:space="preserve"><value>{0}, {1}, místní adresa {2}</value></data>
+  <data name="Monitor_LogicalCores" xml:space="preserve"><value>Logická jádra: {0}</value></data>
+  <data name="Monitor_LookingUp" xml:space="preserve"><value>zjišťuje se…</value></data>
+  <data name="Monitor_Low" xml:space="preserve"><value>, málo nabitá</value></data>
+  <data name="Monitor_Memory" xml:space="preserve"><value>Paměť</value></data>
+  <data name="Monitor_MemoryInUse" xml:space="preserve"><value>Využitá paměť</value></data>
+  <data name="Monitor_Min" xml:space="preserve"><value>{0} min</value></data>
+  <data name="Monitor_Minutes" xml:space="preserve"><value>{0} min</value></data>
+  <data name="Monitor_MoveDown" xml:space="preserve"><value>Posunout dolů: {0}</value></data>
+  <data name="Monitor_MoveEarlier" xml:space="preserve"><value>Posunout dopředu</value></data>
+  <data name="Monitor_MoveLater" xml:space="preserve"><value>Posunout dozadu</value></data>
+  <data name="Monitor_MoveUp" xml:space="preserve"><value>Posunout nahoru: {0}</value></data>
+  <data name="Monitor_NameLeaveEmptyForTheUsual" xml:space="preserve"><value>Název (prázdné pole = výchozí název):</value></data>
+  <data name="Monitor_NearlyFull" xml:space="preserve"><value>, málo místa</value></data>
+  <data name="Monitor_NetworkInfo" xml:space="preserve"><value>Informace o síti</value></data>
+  <data name="Monitor_NoInternetConnection" xml:space="preserve"><value>Bez připojení k internetu</value></data>
+  <data name="Monitor_NoTiles" xml:space="preserve"><value>žádné dlaždice</value></data>
+  <data name="Monitor_NotAvailableOnThisPC" xml:space="preserve"><value>v tomto počítači není k dispozici</value></data>
+  <data name="Monitor_NotOnThisPC" xml:space="preserve"><value> (ne v tomto počítači)</value></data>
+  <data name="Monitor_Of" xml:space="preserve"><value>{0} z {1}</value></data>
+  <data name="Monitor_OfUsed" xml:space="preserve"><value>Využito {0:0} % z {1}</value></data>
+  <data name="Monitor_Offline" xml:space="preserve"><value>{0}, offline</value></data>
+  <data name="Monitor_OfflineLabel" xml:space="preserve"><value>Offline</value></data>
+  <data name="Monitor_OnBattery" xml:space="preserve"><value>Napájení z baterie</value></data>
+  <data name="Monitor_OpenDetails" xml:space="preserve"><value>Otevřít podrobnosti</value></data>
+  <data name="Monitor_Percent" xml:space="preserve"><value>{0}, nabití v procentech: {1:0}, {2}</value></data>
+  <data name="Monitor_PercentAcrossCoresBusiestPercent" xml:space="preserve"><value>{0}, průměrné využití v procentech: {1:0}, počet jader: {2}, nejvytíženější jádro: {3:0}</value></data>
+  <data name="Monitor_PercentLabel" xml:space="preserve"><value>{0}, využití v procentech: {1:0}</value></data>
+  <data name="Monitor_PercentUsed" xml:space="preserve"><value>{0}, využití v procentech: {1:0}, {2}</value></data>
+  <data name="Monitor_PluggedIn" xml:space="preserve"><value>Napájení ze sítě</value></data>
+  <data name="Monitor_PressEnterToOpenMoreDetails" xml:space="preserve"><value>Stisknutím klávesy Enter otevřete podrobnosti</value></data>
+  <data name="Monitor_ProcessorUsage" xml:space="preserve"><value>Využití procesoru</value></data>
+  <data name="Monitor_Public" xml:space="preserve"><value>Veřejná: {0}</value></data>
+  <data name="Monitor_PublicAddress" xml:space="preserve"><value>, veřejná adresa: {0}</value></data>
+  <data name="Monitor_PutTheUsualTilesBackOn" xml:space="preserve"><value>Vrátit do monitoru „{0}“ výchozí dlaždice?
+
+Vaše názvy a výběr dlaždic tohoto monitoru se ztratí.</value></data>
+  <data name="Monitor_RW" xml:space="preserve"><value>R {0} · W {1}</value></data>
+  <data name="Monitor_ReadAndWriteSpeedOfYour" xml:space="preserve"><value>Rychlost čtení a zápisu disků</value></data>
+  <data name="Monitor_ReadingWriting" xml:space="preserve"><value>{0}, čtení {1}, zápis {2}</value></data>
+  <data name="Monitor_TransferRate" xml:space="preserve"><value>{0}, příjem {1}, odesílání {2}</value></data>
+  <data name="Monitor_Remove" xml:space="preserve"><value>Odebrat: {0}</value></data>
+  <data name="Monitor_RemoveTile" xml:space="preserve"><value>Odebrat dlaždici</value></data>
+  <data name="Monitor_Removed" xml:space="preserve"><value>Odebráno: {0}</value></data>
+  <data name="Monitor_Rename" xml:space="preserve"><value>Přejmenovat: {0}</value></data>
+  <data name="Monitor_RenameTile" xml:space="preserve"><value>Přejmenovat dlaždici…</value></data>
+  <data name="Monitor_RenameTileLabel" xml:space="preserve"><value>Přejmenovat dlaždici</value></data>
+  <data name="Monitor_ResetTiles" xml:space="preserve"><value>Obnovit dlaždice</value></data>
+  <data name="Monitor_Seconds" xml:space="preserve"><value>{0} s</value></data>
+  <data name="Monitor_ShowBar" xml:space="preserve"><value>Zobrazit pruh</value></data>
+  <data name="Monitor_ShowFor" xml:space="preserve"><value>Zobrazit {0}: {1}</value></data>
+  <data name="Monitor_ShowGraph" xml:space="preserve"><value>Zobrazit graf</value></data>
+  <data name="Monitor_ShowPublicIP" xml:space="preserve"><value>Zobrazit veřejnou IP adresu</value></data>
+  <data name="Monitor_ShowSpeedsInBits" xml:space="preserve"><value>Zobrazit rychlosti v bitech</value></data>
+  <data name="Monitor_TimeAndDate" xml:space="preserve"><value>Čas a datum</value></data>
+  <data name="Monitor_Unavailable" xml:space="preserve"><value>není k dispozici</value></data>
+  <data name="Monitor_Up" xml:space="preserve"><value>Běží {0}</value></data>
+  <data name="Monitor_UsageOfEachProcessorCore" xml:space="preserve"><value>Využití každého jádra procesoru</value></data>
+  <data name="Monitor_VeryHigh" xml:space="preserve"><value>, velmi vysoké využití</value></data>
+  <data name="Monitor_VeryLow" xml:space="preserve"><value>, velmi málo nabitá</value></data>
+  <data name="Monitor_WindowTitle" xml:space="preserve"><value>Monitor systému {0}</value></data>
+  <data name="Monitor_YouDontHaveASystemMonitor" xml:space="preserve"><value>Zatím nemáte žádný monitor systému. Přidejte ho tlačítkem Nový monitor systému.</value></data>
+  <data name="Portal_AnyTime" xml:space="preserve"><value>Kdykoli</value></data>
+  <data name="Portal_ChangedWithin" xml:space="preserve"><value>Změněno za</value></data>
+  <data name="Portal_FileNames" xml:space="preserve"><value>Názvy souborů</value></data>
+  <data name="Portal_FilterPortal" xml:space="preserve"><value>Filtrovat portál</value></data>
+  <data name="Portal_FilterThisPortal" xml:space="preserve"><value>Filtrovat tento portál</value></data>
+  <data name="Portal_ForExamplePdfDocxOrScreenshot" xml:space="preserve"><value>Například: .pdf .docx  nebo  snímek*  nebo  faktura. Když je nastavený filtr názvů, podsložky se nezobrazují.</value></data>
+  <data name="Portal_Last24Hours" xml:space="preserve"><value>Posledních 24 hodin</value></data>
+  <data name="Portal_Last30Days" xml:space="preserve"><value>Posledních 30 dní</value></data>
+  <data name="Portal_Last7Days" xml:space="preserve"><value>Posledních 7 dní</value></data>
+  <data name="Portal_Last90Days" xml:space="preserve"><value>Posledních 90 dní</value></data>
+  <data name="Portal_LastDays" xml:space="preserve"><value>Poslední dny: {0}</value></data>
+  <data name="Portal_LastYear" xml:space="preserve"><value>Poslední rok</value></data>
+  <data name="Portal_Save" xml:space="preserve"><value>Uložit</value></data>
+  <data name="Portal_ShowEverything" xml:space="preserve"><value>Zobrazit vše</value></data>
+  <data name="Portal_ShowOnlySomeOfTheFolders" xml:space="preserve"><value>Zobrazte jen část obsahu složky, třeba pouze soubory PDF nebo jen to nové. Pokud chcete vidět vše, nechte obě pole beze změny.</value></data>
+  <data name="Portal_WindowTitle" xml:space="preserve"><value>Portál složky {0}</value></data>
+  <data name="Preview_CloseSpaceOrEsc" xml:space="preserve"><value>Zavřít (Mezerník nebo Esc)</value></data>
+  <data name="Preview_File" xml:space="preserve"><value>Soubor {0}</value></data>
+  <data name="Preview_FileLabel" xml:space="preserve"><value>Soubor</value></data>
+  <data name="Preview_FolderModified" xml:space="preserve"><value>Složka · změněno {0:g} · {1}</value></data>
+  <data name="Preview_Modified" xml:space="preserve"><value>{0} · {1} · změněno {2:g} · {3}</value></data>
+  <data name="Preview_Next" xml:space="preserve"><value>Další (→)</value></data>
+  <data name="Preview_NoPreviewForThisKindOf" xml:space="preserve"><value>Pro tento druh souboru není náhled. Otevřete ho klávesou Enter.</value></data>
+  <data name="Preview_Open" xml:space="preserve"><value>Otevřít</value></data>
+  <data name="Preview_OpenEnter" xml:space="preserve"><value>Otevřít (Enter)</value></data>
+  <data name="Preview_PlayPause" xml:space="preserve"><value>Přehrát / pozastavit</value></data>
+  <data name="Preview_PressEnterToOpenIt" xml:space="preserve"><value>Otevřete stisknutím klávesy Enter.</value></data>
+  <data name="Preview_PreviewShowsTheFirst256KB" xml:space="preserve"><value>
+
+… (náhled zobrazuje prvních 256 kB)</value></data>
+  <data name="Preview_Previous" xml:space="preserve"><value>Předchozí (←)</value></data>
+  <data name="Preview_Title" xml:space="preserve"><value>Rychlý náhled</value></data>
+  <data name="Preview_WindowsItem" xml:space="preserve"><value>Položka Windows</value></data>
+  <data name="Profile_At" xml:space="preserve"><value>{0}</value></data>
+  <data name="Profile_AtOnWeekdays" xml:space="preserve"><value>{0}, pracovní dny</value></data>
+  <data name="Profile_DeleteTheProfileAndItsFence" xml:space="preserve"><value>Odstranit profil „{0}“ a jeho uspořádání rámečků?
+
+Z plochy se nic neodstraní.</value></data>
+  <data name="Profile_GoesToTheNextOne" xml:space="preserve"><value> (další profil: {0})</value></data>
+  <data name="Profile_IsntATimeUse24Hour" xml:space="preserve"><value>„{0}“ není čas. Použijte 24hodinový formát, třeba 9:00 nebo 17:30.</value></data>
+  <data name="Profile_KeepSeveralFenceArrangementsLikeWork" xml:space="preserve"><value>Mějte několik uspořádání rámečků, třeba Práce a Domov, a přepínejte mezi nimi</value></data>
+  <data name="Profile_Main" xml:space="preserve"><value>Hlavní</value></data>
+  <data name="Profile_MakeAProfile" xml:space="preserve"><value>Vytvořit profil…</value></data>
+  <data name="Profile_Name" xml:space="preserve"><value>Název:</value></data>
+  <data name="Profile_NameYourCurrentFences" xml:space="preserve"><value>Pojmenujte aktuální rámečky</value></data>
+  <data name="Profile_NewProfile" xml:space="preserve"><value>Nový profil…</value></data>
+  <data name="Profile_NewProfileLabel" xml:space="preserve"><value>Nový profil</value></data>
+  <data name="Profile_Profile" xml:space="preserve"><value>Profil {0}</value></data>
+  <data name="Profile_Profiles" xml:space="preserve"><value>Profily</value></data>
+  <data name="Profile_Rename" xml:space="preserve"><value>Přejmenovat „{0}“…</value></data>
+  <data name="Profile_RenameProfile" xml:space="preserve"><value>Přejmenovat profil</value></data>
+  <data name="Profile_StartsAsACopyOfYour" xml:space="preserve"><value>Profil „{0}“ začíná jako kopie aktuálních rámečků. Uspořádejte si ho podle sebe; každý profil si pamatuje vlastní rámečky.</value></data>
+  <data name="Profile_SwitchAutomatically" xml:space="preserve"><value>Přepínat automaticky</value></data>
+  <data name="Profile_SwitchBetweenYourFenceArrangements" xml:space="preserve"><value>Přepínat mezi uspořádáními rámečků</value></data>
+  <data name="Profile_SwitchToAutomatically" xml:space="preserve"><value>Automaticky přepínat na profil „{0}“</value></data>
+  <data name="Profile_SwitchedToYourFences" xml:space="preserve"><value>Přepnuto na rámečky profilu „{0}“.</value></data>
+  <data name="Profile_Switches" xml:space="preserve"><value>přepnutí: {0}</value></data>
+  <data name="Profile_TheresAlreadyAProfileCalled" xml:space="preserve"><value>Profil s názvem „{0}“ už existuje.</value></data>
+  <data name="Profile_TimeOfDayEG9" xml:space="preserve"><value>Čas, např. 9:00 nebo 17:30 (prázdné = nikdy).
+Pro vynechání víkendů připište weekdays: 9:00 weekdays</value></data>
+  <data name="Profile_Work" xml:space="preserve"><value>Práce</value></data>
+  <data name="Rules_AddRule" xml:space="preserve"><value>＋  Přidat pravidlo</value></data>
+  <data name="Rules_AnythingElse" xml:space="preserve"><value>Všechno ostatní</value></data>
+  <data name="Rules_AppsAndAppShortcuts" xml:space="preserve"><value>Aplikace a jejich zástupci</value></data>
+  <data name="Rules_AutoOrganizeNewDesktopItemsUsing" xml:space="preserve"><value>Automaticky uspořádat nové položky plochy podle těchto pravidel</value></data>
+  <data name="Rules_AutoOrganizeRules" xml:space="preserve"><value>Pravidla uspořádání</value></data>
+  <data name="Rules_ChooseAnExistingFence" xml:space="preserve"><value>Zvolit existující rámeček</value></data>
+  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Dny, např. 30 (tip: na stávající položky pravidlo použijete tlačítkem „Uložit a roztřídit rámeček Desktop“)</value></data>
+  <data name="Rules_DeleteRule" xml:space="preserve"><value>Odstranit pravidlo</value></data>
+  <data name="Rules_FenceToPutMatchingItemsIn" xml:space="preserve"><value>Rámeček, do kterého přijdou odpovídající položky</value></data>
+  <data name="Rules_FileTypesEGPngJpg" xml:space="preserve"><value>Typy souborů, např. .png .jpg .gif</value></data>
+  <data name="Rules_FilesOfType" xml:space="preserve"><value>Soubory typu…</value></data>
+  <data name="Rules_Folders" xml:space="preserve"><value>Složky</value></data>
+  <data name="Rules_LargerThanMB" xml:space="preserve"><value>Větší než (MB)…</value></data>
+  <data name="Rules_MoveDown" xml:space="preserve"><value>Posunout dolů</value></data>
+  <data name="Rules_MoveUp" xml:space="preserve"><value>Posunout nahoru</value></data>
+  <data name="Rules_NamesEGInvoiceScreenshotAnything" xml:space="preserve"><value>Názvy, např. faktura* snímek* (* = cokoli)</value></data>
+  <data name="Rules_NamesLike" xml:space="preserve"><value>Názvy jako…</value></data>
+  <data name="Rules_NeedsANumberOfDaysLike" xml:space="preserve"><value>potřebuje počet dnů, např. 30</value></data>
+  <data name="Rules_NeedsANumberOfDaysUp" xml:space="preserve"><value>potřebuje počet dnů, který není větší než {0}</value></data>
+  <data name="Rules_NeedsASizeInMBLike" xml:space="preserve"><value>potřebuje velikost v MB, např. 100</value></data>
+  <data name="Rules_NeedsASizeInMBUp" xml:space="preserve"><value>potřebuje velikost v MB, která není větší než {0}</value></data>
+  <data name="Rules_NeedsAtLeastOneFileType" xml:space="preserve"><value>potřebuje aspoň jeden typ souboru, např. .png nebo .pdf</value></data>
+  <data name="Rules_NeedsAtLeastOneNameLike" xml:space="preserve"><value>potřebuje aspoň jeden název, např. faktura* nebo snímek*</value></data>
+  <data name="Rules_NoFencesYetTypeAName" xml:space="preserve"><value>(zatím žádné rámečky – napište název)</value></data>
+  <data name="Rules_NotChangedInDays" xml:space="preserve"><value>Beze změny (dny)…</value></data>
+  <data name="Rules_ResetToDefaults" xml:space="preserve"><value>Obnovit výchozí</value></data>
+  <data name="Rules_Rule" xml:space="preserve"><value>Pravidlo {0} {1}.</value></data>
+  <data name="Rules_RuleNeedsAFenceToPut" xml:space="preserve"><value>Pravidlo {0} potřebuje rámeček, do kterého má položky dávat.</value></data>
+  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Uložit a roztřídit rámeček Desktop</value></data>
+  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Uložit a potom přesunout položky z rámečku Desktop tam, kam patří podle těchto pravidel</value></data>
+  <data name="Rules_SizeInMBEG100" xml:space="preserve"><value>Velikost v MB, např. 100</value></data>
+  <data name="Rules_WhatThisRuleMatches" xml:space="preserve"><value>Čemu pravidlo odpovídá</value></data>
+  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>Když se na ploše objeví něco nového, tato pravidla určí, do kterého rámečku to přijde. Procházejí se shora dolů a platí první, které odpovídá; co neodpovídá žádnému, přijde do rámečku Desktop. Rámeček, který ještě neexistuje, se vytvoří.</value></data>
+  <data name="Search_ChooseEnterOpenEscClose" xml:space="preserve"><value>↑↓ vybrat · Enter otevřít · Esc zavřít</value></data>
+  <data name="Search_NoMatches" xml:space="preserve"><value>Nic nenalezeno</value></data>
+  <data name="Search_Title" xml:space="preserve"><value>Hledat v rámečcích</value></data>
+  <data name="Settings_AddATile" xml:space="preserve"><value>Přidat dlaždici</value></data>
+  <data name="Settings_AddTile" xml:space="preserve"><value>Přidat dlaždici  ▾</value></data>
+  <data name="Settings_AsksGitHubForNewVersionsAt" xml:space="preserve"><value>Zeptá se GitHubu na nové verze při spuštění a jednou denně.</value></data>
+  <data name="Settings_AutoOrganizeNewDesktopItems" xml:space="preserve"><value>Automaticky uspořádat nové položky plochy</value></data>
+  <data name="Settings_BringFencesInFrontOfWindows" xml:space="preserve"><value>Zobrazit rámečky před okny</value></data>
+  <data name="Settings_CheckForUpdatesAutomatically" xml:space="preserve"><value>Automaticky vyhledávat aktualizace</value></data>
+  <data name="Settings_ChooseWhichFenceAppsFoldersAnd" xml:space="preserve"><value>Zvolte, do kterých rámečků přijdou aplikace, složky a typy souborů.</value></data>
+  <data name="Settings_ClickTheBoxThenPressThe" xml:space="preserve"><value>Klikněte do pole a stiskněte novou zkratku.</value></data>
+  <data name="Settings_CurrentVersion" xml:space="preserve"><value>Aktuální verze</value></data>
+  <data name="Settings_DeleteAllFences" xml:space="preserve"><value>Odstranit všechny rámečky</value></data>
+  <data name="Settings_DeleteAllFencesEllipsis" xml:space="preserve"><value>Odstranit všechny rámečky…</value></data>
+  <data name="Settings_DeleteThisLayout" xml:space="preserve"><value>Odstranit toto rozložení</value></data>
+  <data name="Settings_DragTheWholeStack" xml:space="preserve"><value>Přetahovat celý sloupec</value></data>
+  <data name="Settings_DraggingATitleBarMovesEvery" xml:space="preserve"><value>Tažením za záhlaví přesunete všechny rámečky ve sloupci; pokud chcete přesunout jen jeden, podržte Alt. Funguje s možností Držet rámečky ve sloupci pohromadě.</value></data>
+  <data name="Settings_EditRules" xml:space="preserve"><value>Upravit pravidla…</value></data>
+  <data name="Settings_Export" xml:space="preserve"><value>Exportovat…</value></data>
+  <data name="Settings_ExportYourFencesAndRulesTo" xml:space="preserve"><value>Exportujte rámečky a pravidla do souboru a ten pak importujte ve druhém počítači. Položky na ploše a ve složkách uživatele se tam najdou také.</value></data>
+  <data name="Settings_Fences" xml:space="preserve"><value>Rámečky</value></data>
+  <data name="Settings_FencesSnappedOneUnderAnotherForm" xml:space="preserve"><value>Rámečky přichycené pod sebou tvoří sloupec: když jeden sbalíte, ty pod ním se posunou nahoru. Celý sloupec přesunete, když při tažení za záhlaví podržíte Alt.</value></data>
+  <data name="Settings_GoBackToTheUsualTiles" xml:space="preserve"><value>Vrátit se k výchozím dlaždicím</value></data>
+  <data name="Settings_GraphLength" xml:space="preserve"><value>Délka grafu</value></data>
+  <data name="Settings_HideFileExtensions" xml:space="preserve"><value>Skrývat přípony souborů</value></data>
+  <data name="Settings_HoldAltWhileDraggingToMove" xml:space="preserve"><value>Podržením klávesy Alt při tažení přesouváte volně.</value></data>
+  <data name="Settings_HowMuchRecentHistoryTheGraphs" xml:space="preserve"><value>Jak dlouhou historii grafy ukazují.</value></data>
+  <data name="Settings_HowOftenMonitorsTakeNewReadings" xml:space="preserve"><value>Jak často monitory načítají nové údaje. Méně časté načítání spotřebuje o něco méně energie.</value></data>
+  <data name="Settings_Import" xml:space="preserve"><value>Importovat…</value></data>
+  <data name="Settings_KeepStackedFencesTogether" xml:space="preserve"><value>Držet rámečky ve sloupci pohromadě</value></data>
+  <data name="Settings_Layouts" xml:space="preserve"><value>Rozložení</value></data>
+  <data name="Settings_LineFencesUpOnA20" xml:space="preserve"><value>Zarovnává rámečky do mřížky po 20 pixelech.</value></data>
+  <data name="Settings_MonitorToEdit" xml:space="preserve"><value>Upravovaný monitor</value></data>
+  <data name="Settings_MoveToAnotherPC" xml:space="preserve"><value>Přenést do jiného počítače</value></data>
+  <data name="Settings_NetworkAndDiskSpeedsInMbps" xml:space="preserve"><value>Rychlosti sítě a disků v Mb/s jako u internetových tarifů místo MB/s.</value></data>
+  <data name="Settings_NetworkInfoTilesAlsoShowThe" xml:space="preserve"><value>Dlaždice s informacemi o síti ukážou i adresu, kterou vidí internet. Pickets se na ni zeptá služby icanhazip.com společnosti Cloudflare, která vaši adresu uvidí také: když tuto možnost zapnete, když se změní připojení a nejvýše jednou za 15 minut.</value></data>
+  <data name="Settings_NewFilesGoToAFence" xml:space="preserve"><value>Nové soubory přijdou do rámečku podle vašich pravidel.</value></data>
+  <data name="Settings_NewSystemMonitor" xml:space="preserve"><value>Nový monitor systému</value></data>
+  <data name="Settings_NextDesktopProfile" xml:space="preserve"><value>Další profil plochy</value></data>
+  <data name="Settings_NoSavedLayoutsYetPicketsAlso" xml:space="preserve"><value>Zatím žádná uložená rozložení. Pickets také jedno uloží automaticky před většími změnami.</value></data>
+  <data name="Settings_OneOpenFencePerStack" xml:space="preserve"><value>Jeden rozbalený rámeček ve sloupci</value></data>
+  <data name="Settings_OpenFolder" xml:space="preserve"><value>Otevřít složku</value></data>
+  <data name="Settings_OpenRolledUpFencesOnHover" xml:space="preserve"><value>Rozbalovat sbalené rámečky po najetí myší</value></data>
+  <data name="Settings_OpeningAFenceInAStack" xml:space="preserve"><value>Rozbalením jednoho rámečku ve sloupci se ostatní sbalí. Funguje s možností Držet rámečky ve sloupci pohromadě.</value></data>
+  <data name="Settings_Organizing" xml:space="preserve"><value>Uspořádání</value></data>
+  <data name="Settings_PreviewsInsteadOfGenericFileIcons" xml:space="preserve"><value>Náhledy místo obecných ikon souborů.</value></data>
+  <data name="Settings_ReadingsThisPCCantGiveAre" xml:space="preserve"><value>Údaje, které tento počítač neposkytuje, jsou zašedlé. Můžete také kliknout pravým tlačítkem na dlaždici přímo v monitoru.</value></data>
+  <data name="Settings_ReadingsTurnAmberThenRedWhen" xml:space="preserve"><value>Údaje zežloutnou a pak zčervenají, když jsou CPU, GPU nebo paměť vytížené, disk je skoro plný nebo je baterie málo nabitá.</value></data>
+  <data name="Settings_Reset" xml:space="preserve"><value>Obnovit</value></data>
+  <data name="Settings_RestTheMouseOnARolled" xml:space="preserve"><value>Najeďte myší na sbalený rámeček a nahlédněte dovnitř.</value></data>
+  <data name="Settings_Rules" xml:space="preserve"><value>Pravidla</value></data>
+  <data name="Settings_SaveCurrentLayout" xml:space="preserve"><value>Uložit aktuální rozložení…</value></data>
+  <data name="Settings_ShowBudgetInsteadOfBudgetXlsx" xml:space="preserve"><value>Zobrazí „Rozpočet“ místo „Rozpočet.xlsx“.</value></data>
+  <data name="Settings_ShowPictureAndVideoThumbnails" xml:space="preserve"><value>Zobrazovat miniatury obrázků a videí</value></data>
+  <data name="Settings_SnapToAGrid" xml:space="preserve"><value>Přichytávat k mřížce</value></data>
+  <data name="Settings_SnapToScreenEdgesAndOther" xml:space="preserve"><value>Přichytávat k okrajům obrazovky a jiným rámečkům</value></data>
+  <data name="Settings_StartOver" xml:space="preserve"><value>Začít znovu</value></data>
+  <data name="Settings_SwitchToYourNextSetOf" xml:space="preserve"><value>Přepne na další sadu rámečků (profily najdete na stránce Domů).</value></data>
+  <data name="Settings_SystemMonitor" xml:space="preserve"><value>Monitor systému</value></data>
+  <data name="Settings_TheyWorkFromAnyAppEven" xml:space="preserve"><value>Fungují z každé aplikace, i když je Pickets jen v oznamovací oblasti.</value></data>
+  <data name="Settings_Tiles" xml:space="preserve"><value>Dlaždice</value></data>
+  <data name="Settings_UpdateEvery" xml:space="preserve"><value>Interval aktualizace</value></data>
+  <data name="Settings_Updates" xml:space="preserve"><value>Aktualizace</value></data>
+  <data name="Settings_UseCtrlAltShiftOrWin" xml:space="preserve"><value>Použijte Ctrl, Alt, Shift nebo Win a další klávesu.</value></data>
+  <data name="Settings_UseGlobalShortcuts" xml:space="preserve"><value>Používat globální zkratky</value></data>
+  <data name="Settings_UseYourFencesWithoutMinimizingAnything" xml:space="preserve"><value>Používejte rámečky, aniž byste museli něco minimalizovat. Kliknutím do jiného okna nebo klávesou Esc je vrátíte zpět.</value></data>
+  <data name="Settings_WarningColors" xml:space="preserve"><value>Výstražné barvy</value></data>
+  <data name="Settings_YourNormalDesktopIconsComeBack" xml:space="preserve"><value>Vrátí se běžné ikony plochy. Aktuální rozložení se nejdřív uloží.</value></data>
+  <data name="Shortcuts_AddedSystemShortcutS" xml:space="preserve"><value>Přidaní systémoví zástupci: {0}.</value></data>
+  <data name="Shortcuts_CouldNotFindTheFolder" xml:space="preserve"><value>Složku „{0}“ se nepodařilo najít.</value></data>
+  <data name="Shortcuts_TheSystemShortcutsCouldntBeAdded" xml:space="preserve"><value>Systémové zástupce se nepodařilo přidat.
+
+</value></data>
+  <data name="Shortcuts_ThisFolderCantBeReachedSo" xml:space="preserve"><value>Tato složka není dostupná, takže se žádní zástupci nepřidali.</value></data>
+  <data name="Startup_AnotherCopyOfPicketsIsStuck" xml:space="preserve"><value>Jiná kopie Pickets se zasekla a neodpovídá. Pokud ji neukončí ani Správce úloh, restartujte před dalším spuštěním Pickets systém Windows.</value></data>
+  <data name="Startup_PicketsCouldntBringYourDesktopIcons" xml:space="preserve"><value>Pickets nedokáže ikony plochy sám vrátit.
+
+Klikněte pravým tlačítkem na prázdné místo na ploše a zvolte Zobrazit → Zobrazit ikony na ploše.</value></data>
+  <data name="Startup_PicketsCouldntStartTheDetailsAre" xml:space="preserve"><value>Pickets se nepodařilo spustit: {0}
+
+Podrobnosti jsou v protokolu chyb:
+{1}</value></data>
+  <data name="Startup_PicketsIsRunningWhileItRuns" xml:space="preserve"><value>Pickets běží. Položky plochy se teď zobrazují v rámečcích místo běžných ikon.
+
+Pokud chcete zpět normální plochu, ukončete Pickets pomocí ikony v oznamovací oblasti.</value></data>
+  <data name="Startup_UnexpectedErrorUIThreadDetailsWere" xml:space="preserve"><value>Neočekávaná chyba (vlákno rozhraní). Podrobnosti jsou v protokolu.
+</value></data>
+  <data name="Startup_YourDesktopIconsAreBack" xml:space="preserve"><value>Ikony plochy jsou zpět.</value></data>
+  <data name="Tray_CheckForUpdates" xml:space="preserve"><value>Vyhledat aktualizace…</value></data>
+  <data name="Tray_DeleteAllFences" xml:space="preserve"><value>Odstranit všechny rámečky…</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Ukončit</value></data>
+  <data name="Tray_HideAllFences" xml:space="preserve"><value>Skrýt všechny rámečky</value></data>
+  <data name="Tray_NewFolderPortal" xml:space="preserve"><value>Nový portál složky…</value></data>
+  <data name="Tray_NewSystemMonitor" xml:space="preserve"><value>Nový monitor systému</value></data>
+  <data name="Tray_SearchFences" xml:space="preserve"><value>Hledat v rámečcích…</value></data>
+  <data name="Tray_ShowAllFences" xml:space="preserve"><value>Zobrazit všechny rámečky</value></data>
+  <data name="Tray_StillRunningDoubleClickTheTray" xml:space="preserve"><value>Aplikace stále běží. Obnovíte ji poklikáním na ikonu v oznamovací oblasti.</value></data>
+  <data name="Tray_ToggleDesktopIcons" xml:space="preserve"><value>Přepnout ikony plochy</value></data>
+  <data name="Undo_NothingToUndo" xml:space="preserve"><value>Není co vrátit zpět</value></data>
+  <data name="Undo_Undo" xml:space="preserve"><value>Zpět: {0}</value></data>
+  <data name="Undo_Undone" xml:space="preserve"><value>Vráceno zpět: {0}</value></data>
+  <data name="Updates_CheckNow" xml:space="preserve"><value>Zkontrolovat</value></data>
+  <data name="Updates_DownloadingUpdate" xml:space="preserve"><value>Stahuje se aktualizace…</value></data>
+  <data name="Updates_InstallNow" xml:space="preserve"><value>Nainstalovat</value></data>
+  <data name="Updates_Install" xml:space="preserve"><value>Při instalaci se Pickets zavře, aktualizuje a znovu spustí. Rámečky zůstanou zachované.</value></data>
+  <data name="Updates_InstallForEveryone" xml:space="preserve"><value>Při instalaci se Pickets zavře, aktualizuje (Windows požádá o povolení) a znovu spustí. Rámečky zůstanou zachované.</value></data>
+  <data name="Updates_Later" xml:space="preserve"><value>Později</value></data>
+  <data name="Updates_NoReleaseNotes" xml:space="preserve"><value>Žádné poznámky k verzi.</value></data>
+  <data name="Updates_NothingArrivedFromTheServerFor" xml:space="preserve"><value>Ze serveru 60 sekund nic nepřišlo.</value></data>
+  <data name="Updates_OpenDownloadPage" xml:space="preserve"><value>Stránka ke stažení</value></data>
+  <data name="Updates_PicketsIsAvailable" xml:space="preserve"><value>Je k dispozici Pickets {0}</value></data>
+  <data name="Updates_PicketsUpdate" xml:space="preserve"><value>Aktualizace Pickets</value></data>
+  <data name="Updates_SkipThisVersion" xml:space="preserve"><value>Přeskočit tuto verzi</value></data>
+  <data name="Updates_TheDownloadedUpdateDidntMatchIts" xml:space="preserve"><value>Stažená aktualizace neodpovídá zveřejněnému kontrolnímu součtu, takže nebyla nainstalována.</value></data>
+  <data name="Updates_TheUpdateCouldntBeDownloaded" xml:space="preserve"><value>Aktualizaci se nepodařilo stáhnout: </value></data>
+  <data name="Updates_Portable" xml:space="preserve"><value>Tato kopie nebyla nainstalována instalačním programem, takže si novou verzi stáhněte ze stránky vydání.</value></data>
+  <data name="Updates_NoInstaller" xml:space="preserve"><value>Toto vydání nemá pro tuto kopii instalační program, takže si novou verzi stáhněte ze stránky vydání.</value></data>
+  <data name="Updates_ThisReleaseHasNoInstallerForThisPC" xml:space="preserve"><value>Toto vydání nemá instalační program pro tento počítač.</value></data>
+  <data name="Updates_WhatsNew" xml:space="preserve"><value>Co je nového</value></data>
+  <data name="Updates_YouHave" xml:space="preserve"><value>Máte verzi {0}. </value></data>
+  <data name="Welcome_DoubleClickAFencesTitle" xml:space="preserve"><value>Poklikáním na název rámečku</value></data>
+  <data name="Welcome_HideAllFences" xml:space="preserve"><value>Skrýt všechny rámečky</value></data>
+  <data name="Welcome_HidesOrShowsAllFences" xml:space="preserve"><value>skryje nebo zobrazí všechny rámečky.</value></data>
+  <data name="Welcome_Manual" xml:space="preserve"><value>Nastavím si to po svém</value></data>
+  <data name="Welcome_NothingChangesUntilYouSaySo" xml:space="preserve"><value>Bez vašeho svolení se nic nezmění.</value></data>
+  <data name="Welcome_OnTheHomePageHidesOr" xml:space="preserve"><value>na stránce Domů je skryje nebo zobrazí.</value></data>
+  <data name="Welcome_OnTheHomePageSearchesEvery" xml:space="preserve"><value>na stránce Domů prohledá všechny rámečky. </value></data>
+  <data name="Welcome_Organize" xml:space="preserve"><value>Uspořádat plochu za mě</value></data>
+  <data name="Welcome_RightDragOnEmptyDesktop" xml:space="preserve"><value>Tažením pravým tlačítkem po prázdné ploše</value></data>
+  <data name="Welcome_SearchesEveryFence" xml:space="preserve"><value>prohledá všechny rámečky. </value></data>
+  <data name="Welcome_Title" xml:space="preserve"><value>Vítá vás Pickets</value></data>
+  <data name="Welcome_ToDrawANewFenceThen" xml:space="preserve"><value>nakreslíte nový rámeček a pak do něj přetáhněte položky. Tažením levým tlačítkem vyberete položky ve více rámečcích.</value></data>
+  <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>ho sbalíte; najetím myší nahlédnete dovnitř. Kliknutím pravým tlačítkem na název nastavíte barvu, řazení a další.</value></data>
+  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Chcete začít rychleji? Pickets může plochu roztřídit do rámečků Apps, Documents a System. Potom si můžete všechno přeskládat.</value></data>
+  <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Vaše plocha, roztříděná do rámečků.</value></data>
+  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Plocha zůstane, jak je, dokud nedáte položky do rámečku nebo je nenecháte Pickets roztřídit. Od té chvíle se položky plochy zobrazují v rámečcích (co není v jiném rámečku, najdete v rámečku Desktop). Nic se nepřesouvá ani nekopíruje a po ukončení se vrátí běžné ikony plochy.</value></data>
+</root>

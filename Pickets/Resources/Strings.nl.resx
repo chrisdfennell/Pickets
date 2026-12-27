@@ -1,0 +1,746 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language_Name" xml:space="preserve"><value>Nederlands</value></data>
+  <data name="Language_System" xml:space="preserve"><value>Systeemstandaard</value></data>
+  <data name="Language_Label" xml:space="preserve"><value>Taal</value></data>
+  <data name="Language_Restart" xml:space="preserve"><value>Sluit Pickets af en open het opnieuw om deze wijziging toe te passen.</value></data>
+  <data name="Language_Choice" xml:space="preserve"><value>Taal, {0}</value></data>
+  <data name="Nav_Home" xml:space="preserve"><value>Startpagina</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Instellingen</value></data>
+  <data name="Nav_About" xml:space="preserve"><value>Info</value></data>
+  <data name="Nav_Hide" xml:space="preserve"><value>Naar systeemvak</value></data>
+  <data name="Nav_HideHint" xml:space="preserve"><value>Pickets actief houden in het systeemvak</value></data>
+  <data name="Settings_Saved" xml:space="preserve"><value>Wijzigingen worden automatisch opgeslagen.</value></data>
+  <data name="Settings_General" xml:space="preserve"><value>Algemeen</value></data>
+  <data name="Theme_Label" xml:space="preserve"><value>Thema</value></data>
+  <data name="Theme_Hint" xml:space="preserve"><value>Licht of donker uiterlijk voor dit venster, menu’s en vakken. Systeem volgt je Windows-instelling.</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Licht</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Donker</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Systeem</value></data>
+  <data name="Startup_Label" xml:space="preserve"><value>Starten met Windows</value></data>
+  <data name="Startup_Hint" xml:space="preserve"><value>Pickets openen wanneer je je aanmeldt.</value></data>
+  <data name="Peek_Label" xml:space="preserve"><value>Dubbelklikken op het bureaublad om vakken te verbergen</value></data>
+  <data name="Peek_Hint" xml:space="preserve"><value>Dubbelklik op een leeg deel van het bureaublad om alle vakken te verbergen of weer te geven.</value></data>
+  <data name="Icons_Label" xml:space="preserve"><value>Dubbelklikken op het bureaublad om pictogrammen weer te geven</value></data>
+  <data name="Icons_Hint" xml:space="preserve"><value>Hiermee worden ook de bureaubladpictogrammen van Windows achter de vakken weergegeven of verborgen.</value></data>
+  <data name="Tray_Restore" xml:space="preserve"><value>Pickets herstellen</value></data>
+  <data name="App_Version" xml:space="preserve"><value>Versie {0}</value></data>
+  <data name="About_AFreeOpenSourceAppThat" xml:space="preserve"><value>Een gratis opensourceapp die je Windows-bureaublad indeelt in vakken die je kunt verplaatsen en groter of kleiner kunt maken. Je bestanden blijven waar ze zijn; vakken bepalen alleen waar elk item wordt weergegeven.</value></data>
+  <data name="About_ChristopherFennellMITLicenseNotAffiliated" xml:space="preserve"><value>© Christopher Fennell · MIT-licentie · Niet verbonden aan of goedgekeurd door Stardock. “Fences” is een handelsmerk van de betreffende eigenaar.</value></data>
+  <data name="About_CopyASummaryForABug" xml:space="preserve"><value>Een overzicht voor een foutrapport kopiëren: versie, Windows, beeldschermen, instellingen en recente fouten. Je naam en de namen van je vakken worden weggelaten.</value></data>
+  <data name="About_CopyDiagnostics" xml:space="preserve"><value>Diagnostische gegevens kopiëren</value></data>
+  <data name="About_PrivacyPolicy" xml:space="preserve"><value>Privacybeleid</value></data>
+  <data name="About_ReportAProblem" xml:space="preserve"><value>Een probleem melden</value></data>
+  <data name="About_SourceCodeOnGitHub" xml:space="preserve"><value>Broncode op GitHub</value></data>
+  <data name="About_Website" xml:space="preserve"><value>Website</value></data>
+  <data name="About_WelcomeTour" xml:space="preserve"><value>Rondleiding</value></data>
+  <data name="Command_Close" xml:space="preserve"><value>Sluiten</value></data>
+  <data name="Command_Delete" xml:space="preserve"><value>Verwijderen</value></data>
+  <data name="Command_DeleteFence" xml:space="preserve"><value>Vak verwijderen</value></data>
+  <data name="Command_NewFence" xml:space="preserve"><value>Nieuw vak</value></data>
+  <data name="Command_Rename" xml:space="preserve"><value>Naam wijzigen</value></data>
+  <data name="Command_Restore" xml:space="preserve"><value>Herstellen</value></data>
+  <data name="Command_Search" xml:space="preserve"><value>Zoeken in vakken…</value></data>
+  <data name="Command_Undo" xml:space="preserve"><value>Ongedaan maken</value></data>
+  <data name="Count_Fences" xml:space="preserve"><value>{0} vakken</value></data>
+  <data name="Count_Files" xml:space="preserve"><value>{0} bestanden</value></data>
+  <data name="Count_Items" xml:space="preserve"><value>{0} items</value></data>
+  <data name="Count_OneFence" xml:space="preserve"><value>1 vak</value></data>
+  <data name="Count_OneItem" xml:space="preserve"><value>1 item</value></data>
+  <data name="Count_Selected" xml:space="preserve"><value>{0} geselecteerde items</value></data>
+  <data name="Desktop_ControlPanel" xml:space="preserve"><value>Configuratiescherm</value></data>
+  <data name="Desktop_CreateFenceHere" xml:space="preserve"><value>Hier een vak maken</value></data>
+  <data name="Desktop_CreateFolderPortalHere" xml:space="preserve"><value>Hier een mapportaal maken…</value></data>
+  <data name="Desktop_CreateSystemMonitorHere" xml:space="preserve"><value>Hier een systeemmonitor maken</value></data>
+  <data name="Desktop_Network" xml:space="preserve"><value>Netwerk</value></data>
+  <data name="Desktop_RecycleBin" xml:space="preserve"><value>Prullenbak</value></data>
+  <data name="Desktop_ThisPC" xml:space="preserve"><value>Deze pc</value></data>
+  <data name="Desktop_UsersFiles" xml:space="preserve"><value>Gebruikersbestanden</value></data>
+  <data name="Dialog_Cancel" xml:space="preserve"><value>Annuleren</value></data>
+  <data name="Dialog_No" xml:space="preserve"><value>Nee</value></data>
+  <data name="Dialog_OK" xml:space="preserve"><value>OK</value></data>
+  <data name="Dialog_Yes" xml:space="preserve"><value>Ja</value></data>
+  <data name="Fence_ANameCantContainAnyOf" xml:space="preserve"><value>Een naam mag geen van deze tekens bevatten:
+\ / : * ? " &lt; &gt; |</value></data>
+  <data name="Fence_AddRemoveRenameAndReorderTiles" xml:space="preserve"><value>Tegels toevoegen, verwijderen, een andere naam geven en ordenen in Instellingen</value></data>
+  <data name="Fence_AddSystemShortcuts" xml:space="preserve"><value>Systeemsnelkoppelingen toevoegen</value></data>
+  <data name="Fence_AddTab" xml:space="preserve"><value>Tabblad toevoegen</value></data>
+  <data name="Fence_AddTabEllipsis" xml:space="preserve"><value>Tabblad toevoegen…</value></data>
+  <data name="Fence_AddTabLabel" xml:space="preserve"><value>Tabblad toevoegen</value></data>
+  <data name="Fence_AddedSystemItemsToThisFence" xml:space="preserve"><value>Systeemitems aan dit vak toegevoegd.</value></data>
+  <data name="Fence_Amber" xml:space="preserve"><value>Amber</value></data>
+  <data name="Fence_AndMore" xml:space="preserve"><value>
+…en nog {0}</value></data>
+  <data name="Fence_Back" xml:space="preserve"><value>Terug</value></data>
+  <data name="Fence_BackBackspace" xml:space="preserve"><value>Terug (Backspace)</value></data>
+  <data name="Fence_Background" xml:space="preserve"><value>Achtergrond</value></data>
+  <data name="Fence_Blue" xml:space="preserve"><value>Blauw</value></data>
+  <data name="Fence_ChangeFolder" xml:space="preserve"><value>Map wijzigen…</value></data>
+  <data name="Fence_ChooseABackgroundPictureOrVideo" xml:space="preserve"><value>Kies een afbeelding of video als achtergrond</value></data>
+  <data name="Fence_ChooseImageOrVideo" xml:space="preserve"><value>Afbeelding of video kiezen…</value></data>
+  <data name="Fence_ChooseTheFolderThisPortalShows" xml:space="preserve"><value>Kies de map die dit portaal weergeeft</value></data>
+  <data name="Fence_ClickToShowDropTilesHere" xml:space="preserve"><value>Klik om weer te geven · sleep items hierheen om ze naar dit tabblad te verplaatsen · klik met de rechtermuisknop voor opties</value></data>
+  <data name="Fence_Close" xml:space="preserve"><value>Vak sluiten</value></data>
+  <data name="Fence_CloseAll" xml:space="preserve"><value>Alles sluiten</value></data>
+  <data name="Fence_CloseAllIn" xml:space="preserve"><value>Alles in “{0}” sluiten</value></data>
+  <data name="Fence_CloseApps" xml:space="preserve"><value>Wil je {0} sluiten?
+
+{1}
+
+Apps met niet-opgeslagen werk vragen eerst of je het wilt opslaan.</value></data>
+  <data name="Fence_CloseFence" xml:space="preserve"><value>Vak sluiten</value></data>
+  <data name="Fence_CloseFenceReopenItFromThe" xml:space="preserve"><value>Vak sluiten (opnieuw te openen via het Pickets-venster)</value></data>
+  <data name="Fence_CloseTheRunningAppsThisFence" xml:space="preserve"><value>Sluit de actieve apps die vanuit dit vak (of dit tabblad) worden gestart. Elke app vraagt nog steeds of je je werk wilt opslaan</value></data>
+  <data name="Fence_Closed" xml:space="preserve"><value> (gesloten)</value></data>
+  <data name="Fence_CollapseExpand" xml:space="preserve"><value>In-/uitklappen</value></data>
+  <data name="Fence_Color" xml:space="preserve"><value>Kleur</value></data>
+  <data name="Fence_CreateAShortcutOnTheDesktop" xml:space="preserve"><value>Snelkoppeling op het bureaublad maken</value></data>
+  <data name="Fence_Custom" xml:space="preserve"><value>Aangepast…</value></data>
+  <data name="Fence_Darken" xml:space="preserve"><value>Donkerder</value></data>
+  <data name="Fence_DarkenLight" xml:space="preserve"><value>Licht</value></data>
+  <data name="Fence_DateModified" xml:space="preserve"><value>Gewijzigd op</value></data>
+  <data name="Fence_Default" xml:space="preserve"><value>Standaard</value></data>
+  <data name="Fence_DeleteFence" xml:space="preserve"><value>Vak verwijderen…</value></data>
+  <data name="Fence_DeleteRecycleBin" xml:space="preserve"><value>Verwijderen (Prullenbak)</value></data>
+  <data name="Fence_DeleteTab" xml:space="preserve"><value>Tabblad “{0}” verwijderen</value></data>
+  <data name="Fence_DeleteTabItemsMoveToThe" xml:space="preserve"><value>Tabblad verwijderen (items gaan naar het eerste tabblad)</value></data>
+  <data name="Fence_DeleteTabLabel" xml:space="preserve"><value>Tabblad verwijderen</value></data>
+  <data name="Fence_DeleteTheTabItsItemsMove" xml:space="preserve"><value>Wil je het tabblad “{0}” verwijderen?
+
+De items gaan naar het tabblad “{1}”. Er wordt niets van je bureaublad verwijderd.</value></data>
+  <data name="Fence_DragItemsHere" xml:space="preserve"><value>Sleep items hierheen</value></data>
+  <data name="Fence_EditManageFenceRenameSortDelete" xml:space="preserve"><value>Vak bewerken/beheren (naam wijzigen, sorteren, verwijderen…)</value></data>
+  <data name="Fence_EnterANewNameForThis" xml:space="preserve"><value>Voer een nieuwe naam in voor dit vak:</value></data>
+  <data name="Fence_ExtraLarge" xml:space="preserve"><value>Extra groot</value></data>
+  <data name="Fence_FillCropToCover" xml:space="preserve"><value>Opvullen (bijsnijden)</value></data>
+  <data name="Fence_Filter" xml:space="preserve"><value>Filteren…</value></data>
+  <data name="Fence_Fit" xml:space="preserve"><value>Aanpassing</value></data>
+  <data name="Fence_FitShowAll" xml:space="preserve"><value>Passend (alles tonen)</value></data>
+  <data name="Fence_FitToContents" xml:space="preserve"><value>Aanpassen aan inhoud</value></data>
+  <data name="Fence_FoldersCantBeMovedOntoThe" xml:space="preserve"><value>Mappen kunnen niet naar het bureaublad worden verplaatst: maak een snelkoppeling</value></data>
+  <data name="Fence_FrostedGlass" xml:space="preserve"><value>Matglas</value></data>
+  <data name="Fence_Glass20" xml:space="preserve"><value>Glas (20%)</value></data>
+  <data name="Fence_Green" xml:space="preserve"><value>Groen</value></data>
+  <data name="Fence_GrowAndShrinkWithTheItems" xml:space="preserve"><value>Groeit en krimpt mee met de items in het vak. Als je zelf een hoogte kiest, wordt dit uitgeschakeld</value></data>
+  <data name="Fence_High60" xml:space="preserve"><value>Hoog (60%)</value></data>
+  <data name="Fence_IconSize" xml:space="preserve"><value>Pictogramgrootte</value></data>
+  <data name="Fence_Icons" xml:space="preserve"><value>Pictogrammen</value></data>
+  <data name="Fence_InvalidName" xml:space="preserve"><value>Ongeldige naam</value></data>
+  <data name="Fence_Invisible0" xml:space="preserve"><value>Onzichtbaar (0%)</value></data>
+  <data name="Fence_KeepFittedToContents" xml:space="preserve"><value>Altijd aanpassen aan inhoud</value></data>
+  <data name="Fence_Large" xml:space="preserve"><value>Groot</value></data>
+  <data name="Fence_List" xml:space="preserve"><value>Lijst</value></data>
+  <data name="Fence_LockPositionAndSize" xml:space="preserve"><value>Positie en grootte vergrendelen</value></data>
+  <data name="Fence_LockedCantBeMovedOrResized" xml:space="preserve"><value>Vergrendeld: positie en grootte staan vast</value></data>
+  <data name="Fence_Manual" xml:space="preserve"><value>Handmatig</value></data>
+  <data name="Fence_Medium" xml:space="preserve"><value>Gemiddeld</value></data>
+  <data name="Fence_Medium75" xml:space="preserve"><value>Gemiddeld (75%)</value></data>
+  <data name="Fence_Menu" xml:space="preserve"><value>Vakmenu</value></data>
+  <data name="Fence_MoveOneTo" xml:space="preserve"><value>1 item naar {0} verplaatsen</value></data>
+  <data name="Fence_MoveItemsTo" xml:space="preserve"><value>{0} items naar {1} verplaatsen</value></data>
+  <data name="Fence_MoveToFence" xml:space="preserve"><value>Verplaatsen naar vak…</value></data>
+  <data name="Fence_MoveToNewFence" xml:space="preserve"><value>Verplaatsen naar nieuw vak</value></data>
+  <data name="Fence_MoveToTheDesktop" xml:space="preserve"><value>{0} naar het bureaublad verplaatsen</value></data>
+  <data name="Fence_MoveToTheRecycleBinThis" xml:space="preserve"><value>Wil je {0} naar de Prullenbak verplaatsen?
+
+Hiermee verwijder je de bestanden of mappen zelf van je computer, niet alleen uit het vak.</value></data>
+  <data name="Fence_MuteVideoSound" xml:space="preserve"><value>Videogeluid dempen</value></data>
+  <data name="Fence_Name" xml:space="preserve"><value>Naam</value></data>
+  <data name="Fence_NameForTheNewTab" xml:space="preserve"><value>Naam voor het nieuwe tabblad:</value></data>
+  <data name="Fence_NewFence" xml:space="preserve"><value>Nieuw vak…</value></data>
+  <data name="Fence_NewName" xml:space="preserve"><value>Nieuwe naam:</value></data>
+  <data name="Fence_NewNameForThisTab" xml:space="preserve"><value>Nieuwe naam voor dit tabblad:</value></data>
+  <data name="Fence_None" xml:space="preserve"><value>Geen</value></data>
+  <data name="Fence_NoneOfTheAppsInThis" xml:space="preserve"><value>Geen van de apps in dit vak is actief.</value></data>
+  <data name="Fence_Normal" xml:space="preserve"><value>Normaal</value></data>
+  <data name="Fence_NothingMatchesTheFilter" xml:space="preserve"><value>Niets voldoet aan het filter</value></data>
+  <data name="Fence_OneRowPerItemWithIts" xml:space="preserve"><value>Eén rij per item, met grootte en datum</value></data>
+  <data name="Fence_Opaque" xml:space="preserve"><value>Ondoorzichtig</value></data>
+  <data name="Fence_OpenAll" xml:space="preserve"><value>Alles openen</value></data>
+  <data name="Fence_OpenAllIn" xml:space="preserve"><value>Alles in “{0}” openen</value></data>
+  <data name="Fence_OpenAllItems" xml:space="preserve"><value>Wil je alle {0} items openen?</value></data>
+  <data name="Fence_OpenEveryItemInThisFence" xml:space="preserve"><value>Alle items in dit vak (of op dit tabblad) tegelijk openen</value></data>
+  <data name="Fence_OpenFileLocation" xml:space="preserve"><value>Bestandslocatie openen</value></data>
+  <data name="Fence_OpenFolder" xml:space="preserve"><value>Map openen</value></data>
+  <data name="Fence_Opened" xml:space="preserve"><value>Uitgeklapt</value></data>
+  <data name="Fence_PickWhatToShowFenceMenu" xml:space="preserve"><value>Kies wat je wilt weergeven: vakmenu → Tegel toevoegen</value></data>
+  <data name="Fence_PicturesAndVideosJpgJpegPng" xml:space="preserve"><value>Afbeeldingen en video’s|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.webp;*.tif;*.tiff;*.mp4;*.m4v;*.mov;*.wmv;*.avi;*.mkv;*.webm|Afbeeldingen|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.webp;*.tif;*.tiff|Video’s|*.mp4;*.m4v;*.mov;*.wmv;*.avi;*.mkv;*.webm</value></data>
+  <data name="Fence_Pink" xml:space="preserve"><value>Roze</value></data>
+  <data name="Fence_Purple" xml:space="preserve"><value>Paars</value></data>
+  <data name="Fence_QuickLookSpace" xml:space="preserve"><value>Snelle weergave	Spatie</value></data>
+  <data name="Fence_RearrangeItems" xml:space="preserve"><value>Items opnieuw ordenen</value></data>
+  <data name="Fence_Red" xml:space="preserve"><value>Rood</value></data>
+  <data name="Fence_RemoveBackground" xml:space="preserve"><value>Achtergrond verwijderen</value></data>
+  <data name="Fence_RemoveFromFence" xml:space="preserve"><value>Uit vak halen</value></data>
+  <data name="Fence_Rename" xml:space="preserve"><value>Naam van vak wijzigen</value></data>
+  <data name="Fence_RenameEllipsis" xml:space="preserve"><value>Naam wijzigen…</value></data>
+  <data name="Fence_RenameTab" xml:space="preserve"><value>Naam van tabblad wijzigen</value></data>
+  <data name="Fence_RenameTabEllipsis" xml:space="preserve"><value>Naam van tabblad wijzigen…</value></data>
+  <data name="Fence_RenameTabLabel" xml:space="preserve"><value>Naam van tabblad wijzigen</value></data>
+  <data name="Fence_ResizeTheFenceSoAllIts" xml:space="preserve"><value>Maak het vak zo groot dat alle tegels zonder schuiven passen</value></data>
+  <data name="Fence_RollUpOrOpen" xml:space="preserve"><value>In- of uitklappen</value></data>
+  <data name="Fence_RolledUp" xml:space="preserve"><value>Ingeklapt, {0}</value></data>
+  <data name="Fence_ShowInThisPortal" xml:space="preserve"><value>“{0}” in dit portaal weergeven</value></data>
+  <data name="Fence_Showing" xml:space="preserve"><value>{0}
+Weergegeven: {1}</value></data>
+  <data name="Fence_Size" xml:space="preserve"><value>Grootte</value></data>
+  <data name="Fence_Slight90" xml:space="preserve"><value>Licht (90%)</value></data>
+  <data name="Fence_Small" xml:space="preserve"><value>Klein</value></data>
+  <data name="Fence_SortBy" xml:space="preserve"><value>Sorteren op</value></data>
+  <data name="Fence_Stretch" xml:space="preserve"><value>Uitrekken</value></data>
+  <data name="Fence_Strong" xml:space="preserve"><value>Sterk</value></data>
+  <data name="Fence_Tab" xml:space="preserve"><value>Tabblad {0}</value></data>
+  <data name="Fence_TabOf" xml:space="preserve"><value>Tabblad {0}, {1} van {2}, </value></data>
+  <data name="Fence_Teal" xml:space="preserve"><value>Blauwgroen</value></data>
+  <data name="Fence_ThatFileCouldntBeUsedAs" xml:space="preserve"><value>Dit bestand kan niet als achtergrond worden gebruikt.</value></data>
+  <data name="Fence_ThatNameContainsInvalidCharactersFor" xml:space="preserve"><value>De naam bevat tekens die niet zijn toegestaan in een mapnaam. Kies een andere naam.</value></data>
+  <data name="Fence_TheItemCouldntBeRenamed" xml:space="preserve"><value>De naam van het item kan niet worden gewijzigd:
+</value></data>
+  <data name="Fence_TheSelectedItem" xml:space="preserve"><value>het geselecteerde item</value></data>
+  <data name="Fence_TheresAlreadyAnItemCalledThere" xml:space="preserve"><value>Daar staat al een item met de naam “{0}”.</value></data>
+  <data name="Fence_TheseApps" xml:space="preserve"><value>deze {0} apps</value></data>
+  <data name="Fence_DeleteFailed" xml:space="preserve"><value>Deze items zijn niet verwijderd (mogelijk zijn ze in gebruik, zijn er beheerdersrechten nodig of is het verwijderen geannuleerd):
+
+{0}</value></data>
+  <data name="Fence_ThisFence" xml:space="preserve"><value>Dit vak › {0}</value></data>
+  <data name="Fence_ThisFolderCantBeReachedIt" xml:space="preserve"><value>Deze map is niet bereikbaar:
+{0}
+
+De map verschijnt vanzelf weer zodra het station is verbonden (of de map terug is).</value></data>
+  <data name="Fence_ThisFolderIsEmpty" xml:space="preserve"><value>Deze map is leeg</value></data>
+  <data name="Fence_TileSize" xml:space="preserve"><value>Tegelgrootte</value></data>
+  <data name="Fence_TitleSize" xml:space="preserve"><value>Titelgrootte</value></data>
+  <data name="Fence_ToOnlyTakeItemsOutOf" xml:space="preserve"><value>
+
+Wil je items alleen uit een vak halen? Klik er dan met de rechtermuisknop op en kies “Uit vak halen”.</value></data>
+  <data name="Fence_Transparency" xml:space="preserve"><value>Doorzichtigheid</value></data>
+  <data name="Fence_Type" xml:space="preserve"><value>Type</value></data>
+  <data name="Fence_Unavailable" xml:space="preserve"><value> (niet beschikbaar)</value></data>
+  <data name="Fence_VeryHigh40" xml:space="preserve"><value>Zeer hoog (40%)</value></data>
+  <data name="Fence_View" xml:space="preserve"><value>Beeld</value></data>
+  <data name="Fence_WindowTitle" xml:space="preserve"><value>Vak {0}</value></data>
+  <data name="Home_AFenceOfWhatYouOpened" xml:space="preserve"><value>Een vak met wat je onlangs hebt geopend</value></data>
+  <data name="Home_ALiveViewOfAnyFolder" xml:space="preserve"><value>Toont altijd de actuele inhoud van een map</value></data>
+  <data name="Home_AnEmptyFenceAtYourMouse" xml:space="preserve"><value>Een leeg vak bij de muisaanwijzer</value></data>
+  <data name="Home_AutoImportDesktop" xml:space="preserve"><value>Bureaublad importeren</value></data>
+  <data name="Home_DeleteFence" xml:space="preserve"><value>Vak verwijderen…</value></data>
+  <data name="Home_FindAnyItem" xml:space="preserve"><value>Items zoeken</value></data>
+  <data name="Home_LiveCPUGPUMemoryNetworkAnd" xml:space="preserve"><value>Actuele gegevens over CPU, GPU, geheugen, netwerk en meer</value></data>
+  <data name="Home_LocateOnScreen" xml:space="preserve"><value>Aanwijzen op het scherm</value></data>
+  <data name="Home_NewFence" xml:space="preserve"><value>Nieuw vak</value></data>
+  <data name="Home_NewFolderPortal" xml:space="preserve"><value>Nieuw mapportaal</value></data>
+  <data name="Home_QuitPickets" xml:space="preserve"><value>Pickets afsluiten</value></data>
+  <data name="Home_RecentFiles" xml:space="preserve"><value>Recente bestanden</value></data>
+  <data name="Home_RightDragOnEmptyDesktopTo" xml:space="preserve"><value>sleep met de rechtermuisknop op een leeg deel van het bureaublad om een vak te tekenen · dubbelklik op een titel om het vak in te klappen · klik met de rechtermuisknop op een titel voor kleuren, achtergronden en meer.</value></data>
+  <data name="Home_ShowDesktopIcons" xml:space="preserve"><value>Pictogrammen weergeven</value></data>
+  <data name="Home_ShowOrHideWindowsOwnDesktop" xml:space="preserve"><value>De bureaubladpictogrammen van Windows achter de vakken weergeven of verbergen</value></data>
+  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Sorteren in Apps, Documents en System</value></data>
+  <data name="Home_Tips" xml:space="preserve"><value>Tips:</value></data>
+  <data name="Home_YourFences" xml:space="preserve"><value>Je vakken</value></data>
+  <data name="Hotkey_IsAlreadyUsedFor" xml:space="preserve"><value>{0} wordt al gebruikt voor “{1}”.</value></data>
+  <data name="Hub_ClosePickets" xml:space="preserve"><value>Pickets sluiten</value></data>
+  <data name="Hub_Closed" xml:space="preserve"><value> · {0} gesloten</value></data>
+  <data name="Hub_ClosedLabel" xml:space="preserve"><value>Gesloten</value></data>
+  <data name="Hub_DeleteTheSavedLayout" xml:space="preserve"><value>Wil je de opgeslagen indeling “{0}” verwijderen?</value></data>
+  <data name="Hub_DesktopItems" xml:space="preserve"><value> · bureaubladitems: {0}</value></data>
+  <data name="Hub_DiagnosticsCopiedPasteThemIntoYour" xml:space="preserve"><value>De diagnostische gegevens zijn gekopieerd. Plak ze in je foutrapport.
+
+Je gebruikersnaam en pc-naam zijn vervangen en namen van vakken en bestanden zijn weggelaten, maar kijk het nog even na voordat je het deelt.</value></data>
+  <data name="Hub_ExportYourPicketsLayout" xml:space="preserve"><value>Je Pickets-indeling exporteren</value></data>
+  <data name="Hub_FindAnyItem" xml:space="preserve"><value>Items zoeken ({0})</value></data>
+  <data name="Hub_FindAnyItemInAnyFence" xml:space="preserve"><value>Items zoeken in alle vakken</value></data>
+  <data name="Hub_FolderPortal" xml:space="preserve"><value>Mapportaal · {0} · {1}</value></data>
+  <data name="Hub_Hidden" xml:space="preserve"><value>Verborgen</value></data>
+  <data name="Hub_ImportAPicketsLayout" xml:space="preserve"><value>Een Pickets-indeling importeren</value></data>
+  <data name="Hub_ImportLayout" xml:space="preserve"><value>Indeling importeren</value></data>
+  <data name="Hub_Maximize" xml:space="preserve"><value>Maximaliseren</value></data>
+  <data name="Hub_MinimizePicketsToTheTrayOr" xml:space="preserve"><value>Wil je Pickets minimaliseren naar het systeemvak of afsluiten?
+
+Je vakken blijven alleen op het bureaublad zolang Pickets actief is.</value></data>
+  <data name="Hub_MinimizeToTray" xml:space="preserve"><value>Minimaliseren naar systeemvak</value></data>
+  <data name="Hub_PickADifferentShortcut" xml:space="preserve"><value> Kies een andere sneltoets.</value></data>
+  <data name="Hub_PicketsLayout" xml:space="preserve"><value>Pickets-indeling {0:yyyy-MM-dd}</value></data>
+  <data name="Hub_PicketsLayoutJson" xml:space="preserve"><value>Pickets-indeling|*.json</value></data>
+  <data name="Hub_PicketsLayoutJsonAllFiles" xml:space="preserve"><value>Pickets-indeling|*.json|Alle bestanden|*.*</value></data>
+  <data name="Hub_PressAShortcut" xml:space="preserve"><value>Druk op een sneltoets…</value></data>
+  <data name="Hub_RolledUp" xml:space="preserve"><value>Ingeklapt</value></data>
+  <data name="Hub_Sandbox" xml:space="preserve"><value> · sandbox</value></data>
+  <data name="Hub_ShowAllFences" xml:space="preserve"><value>Alle vakken weergeven</value></data>
+  <data name="Hub_Shown" xml:space="preserve"><value>Zichtbaar</value></data>
+  <data name="Hub_SystemMonitor" xml:space="preserve"><value>Systeemmonitor · </value></data>
+  <data name="Hub_Tabs" xml:space="preserve"><value>{0} · {1} tabbladen</value></data>
+  <data name="Hub_ThatFileCouldntBeImported" xml:space="preserve"><value>Dit bestand kan niet worden geïmporteerd:
+</value></data>
+  <data name="Hub_TheDiagnosticsCouldntBeCopied" xml:space="preserve"><value>De diagnostische gegevens kunnen niet worden gekopieerd:
+</value></data>
+  <data name="Hub_TheLayoutCouldntBeExported" xml:space="preserve"><value>De indeling kan niet worden geëxporteerd:
+</value></data>
+  <data name="Hub_KeepNetworkPortals" xml:space="preserve"><value>Deze indeling bevat mapportalen die mappen op andere computers weergeven:
+
+{0}
+
+Als je ze opent, wordt er verbinding gemaakt met die computers. Behoud ze alleen als je die computers kent.
+
+Wil je deze portalen behouden?</value></data>
+  <data name="Import_Summary" xml:space="preserve"><value>Het automatisch importeren is voltooid.
+
+Apps: {0}
+Documents: {1}
+System: {2}</value></data>
+  <data name="Input_Input" xml:space="preserve"><value>Invoer</value></data>
+  <data name="Item_1Byte" xml:space="preserve"><value>1 byte</value></data>
+  <data name="Item_Bytes" xml:space="preserve"><value>{0:N0} bytes</value></data>
+  <data name="Keyboard_ALetterOrNumber" xml:space="preserve"><value>Een letter of cijfer</value></data>
+  <data name="Keyboard_AltWhileDragging" xml:space="preserve"><value>Alt tijdens het slepen</value></data>
+  <data name="Keyboard_Anywhere" xml:space="preserve"><value>Overal</value></data>
+  <data name="Keyboard_ArrowKeysHomeEnd" xml:space="preserve"><value>Pijltoetsen, Home, End</value></data>
+  <data name="Keyboard_BackspaceAltLeft" xml:space="preserve"><value>Backspace, Alt+Pijl-links</value></data>
+  <data name="Keyboard_BiggerOrSmallerIcons" xml:space="preserve"><value>Pictogrammen groter of kleiner maken</value></data>
+  <data name="Keyboard_BringFencesInFrontOfYour" xml:space="preserve"><value>Vakken naar de voorgrond halen (met Esc of een klik ernaast gaan ze weer terug)</value></data>
+  <data name="Keyboard_ClearTheSelection" xml:space="preserve"><value>Selectie opheffen</value></data>
+  <data name="Keyboard_CloseThePreview" xml:space="preserve"><value>Voorbeeld sluiten</value></data>
+  <data name="Keyboard_CtrlDoubleClick" xml:space="preserve"><value>Ctrl+dubbelklikken</value></data>
+  <data name="Keyboard_CtrlMouseWheel" xml:space="preserve"><value>Ctrl+muiswiel</value></data>
+  <data name="Keyboard_DoubleClickAMonitorTile" xml:space="preserve"><value>Dubbelklikken op een monitortegel</value></data>
+  <data name="Keyboard_DoubleClickATitle" xml:space="preserve"><value>Dubbelklikken op een titel</value></data>
+  <data name="Keyboard_DragATitle" xml:space="preserve"><value>Een titel slepen</value></data>
+  <data name="Keyboard_DragOnTheDesktop" xml:space="preserve"><value>Slepen op het bureaublad</value></data>
+  <data name="Keyboard_EscSpace" xml:space="preserve"><value>Esc, spatiebalk</value></data>
+  <data name="Keyboard_F6ShiftF6" xml:space="preserve"><value>F6, Shift+F6</value></data>
+  <data name="Keyboard_HideOrShowAllFences" xml:space="preserve"><value>Alle vakken verbergen of weergeven</value></data>
+  <data name="Keyboard_InAFence" xml:space="preserve"><value>In een vak</value></data>
+  <data name="Keyboard_InASystemMonitor" xml:space="preserve"><value>In een systeemmonitor</value></data>
+  <data name="Keyboard_JumpToTheNextItemStarting" xml:space="preserve"><value>Naar het volgende item gaan dat daarmee begint</value></data>
+  <data name="Keyboard_LeftRightUpDown" xml:space="preserve"><value>Pijltoetsen</value></data>
+  <data name="Keyboard_MenuKey" xml:space="preserve"><value>Menutoets</value></data>
+  <data name="Keyboard_MoveBetweenItems" xml:space="preserve"><value>Tussen items schakelen</value></data>
+  <data name="Keyboard_MoveBetweenTiles" xml:space="preserve"><value>Tussen tegels schakelen</value></data>
+  <data name="Keyboard_MoveFreelyNoSnappingAndOut" xml:space="preserve"><value>Vrij verplaatsen: zonder vastklikken en los van de stapel</value></data>
+  <data name="Keyboard_MoveTheFenceAndTheFences" xml:space="preserve"><value>Het vak verplaatsen (met de vakken in dezelfde stapel)</value></data>
+  <data name="Keyboard_MoveTheSelectedItemsToThe" xml:space="preserve"><value>Geselecteerde items naar de Prullenbak verplaatsen</value></data>
+  <data name="Keyboard_NextOrPreviousFence" xml:space="preserve"><value>Volgend of vorig vak</value></data>
+  <data name="Keyboard_NextOrPreviousTab" xml:space="preserve"><value>Volgend of vorig tabblad</value></data>
+  <data name="Keyboard_OpenAFolderInAPortal" xml:space="preserve"><value>Een map in een portaal openen in Verkenner</value></data>
+  <data name="Keyboard_OpenDetailsForThatReading" xml:space="preserve"><value>Details van die meting openen</value></data>
+  <data name="Keyboard_OpenDetailsTaskManagerTheDrive" xml:space="preserve"><value>Details openen: Taakbeheer, het station of Windows-instellingen</value></data>
+  <data name="Keyboard_OpenTheItem" xml:space="preserve"><value>Het item openen</value></data>
+  <data name="Keyboard_OpenTheSelectedItems" xml:space="preserve"><value>Geselecteerde items openen</value></data>
+  <data name="Keyboard_PressF1InAFenceOr" xml:space="preserve"><value>Druk op F1 in een vak of in het Pickets-venster om deze lijst weer te geven. De sneltoetsen die overal werken, kun je wijzigen in Instellingen.</value></data>
+  <data name="Keyboard_PreviousOrNextItemInThe" xml:space="preserve"><value>Vorig of volgend item in het vak</value></data>
+  <data name="Keyboard_QuickLookALargePreview" xml:space="preserve"><value>Snelle weergave: een groot voorbeeld</value></data>
+  <data name="Keyboard_RemoveTheTile" xml:space="preserve"><value>De tegel verwijderen</value></data>
+  <data name="Keyboard_RenameGraphOnOrOffMove" xml:space="preserve"><value>Naam wijzigen, grafiek aan of uit, tegels verplaatsen, verwijderen of toevoegen</value></data>
+  <data name="Keyboard_RenameTheSelectedItemOrThe" xml:space="preserve"><value>De naam van het geselecteerde item wijzigen (of van het vak, als er niets is geselecteerd)</value></data>
+  <data name="Keyboard_RightClickAMonitorTile" xml:space="preserve"><value>Rechtsklikken op een monitortegel</value></data>
+  <data name="Keyboard_RollTheFenceUpOrOpen" xml:space="preserve"><value>Het vak inklappen of weer uitklappen</value></data>
+  <data name="Keyboard_SearchEveryFence" xml:space="preserve"><value>In alle vakken zoeken</value></data>
+  <data name="Keyboard_SelectEverythingInTheFence" xml:space="preserve"><value>Alles in het vak selecteren</value></data>
+  <data name="Keyboard_SelectItemsAcrossFencesRightDrag" xml:space="preserve"><value>Items in meerdere vakken selecteren (met de rechtermuisknop teken je een nieuw vak)</value></data>
+  <data name="Keyboard_SelectMoreItems" xml:space="preserve"><value>Meer items selecteren</value></data>
+  <data name="Keyboard_ShiftArrowKeys" xml:space="preserve"><value>Shift+pijltoetsen</value></data>
+  <data name="Keyboard_SwitchToTheNextDesktopProfile" xml:space="preserve"><value>Naar het volgende bureaubladprofiel overschakelen</value></data>
+  <data name="Keyboard_TheTilesMenuRenameGraphOn" xml:space="preserve"><value>Het menu van de tegel: naam wijzigen, grafiek aan of uit, verplaatsen, tegel toevoegen</value></data>
+  <data name="Keyboard_ThisList" xml:space="preserve"><value>Deze lijst</value></data>
+  <data name="Keyboard_Title" xml:space="preserve"><value>Sneltoetsen</value></data>
+  <data name="Keyboard_TurnedOffInSettings" xml:space="preserve"><value> (uitgeschakeld in Instellingen)</value></data>
+  <data name="Keyboard_UndoTheLastMoveRemovalTab" xml:space="preserve"><value>De laatste verplaatsing, verwijdering of tabbladwijziging of een verwijderd vak ongedaan maken</value></data>
+  <data name="Keyboard_UpOneFolderInAFolder" xml:space="preserve"><value>Eén map omhoog in een mapportaal</value></data>
+  <data name="Keyboard_WithTheMouse" xml:space="preserve"><value>Met de muis</value></data>
+  <data name="Layout_Automatic" xml:space="preserve"><value>Automatisch opgeslagen · </value></data>
+  <data name="Layout_Details" xml:space="preserve"><value>{0:g} · {1}</value></data>
+  <data name="Layout_ThisFileDoesntContainAPickets" xml:space="preserve"><value>Dit bestand bevat geen Pickets-indeling.</value></data>
+  <data name="Main_AutoImport" xml:space="preserve"><value>Automatisch importeren</value></data>
+  <data name="Main_AutoImportFailed" xml:space="preserve"><value>Automatisch importeren is mislukt:
+</value></data>
+  <data name="Main_BeforeAutoImport" xml:space="preserve"><value>Vóór automatisch importeren</value></data>
+  <data name="Main_BeforeDeletingAllFences" xml:space="preserve"><value>Vóór het verwijderen van alle vakken</value></data>
+  <data name="Main_BeforeRestoring" xml:space="preserve"><value>Vóór het herstellen van “{0}”</value></data>
+  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>Vóór het sorteren van het vak Desktop</value></data>
+  <data name="Main_ChooseAFolderToMirrorAs" xml:space="preserve"><value>Kies de map die het portaal moet weergeven</value></data>
+  <data name="Main_CouldntCheckForUpdates" xml:space="preserve"><value>Kan niet naar updates zoeken:
+</value></data>
+  <data name="Main_DeleteAllFences" xml:space="preserve"><value>Alle vakken verwijderen</value></data>
+  <data name="Main_DeleteAllFencesAndPortalsNothing" xml:space="preserve"><value>Wil je alle vakken en portalen verwijderen?
+
+Er wordt niets van je bureaublad verwijderd: je gewone bureaubladpictogrammen komen terug. Portalen worden verwijderd, maar hun mappen blijven zoals ze zijn.
+
+De huidige indeling wordt eerst opgeslagen, zodat je die kunt terughalen via Instellingen → Indelingen.</value></data>
+  <data name="Main_DeleteFence" xml:space="preserve"><value>Vak “{0}” verwijderen</value></data>
+  <data name="Main_DeleteFenceLabel" xml:space="preserve"><value>Wil je het vak “{0}” verwijderen?
+
+Er wordt niets van je bureaublad verwijderd; de items gaan naar het vak “{1}”.</value></data>
+  <data name="Main_DeleteSystemMonitor" xml:space="preserve"><value>Systeemmonitor “{0}” verwijderen</value></data>
+  <data name="Main_DeleteTheSystemMonitor" xml:space="preserve"><value>Wil je de systeemmonitor “{0}” verwijderen?</value></data>
+  <data name="Main_Fence" xml:space="preserve"><value>Vak</value></data>
+  <data name="Main_IsAlreadyUsedByAnotherApp" xml:space="preserve"><value>{0} wordt al door een andere app gebruikt.</value></data>
+  <data name="Main_IsntAValidShortcut" xml:space="preserve"><value>“{0}” is geen geldige sneltoets.</value></data>
+  <data name="Main_Layout" xml:space="preserve"><value>Indeling {0:m}</value></data>
+  <data name="Main_Move1ItemToANew" xml:space="preserve"><value>1 item naar een nieuw vak verplaatsen</value></data>
+  <data name="Main_MoveItemsToANewFence" xml:space="preserve"><value>{0} items naar een nieuw vak verplaatsen</value></data>
+  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>Items verplaatst uit het vak Desktop: {0}. Aantal vakken waar ze nu in staan: {1}.</value></data>
+  <data name="Main_NameThisLayout" xml:space="preserve"><value>Geef deze indeling een naam:</value></data>
+  <data name="Main_NoDesktopItemsWereFoundTo" xml:space="preserve"><value>Er zijn geen bureaubladitems gevonden om te ordenen.</value></data>
+  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>Voor geen enkel item in het vak Desktop geldt een regel.</value></data>
+  <data name="Main_Portal" xml:space="preserve"><value>Portaal</value></data>
+  <data name="Main_RemovePortal" xml:space="preserve"><value>Portaal “{0}” verwijderen</value></data>
+  <data name="Main_RemovePortalLabel" xml:space="preserve"><value>Portaal verwijderen</value></data>
+  <data name="Main_RemoveThePortalThisOnlyRemoves" xml:space="preserve"><value>Wil je het portaal “{0}” verwijderen?
+
+Alleen het vak wordt verwijderd. Je map blijft bestaan:
+{1}</value></data>
+  <data name="Main_RestoreLayout" xml:space="preserve"><value>Indeling herstellen</value></data>
+  <data name="Main_RestoreFences" xml:space="preserve"><value>Wil je de indeling “{0}” herstellen?
+
+Je huidige vakken worden vervangen door die in deze indeling. Er wordt niets van je bureaublad verwijderd en de huidige indeling wordt eerst opgeslagen, zodat je terug kunt.</value></data>
+  <data name="Main_RestoreFencesAndRules" xml:space="preserve"><value>Wil je de indeling “{0}” herstellen?
+
+Je huidige vakken en je regels voor automatisch ordenen worden vervangen door die in deze indeling. Er wordt niets van je bureaublad verwijderd en de huidige indeling wordt eerst opgeslagen, zodat je terug kunt.</value></data>
+  <data name="Main_SaveLayout" xml:space="preserve"><value>Indeling opslaan</value></data>
+  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Het vak Desktop sorteren</value></data>
+  <data name="Main_MonitorName" xml:space="preserve"><value>Systeem</value></data>
+  <data name="Main_System" xml:space="preserve"><value>Systeem ({0})</value></data>
+  <data name="Main_TheDamagedFileWasKeptAs" xml:space="preserve"><value>
+
+Het beschadigde bestand is bewaard als:
+{0}</value></data>
+  <data name="Main_TheFenceHoldsTheDesktopItem" xml:space="preserve"><value>Het vak “{0}” bevat alle bureaubladitems die niet in een ander vak staan (aantal: {1}). Daarom kan het niet worden verwijderd, maar wel verborgen.
+
+Wil je het verbergen? Het blijft ook na opnieuw opstarten verborgen. De items blijven op je bureaublad: met Ctrl+Alt+F vind je ze nog steeds en via het Pickets-venster (Startpagina) haal je het vak terug.</value></data>
+  <data name="Main_TheLayoutCouldntBeSaved" xml:space="preserve"><value>De indeling kan niet worden opgeslagen:
+</value></data>
+  <data name="Main_TheUpdateCouldntBeStarted" xml:space="preserve"><value>De update kan niet worden gestart:
+</value></data>
+  <data name="Main_YourPicketsSettingsFileCouldntBe" xml:space="preserve"><value>Je instellingenbestand van Pickets kan niet worden gelezen en er is geen back-up. Pickets begint daarom met een nieuwe indeling.</value></data>
+  <data name="Main_YourPicketsSettingsFileWasDamaged" xml:space="preserve"><value>Je instellingenbestand van Pickets was beschadigd. Je vakken zijn hersteld vanuit de laatste back-up.</value></data>
+  <data name="Main_YoureUpToDateVersion" xml:space="preserve"><value>Je bent up-to-date (versie {0}).</value></data>
+  <data name="Monitor_1Core" xml:space="preserve"><value>1 kern</value></data>
+  <data name="Monitor_1Minute" xml:space="preserve"><value>1 minuut</value></data>
+  <data name="Monitor_1Second" xml:space="preserve"><value>1 seconde</value></data>
+  <data name="Monitor_AddRemoveRenameAndReorderThis" xml:space="preserve"><value>Tegels van deze monitor toevoegen, verwijderen, een andere naam geven en ordenen.</value></data>
+  <data name="Monitor_AddTile" xml:space="preserve"><value>Tegel toevoegen</value></data>
+  <data name="Monitor_Added" xml:space="preserve"><value>{0} toegevoegd</value></data>
+  <data name="Monitor_AlmostFull" xml:space="preserve"><value>, bijna helemaal vol</value></data>
+  <data name="Monitor_AsksCloudflaresIcanhazipComForThe" xml:space="preserve"><value>Vraagt icanhazip.com van Cloudflare naar het adres dat op internet zichtbaar is (die dienst ziet je adres ook)</value></data>
+  <data name="Monitor_Bar" xml:space="preserve"><value>Balk</value></data>
+  <data name="Monitor_Battery" xml:space="preserve"><value>Batterij</value></data>
+  <data name="Monitor_CPUCores" xml:space="preserve"><value>CPU-kernen</value></data>
+  <data name="Monitor_ChargeAndTimeLeft" xml:space="preserve"><value>Lading en resterende tijd</value></data>
+  <data name="Monitor_Charging" xml:space="preserve"><value>Wordt opgeladen</value></data>
+  <data name="Monitor_ChooseAMonitorThenAddRemove" xml:space="preserve"><value>Kies een systeemmonitor. Daarna kun je tegels toevoegen, verwijderen, een andere naam geven en ordenen.</value></data>
+  <data name="Monitor_Clock" xml:space="preserve"><value>Klok</value></data>
+  <data name="Monitor_ConnectionNameAndIPAddress" xml:space="preserve"><value>Verbindingsnaam en IP-adres</value></data>
+  <data name="Monitor_DH" xml:space="preserve"><value>{0} d {1} u</value></data>
+  <data name="Monitor_Disk" xml:space="preserve"><value>Schijf {0}</value></data>
+  <data name="Monitor_DiskActivity" xml:space="preserve"><value>Schijfactiviteit</value></data>
+  <data name="Monitor_DiskSpace" xml:space="preserve"><value>Schijfruimte</value></data>
+  <data name="Monitor_DoubleClickForMoreDetails" xml:space="preserve"><value>Dubbelklik voor meer details</value></data>
+  <data name="Monitor_DownloadAndUploadSpeed" xml:space="preserve"><value>Download- en uploadsnelheid</value></data>
+  <data name="Monitor_EditTiles" xml:space="preserve"><value>Tegels bewerken…</value></data>
+  <data name="Monitor_Free" xml:space="preserve"><value>{0} vrij</value></data>
+  <data name="Monitor_FreeOf" xml:space="preserve"><value>{0}, {1} van {2} vrij</value></data>
+  <data name="Monitor_FreeSpaceOnADrive" xml:space="preserve"><value>Vrije ruimte op een station</value></data>
+  <data name="Monitor_Graph" xml:space="preserve"><value>Grafiek</value></data>
+  <data name="Monitor_Graphics" xml:space="preserve"><value>Grafische kaart</value></data>
+  <data name="Monitor_GraphicsProcessorUsage" xml:space="preserve"><value>Gebruik van de grafische processor</value></data>
+  <data name="Monitor_H" xml:space="preserve"><value>{0} u</value></data>
+  <data name="Monitor_HMin" xml:space="preserve"><value>{0} u {1} min</value></data>
+  <data name="Monitor_High" xml:space="preserve"><value>, hoog</value></data>
+  <data name="Monitor_Left" xml:space="preserve"><value>nog {0}</value></data>
+  <data name="Monitor_LessThanAMinute" xml:space="preserve"><value>minder dan een minuut</value></data>
+  <data name="Monitor_LocalAddress" xml:space="preserve"><value>{0}, {1}, lokaal adres {2}</value></data>
+  <data name="Monitor_LogicalCores" xml:space="preserve"><value>{0} logische kernen</value></data>
+  <data name="Monitor_LookingUp" xml:space="preserve"><value>opzoeken…</value></data>
+  <data name="Monitor_Low" xml:space="preserve"><value>, laag</value></data>
+  <data name="Monitor_Memory" xml:space="preserve"><value>Geheugen</value></data>
+  <data name="Monitor_MemoryInUse" xml:space="preserve"><value>Geheugen in gebruik</value></data>
+  <data name="Monitor_Min" xml:space="preserve"><value>{0} min</value></data>
+  <data name="Monitor_Minutes" xml:space="preserve"><value>{0} minuten</value></data>
+  <data name="Monitor_MoveDown" xml:space="preserve"><value>{0} omlaag verplaatsen</value></data>
+  <data name="Monitor_MoveEarlier" xml:space="preserve"><value>Naar voren verplaatsen</value></data>
+  <data name="Monitor_MoveLater" xml:space="preserve"><value>Naar achteren verplaatsen</value></data>
+  <data name="Monitor_MoveUp" xml:space="preserve"><value>{0} omhoog verplaatsen</value></data>
+  <data name="Monitor_NameLeaveEmptyForTheUsual" xml:space="preserve"><value>Naam (laat leeg voor de standaardnaam):</value></data>
+  <data name="Monitor_NearlyFull" xml:space="preserve"><value>, bijna vol</value></data>
+  <data name="Monitor_NetworkInfo" xml:space="preserve"><value>Netwerkinfo</value></data>
+  <data name="Monitor_NoInternetConnection" xml:space="preserve"><value>Geen internetverbinding</value></data>
+  <data name="Monitor_NoTiles" xml:space="preserve"><value>geen tegels</value></data>
+  <data name="Monitor_NotAvailableOnThisPC" xml:space="preserve"><value>niet beschikbaar op deze pc</value></data>
+  <data name="Monitor_NotOnThisPC" xml:space="preserve"><value> (niet op deze pc)</value></data>
+  <data name="Monitor_Of" xml:space="preserve"><value>{0} van {1}</value></data>
+  <data name="Monitor_OfUsed" xml:space="preserve"><value>{0:0}% van {1} gebruikt</value></data>
+  <data name="Monitor_Offline" xml:space="preserve"><value>{0}, offline</value></data>
+  <data name="Monitor_OfflineLabel" xml:space="preserve"><value>Offline</value></data>
+  <data name="Monitor_OnBattery" xml:space="preserve"><value>Op batterij</value></data>
+  <data name="Monitor_OpenDetails" xml:space="preserve"><value>Details openen</value></data>
+  <data name="Monitor_Percent" xml:space="preserve"><value>{0}, {1:0} procent, {2}</value></data>
+  <data name="Monitor_PercentAcrossCoresBusiestPercent" xml:space="preserve"><value>{0}, {1:0} procent over {2} kernen, drukste kern {3:0} procent</value></data>
+  <data name="Monitor_PercentLabel" xml:space="preserve"><value>{0}, {1:0} procent</value></data>
+  <data name="Monitor_PercentUsed" xml:space="preserve"><value>{0}, {1:0} procent gebruikt, {2}</value></data>
+  <data name="Monitor_PluggedIn" xml:space="preserve"><value>Op netstroom</value></data>
+  <data name="Monitor_PressEnterToOpenMoreDetails" xml:space="preserve"><value>Druk op Enter om meer details te openen</value></data>
+  <data name="Monitor_ProcessorUsage" xml:space="preserve"><value>Processorgebruik</value></data>
+  <data name="Monitor_Public" xml:space="preserve"><value>Openbaar: {0}</value></data>
+  <data name="Monitor_PublicAddress" xml:space="preserve"><value>, openbaar adres {0}</value></data>
+  <data name="Monitor_PutTheUsualTilesBackOn" xml:space="preserve"><value>Wil je de standaardtegels van “{0}” terugzetten?
+
+Je eigen tegelnamen en keuzes voor deze monitor gaan verloren.</value></data>
+  <data name="Monitor_RW" xml:space="preserve"><value>L {0} · S {1}</value></data>
+  <data name="Monitor_ReadAndWriteSpeedOfYour" xml:space="preserve"><value>Lees- en schrijfsnelheid van je stations</value></data>
+  <data name="Monitor_ReadingWriting" xml:space="preserve"><value>{0}, lezen {1}, schrijven {2}</value></data>
+  <data name="Monitor_TransferRate" xml:space="preserve"><value>{0}, ontvangen {1}, verzenden {2}</value></data>
+  <data name="Monitor_Remove" xml:space="preserve"><value>{0} verwijderen</value></data>
+  <data name="Monitor_RemoveTile" xml:space="preserve"><value>Tegel verwijderen</value></data>
+  <data name="Monitor_Removed" xml:space="preserve"><value>{0} verwijderd</value></data>
+  <data name="Monitor_Rename" xml:space="preserve"><value>Naam van {0} wijzigen</value></data>
+  <data name="Monitor_RenameTile" xml:space="preserve"><value>Naam van tegel wijzigen…</value></data>
+  <data name="Monitor_RenameTileLabel" xml:space="preserve"><value>Naam van tegel wijzigen</value></data>
+  <data name="Monitor_ResetTiles" xml:space="preserve"><value>Standaardtegels terugzetten</value></data>
+  <data name="Monitor_Seconds" xml:space="preserve"><value>{0} seconden</value></data>
+  <data name="Monitor_ShowBar" xml:space="preserve"><value>Balk weergeven</value></data>
+  <data name="Monitor_ShowFor" xml:space="preserve"><value>{0} weergeven voor {1}</value></data>
+  <data name="Monitor_ShowGraph" xml:space="preserve"><value>Grafiek weergeven</value></data>
+  <data name="Monitor_ShowPublicIP" xml:space="preserve"><value>Openbaar IP-adres weergeven</value></data>
+  <data name="Monitor_ShowSpeedsInBits" xml:space="preserve"><value>Snelheden in bits weergeven</value></data>
+  <data name="Monitor_TimeAndDate" xml:space="preserve"><value>Tijd en datum</value></data>
+  <data name="Monitor_Unavailable" xml:space="preserve"><value>niet beschikbaar</value></data>
+  <data name="Monitor_Up" xml:space="preserve"><value>Tijd actief: {0}</value></data>
+  <data name="Monitor_UsageOfEachProcessorCore" xml:space="preserve"><value>Gebruik van elke processorkern</value></data>
+  <data name="Monitor_VeryHigh" xml:space="preserve"><value>, zeer hoog</value></data>
+  <data name="Monitor_VeryLow" xml:space="preserve"><value>, zeer laag</value></data>
+  <data name="Monitor_WindowTitle" xml:space="preserve"><value>Systeemmonitor {0}</value></data>
+  <data name="Monitor_YouDontHaveASystemMonitor" xml:space="preserve"><value>Je hebt nog geen systeemmonitor. Voeg er een toe met “Nieuwe systeemmonitor”.</value></data>
+  <data name="Portal_AnyTime" xml:space="preserve"><value>Op elk moment</value></data>
+  <data name="Portal_ChangedWithin" xml:space="preserve"><value>Gewijzigd</value></data>
+  <data name="Portal_FileNames" xml:space="preserve"><value>Bestandsnamen</value></data>
+  <data name="Portal_FilterPortal" xml:space="preserve"><value>Portaal filteren</value></data>
+  <data name="Portal_FilterThisPortal" xml:space="preserve"><value>Dit portaal filteren</value></data>
+  <data name="Portal_ForExamplePdfDocxOrScreenshot" xml:space="preserve"><value>Bijvoorbeeld: .pdf .docx  of  schermopname*  of  factuur. Submappen zijn verborgen zolang er een naamfilter is ingesteld.</value></data>
+  <data name="Portal_Last24Hours" xml:space="preserve"><value>Afgelopen 24 uur</value></data>
+  <data name="Portal_Last30Days" xml:space="preserve"><value>Afgelopen 30 dagen</value></data>
+  <data name="Portal_Last7Days" xml:space="preserve"><value>Afgelopen 7 dagen</value></data>
+  <data name="Portal_Last90Days" xml:space="preserve"><value>Afgelopen 90 dagen</value></data>
+  <data name="Portal_LastDays" xml:space="preserve"><value>Afgelopen {0} dagen</value></data>
+  <data name="Portal_LastYear" xml:space="preserve"><value>Afgelopen jaar</value></data>
+  <data name="Portal_Save" xml:space="preserve"><value>Opslaan</value></data>
+  <data name="Portal_ShowEverything" xml:space="preserve"><value>Alles weergeven</value></data>
+  <data name="Portal_ShowOnlySomeOfTheFolders" xml:space="preserve"><value>Geef maar een deel van de map weer, bijvoorbeeld alleen pdf’s of alleen wat nieuw is. Laat beide zoals ze zijn om alles weer te geven.</value></data>
+  <data name="Portal_WindowTitle" xml:space="preserve"><value>Mapportaal {0}</value></data>
+  <data name="Preview_CloseSpaceOrEsc" xml:space="preserve"><value>Sluiten (spatiebalk of Esc)</value></data>
+  <data name="Preview_File" xml:space="preserve"><value>{0}-bestand</value></data>
+  <data name="Preview_FileLabel" xml:space="preserve"><value>Bestand</value></data>
+  <data name="Preview_FolderModified" xml:space="preserve"><value>Map · gewijzigd: {0:g} · {1}</value></data>
+  <data name="Preview_Modified" xml:space="preserve"><value>{0} · {1} · gewijzigd: {2:g} · {3}</value></data>
+  <data name="Preview_Next" xml:space="preserve"><value>Volgende (→)</value></data>
+  <data name="Preview_NoPreviewForThisKindOf" xml:space="preserve"><value>Geen voorbeeld voor dit type bestand. Druk op Enter om het te openen.</value></data>
+  <data name="Preview_Open" xml:space="preserve"><value>Openen</value></data>
+  <data name="Preview_OpenEnter" xml:space="preserve"><value>Openen (Enter)</value></data>
+  <data name="Preview_PlayPause" xml:space="preserve"><value>Afspelen/onderbreken</value></data>
+  <data name="Preview_PressEnterToOpenIt" xml:space="preserve"><value>Druk op Enter om te openen.</value></data>
+  <data name="Preview_PreviewShowsTheFirst256KB" xml:space="preserve"><value>
+
+… (het voorbeeld toont de eerste 256 kB)</value></data>
+  <data name="Preview_Previous" xml:space="preserve"><value>Vorige (←)</value></data>
+  <data name="Preview_Title" xml:space="preserve"><value>Snelle weergave</value></data>
+  <data name="Preview_WindowsItem" xml:space="preserve"><value>Windows-item</value></data>
+  <data name="Profile_At" xml:space="preserve"><value>om {0}</value></data>
+  <data name="Profile_AtOnWeekdays" xml:space="preserve"><value>op werkdagen om {0}</value></data>
+  <data name="Profile_DeleteTheProfileAndItsFence" xml:space="preserve"><value>Wil je het profiel “{0}” en de opstelling van de vakken verwijderen?
+
+Er wordt niets van je bureaublad verwijderd.</value></data>
+  <data name="Profile_GoesToTheNextOne" xml:space="preserve"><value> (met {0} ga je naar de volgende)</value></data>
+  <data name="Profile_IsntATimeUse24Hour" xml:space="preserve"><value>“{0}” is geen tijd. Gebruik de 24-uursnotatie, zoals 9:00 of 17:30.</value></data>
+  <data name="Profile_KeepSeveralFenceArrangementsLikeWork" xml:space="preserve"><value>Bewaar meerdere opstellingen van je vakken, zoals Werk en Thuis, en schakel ertussen</value></data>
+  <data name="Profile_Main" xml:space="preserve"><value>Standaard</value></data>
+  <data name="Profile_MakeAProfile" xml:space="preserve"><value>Een profiel maken…</value></data>
+  <data name="Profile_Name" xml:space="preserve"><value>Naam:</value></data>
+  <data name="Profile_NameYourCurrentFences" xml:space="preserve"><value>Geef je huidige vakken een naam</value></data>
+  <data name="Profile_NewProfile" xml:space="preserve"><value>Nieuw profiel…</value></data>
+  <data name="Profile_NewProfileLabel" xml:space="preserve"><value>Nieuw profiel</value></data>
+  <data name="Profile_Profile" xml:space="preserve"><value>Profiel {0}</value></data>
+  <data name="Profile_Profiles" xml:space="preserve"><value>Profielen</value></data>
+  <data name="Profile_Rename" xml:space="preserve"><value>Naam van “{0}” wijzigen…</value></data>
+  <data name="Profile_RenameProfile" xml:space="preserve"><value>Naam van profiel wijzigen</value></data>
+  <data name="Profile_StartsAsACopyOfYour" xml:space="preserve"><value>“{0}” begint als een kopie van je huidige vakken. Richt het in zoals je wilt; bij het wisselen houdt elk profiel zijn eigen vakken.</value></data>
+  <data name="Profile_SwitchAutomatically" xml:space="preserve"><value>Automatisch overschakelen</value></data>
+  <data name="Profile_SwitchBetweenYourFenceArrangements" xml:space="preserve"><value>Schakelen tussen de opstellingen van je vakken</value></data>
+  <data name="Profile_SwitchToAutomatically" xml:space="preserve"><value>Automatisch overschakelen naar “{0}”</value></data>
+  <data name="Profile_SwitchedToYourFences" xml:space="preserve"><value>Overgeschakeld naar de vakken van “{0}”.</value></data>
+  <data name="Profile_Switches" xml:space="preserve"><value>schakelt in {0}</value></data>
+  <data name="Profile_TheresAlreadyAProfileCalled" xml:space="preserve"><value>Er is al een profiel met de naam “{0}”.</value></data>
+  <data name="Profile_TimeOfDayEG9" xml:space="preserve"><value>Tijdstip, bijvoorbeeld 9:00 of 17:30 (leeg = nooit).
+Weekenden overslaan? Zet er “weekdays” achter: 9:00 weekdays</value></data>
+  <data name="Profile_Work" xml:space="preserve"><value>Werk</value></data>
+  <data name="Rules_AddRule" xml:space="preserve"><value>＋  Regel toevoegen</value></data>
+  <data name="Rules_AnythingElse" xml:space="preserve"><value>Al het andere</value></data>
+  <data name="Rules_AppsAndAppShortcuts" xml:space="preserve"><value>Apps en snelkoppelingen naar apps</value></data>
+  <data name="Rules_AutoOrganizeNewDesktopItemsUsing" xml:space="preserve"><value>Nieuwe bureaubladitems automatisch ordenen met deze regels</value></data>
+  <data name="Rules_AutoOrganizeRules" xml:space="preserve"><value>Regels voor automatisch ordenen</value></data>
+  <data name="Rules_ChooseAnExistingFence" xml:space="preserve"><value>Een bestaand vak kiezen</value></data>
+  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Dagen, bijvoorbeeld 30 (tip: met “Opslaan en Desktop sorteren” pas je de regel ook toe op wat er al staat)</value></data>
+  <data name="Rules_DeleteRule" xml:space="preserve"><value>Regel verwijderen</value></data>
+  <data name="Rules_FenceToPutMatchingItemsIn" xml:space="preserve"><value>Vak voor items waarvoor de regel geldt</value></data>
+  <data name="Rules_FileTypesEGPngJpg" xml:space="preserve"><value>Bestandstypen, bijvoorbeeld .png .jpg .gif</value></data>
+  <data name="Rules_FilesOfType" xml:space="preserve"><value>Bestanden van type…</value></data>
+  <data name="Rules_Folders" xml:space="preserve"><value>Mappen</value></data>
+  <data name="Rules_LargerThanMB" xml:space="preserve"><value>Groter dan (MB)…</value></data>
+  <data name="Rules_MoveDown" xml:space="preserve"><value>Omlaag</value></data>
+  <data name="Rules_MoveUp" xml:space="preserve"><value>Omhoog</value></data>
+  <data name="Rules_NamesEGInvoiceScreenshotAnything" xml:space="preserve"><value>Namen, bijvoorbeeld factuur* schermopname* (* = alles)</value></data>
+  <data name="Rules_NamesLike" xml:space="preserve"><value>Namen zoals…</value></data>
+  <data name="Rules_NeedsANumberOfDaysLike" xml:space="preserve"><value>heeft een aantal dagen nodig, zoals 30</value></data>
+  <data name="Rules_NeedsANumberOfDaysUp" xml:space="preserve"><value>heeft een aantal dagen van maximaal {0} nodig</value></data>
+  <data name="Rules_NeedsASizeInMBLike" xml:space="preserve"><value>heeft een grootte in MB nodig, zoals 100</value></data>
+  <data name="Rules_NeedsASizeInMBUp" xml:space="preserve"><value>heeft een grootte van maximaal {0} MB nodig</value></data>
+  <data name="Rules_NeedsAtLeastOneFileType" xml:space="preserve"><value>heeft minstens één bestandstype nodig, zoals .png of .pdf</value></data>
+  <data name="Rules_NeedsAtLeastOneNameLike" xml:space="preserve"><value>heeft minstens één naam nodig, zoals factuur* of schermopname*</value></data>
+  <data name="Rules_NoFencesYetTypeAName" xml:space="preserve"><value>(nog geen vakken – typ een naam)</value></data>
+  <data name="Rules_NotChangedInDays" xml:space="preserve"><value>Niet gewijzigd in (dagen)…</value></data>
+  <data name="Rules_ResetToDefaults" xml:space="preserve"><value>Standaardregels terugzetten</value></data>
+  <data name="Rules_Rule" xml:space="preserve"><value>Regel {0} {1}.</value></data>
+  <data name="Rules_RuleNeedsAFenceToPut" xml:space="preserve"><value>Regel {0} heeft een vak nodig om items in te plaatsen.</value></data>
+  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Opslaan en Desktop sorteren</value></data>
+  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Slaat de regels op en verplaatst items die al in het vak Desktop staan naar het vak dat de regels aangeven</value></data>
+  <data name="Rules_SizeInMBEG100" xml:space="preserve"><value>Grootte in MB, bijvoorbeeld 100</value></data>
+  <data name="Rules_WhatThisRuleMatches" xml:space="preserve"><value>Waarvoor deze regel geldt</value></data>
+  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>Als er iets nieuws op je bureaublad verschijnt, bepalen deze regels in welk vak het komt. Ze worden van boven naar beneden gecontroleerd en de eerste die klopt, geldt; alles waarvoor geen regel geldt, komt in het vak Desktop. Een vak dat nog niet bestaat, wordt gemaakt.</value></data>
+  <data name="Search_ChooseEnterOpenEscClose" xml:space="preserve"><value>↑↓ kiezen · Enter openen · Esc sluiten</value></data>
+  <data name="Search_NoMatches" xml:space="preserve"><value>Niets gevonden</value></data>
+  <data name="Search_Title" xml:space="preserve"><value>Zoeken in vakken</value></data>
+  <data name="Settings_AddATile" xml:space="preserve"><value>Een tegel toevoegen</value></data>
+  <data name="Settings_AddTile" xml:space="preserve"><value>Toevoegen  ▾</value></data>
+  <data name="Settings_AsksGitHubForNewVersionsAt" xml:space="preserve"><value>Vraagt GitHub bij het opstarten en één keer per dag of er een nieuwe versie is.</value></data>
+  <data name="Settings_AutoOrganizeNewDesktopItems" xml:space="preserve"><value>Nieuwe bureaubladitems automatisch ordenen</value></data>
+  <data name="Settings_BringFencesInFrontOfWindows" xml:space="preserve"><value>Vakken naar de voorgrond halen</value></data>
+  <data name="Settings_CheckForUpdatesAutomatically" xml:space="preserve"><value>Automatisch zoeken naar updates</value></data>
+  <data name="Settings_ChooseWhichFenceAppsFoldersAnd" xml:space="preserve"><value>Kies in welk vak apps, mappen en bestandstypen komen.</value></data>
+  <data name="Settings_ClickTheBoxThenPressThe" xml:space="preserve"><value>Klik in het veld en druk op de nieuwe sneltoets.</value></data>
+  <data name="Settings_CurrentVersion" xml:space="preserve"><value>Huidige versie</value></data>
+  <data name="Settings_DeleteAllFences" xml:space="preserve"><value>Alle vakken verwijderen</value></data>
+  <data name="Settings_DeleteAllFencesEllipsis" xml:space="preserve"><value>Alle vakken verwijderen…</value></data>
+  <data name="Settings_DeleteThisLayout" xml:space="preserve"><value>Deze indeling verwijderen</value></data>
+  <data name="Settings_DragTheWholeStack" xml:space="preserve"><value>De hele stapel slepen</value></data>
+  <data name="Settings_DraggingATitleBarMovesEvery" xml:space="preserve"><value>Als je een titelbalk sleept, beweegt de hele stapel mee; houd Alt ingedrukt om alleen dat ene vak te verplaatsen. Werkt samen met “Gestapelde vakken bij elkaar houden”.</value></data>
+  <data name="Settings_EditRules" xml:space="preserve"><value>Regels bewerken…</value></data>
+  <data name="Settings_Export" xml:space="preserve"><value>Exporteren…</value></data>
+  <data name="Settings_ExportYourFencesAndRulesTo" xml:space="preserve"><value>Exporteer je vakken en regels naar een bestand en importeer dat op de andere pc. Items op je bureaublad en in je gebruikersmappen worden daar ook gevonden.</value></data>
+  <data name="Settings_Fences" xml:space="preserve"><value>Vakken</value></data>
+  <data name="Settings_FencesSnappedOneUnderAnotherForm" xml:space="preserve"><value>Vakken die onder elkaar zijn vastgeklikt, vormen een stapel: als je er een inklapt, schuiven de vakken eronder omhoog. Houd Alt ingedrukt terwijl je een titelbalk sleept om de hele stapel te verplaatsen.</value></data>
+  <data name="Settings_GoBackToTheUsualTiles" xml:space="preserve"><value>Teruggaan naar de standaardtegels</value></data>
+  <data name="Settings_GraphLength" xml:space="preserve"><value>Grafiekperiode</value></data>
+  <data name="Settings_HideFileExtensions" xml:space="preserve"><value>Bestandsextensies verbergen</value></data>
+  <data name="Settings_HoldAltWhileDraggingToMove" xml:space="preserve"><value>Houd Alt ingedrukt tijdens het slepen om vrij te verplaatsen.</value></data>
+  <data name="Settings_HowMuchRecentHistoryTheGraphs" xml:space="preserve"><value>Hoe ver de grafieken terugkijken.</value></data>
+  <data name="Settings_HowOftenMonitorsTakeNewReadings" xml:space="preserve"><value>Hoe vaak systeemmonitors opnieuw meten. Minder vaak verbruikt iets minder stroom.</value></data>
+  <data name="Settings_Import" xml:space="preserve"><value>Importeren…</value></data>
+  <data name="Settings_KeepStackedFencesTogether" xml:space="preserve"><value>Gestapelde vakken bij elkaar houden</value></data>
+  <data name="Settings_Layouts" xml:space="preserve"><value>Indelingen</value></data>
+  <data name="Settings_LineFencesUpOnA20" xml:space="preserve"><value>Vakken uitlijnen op een raster van 20 pixels.</value></data>
+  <data name="Settings_MonitorToEdit" xml:space="preserve"><value>Te bewerken systeemmonitor</value></data>
+  <data name="Settings_MoveToAnotherPC" xml:space="preserve"><value>Overstappen op een andere pc</value></data>
+  <data name="Settings_NetworkAndDiskSpeedsInMbps" xml:space="preserve"><value>Netwerk- en schijfsnelheden in Mbps, zoals bij internetabonnementen, in plaats van MB/s.</value></data>
+  <data name="Settings_NetworkInfoTilesAlsoShowThe" xml:space="preserve"><value>Netwerkinfo-tegels tonen ook het adres dat op internet zichtbaar is. Pickets vraagt dat op bij icanhazip.com van Cloudflare, dat je adres dan ook ziet: wanneer je dit inschakelt, wanneer je verbinding verandert en hooguit elke 15 minuten.</value></data>
+  <data name="Settings_NewFilesGoToAFence" xml:space="preserve"><value>Nieuwe bestanden komen in een vak dat je regels bepalen.</value></data>
+  <data name="Settings_NewSystemMonitor" xml:space="preserve"><value>Nieuwe systeemmonitor</value></data>
+  <data name="Settings_NextDesktopProfile" xml:space="preserve"><value>Volgend bureaubladprofiel</value></data>
+  <data name="Settings_NoSavedLayoutsYetPicketsAlso" xml:space="preserve"><value>Nog geen opgeslagen indelingen. Pickets slaat er ook automatisch een op vóór grote wijzigingen.</value></data>
+  <data name="Settings_OneOpenFencePerStack" xml:space="preserve"><value>Eén open vak per stapel</value></data>
+  <data name="Settings_OpenFolder" xml:space="preserve"><value>Map openen</value></data>
+  <data name="Settings_OpenRolledUpFencesOnHover" xml:space="preserve"><value>Ingeklapte vakken openen bij aanwijzen</value></data>
+  <data name="Settings_OpeningAFenceInAStack" xml:space="preserve"><value>Als je een vak in een stapel opent, klappen de andere in. Werkt samen met “Gestapelde vakken bij elkaar houden”.</value></data>
+  <data name="Settings_Organizing" xml:space="preserve"><value>Ordenen</value></data>
+  <data name="Settings_PreviewsInsteadOfGenericFileIcons" xml:space="preserve"><value>Voorbeelden in plaats van algemene bestandspictogrammen.</value></data>
+  <data name="Settings_ReadingsThisPCCantGiveAre" xml:space="preserve"><value>Metingen die deze pc niet kan leveren, zijn grijs. Je kunt ook met de rechtermuisknop op een tegel van de monitor klikken.</value></data>
+  <data name="Settings_ReadingsTurnAmberThenRedWhen" xml:space="preserve"><value>Metingen worden eerst oranje en dan rood als de CPU, de GPU of het geheugen zwaar wordt belast, een station bijna vol is of de batterij bijna leeg is.</value></data>
+  <data name="Settings_Reset" xml:space="preserve"><value>Terugzetten</value></data>
+  <data name="Settings_RestTheMouseOnARolled" xml:space="preserve"><value>Houd de muis op een ingeklapt vak om erin te kijken.</value></data>
+  <data name="Settings_Rules" xml:space="preserve"><value>Regels</value></data>
+  <data name="Settings_SaveCurrentLayout" xml:space="preserve"><value>Huidige indeling opslaan…</value></data>
+  <data name="Settings_ShowBudgetInsteadOfBudgetXlsx" xml:space="preserve"><value>“Budget” weergeven in plaats van “Budget.xlsx”.</value></data>
+  <data name="Settings_ShowPictureAndVideoThumbnails" xml:space="preserve"><value>Miniaturen van afbeeldingen en video’s weergeven</value></data>
+  <data name="Settings_SnapToAGrid" xml:space="preserve"><value>Uitlijnen op raster</value></data>
+  <data name="Settings_SnapToScreenEdgesAndOther" xml:space="preserve"><value>Vastklikken aan schermranden en andere vakken</value></data>
+  <data name="Settings_StartOver" xml:space="preserve"><value>Opnieuw beginnen</value></data>
+  <data name="Settings_SwitchToYourNextSetOf" xml:space="preserve"><value>Overschakelen naar je volgende set vakken (profielen vind je op de startpagina).</value></data>
+  <data name="Settings_SystemMonitor" xml:space="preserve"><value>Systeemmonitor</value></data>
+  <data name="Settings_TheyWorkFromAnyAppEven" xml:space="preserve"><value>Ze werken vanuit elke app, ook als Pickets in het systeemvak staat.</value></data>
+  <data name="Settings_Tiles" xml:space="preserve"><value>Tegels</value></data>
+  <data name="Settings_UpdateEvery" xml:space="preserve"><value>Meetinterval</value></data>
+  <data name="Settings_Updates" xml:space="preserve"><value>Updates</value></data>
+  <data name="Settings_UseCtrlAltShiftOrWin" xml:space="preserve"><value>Gebruik Ctrl, Alt, Shift of Win met een andere toets.</value></data>
+  <data name="Settings_UseGlobalShortcuts" xml:space="preserve"><value>Algemene sneltoetsen gebruiken</value></data>
+  <data name="Settings_UseYourFencesWithoutMinimizingAnything" xml:space="preserve"><value>Gebruik je vakken zonder iets te minimaliseren. Klik op een ander venster of druk op Esc om ze weer naar de achtergrond te sturen.</value></data>
+  <data name="Settings_WarningColors" xml:space="preserve"><value>Waarschuwingskleuren</value></data>
+  <data name="Settings_YourNormalDesktopIconsComeBack" xml:space="preserve"><value>Je gewone bureaubladpictogrammen komen terug. De huidige indeling wordt eerst opgeslagen.</value></data>
+  <data name="Shortcuts_AddedSystemShortcutS" xml:space="preserve"><value>Toegevoegde systeemsnelkoppelingen: {0}.</value></data>
+  <data name="Shortcuts_CouldNotFindTheFolder" xml:space="preserve"><value>Kan de map “{0}” niet vinden.</value></data>
+  <data name="Shortcuts_TheSystemShortcutsCouldntBeAdded" xml:space="preserve"><value>De systeemsnelkoppelingen kunnen niet worden toegevoegd.
+
+</value></data>
+  <data name="Shortcuts_ThisFolderCantBeReachedSo" xml:space="preserve"><value>Deze map is niet bereikbaar. Er zijn geen snelkoppelingen toegevoegd.</value></data>
+  <data name="Startup_AnotherCopyOfPicketsIsStuck" xml:space="preserve"><value>Pickets is al geopend, maar is vastgelopen en reageert niet. Als Taakbeheer het ook niet kan beëindigen, start je Windows opnieuw op voordat je Pickets weer opent.</value></data>
+  <data name="Startup_PicketsCouldntBringYourDesktopIcons" xml:space="preserve"><value>Pickets kan je bureaubladpictogrammen niet zelf terughalen.
+
+Klik met de rechtermuisknop op een leeg deel van het bureaublad en kies Beeld → Bureaubladpictogrammen weergeven.</value></data>
+  <data name="Startup_PicketsCouldntStartTheDetailsAre" xml:space="preserve"><value>Pickets kan niet worden gestart: {0}
+
+De details staan in het foutenlogboek:
+{1}</value></data>
+  <data name="Startup_PicketsIsRunningWhileItRuns" xml:space="preserve"><value>Pickets is actief. Zolang dat zo is, staan je bureaubladitems in vakken in plaats van als pictogrammen op het bureaublad.
+
+Wil je je gewone bureaublad terug? Sluit Pickets dan af via het pictogram in het systeemvak.</value></data>
+  <data name="Startup_UnexpectedErrorUIThreadDetailsWere" xml:space="preserve"><value>Onverwachte fout (UI-thread). De details zijn vastgelegd.
+</value></data>
+  <data name="Startup_YourDesktopIconsAreBack" xml:space="preserve"><value>Je bureaubladpictogrammen zijn terug.</value></data>
+  <data name="Tray_CheckForUpdates" xml:space="preserve"><value>Zoeken naar updates…</value></data>
+  <data name="Tray_DeleteAllFences" xml:space="preserve"><value>Alle vakken verwijderen…</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Afsluiten</value></data>
+  <data name="Tray_HideAllFences" xml:space="preserve"><value>Alle vakken verbergen</value></data>
+  <data name="Tray_NewFolderPortal" xml:space="preserve"><value>Nieuw mapportaal…</value></data>
+  <data name="Tray_NewSystemMonitor" xml:space="preserve"><value>Nieuwe systeemmonitor</value></data>
+  <data name="Tray_SearchFences" xml:space="preserve"><value>Zoeken in vakken…</value></data>
+  <data name="Tray_ShowAllFences" xml:space="preserve"><value>Alle vakken weergeven</value></data>
+  <data name="Tray_StillRunningDoubleClickTheTray" xml:space="preserve"><value>Nog steeds actief. Dubbelklik op het pictogram in het systeemvak om te herstellen.</value></data>
+  <data name="Tray_ToggleDesktopIcons" xml:space="preserve"><value>Bureaubladpictogrammen aan/uit</value></data>
+  <data name="Undo_NothingToUndo" xml:space="preserve"><value>Niets om ongedaan te maken</value></data>
+  <data name="Undo_Undo" xml:space="preserve"><value>Ongedaan maken: {0}</value></data>
+  <data name="Undo_Undone" xml:space="preserve"><value>Ongedaan gemaakt: {0}</value></data>
+  <data name="Updates_CheckNow" xml:space="preserve"><value>Nu zoeken</value></data>
+  <data name="Updates_DownloadingUpdate" xml:space="preserve"><value>Update downloaden…</value></data>
+  <data name="Updates_InstallNow" xml:space="preserve"><value>Nu installeren</value></data>
+  <data name="Updates_Install" xml:space="preserve"><value>Bij het installeren wordt Pickets gesloten, bijgewerkt en opnieuw gestart. Je vakken blijven behouden.</value></data>
+  <data name="Updates_InstallForEveryone" xml:space="preserve"><value>Bij het installeren wordt Pickets gesloten, bijgewerkt (Windows vraagt om toestemming) en opnieuw gestart. Je vakken blijven behouden.</value></data>
+  <data name="Updates_Later" xml:space="preserve"><value>Later</value></data>
+  <data name="Updates_NoReleaseNotes" xml:space="preserve"><value>Geen releaseopmerkingen.</value></data>
+  <data name="Updates_NothingArrivedFromTheServerFor" xml:space="preserve"><value>Er is 60 seconden lang niets van de server ontvangen.</value></data>
+  <data name="Updates_OpenDownloadPage" xml:space="preserve"><value>Downloadpagina openen</value></data>
+  <data name="Updates_PicketsIsAvailable" xml:space="preserve"><value>Pickets {0} is beschikbaar</value></data>
+  <data name="Updates_PicketsUpdate" xml:space="preserve"><value>Pickets-update</value></data>
+  <data name="Updates_SkipThisVersion" xml:space="preserve"><value>Deze versie overslaan</value></data>
+  <data name="Updates_TheDownloadedUpdateDidntMatchIts" xml:space="preserve"><value>De gedownloade update komt niet overeen met de gepubliceerde controlesom en is daarom niet geïnstalleerd.</value></data>
+  <data name="Updates_TheUpdateCouldntBeDownloaded" xml:space="preserve"><value>De update kan niet worden gedownload: </value></data>
+  <data name="Updates_Portable" xml:space="preserve"><value>Deze kopie is niet met het installatieprogramma geïnstalleerd. Download de nieuwe versie daarom van de downloadpagina.</value></data>
+  <data name="Updates_NoInstaller" xml:space="preserve"><value>De nieuwe versie heeft geen installatieprogramma voor deze kopie. Download de nieuwe versie daarom van de downloadpagina.</value></data>
+  <data name="Updates_ThisReleaseHasNoInstallerForThisPC" xml:space="preserve"><value>Deze versie heeft geen installatieprogramma voor deze pc.</value></data>
+  <data name="Updates_WhatsNew" xml:space="preserve"><value>Wat is er nieuw</value></data>
+  <data name="Updates_YouHave" xml:space="preserve"><value>Je hebt {0}. </value></data>
+  <data name="Welcome_DoubleClickAFencesTitle" xml:space="preserve"><value>Dubbelklik op de titel van een vak</value></data>
+  <data name="Welcome_HideAllFences" xml:space="preserve"><value>Alle vakken verbergen</value></data>
+  <data name="Welcome_HidesOrShowsAllFences" xml:space="preserve"><value>verbergt alle vakken of geeft ze weer.</value></data>
+  <data name="Welcome_Manual" xml:space="preserve"><value>Ik richt het zelf in</value></data>
+  <data name="Welcome_NothingChangesUntilYouSaySo" xml:space="preserve"><value>Er verandert niets totdat jij het zegt.</value></data>
+  <data name="Welcome_OnTheHomePageHidesOr" xml:space="preserve"><value>op de startpagina verbergt ze of geeft ze weer.</value></data>
+  <data name="Welcome_OnTheHomePageSearchesEvery" xml:space="preserve"><value>op de startpagina doorzoekt alle vakken. </value></data>
+  <data name="Welcome_Organize" xml:space="preserve"><value>Mijn bureaublad ordenen</value></data>
+  <data name="Welcome_RightDragOnEmptyDesktop" xml:space="preserve"><value>Sleep met de rechtermuisknop op een leeg deel van het bureaublad</value></data>
+  <data name="Welcome_SearchesEveryFence" xml:space="preserve"><value>doorzoekt alle vakken. </value></data>
+  <data name="Welcome_Title" xml:space="preserve"><value>Welkom bij Pickets</value></data>
+  <data name="Welcome_ToDrawANewFenceThen" xml:space="preserve"><value>om een nieuw vak te tekenen en sleep er dan items in. Met de linkermuisknop selecteer je items in meerdere vakken.</value></data>
+  <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>om het in te klappen; wijs het aan om erin te kijken. Klik met de rechtermuisknop op de titel voor kleur, sorteren en meer.</value></data>
+  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Wil je snel beginnen? Pickets kan je bureaublad sorteren in de vakken Apps, Documents en System. Daarna kun je alles nog anders ordenen.</value></data>
+  <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Je bureaublad, gesorteerd in vakken.</value></data>
+  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Je bureaublad blijft zoals het is totdat je items in een vak zet of Pickets het laat sorteren. Vanaf dan staan je bureaubladitems in vakken (alles wat niet in een ander vak zit, staat in het vak Desktop). Er wordt niets verplaatst of gekopieerd en je gewone bureaubladpictogrammen komen terug als je Pickets afsluit.</value></data>
+</root>

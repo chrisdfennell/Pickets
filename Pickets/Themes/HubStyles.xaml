@@ -38,6 +38,15 @@
             <Trigger Property="Language" Value="zh-Hans">
                 <Setter Property="FontSize" Value="14"/>
             </Trigger>
+            <Trigger Property="Language" Value="zh-Hant">
+                <Setter Property="FontSize" Value="14"/>
+            </Trigger>
+            <Trigger Property="Language" Value="ja">
+                <Setter Property="FontSize" Value="14"/>
+            </Trigger>
+            <Trigger Property="Language" Value="ko">
+                <Setter Property="FontSize" Value="14"/>
+            </Trigger>
         </Style.Triggers>
     </Style>
     <Style x:Key="Hub.TileGlyph" TargetType="TextBlock" BasedOn="{StaticResource Hub.Glyph}">

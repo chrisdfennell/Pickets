@@ -338,6 +338,9 @@ namespace Pickets.UiTests.Specs
         [Theory]
         [InlineData("en-US", 12.5)]
         [InlineData("zh-Hans", 14)]
+        [InlineData("zh-Hant", 14)] // APP-134
+        [InlineData("ja", 14)] // APP-134
+        [InlineData("ko", 14)] // APP-134
         public void General_hint_size_follows_the_displayed_language(string tag, double size)
         {
             Ui.Run(() =>

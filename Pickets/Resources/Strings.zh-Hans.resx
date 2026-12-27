@@ -95,6 +95,7 @@
   <data name="Fence_CreateAShortcutOnTheDesktop" xml:space="preserve"><value>在桌面创建快捷方式</value></data>
   <data name="Fence_Custom" xml:space="preserve"><value>自定义…</value></data>
   <data name="Fence_Darken" xml:space="preserve"><value>调暗</value></data>
+  <data name="Fence_DarkenLight" xml:space="preserve"><value>轻度</value></data>
   <data name="Fence_DateModified" xml:space="preserve"><value>修改日期</value></data>
   <data name="Fence_Default" xml:space="preserve"><value>默认</value></data>
   <data name="Fence_DeleteFence" xml:space="preserve"><value>删除分区…</value></data>
@@ -314,6 +315,7 @@
   <data name="Keyboard_UpOneFolderInAFolder" xml:space="preserve"><value>在文件夹窗口中返回上一级</value></data>
   <data name="Keyboard_WithTheMouse" xml:space="preserve"><value>鼠标操作</value></data>
   <data name="Layout_Automatic" xml:space="preserve"><value>自动保存 · </value></data>
+  <data name="Layout_Details" xml:space="preserve"><value>{0:yyyy年M月d日 h:mm tt} · {1}</value></data>
   <data name="Layout_ThisFileDoesntContainAPickets" xml:space="preserve"><value>该文件不包含 Pickets 布局。</value></data>
   <data name="Main_AutoImport" xml:space="preserve"><value>自动导入</value></data>
   <data name="Main_AutoImportFailed" xml:space="preserve"><value>自动导入失败：&#xA;</value></data>

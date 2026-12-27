@@ -1,0 +1,746 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language_Name" xml:space="preserve"><value>Tiếng Việt</value></data>
+  <data name="Language_System" xml:space="preserve"><value>Mặc định của hệ thống</value></data>
+  <data name="Language_Label" xml:space="preserve"><value>Ngôn ngữ</value></data>
+  <data name="Language_Restart" xml:space="preserve"><value>Thoát rồi mở lại Pickets để áp dụng thay đổi này.</value></data>
+  <data name="Language_Choice" xml:space="preserve"><value>Ngôn ngữ, {0}</value></data>
+  <data name="Nav_Home" xml:space="preserve"><value>Trang chủ</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Cài đặt</value></data>
+  <data name="Nav_About" xml:space="preserve"><value>Giới thiệu</value></data>
+  <data name="Nav_Hide" xml:space="preserve"><value>Ẩn vào khay</value></data>
+  <data name="Nav_HideHint" xml:space="preserve"><value>Để Pickets tiếp tục chạy trong khay hệ thống</value></data>
+  <data name="Settings_Saved" xml:space="preserve"><value>Các thay đổi được lưu tự động.</value></data>
+  <data name="Settings_General" xml:space="preserve"><value>Chung</value></data>
+  <data name="Theme_Label" xml:space="preserve"><value>Chủ đề</value></data>
+  <data name="Theme_Hint" xml:space="preserve"><value>Giao diện sáng hoặc tối cho cửa sổ này, các menu và khung. Chọn Hệ thống để theo cài đặt của Windows.</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Sáng</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Tối</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Hệ thống</value></data>
+  <data name="Startup_Label" xml:space="preserve"><value>Khởi động cùng Windows</value></data>
+  <data name="Startup_Hint" xml:space="preserve"><value>Mở Pickets khi bạn đăng nhập.</value></data>
+  <data name="Peek_Label" xml:space="preserve"><value>Bấm đúp vào màn hình nền để ẩn khung</value></data>
+  <data name="Peek_Hint" xml:space="preserve"><value>Bấm đúp vào chỗ trống trên màn hình nền để ẩn hoặc hiện tất cả khung.</value></data>
+  <data name="Icons_Label" xml:space="preserve"><value>Bấm đúp vào màn hình nền để hiện biểu tượng</value></data>
+  <data name="Icons_Hint" xml:space="preserve"><value>Đồng thời ẩn hoặc hiện các biểu tượng màn hình nền của Windows phía sau khung.</value></data>
+  <data name="Tray_Restore" xml:space="preserve"><value>Khôi phục Pickets</value></data>
+  <data name="App_Version" xml:space="preserve"><value>Phiên bản {0}</value></data>
+  <data name="About_AFreeOpenSourceAppThat" xml:space="preserve"><value>Ứng dụng miễn phí, nguồn mở, giúp sắp xếp màn hình nền Windows thành các khung có thể di chuyển và đổi kích thước. Tệp của bạn vẫn ở nguyên chỗ cũ; khung chỉ quyết định mỗi mục hiện ở đâu.</value></data>
+  <data name="About_ChristopherFennellMITLicenseNotAffiliated" xml:space="preserve"><value>© Christopher Fennell · Giấy phép MIT · Không liên kết với Stardock và không được Stardock bảo trợ. “Fences” là nhãn hiệu của chủ sở hữu tương ứng.</value></data>
+  <data name="About_CopyASummaryForABug" xml:space="preserve"><value>Sao chép bản tóm tắt để báo lỗi: phiên bản, Windows, màn hình, cài đặt và các lỗi gần đây. Không bao gồm tên của bạn và tên các khung.</value></data>
+  <data name="About_CopyDiagnostics" xml:space="preserve"><value>Sao chép thông tin chẩn đoán</value></data>
+  <data name="About_PrivacyPolicy" xml:space="preserve"><value>Chính sách quyền riêng tư</value></data>
+  <data name="About_ReportAProblem" xml:space="preserve"><value>Báo cáo sự cố</value></data>
+  <data name="About_SourceCodeOnGitHub" xml:space="preserve"><value>Mã nguồn trên GitHub</value></data>
+  <data name="About_Website" xml:space="preserve"><value>Trang web</value></data>
+  <data name="About_WelcomeTour" xml:space="preserve"><value>Giới thiệu nhanh</value></data>
+  <data name="Command_Close" xml:space="preserve"><value>Đóng</value></data>
+  <data name="Command_Delete" xml:space="preserve"><value>Xóa</value></data>
+  <data name="Command_DeleteFence" xml:space="preserve"><value>Xóa khung</value></data>
+  <data name="Command_NewFence" xml:space="preserve"><value>Khung mới</value></data>
+  <data name="Command_Rename" xml:space="preserve"><value>Đổi tên</value></data>
+  <data name="Command_Restore" xml:space="preserve"><value>Khôi phục</value></data>
+  <data name="Command_Search" xml:space="preserve"><value>Tìm trong khung…</value></data>
+  <data name="Command_Undo" xml:space="preserve"><value>Hoàn tác</value></data>
+  <data name="Count_Fences" xml:space="preserve"><value>{0} khung</value></data>
+  <data name="Count_Files" xml:space="preserve"><value>{0} tệp</value></data>
+  <data name="Count_Items" xml:space="preserve"><value>{0} mục</value></data>
+  <data name="Count_OneFence" xml:space="preserve"><value>1 khung</value></data>
+  <data name="Count_OneItem" xml:space="preserve"><value>1 mục</value></data>
+  <data name="Count_Selected" xml:space="preserve"><value>{0} mục đã chọn</value></data>
+  <data name="Desktop_ControlPanel" xml:space="preserve"><value>Panel điều khiển</value></data>
+  <data name="Desktop_CreateFenceHere" xml:space="preserve"><value>Tạo khung tại đây</value></data>
+  <data name="Desktop_CreateFolderPortalHere" xml:space="preserve"><value>Tạo khung thư mục tại đây…</value></data>
+  <data name="Desktop_CreateSystemMonitorHere" xml:space="preserve"><value>Tạo trình theo dõi hệ thống tại đây</value></data>
+  <data name="Desktop_Network" xml:space="preserve"><value>Mạng</value></data>
+  <data name="Desktop_RecycleBin" xml:space="preserve"><value>Thùng rác</value></data>
+  <data name="Desktop_ThisPC" xml:space="preserve"><value>PC này</value></data>
+  <data name="Desktop_UsersFiles" xml:space="preserve"><value>Tệp của người dùng</value></data>
+  <data name="Dialog_Cancel" xml:space="preserve"><value>Hủy</value></data>
+  <data name="Dialog_No" xml:space="preserve"><value>Không</value></data>
+  <data name="Dialog_OK" xml:space="preserve"><value>OK</value></data>
+  <data name="Dialog_Yes" xml:space="preserve"><value>Có</value></data>
+  <data name="Fence_ANameCantContainAnyOf" xml:space="preserve"><value>Tên không được chứa bất kỳ ký tự nào sau đây:
+\ / : * ? " &lt; &gt; |</value></data>
+  <data name="Fence_AddRemoveRenameAndReorderTiles" xml:space="preserve"><value>Thêm, gỡ, đổi tên và sắp xếp lại các ô trong Cài đặt</value></data>
+  <data name="Fence_AddSystemShortcuts" xml:space="preserve"><value>Thêm lối tắt hệ thống</value></data>
+  <data name="Fence_AddTab" xml:space="preserve"><value>Thêm tab</value></data>
+  <data name="Fence_AddTabEllipsis" xml:space="preserve"><value>Thêm tab…</value></data>
+  <data name="Fence_AddTabLabel" xml:space="preserve"><value>Thêm tab</value></data>
+  <data name="Fence_AddedSystemItemsToThisFence" xml:space="preserve"><value>Đã thêm các mục hệ thống vào khung này.</value></data>
+  <data name="Fence_Amber" xml:space="preserve"><value>Hổ phách</value></data>
+  <data name="Fence_AndMore" xml:space="preserve"><value>
+…và {0} mục khác</value></data>
+  <data name="Fence_Back" xml:space="preserve"><value>Quay lại</value></data>
+  <data name="Fence_BackBackspace" xml:space="preserve"><value>Quay lại (Backspace)</value></data>
+  <data name="Fence_Background" xml:space="preserve"><value>Nền</value></data>
+  <data name="Fence_Blue" xml:space="preserve"><value>Xanh dương</value></data>
+  <data name="Fence_ChangeFolder" xml:space="preserve"><value>Đổi thư mục…</value></data>
+  <data name="Fence_ChooseABackgroundPictureOrVideo" xml:space="preserve"><value>Chọn ảnh hoặc video làm nền</value></data>
+  <data name="Fence_ChooseImageOrVideo" xml:space="preserve"><value>Chọn ảnh hoặc video…</value></data>
+  <data name="Fence_ChooseTheFolderThisPortalShows" xml:space="preserve"><value>Chọn thư mục để hiện trong khung này</value></data>
+  <data name="Fence_ClickToShowDropTilesHere" xml:space="preserve"><value>Bấm để hiện · thả ô vào đây để chuyển sang tab này · bấm chuột phải để xem tùy chọn</value></data>
+  <data name="Fence_Close" xml:space="preserve"><value>Đóng khung</value></data>
+  <data name="Fence_CloseAll" xml:space="preserve"><value>Đóng tất cả</value></data>
+  <data name="Fence_CloseAllIn" xml:space="preserve"><value>Đóng tất cả trong “{0}”</value></data>
+  <data name="Fence_CloseApps" xml:space="preserve"><value>Đóng {0}?
+
+{1}
+
+Ứng dụng nào còn nội dung chưa lưu sẽ hỏi bạn có muốn lưu trước không.</value></data>
+  <data name="Fence_CloseFence" xml:space="preserve"><value>Đóng khung</value></data>
+  <data name="Fence_CloseFenceReopenItFromThe" xml:space="preserve"><value>Đóng khung (mở lại từ cửa sổ Pickets)</value></data>
+  <data name="Fence_CloseTheRunningAppsThisFence" xml:space="preserve"><value>Đóng các ứng dụng đang chạy được mở từ khung này (hoặc tab này). Mỗi ứng dụng vẫn hỏi bạn có muốn lưu không</value></data>
+  <data name="Fence_Closed" xml:space="preserve"><value> (đã đóng)</value></data>
+  <data name="Fence_CollapseExpand" xml:space="preserve"><value>Thu gọn / Mở rộng</value></data>
+  <data name="Fence_Color" xml:space="preserve"><value>Màu</value></data>
+  <data name="Fence_CreateAShortcutOnTheDesktop" xml:space="preserve"><value>Tạo lối tắt trên màn hình nền</value></data>
+  <data name="Fence_Custom" xml:space="preserve"><value>Tùy chỉnh…</value></data>
+  <data name="Fence_Darken" xml:space="preserve"><value>Làm tối</value></data>
+  <data name="Fence_DarkenLight" xml:space="preserve"><value>Nhẹ</value></data>
+  <data name="Fence_DateModified" xml:space="preserve"><value>Ngày sửa đổi</value></data>
+  <data name="Fence_Default" xml:space="preserve"><value>Mặc định</value></data>
+  <data name="Fence_DeleteFence" xml:space="preserve"><value>Xóa khung…</value></data>
+  <data name="Fence_DeleteRecycleBin" xml:space="preserve"><value>Xóa (vào Thùng rác)</value></data>
+  <data name="Fence_DeleteTab" xml:space="preserve"><value>Xóa tab “{0}”</value></data>
+  <data name="Fence_DeleteTabItemsMoveToThe" xml:space="preserve"><value>Xóa tab (các mục chuyển sang tab đầu tiên)</value></data>
+  <data name="Fence_DeleteTabLabel" xml:space="preserve"><value>Xóa tab</value></data>
+  <data name="Fence_DeleteTheTabItsItemsMove" xml:space="preserve"><value>Xóa tab “{0}”?
+
+Các mục trong đó sẽ chuyển sang tab “{1}”. Không có gì bị xóa khỏi màn hình nền.</value></data>
+  <data name="Fence_DragItemsHere" xml:space="preserve"><value>Kéo các mục vào đây</value></data>
+  <data name="Fence_EditManageFenceRenameSortDelete" xml:space="preserve"><value>Chỉnh sửa / quản lý khung (đổi tên, sắp xếp, xóa…)</value></data>
+  <data name="Fence_EnterANewNameForThis" xml:space="preserve"><value>Nhập tên mới cho khung này:</value></data>
+  <data name="Fence_ExtraLarge" xml:space="preserve"><value>Cực lớn</value></data>
+  <data name="Fence_FillCropToCover" xml:space="preserve"><value>Lấp đầy (cắt bớt cho kín)</value></data>
+  <data name="Fence_Filter" xml:space="preserve"><value>Lọc…</value></data>
+  <data name="Fence_Fit" xml:space="preserve"><value>Cách hiển thị</value></data>
+  <data name="Fence_FitShowAll" xml:space="preserve"><value>Vừa khít (hiện hết)</value></data>
+  <data name="Fence_FitToContents" xml:space="preserve"><value>Vừa với nội dung</value></data>
+  <data name="Fence_FoldersCantBeMovedOntoThe" xml:space="preserve"><value>Không thể chuyển thư mục ra màn hình nền: hãy dùng “Tạo lối tắt trên màn hình nền”</value></data>
+  <data name="Fence_FrostedGlass" xml:space="preserve"><value>Kính mờ</value></data>
+  <data name="Fence_Glass20" xml:space="preserve"><value>Kính (20%)</value></data>
+  <data name="Fence_Green" xml:space="preserve"><value>Xanh lục</value></data>
+  <data name="Fence_GrowAndShrinkWithTheItems" xml:space="preserve"><value>Giãn ra và thu lại theo các mục bên trong. Tự chỉnh chiều cao sẽ tắt tính năng này</value></data>
+  <data name="Fence_High60" xml:space="preserve"><value>Cao (60%)</value></data>
+  <data name="Fence_IconSize" xml:space="preserve"><value>Cỡ biểu tượng</value></data>
+  <data name="Fence_Icons" xml:space="preserve"><value>Biểu tượng</value></data>
+  <data name="Fence_InvalidName" xml:space="preserve"><value>Tên không hợp lệ</value></data>
+  <data name="Fence_Invisible0" xml:space="preserve"><value>Vô hình (0%)</value></data>
+  <data name="Fence_KeepFittedToContents" xml:space="preserve"><value>Luôn vừa với nội dung</value></data>
+  <data name="Fence_Large" xml:space="preserve"><value>Lớn</value></data>
+  <data name="Fence_List" xml:space="preserve"><value>Danh sách</value></data>
+  <data name="Fence_LockPositionAndSize" xml:space="preserve"><value>Khóa vị trí và kích thước</value></data>
+  <data name="Fence_LockedCantBeMovedOrResized" xml:space="preserve"><value>Đã khóa: không thể di chuyển hoặc đổi kích thước</value></data>
+  <data name="Fence_Manual" xml:space="preserve"><value>Thủ công</value></data>
+  <data name="Fence_Medium" xml:space="preserve"><value>Vừa</value></data>
+  <data name="Fence_Medium75" xml:space="preserve"><value>Trung bình (75%)</value></data>
+  <data name="Fence_Menu" xml:space="preserve"><value>Menu của khung</value></data>
+  <data name="Fence_MoveOneTo" xml:space="preserve"><value>Chuyển 1 mục đến {0}</value></data>
+  <data name="Fence_MoveItemsTo" xml:space="preserve"><value>Chuyển {0} mục đến {1}</value></data>
+  <data name="Fence_MoveToFence" xml:space="preserve"><value>Chuyển đến khung…</value></data>
+  <data name="Fence_MoveToNewFence" xml:space="preserve"><value>Chuyển đến khung mới</value></data>
+  <data name="Fence_MoveToTheDesktop" xml:space="preserve"><value>Chuyển {0} ra màn hình nền</value></data>
+  <data name="Fence_MoveToTheRecycleBinThis" xml:space="preserve"><value>Chuyển {0} vào Thùng rác?
+
+Thao tác này xóa chính tệp hoặc thư mục đó khỏi máy tính, chứ không chỉ khỏi khung.</value></data>
+  <data name="Fence_MuteVideoSound" xml:space="preserve"><value>Tắt tiếng video</value></data>
+  <data name="Fence_Name" xml:space="preserve"><value>Tên</value></data>
+  <data name="Fence_NameForTheNewTab" xml:space="preserve"><value>Tên tab mới:</value></data>
+  <data name="Fence_NewFence" xml:space="preserve"><value>Khung mới…</value></data>
+  <data name="Fence_NewName" xml:space="preserve"><value>Tên mới:</value></data>
+  <data name="Fence_NewNameForThisTab" xml:space="preserve"><value>Tên mới cho tab này:</value></data>
+  <data name="Fence_None" xml:space="preserve"><value>Không có</value></data>
+  <data name="Fence_NoneOfTheAppsInThis" xml:space="preserve"><value>Không có ứng dụng nào trong khung này đang chạy.</value></data>
+  <data name="Fence_Normal" xml:space="preserve"><value>Bình thường</value></data>
+  <data name="Fence_NothingMatchesTheFilter" xml:space="preserve"><value>Không có mục nào khớp với bộ lọc</value></data>
+  <data name="Fence_OneRowPerItemWithIts" xml:space="preserve"><value>Mỗi mục một hàng, kèm kích thước và ngày</value></data>
+  <data name="Fence_Opaque" xml:space="preserve"><value>Đục</value></data>
+  <data name="Fence_OpenAll" xml:space="preserve"><value>Mở tất cả</value></data>
+  <data name="Fence_OpenAllIn" xml:space="preserve"><value>Mở tất cả trong “{0}”</value></data>
+  <data name="Fence_OpenAllItems" xml:space="preserve"><value>Mở tất cả {0} mục?</value></data>
+  <data name="Fence_OpenEveryItemInThisFence" xml:space="preserve"><value>Mở cùng lúc mọi mục trong khung này (hoặc tab này)</value></data>
+  <data name="Fence_OpenFileLocation" xml:space="preserve"><value>Mở vị trí tệp</value></data>
+  <data name="Fence_OpenFolder" xml:space="preserve"><value>Mở thư mục</value></data>
+  <data name="Fence_Opened" xml:space="preserve"><value>Đã mở ra</value></data>
+  <data name="Fence_PickWhatToShowFenceMenu" xml:space="preserve"><value>Chọn nội dung cần hiện: menu của khung → Thêm ô</value></data>
+  <data name="Fence_PicturesAndVideosJpgJpegPng" xml:space="preserve"><value>Ảnh và video|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.webp;*.tif;*.tiff;*.mp4;*.m4v;*.mov;*.wmv;*.avi;*.mkv;*.webm|Ảnh|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.webp;*.tif;*.tiff|Video|*.mp4;*.m4v;*.mov;*.wmv;*.avi;*.mkv;*.webm</value></data>
+  <data name="Fence_Pink" xml:space="preserve"><value>Hồng</value></data>
+  <data name="Fence_Purple" xml:space="preserve"><value>Tím</value></data>
+  <data name="Fence_QuickLookSpace" xml:space="preserve"><value>Xem nhanh	Phím cách</value></data>
+  <data name="Fence_RearrangeItems" xml:space="preserve"><value>Sắp xếp lại các mục</value></data>
+  <data name="Fence_Red" xml:space="preserve"><value>Đỏ</value></data>
+  <data name="Fence_RemoveBackground" xml:space="preserve"><value>Bỏ nền</value></data>
+  <data name="Fence_RemoveFromFence" xml:space="preserve"><value>Bỏ khỏi khung</value></data>
+  <data name="Fence_Rename" xml:space="preserve"><value>Đổi tên khung</value></data>
+  <data name="Fence_RenameEllipsis" xml:space="preserve"><value>Đổi tên…</value></data>
+  <data name="Fence_RenameTab" xml:space="preserve"><value>Đổi tên tab</value></data>
+  <data name="Fence_RenameTabEllipsis" xml:space="preserve"><value>Đổi tên tab…</value></data>
+  <data name="Fence_RenameTabLabel" xml:space="preserve"><value>Đổi tên tab</value></data>
+  <data name="Fence_ResizeTheFenceSoAllIts" xml:space="preserve"><value>Đổi kích thước khung để thấy hết các ô mà không cần cuộn</value></data>
+  <data name="Fence_RollUpOrOpen" xml:space="preserve"><value>Thu gọn hoặc mở ra</value></data>
+  <data name="Fence_RolledUp" xml:space="preserve"><value>Đã thu gọn, {0}</value></data>
+  <data name="Fence_ShowInThisPortal" xml:space="preserve"><value>Hiện “{0}” trong khung này</value></data>
+  <data name="Fence_Showing" xml:space="preserve"><value>{0}
+Đang hiện: {1}</value></data>
+  <data name="Fence_Size" xml:space="preserve"><value>Kích thước</value></data>
+  <data name="Fence_Slight90" xml:space="preserve"><value>Thấp (90%)</value></data>
+  <data name="Fence_Small" xml:space="preserve"><value>Nhỏ</value></data>
+  <data name="Fence_SortBy" xml:space="preserve"><value>Sắp xếp theo</value></data>
+  <data name="Fence_Stretch" xml:space="preserve"><value>Kéo giãn</value></data>
+  <data name="Fence_Strong" xml:space="preserve"><value>Mạnh</value></data>
+  <data name="Fence_Tab" xml:space="preserve"><value>Tab {0}</value></data>
+  <data name="Fence_TabOf" xml:space="preserve"><value>Tab {0}, {1} trên {2}, </value></data>
+  <data name="Fence_Teal" xml:space="preserve"><value>Xanh mòng két</value></data>
+  <data name="Fence_ThatFileCouldntBeUsedAs" xml:space="preserve"><value>Không thể dùng tệp đó làm nền.</value></data>
+  <data name="Fence_ThatNameContainsInvalidCharactersFor" xml:space="preserve"><value>Tên đó có ký tự không dùng được cho thư mục. Vui lòng chọn tên khác.</value></data>
+  <data name="Fence_TheItemCouldntBeRenamed" xml:space="preserve"><value>Không thể đổi tên mục này:
+</value></data>
+  <data name="Fence_TheSelectedItem" xml:space="preserve"><value>mục đã chọn</value></data>
+  <data name="Fence_TheresAlreadyAnItemCalledThere" xml:space="preserve"><value>Ở đó đã có mục tên là “{0}”.</value></data>
+  <data name="Fence_TheseApps" xml:space="preserve"><value>{0} ứng dụng này</value></data>
+  <data name="Fence_DeleteFailed" xml:space="preserve"><value>Không thể xóa các mục sau (có thể chúng đang được dùng, cần quyền quản trị viên hoặc thao tác xóa đã bị hủy):
+
+{0}</value></data>
+  <data name="Fence_ThisFence" xml:space="preserve"><value>Khung này › {0}</value></data>
+  <data name="Fence_ThisFolderCantBeReachedIt" xml:space="preserve"><value>Không thể truy cập thư mục này:
+{0}
+
+Thư mục sẽ tự hiện lại khi ổ đĩa được kết nối (hoặc khi thư mục có trở lại).</value></data>
+  <data name="Fence_ThisFolderIsEmpty" xml:space="preserve"><value>Thư mục này trống</value></data>
+  <data name="Fence_TileSize" xml:space="preserve"><value>Cỡ ô</value></data>
+  <data name="Fence_TitleSize" xml:space="preserve"><value>Cỡ tiêu đề</value></data>
+  <data name="Fence_ToOnlyTakeItemsOutOf" xml:space="preserve"><value>
+
+Nếu chỉ muốn lấy các mục ra khỏi khung, hãy bấm chuột phải rồi chọn “Bỏ khỏi khung”.</value></data>
+  <data name="Fence_Transparency" xml:space="preserve"><value>Độ trong suốt</value></data>
+  <data name="Fence_Type" xml:space="preserve"><value>Loại</value></data>
+  <data name="Fence_Unavailable" xml:space="preserve"><value> (không khả dụng)</value></data>
+  <data name="Fence_VeryHigh40" xml:space="preserve"><value>Rất cao (40%)</value></data>
+  <data name="Fence_View" xml:space="preserve"><value>Xem</value></data>
+  <data name="Fence_WindowTitle" xml:space="preserve"><value>Khung {0}</value></data>
+  <data name="Home_AFenceOfWhatYouOpened" xml:space="preserve"><value>Khung gồm những mục bạn mở gần đây</value></data>
+  <data name="Home_ALiveViewOfAnyFolder" xml:space="preserve"><value>Xem trực tiếp một thư mục bất kỳ</value></data>
+  <data name="Home_AnEmptyFenceAtYourMouse" xml:space="preserve"><value>Khung trống tại vị trí con trỏ chuột</value></data>
+  <data name="Home_AutoImportDesktop" xml:space="preserve"><value>Tự động nhập màn hình nền</value></data>
+  <data name="Home_DeleteFence" xml:space="preserve"><value>Xóa khung…</value></data>
+  <data name="Home_FindAnyItem" xml:space="preserve"><value>Tìm mục bất kỳ</value></data>
+  <data name="Home_LiveCPUGPUMemoryNetworkAnd" xml:space="preserve"><value>CPU, GPU, bộ nhớ, mạng và nhiều thông tin khác theo thời gian thực</value></data>
+  <data name="Home_LocateOnScreen" xml:space="preserve"><value>Tìm vị trí trên màn hình</value></data>
+  <data name="Home_NewFence" xml:space="preserve"><value>Khung mới</value></data>
+  <data name="Home_NewFolderPortal" xml:space="preserve"><value>Khung thư mục mới</value></data>
+  <data name="Home_QuitPickets" xml:space="preserve"><value>Thoát Pickets</value></data>
+  <data name="Home_RecentFiles" xml:space="preserve"><value>Tệp gần đây</value></data>
+  <data name="Home_RightDragOnEmptyDesktopTo" xml:space="preserve"><value>kéo bằng chuột phải trên màn hình nền trống để vẽ khung · bấm đúp vào tiêu đề để thu gọn · bấm chuột phải vào tiêu đề để chọn màu, nền và nhiều tùy chọn khác.</value></data>
+  <data name="Home_ShowDesktopIcons" xml:space="preserve"><value>Hiện biểu tượng màn hình nền</value></data>
+  <data name="Home_ShowOrHideWindowsOwnDesktop" xml:space="preserve"><value>Ẩn hoặc hiện các biểu tượng màn hình nền của Windows phía sau khung</value></data>
+  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Phân loại vào Apps, Documents và System</value></data>
+  <data name="Home_Tips" xml:space="preserve"><value>Mẹo:</value></data>
+  <data name="Home_YourFences" xml:space="preserve"><value>Khung của bạn</value></data>
+  <data name="Hotkey_IsAlreadyUsedFor" xml:space="preserve"><value>{0} đã được dùng cho “{1}”.</value></data>
+  <data name="Hub_ClosePickets" xml:space="preserve"><value>Đóng Pickets</value></data>
+  <data name="Hub_Closed" xml:space="preserve"><value> · {0} đã đóng</value></data>
+  <data name="Hub_ClosedLabel" xml:space="preserve"><value>Đã đóng</value></data>
+  <data name="Hub_DeleteTheSavedLayout" xml:space="preserve"><value>Xóa bố cục đã lưu “{0}”?</value></data>
+  <data name="Hub_DesktopItems" xml:space="preserve"><value> · {0} mục trên màn hình nền</value></data>
+  <data name="Hub_DiagnosticsCopiedPasteThemIntoYour" xml:space="preserve"><value>Đã sao chép thông tin chẩn đoán. Hãy dán vào báo cáo lỗi của bạn.
+
+Tên người dùng và tên PC đã được thay thế, tên khung và tên tệp không được đưa vào, nhưng bạn nên xem qua trước khi chia sẻ.</value></data>
+  <data name="Hub_ExportYourPicketsLayout" xml:space="preserve"><value>Xuất bố cục Pickets</value></data>
+  <data name="Hub_FindAnyItem" xml:space="preserve"><value>Tìm mục bất kỳ ({0})</value></data>
+  <data name="Hub_FindAnyItemInAnyFence" xml:space="preserve"><value>Tìm mục bất kỳ trong mọi khung</value></data>
+  <data name="Hub_FolderPortal" xml:space="preserve"><value>Khung thư mục · {0} · {1}</value></data>
+  <data name="Hub_Hidden" xml:space="preserve"><value>Đã ẩn</value></data>
+  <data name="Hub_ImportAPicketsLayout" xml:space="preserve"><value>Nhập bố cục Pickets</value></data>
+  <data name="Hub_ImportLayout" xml:space="preserve"><value>Nhập bố cục</value></data>
+  <data name="Hub_Maximize" xml:space="preserve"><value>Phóng to</value></data>
+  <data name="Hub_MinimizePicketsToTheTrayOr" xml:space="preserve"><value>Thu nhỏ Pickets vào khay hệ thống hay thoát?
+
+Các khung chỉ ở trên màn hình nền khi Pickets đang chạy.</value></data>
+  <data name="Hub_MinimizeToTray" xml:space="preserve"><value>Thu nhỏ vào khay hệ thống</value></data>
+  <data name="Hub_PickADifferentShortcut" xml:space="preserve"><value> Hãy chọn phím tắt khác.</value></data>
+  <data name="Hub_PicketsLayout" xml:space="preserve"><value>Bố cục Pickets {0:yyyy-MM-dd}</value></data>
+  <data name="Hub_PicketsLayoutJson" xml:space="preserve"><value>Bố cục Pickets|*.json</value></data>
+  <data name="Hub_PicketsLayoutJsonAllFiles" xml:space="preserve"><value>Bố cục Pickets|*.json|Tất cả tệp|*.*</value></data>
+  <data name="Hub_PressAShortcut" xml:space="preserve"><value>Nhấn một phím tắt…</value></data>
+  <data name="Hub_RolledUp" xml:space="preserve"><value>Đã thu gọn</value></data>
+  <data name="Hub_Sandbox" xml:space="preserve"><value> · sandbox</value></data>
+  <data name="Hub_ShowAllFences" xml:space="preserve"><value>Hiện tất cả khung</value></data>
+  <data name="Hub_Shown" xml:space="preserve"><value>Đang hiện</value></data>
+  <data name="Hub_SystemMonitor" xml:space="preserve"><value>Trình theo dõi hệ thống · </value></data>
+  <data name="Hub_Tabs" xml:space="preserve"><value>{0} · {1} tab</value></data>
+  <data name="Hub_ThatFileCouldntBeImported" xml:space="preserve"><value>Không thể nhập tệp đó:
+</value></data>
+  <data name="Hub_TheDiagnosticsCouldntBeCopied" xml:space="preserve"><value>Không thể sao chép thông tin chẩn đoán:
+</value></data>
+  <data name="Hub_TheLayoutCouldntBeExported" xml:space="preserve"><value>Không thể xuất bố cục:
+</value></data>
+  <data name="Hub_KeepNetworkPortals" xml:space="preserve"><value>Bố cục này có các khung thư mục hiện thư mục trên máy tính khác:
+
+{0}
+
+Mở chúng sẽ kết nối đến các máy tính đó. Chỉ giữ lại nếu bạn biết rõ chúng.
+
+Giữ lại các khung thư mục này?</value></data>
+  <data name="Import_Summary" xml:space="preserve"><value>Đã tự động nhập xong.
+
+Apps: {0}
+Documents: {1}
+System: {2}</value></data>
+  <data name="Input_Input" xml:space="preserve"><value>Nhập thông tin</value></data>
+  <data name="Item_1Byte" xml:space="preserve"><value>1 byte</value></data>
+  <data name="Item_Bytes" xml:space="preserve"><value>{0:N0} byte</value></data>
+  <data name="Keyboard_ALetterOrNumber" xml:space="preserve"><value>Một chữ cái hoặc chữ số</value></data>
+  <data name="Keyboard_AltWhileDragging" xml:space="preserve"><value>Alt trong khi kéo</value></data>
+  <data name="Keyboard_Anywhere" xml:space="preserve"><value>Ở mọi nơi</value></data>
+  <data name="Keyboard_ArrowKeysHomeEnd" xml:space="preserve"><value>Phím mũi tên, Home, End</value></data>
+  <data name="Keyboard_BackspaceAltLeft" xml:space="preserve"><value>Backspace, Alt+Mũi tên trái</value></data>
+  <data name="Keyboard_BiggerOrSmallerIcons" xml:space="preserve"><value>Phóng to hoặc thu nhỏ biểu tượng</value></data>
+  <data name="Keyboard_BringFencesInFrontOfYour" xml:space="preserve"><value>Đưa khung lên trước các cửa sổ (nhấn Esc hoặc bấm ra chỗ khác để đưa về sau)</value></data>
+  <data name="Keyboard_ClearTheSelection" xml:space="preserve"><value>Bỏ chọn</value></data>
+  <data name="Keyboard_CloseThePreview" xml:space="preserve"><value>Đóng bản xem trước</value></data>
+  <data name="Keyboard_CtrlDoubleClick" xml:space="preserve"><value>Ctrl+bấm đúp</value></data>
+  <data name="Keyboard_CtrlMouseWheel" xml:space="preserve"><value>Ctrl + con lăn chuột</value></data>
+  <data name="Keyboard_DoubleClickAMonitorTile" xml:space="preserve"><value>Bấm đúp vào ô theo dõi</value></data>
+  <data name="Keyboard_DoubleClickATitle" xml:space="preserve"><value>Bấm đúp vào tiêu đề</value></data>
+  <data name="Keyboard_DragATitle" xml:space="preserve"><value>Kéo tiêu đề</value></data>
+  <data name="Keyboard_DragOnTheDesktop" xml:space="preserve"><value>Kéo trên màn hình nền</value></data>
+  <data name="Keyboard_EscSpace" xml:space="preserve"><value>Esc, Phím cách</value></data>
+  <data name="Keyboard_F6ShiftF6" xml:space="preserve"><value>F6, Shift+F6</value></data>
+  <data name="Keyboard_HideOrShowAllFences" xml:space="preserve"><value>Ẩn hoặc hiện tất cả khung</value></data>
+  <data name="Keyboard_InAFence" xml:space="preserve"><value>Trong khung</value></data>
+  <data name="Keyboard_InASystemMonitor" xml:space="preserve"><value>Trong trình theo dõi hệ thống</value></data>
+  <data name="Keyboard_JumpToTheNextItemStarting" xml:space="preserve"><value>Nhảy đến mục tiếp theo bắt đầu bằng ký tự đó</value></data>
+  <data name="Keyboard_LeftRightUpDown" xml:space="preserve"><value>Mũi tên trái, phải, lên, xuống</value></data>
+  <data name="Keyboard_MenuKey" xml:space="preserve"><value>Phím Menu</value></data>
+  <data name="Keyboard_MoveBetweenItems" xml:space="preserve"><value>Di chuyển giữa các mục</value></data>
+  <data name="Keyboard_MoveBetweenTiles" xml:space="preserve"><value>Di chuyển giữa các ô</value></data>
+  <data name="Keyboard_MoveFreelyNoSnappingAndOut" xml:space="preserve"><value>Di chuyển tự do: không bám dính và tách khỏi chồng</value></data>
+  <data name="Keyboard_MoveTheFenceAndTheFences" xml:space="preserve"><value>Di chuyển khung (cùng các khung xếp chồng với nó)</value></data>
+  <data name="Keyboard_MoveTheSelectedItemsToThe" xml:space="preserve"><value>Chuyển các mục đã chọn vào Thùng rác</value></data>
+  <data name="Keyboard_NextOrPreviousFence" xml:space="preserve"><value>Khung tiếp theo hoặc trước đó</value></data>
+  <data name="Keyboard_NextOrPreviousTab" xml:space="preserve"><value>Tab tiếp theo hoặc trước đó</value></data>
+  <data name="Keyboard_OpenAFolderInAPortal" xml:space="preserve"><value>Mở thư mục trong khung thư mục bằng File Explorer</value></data>
+  <data name="Keyboard_OpenDetailsForThatReading" xml:space="preserve"><value>Mở chi tiết của số liệu đó</value></data>
+  <data name="Keyboard_OpenDetailsTaskManagerTheDrive" xml:space="preserve"><value>Mở chi tiết: Trình quản lý Tác vụ, ổ đĩa hoặc cài đặt Windows</value></data>
+  <data name="Keyboard_OpenTheItem" xml:space="preserve"><value>Mở mục</value></data>
+  <data name="Keyboard_OpenTheSelectedItems" xml:space="preserve"><value>Mở các mục đã chọn</value></data>
+  <data name="Keyboard_PressF1InAFenceOr" xml:space="preserve"><value>Nhấn F1 trong một khung hoặc trong cửa sổ Pickets để xem danh sách này. Bạn có thể đổi các phím tắt dùng được ở mọi nơi trong Cài đặt.</value></data>
+  <data name="Keyboard_PreviousOrNextItemInThe" xml:space="preserve"><value>Mục trước đó hoặc tiếp theo trong khung</value></data>
+  <data name="Keyboard_QuickLookALargePreview" xml:space="preserve"><value>Xem nhanh: bản xem trước cỡ lớn</value></data>
+  <data name="Keyboard_RemoveTheTile" xml:space="preserve"><value>Gỡ ô</value></data>
+  <data name="Keyboard_RenameGraphOnOrOffMove" xml:space="preserve"><value>Đổi tên, bật hoặc tắt biểu đồ, di chuyển, gỡ hoặc thêm ô</value></data>
+  <data name="Keyboard_RenameTheSelectedItemOrThe" xml:space="preserve"><value>Đổi tên mục đã chọn (hoặc đổi tên khung nếu chưa chọn mục nào)</value></data>
+  <data name="Keyboard_RightClickAMonitorTile" xml:space="preserve"><value>Bấm chuột phải vào ô theo dõi</value></data>
+  <data name="Keyboard_RollTheFenceUpOrOpen" xml:space="preserve"><value>Thu gọn khung hoặc mở lại</value></data>
+  <data name="Keyboard_SearchEveryFence" xml:space="preserve"><value>Tìm trong mọi khung</value></data>
+  <data name="Keyboard_SelectEverythingInTheFence" xml:space="preserve"><value>Chọn tất cả trong khung</value></data>
+  <data name="Keyboard_SelectItemsAcrossFencesRightDrag" xml:space="preserve"><value>Chọn các mục ở nhiều khung (kéo bằng chuột phải để vẽ khung mới)</value></data>
+  <data name="Keyboard_SelectMoreItems" xml:space="preserve"><value>Chọn thêm mục</value></data>
+  <data name="Keyboard_ShiftArrowKeys" xml:space="preserve"><value>Shift + phím mũi tên</value></data>
+  <data name="Keyboard_SwitchToTheNextDesktopProfile" xml:space="preserve"><value>Chuyển sang hồ sơ màn hình nền tiếp theo</value></data>
+  <data name="Keyboard_TheTilesMenuRenameGraphOn" xml:space="preserve"><value>Menu của ô: đổi tên, bật hoặc tắt biểu đồ, di chuyển, thêm ô</value></data>
+  <data name="Keyboard_ThisList" xml:space="preserve"><value>Danh sách này</value></data>
+  <data name="Keyboard_Title" xml:space="preserve"><value>Phím tắt</value></data>
+  <data name="Keyboard_TurnedOffInSettings" xml:space="preserve"><value> (đã tắt trong Cài đặt)</value></data>
+  <data name="Keyboard_UndoTheLastMoveRemovalTab" xml:space="preserve"><value>Hoàn tác lần di chuyển, gỡ, thay đổi tab hoặc xóa khung gần nhất</value></data>
+  <data name="Keyboard_UpOneFolderInAFolder" xml:space="preserve"><value>Lên một cấp thư mục trong khung thư mục</value></data>
+  <data name="Keyboard_WithTheMouse" xml:space="preserve"><value>Bằng chuột</value></data>
+  <data name="Layout_Automatic" xml:space="preserve"><value>Lưu tự động · </value></data>
+  <data name="Layout_Details" xml:space="preserve"><value>{0:g} · {1}</value></data>
+  <data name="Layout_ThisFileDoesntContainAPickets" xml:space="preserve"><value>Tệp này không chứa bố cục Pickets.</value></data>
+  <data name="Main_AutoImport" xml:space="preserve"><value>Tự động nhập</value></data>
+  <data name="Main_AutoImportFailed" xml:space="preserve"><value>Tự động nhập không thành công:
+</value></data>
+  <data name="Main_BeforeAutoImport" xml:space="preserve"><value>Trước khi tự động nhập</value></data>
+  <data name="Main_BeforeDeletingAllFences" xml:space="preserve"><value>Trước khi xóa tất cả khung</value></data>
+  <data name="Main_BeforeRestoring" xml:space="preserve"><value>Trước khi khôi phục “{0}”</value></data>
+  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>Trước khi sắp xếp khung Desktop</value></data>
+  <data name="Main_ChooseAFolderToMirrorAs" xml:space="preserve"><value>Chọn thư mục để hiện dưới dạng khung</value></data>
+  <data name="Main_CouldntCheckForUpdates" xml:space="preserve"><value>Không thể kiểm tra bản cập nhật:
+</value></data>
+  <data name="Main_DeleteAllFences" xml:space="preserve"><value>Xóa tất cả khung</value></data>
+  <data name="Main_DeleteAllFencesAndPortalsNothing" xml:space="preserve"><value>Xóa tất cả khung, kể cả khung thư mục?
+
+Không có gì trên màn hình nền bị xóa: các biểu tượng bình thường sẽ hiện lại. Khung thư mục bị gỡ nhưng thư mục của chúng vẫn giữ nguyên.
+
+Bố cục hiện tại được lưu trước, nên bạn có thể khôi phục từ Cài đặt → Bố cục.</value></data>
+  <data name="Main_DeleteFence" xml:space="preserve"><value>Xóa khung “{0}”</value></data>
+  <data name="Main_DeleteFenceLabel" xml:space="preserve"><value>Xóa khung “{0}”?
+
+Không có gì bị xóa khỏi màn hình nền — các mục trong đó sẽ chuyển sang khung “{1}”.</value></data>
+  <data name="Main_DeleteSystemMonitor" xml:space="preserve"><value>Xóa trình theo dõi hệ thống “{0}”</value></data>
+  <data name="Main_DeleteTheSystemMonitor" xml:space="preserve"><value>Xóa trình theo dõi hệ thống “{0}”?</value></data>
+  <data name="Main_Fence" xml:space="preserve"><value>Khung</value></data>
+  <data name="Main_IsAlreadyUsedByAnotherApp" xml:space="preserve"><value>{0} đang được một ứng dụng khác sử dụng.</value></data>
+  <data name="Main_IsntAValidShortcut" xml:space="preserve"><value>“{0}” không phải là phím tắt hợp lệ.</value></data>
+  <data name="Main_Layout" xml:space="preserve"><value>Bố cục {0:m}</value></data>
+  <data name="Main_Move1ItemToANew" xml:space="preserve"><value>Chuyển 1 mục đến khung mới</value></data>
+  <data name="Main_MoveItemsToANewFence" xml:space="preserve"><value>Chuyển {0} mục đến khung mới</value></data>
+  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>Đã chuyển {0} mục từ khung Desktop sang {1} khung.</value></data>
+  <data name="Main_NameThisLayout" xml:space="preserve"><value>Đặt tên cho bố cục này:</value></data>
+  <data name="Main_NoDesktopItemsWereFoundTo" xml:space="preserve"><value>Không tìm thấy mục nào trên màn hình nền để sắp xếp.</value></data>
+  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>Không có mục nào trong khung Desktop khớp với quy tắc.</value></data>
+  <data name="Main_Portal" xml:space="preserve"><value>Khung thư mục</value></data>
+  <data name="Main_RemovePortal" xml:space="preserve"><value>Gỡ khung thư mục “{0}”</value></data>
+  <data name="Main_RemovePortalLabel" xml:space="preserve"><value>Gỡ khung thư mục</value></data>
+  <data name="Main_RemoveThePortalThisOnlyRemoves" xml:space="preserve"><value>Gỡ khung thư mục “{0}”?
+
+Thao tác này chỉ gỡ khung. Thư mục của bạn không bị xóa:
+{1}</value></data>
+  <data name="Main_RestoreLayout" xml:space="preserve"><value>Khôi phục bố cục</value></data>
+  <data name="Main_RestoreFences" xml:space="preserve"><value>Khôi phục bố cục “{0}”?
+
+Các khung hiện tại sẽ được thay bằng các khung trong bố cục này. Không có gì trên màn hình nền bị xóa, và bố cục hiện tại được lưu trước để bạn có thể quay lại.</value></data>
+  <data name="Main_RestoreFencesAndRules" xml:space="preserve"><value>Khôi phục bố cục “{0}”?
+
+Các khung hiện tại sẽ được thay bằng các khung trong bố cục này, và các quy tắc tự động sắp xếp cũng được thay bằng quy tắc của bố cục. Không có gì trên màn hình nền bị xóa, và bố cục hiện tại được lưu trước để bạn có thể quay lại.</value></data>
+  <data name="Main_SaveLayout" xml:space="preserve"><value>Lưu bố cục</value></data>
+  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Sắp xếp khung Desktop</value></data>
+  <data name="Main_MonitorName" xml:space="preserve"><value>Hệ thống</value></data>
+  <data name="Main_System" xml:space="preserve"><value>Hệ thống ({0})</value></data>
+  <data name="Main_TheDamagedFileWasKeptAs" xml:space="preserve"><value>
+
+Tệp bị hỏng được giữ lại tại:
+{0}</value></data>
+  <data name="Main_TheFenceHoldsTheDesktopItem" xml:space="preserve"><value>Khung “{0}” chứa {1} mục trên màn hình nền không nằm trong khung nào khác, nên không thể gỡ nhưng có thể ẩn.
+
+Ẩn khung này? Khung vẫn ẩn sau khi khởi động lại. Các mục trong đó vẫn ở trên màn hình nền: bạn vẫn tìm được chúng bằng Ctrl+Alt+F, và có thể hiện lại khung từ Trang chủ trong cửa sổ Pickets.</value></data>
+  <data name="Main_TheLayoutCouldntBeSaved" xml:space="preserve"><value>Không thể lưu bố cục:
+</value></data>
+  <data name="Main_TheUpdateCouldntBeStarted" xml:space="preserve"><value>Không thể bắt đầu cập nhật:
+</value></data>
+  <data name="Main_YourPicketsSettingsFileCouldntBe" xml:space="preserve"><value>Không thể đọc tệp cài đặt của Pickets và không có bản sao lưu nào, nên Pickets sẽ khởi động với bố cục mới.</value></data>
+  <data name="Main_YourPicketsSettingsFileWasDamaged" xml:space="preserve"><value>Tệp cài đặt của Pickets bị hỏng, nên các khung đã được khôi phục từ bản sao lưu gần nhất.</value></data>
+  <data name="Main_YoureUpToDateVersion" xml:space="preserve"><value>Bạn đang dùng phiên bản mới nhất (phiên bản {0}).</value></data>
+  <data name="Monitor_1Core" xml:space="preserve"><value>1 lõi</value></data>
+  <data name="Monitor_1Minute" xml:space="preserve"><value>1 phút</value></data>
+  <data name="Monitor_1Second" xml:space="preserve"><value>1 giây</value></data>
+  <data name="Monitor_AddRemoveRenameAndReorderThis" xml:space="preserve"><value>Thêm, gỡ, đổi tên và sắp xếp lại các ô của trình theo dõi này.</value></data>
+  <data name="Monitor_AddTile" xml:space="preserve"><value>Thêm ô</value></data>
+  <data name="Monitor_Added" xml:space="preserve"><value>Đã thêm {0}</value></data>
+  <data name="Monitor_AlmostFull" xml:space="preserve"><value>, gần như đã đầy</value></data>
+  <data name="Monitor_AsksCloudflaresIcanhazipComForThe" xml:space="preserve"><value>Hỏi icanhazip.com của Cloudflare địa chỉ mà internet nhìn thấy (trang này cũng thấy địa chỉ của bạn)</value></data>
+  <data name="Monitor_Bar" xml:space="preserve"><value>Thanh</value></data>
+  <data name="Monitor_Battery" xml:space="preserve"><value>Pin</value></data>
+  <data name="Monitor_CPUCores" xml:space="preserve"><value>Lõi CPU</value></data>
+  <data name="Monitor_ChargeAndTimeLeft" xml:space="preserve"><value>Mức pin và thời gian còn lại</value></data>
+  <data name="Monitor_Charging" xml:space="preserve"><value>Đang sạc</value></data>
+  <data name="Monitor_ChooseAMonitorThenAddRemove" xml:space="preserve"><value>Chọn một trình theo dõi, rồi thêm, gỡ, đổi tên và sắp xếp lại các ô của nó.</value></data>
+  <data name="Monitor_Clock" xml:space="preserve"><value>Đồng hồ</value></data>
+  <data name="Monitor_ConnectionNameAndIPAddress" xml:space="preserve"><value>Tên kết nối và địa chỉ IP</value></data>
+  <data name="Monitor_DH" xml:space="preserve"><value>{0} ngày {1} giờ</value></data>
+  <data name="Monitor_Disk" xml:space="preserve"><value>Ổ đĩa {0}</value></data>
+  <data name="Monitor_DiskActivity" xml:space="preserve"><value>Hoạt động của ổ đĩa</value></data>
+  <data name="Monitor_DiskSpace" xml:space="preserve"><value>Dung lượng ổ đĩa</value></data>
+  <data name="Monitor_DoubleClickForMoreDetails" xml:space="preserve"><value>Bấm đúp để xem thêm chi tiết</value></data>
+  <data name="Monitor_DownloadAndUploadSpeed" xml:space="preserve"><value>Tốc độ tải xuống và tải lên</value></data>
+  <data name="Monitor_EditTiles" xml:space="preserve"><value>Chỉnh sửa ô…</value></data>
+  <data name="Monitor_Free" xml:space="preserve"><value>Trống {0}</value></data>
+  <data name="Monitor_FreeOf" xml:space="preserve"><value>{0}, còn trống {1} trên {2}</value></data>
+  <data name="Monitor_FreeSpaceOnADrive" xml:space="preserve"><value>Dung lượng trống trên ổ đĩa</value></data>
+  <data name="Monitor_Graph" xml:space="preserve"><value>Biểu đồ</value></data>
+  <data name="Monitor_Graphics" xml:space="preserve"><value>Đồ họa</value></data>
+  <data name="Monitor_GraphicsProcessorUsage" xml:space="preserve"><value>Mức sử dụng bộ xử lý đồ họa</value></data>
+  <data name="Monitor_H" xml:space="preserve"><value>{0} giờ</value></data>
+  <data name="Monitor_HMin" xml:space="preserve"><value>{0} giờ {1} phút</value></data>
+  <data name="Monitor_High" xml:space="preserve"><value>, cao</value></data>
+  <data name="Monitor_Left" xml:space="preserve"><value>Còn {0}</value></data>
+  <data name="Monitor_LessThanAMinute" xml:space="preserve"><value>chưa đến một phút</value></data>
+  <data name="Monitor_LocalAddress" xml:space="preserve"><value>{0}, {1}, địa chỉ cục bộ {2}</value></data>
+  <data name="Monitor_LogicalCores" xml:space="preserve"><value>{0} lõi logic</value></data>
+  <data name="Monitor_LookingUp" xml:space="preserve"><value>đang tra cứu…</value></data>
+  <data name="Monitor_Low" xml:space="preserve"><value>, thấp</value></data>
+  <data name="Monitor_Memory" xml:space="preserve"><value>Bộ nhớ</value></data>
+  <data name="Monitor_MemoryInUse" xml:space="preserve"><value>Bộ nhớ đang dùng</value></data>
+  <data name="Monitor_Min" xml:space="preserve"><value>{0} phút</value></data>
+  <data name="Monitor_Minutes" xml:space="preserve"><value>{0} phút</value></data>
+  <data name="Monitor_MoveDown" xml:space="preserve"><value>Chuyển {0} xuống</value></data>
+  <data name="Monitor_MoveEarlier" xml:space="preserve"><value>Chuyển lên trước</value></data>
+  <data name="Monitor_MoveLater" xml:space="preserve"><value>Chuyển ra sau</value></data>
+  <data name="Monitor_MoveUp" xml:space="preserve"><value>Chuyển {0} lên</value></data>
+  <data name="Monitor_NameLeaveEmptyForTheUsual" xml:space="preserve"><value>Tên (để trống để dùng tên thông thường):</value></data>
+  <data name="Monitor_NearlyFull" xml:space="preserve"><value>, sắp đầy</value></data>
+  <data name="Monitor_NetworkInfo" xml:space="preserve"><value>Thông tin mạng</value></data>
+  <data name="Monitor_NoInternetConnection" xml:space="preserve"><value>Không có kết nối internet</value></data>
+  <data name="Monitor_NoTiles" xml:space="preserve"><value>không có ô nào</value></data>
+  <data name="Monitor_NotAvailableOnThisPC" xml:space="preserve"><value>không khả dụng trên PC này</value></data>
+  <data name="Monitor_NotOnThisPC" xml:space="preserve"><value> (không có trên PC này)</value></data>
+  <data name="Monitor_Of" xml:space="preserve"><value>{0} trên {1}</value></data>
+  <data name="Monitor_OfUsed" xml:space="preserve"><value>Đã dùng {0:0}% của {1}</value></data>
+  <data name="Monitor_Offline" xml:space="preserve"><value>{0}, ngoại tuyến</value></data>
+  <data name="Monitor_OfflineLabel" xml:space="preserve"><value>Ngoại tuyến</value></data>
+  <data name="Monitor_OnBattery" xml:space="preserve"><value>Đang dùng pin</value></data>
+  <data name="Monitor_OpenDetails" xml:space="preserve"><value>Mở chi tiết</value></data>
+  <data name="Monitor_Percent" xml:space="preserve"><value>{0}, {1:0} phần trăm, {2}</value></data>
+  <data name="Monitor_PercentAcrossCoresBusiestPercent" xml:space="preserve"><value>{0}, {1:0} phần trăm trên {2} lõi, lõi bận nhất {3:0} phần trăm</value></data>
+  <data name="Monitor_PercentLabel" xml:space="preserve"><value>{0}, {1:0} phần trăm</value></data>
+  <data name="Monitor_PercentUsed" xml:space="preserve"><value>{0}, đã dùng {1:0} phần trăm, {2}</value></data>
+  <data name="Monitor_PluggedIn" xml:space="preserve"><value>Đã cắm nguồn</value></data>
+  <data name="Monitor_PressEnterToOpenMoreDetails" xml:space="preserve"><value>Nhấn Enter để mở thêm chi tiết</value></data>
+  <data name="Monitor_ProcessorUsage" xml:space="preserve"><value>Mức sử dụng bộ xử lý</value></data>
+  <data name="Monitor_Public" xml:space="preserve"><value>IP công cộng: {0}</value></data>
+  <data name="Monitor_PublicAddress" xml:space="preserve"><value>, địa chỉ công cộng {0}</value></data>
+  <data name="Monitor_PutTheUsualTilesBackOn" xml:space="preserve"><value>Đưa các ô thông thường trở lại “{0}”?
+
+Tên ô và lựa chọn riêng của bạn cho trình theo dõi này sẽ mất.</value></data>
+  <data name="Monitor_RW" xml:space="preserve"><value>Đọc {0} · Ghi {1}</value></data>
+  <data name="Monitor_ReadAndWriteSpeedOfYour" xml:space="preserve"><value>Tốc độ đọc và ghi của các ổ đĩa</value></data>
+  <data name="Monitor_ReadingWriting" xml:space="preserve"><value>{0}, đọc {1}, ghi {2}</value></data>
+  <data name="Monitor_TransferRate" xml:space="preserve"><value>{0}, nhận {1}, gửi {2}</value></data>
+  <data name="Monitor_Remove" xml:space="preserve"><value>Gỡ {0}</value></data>
+  <data name="Monitor_RemoveTile" xml:space="preserve"><value>Gỡ ô</value></data>
+  <data name="Monitor_Removed" xml:space="preserve"><value>Đã gỡ {0}</value></data>
+  <data name="Monitor_Rename" xml:space="preserve"><value>Đổi tên {0}</value></data>
+  <data name="Monitor_RenameTile" xml:space="preserve"><value>Đổi tên ô…</value></data>
+  <data name="Monitor_RenameTileLabel" xml:space="preserve"><value>Đổi tên ô</value></data>
+  <data name="Monitor_ResetTiles" xml:space="preserve"><value>Đặt lại ô</value></data>
+  <data name="Monitor_Seconds" xml:space="preserve"><value>{0} giây</value></data>
+  <data name="Monitor_ShowBar" xml:space="preserve"><value>Hiện thanh</value></data>
+  <data name="Monitor_ShowFor" xml:space="preserve"><value>Hiện {0} cho {1}</value></data>
+  <data name="Monitor_ShowGraph" xml:space="preserve"><value>Hiện biểu đồ</value></data>
+  <data name="Monitor_ShowPublicIP" xml:space="preserve"><value>Hiện IP công cộng</value></data>
+  <data name="Monitor_ShowSpeedsInBits" xml:space="preserve"><value>Hiện tốc độ theo bit</value></data>
+  <data name="Monitor_TimeAndDate" xml:space="preserve"><value>Ngày và giờ</value></data>
+  <data name="Monitor_Unavailable" xml:space="preserve"><value>không khả dụng</value></data>
+  <data name="Monitor_Up" xml:space="preserve"><value>Đã chạy {0}</value></data>
+  <data name="Monitor_UsageOfEachProcessorCore" xml:space="preserve"><value>Mức sử dụng của từng lõi xử lý</value></data>
+  <data name="Monitor_VeryHigh" xml:space="preserve"><value>, rất cao</value></data>
+  <data name="Monitor_VeryLow" xml:space="preserve"><value>, rất thấp</value></data>
+  <data name="Monitor_WindowTitle" xml:space="preserve"><value>Trình theo dõi hệ thống {0}</value></data>
+  <data name="Monitor_YouDontHaveASystemMonitor" xml:space="preserve"><value>Bạn chưa có trình theo dõi hệ thống nào. Hãy thêm bằng “Trình theo dõi hệ thống mới”.</value></data>
+  <data name="Portal_AnyTime" xml:space="preserve"><value>Bất kỳ lúc nào</value></data>
+  <data name="Portal_ChangedWithin" xml:space="preserve"><value>Thời gian thay đổi</value></data>
+  <data name="Portal_FileNames" xml:space="preserve"><value>Tên tệp</value></data>
+  <data name="Portal_FilterPortal" xml:space="preserve"><value>Lọc khung thư mục</value></data>
+  <data name="Portal_FilterThisPortal" xml:space="preserve"><value>Lọc khung thư mục này</value></data>
+  <data name="Portal_ForExamplePdfDocxOrScreenshot" xml:space="preserve"><value>Ví dụ: .pdf .docx  hoặc  screenshot*  hoặc  invoice. Thư mục con bị ẩn khi có bộ lọc tên.</value></data>
+  <data name="Portal_Last24Hours" xml:space="preserve"><value>24 giờ qua</value></data>
+  <data name="Portal_Last30Days" xml:space="preserve"><value>30 ngày qua</value></data>
+  <data name="Portal_Last7Days" xml:space="preserve"><value>7 ngày qua</value></data>
+  <data name="Portal_Last90Days" xml:space="preserve"><value>90 ngày qua</value></data>
+  <data name="Portal_LastDays" xml:space="preserve"><value>{0} ngày qua</value></data>
+  <data name="Portal_LastYear" xml:space="preserve"><value>Một năm qua</value></data>
+  <data name="Portal_Save" xml:space="preserve"><value>Lưu</value></data>
+  <data name="Portal_ShowEverything" xml:space="preserve"><value>Hiện tất cả</value></data>
+  <data name="Portal_ShowOnlySomeOfTheFolders" xml:space="preserve"><value>Chỉ hiện một phần nội dung của thư mục, ví dụ chỉ tệp PDF hoặc chỉ những gì mới. Để nguyên cả hai để hiện tất cả.</value></data>
+  <data name="Portal_WindowTitle" xml:space="preserve"><value>Khung thư mục {0}</value></data>
+  <data name="Preview_CloseSpaceOrEsc" xml:space="preserve"><value>Đóng (Phím cách hoặc Esc)</value></data>
+  <data name="Preview_File" xml:space="preserve"><value>Tệp {0}</value></data>
+  <data name="Preview_FileLabel" xml:space="preserve"><value>Tệp</value></data>
+  <data name="Preview_FolderModified" xml:space="preserve"><value>Thư mục · sửa đổi {0:g} · {1}</value></data>
+  <data name="Preview_Modified" xml:space="preserve"><value>{0} · {1} · sửa đổi {2:g} · {3}</value></data>
+  <data name="Preview_Next" xml:space="preserve"><value>Tiếp theo (→)</value></data>
+  <data name="Preview_NoPreviewForThisKindOf" xml:space="preserve"><value>Không có bản xem trước cho loại tệp này. Nhấn Enter để mở.</value></data>
+  <data name="Preview_Open" xml:space="preserve"><value>Mở</value></data>
+  <data name="Preview_OpenEnter" xml:space="preserve"><value>Mở (Enter)</value></data>
+  <data name="Preview_PlayPause" xml:space="preserve"><value>Phát / tạm dừng</value></data>
+  <data name="Preview_PressEnterToOpenIt" xml:space="preserve"><value>Nhấn Enter để mở.</value></data>
+  <data name="Preview_PreviewShowsTheFirst256KB" xml:space="preserve"><value>
+
+… (bản xem trước chỉ hiện 256 KB đầu tiên)</value></data>
+  <data name="Preview_Previous" xml:space="preserve"><value>Trước đó (←)</value></data>
+  <data name="Preview_Title" xml:space="preserve"><value>Xem nhanh</value></data>
+  <data name="Preview_WindowsItem" xml:space="preserve"><value>Mục của Windows</value></data>
+  <data name="Profile_At" xml:space="preserve"><value>lúc {0}</value></data>
+  <data name="Profile_AtOnWeekdays" xml:space="preserve"><value>lúc {0}, thứ Hai–thứ Sáu</value></data>
+  <data name="Profile_DeleteTheProfileAndItsFence" xml:space="preserve"><value>Xóa hồ sơ “{0}” và cách sắp xếp khung của hồ sơ này?
+
+Không có gì trên màn hình nền bị xóa.</value></data>
+  <data name="Profile_GoesToTheNextOne" xml:space="preserve"><value> ({0} để chuyển sang hồ sơ tiếp theo)</value></data>
+  <data name="Profile_IsntATimeUse24Hour" xml:space="preserve"><value>“{0}” không phải là thời gian hợp lệ. Hãy dùng định dạng 24 giờ như 9:00 hoặc 17:30.</value></data>
+  <data name="Profile_KeepSeveralFenceArrangementsLikeWork" xml:space="preserve"><value>Giữ nhiều cách sắp xếp khung, như Công việc và Ở nhà, rồi chuyển đổi giữa chúng</value></data>
+  <data name="Profile_Main" xml:space="preserve"><value>Chính</value></data>
+  <data name="Profile_MakeAProfile" xml:space="preserve"><value>Tạo hồ sơ…</value></data>
+  <data name="Profile_Name" xml:space="preserve"><value>Tên:</value></data>
+  <data name="Profile_NameYourCurrentFences" xml:space="preserve"><value>Đặt tên cho các khung hiện tại</value></data>
+  <data name="Profile_NewProfile" xml:space="preserve"><value>Hồ sơ mới…</value></data>
+  <data name="Profile_NewProfileLabel" xml:space="preserve"><value>Hồ sơ mới</value></data>
+  <data name="Profile_Profile" xml:space="preserve"><value>Hồ sơ {0}</value></data>
+  <data name="Profile_Profiles" xml:space="preserve"><value>Hồ sơ</value></data>
+  <data name="Profile_Rename" xml:space="preserve"><value>Đổi tên “{0}”…</value></data>
+  <data name="Profile_RenameProfile" xml:space="preserve"><value>Đổi tên hồ sơ</value></data>
+  <data name="Profile_StartsAsACopyOfYour" xml:space="preserve"><value>“{0}” ban đầu là bản sao của các khung hiện tại. Hãy sắp xếp theo ý bạn; khi chuyển hồ sơ, khung của từng hồ sơ vẫn được giữ nguyên.</value></data>
+  <data name="Profile_SwitchAutomatically" xml:space="preserve"><value>Tự động chuyển</value></data>
+  <data name="Profile_SwitchBetweenYourFenceArrangements" xml:space="preserve"><value>Chuyển đổi giữa các cách sắp xếp khung</value></data>
+  <data name="Profile_SwitchToAutomatically" xml:space="preserve"><value>Tự động chuyển sang “{0}”</value></data>
+  <data name="Profile_SwitchedToYourFences" xml:space="preserve"><value>Đã chuyển sang các khung “{0}”.</value></data>
+  <data name="Profile_Switches" xml:space="preserve"><value>chuyển {0}</value></data>
+  <data name="Profile_TheresAlreadyAProfileCalled" xml:space="preserve"><value>Đã có hồ sơ tên là “{0}”.</value></data>
+  <data name="Profile_TimeOfDayEG9" xml:space="preserve"><value>Thời gian trong ngày, ví dụ 9:00 hoặc 17:30 (để trống = không bao giờ).
+Để bỏ qua cuối tuần, hãy thêm weekdays: 9:00 weekdays</value></data>
+  <data name="Profile_Work" xml:space="preserve"><value>Công việc</value></data>
+  <data name="Rules_AddRule" xml:space="preserve"><value>＋  Thêm quy tắc</value></data>
+  <data name="Rules_AnythingElse" xml:space="preserve"><value>Mọi thứ khác</value></data>
+  <data name="Rules_AppsAndAppShortcuts" xml:space="preserve"><value>Ứng dụng và lối tắt ứng dụng</value></data>
+  <data name="Rules_AutoOrganizeNewDesktopItemsUsing" xml:space="preserve"><value>Tự động sắp xếp các mục mới trên màn hình nền theo những quy tắc này</value></data>
+  <data name="Rules_AutoOrganizeRules" xml:space="preserve"><value>Quy tắc tự động sắp xếp</value></data>
+  <data name="Rules_ChooseAnExistingFence" xml:space="preserve"><value>Chọn khung có sẵn</value></data>
+  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Số ngày, ví dụ 30 (mẹo: dùng “Lưu và sắp xếp khung Desktop ngay” để áp dụng cho các mục đã có)</value></data>
+  <data name="Rules_DeleteRule" xml:space="preserve"><value>Xóa quy tắc</value></data>
+  <data name="Rules_FenceToPutMatchingItemsIn" xml:space="preserve"><value>Khung chứa các mục khớp</value></data>
+  <data name="Rules_FileTypesEGPngJpg" xml:space="preserve"><value>Loại tệp, ví dụ .png .jpg .gif</value></data>
+  <data name="Rules_FilesOfType" xml:space="preserve"><value>Tệp thuộc loại…</value></data>
+  <data name="Rules_Folders" xml:space="preserve"><value>Thư mục</value></data>
+  <data name="Rules_LargerThanMB" xml:space="preserve"><value>Lớn hơn (MB)…</value></data>
+  <data name="Rules_MoveDown" xml:space="preserve"><value>Chuyển xuống</value></data>
+  <data name="Rules_MoveUp" xml:space="preserve"><value>Chuyển lên</value></data>
+  <data name="Rules_NamesEGInvoiceScreenshotAnything" xml:space="preserve"><value>Tên, ví dụ invoice* screenshot* (* = bất kỳ)</value></data>
+  <data name="Rules_NamesLike" xml:space="preserve"><value>Tên giống như…</value></data>
+  <data name="Rules_NeedsANumberOfDaysLike" xml:space="preserve"><value>cần có số ngày, ví dụ 30</value></data>
+  <data name="Rules_NeedsANumberOfDaysUp" xml:space="preserve"><value>cần có số ngày không quá {0}</value></data>
+  <data name="Rules_NeedsASizeInMBLike" xml:space="preserve"><value>cần có kích thước tính bằng MB, ví dụ 100</value></data>
+  <data name="Rules_NeedsASizeInMBUp" xml:space="preserve"><value>cần có kích thước tính bằng MB không quá {0}</value></data>
+  <data name="Rules_NeedsAtLeastOneFileType" xml:space="preserve"><value>cần ít nhất một loại tệp, ví dụ .png hoặc .pdf</value></data>
+  <data name="Rules_NeedsAtLeastOneNameLike" xml:space="preserve"><value>cần ít nhất một tên, ví dụ invoice* hoặc screenshot*</value></data>
+  <data name="Rules_NoFencesYetTypeAName" xml:space="preserve"><value>(chưa có khung nào — hãy nhập tên)</value></data>
+  <data name="Rules_NotChangedInDays" xml:space="preserve"><value>Không thay đổi trong (ngày)…</value></data>
+  <data name="Rules_ResetToDefaults" xml:space="preserve"><value>Đặt lại về mặc định</value></data>
+  <data name="Rules_Rule" xml:space="preserve"><value>Quy tắc {0} {1}.</value></data>
+  <data name="Rules_RuleNeedsAFenceToPut" xml:space="preserve"><value>Quy tắc {0} cần có khung để đặt các mục vào.</value></data>
+  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Lưu và sắp xếp khung Desktop ngay</value></data>
+  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Lưu, rồi chuyển các mục đã có trong khung Desktop đến nơi các quy tắc này chỉ định</value></data>
+  <data name="Rules_SizeInMBEG100" xml:space="preserve"><value>Kích thước (MB), ví dụ 100</value></data>
+  <data name="Rules_WhatThisRuleMatches" xml:space="preserve"><value>Quy tắc này khớp với gì</value></data>
+  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>Khi có mục mới xuất hiện trên màn hình nền, các quy tắc này quyết định mục đó vào khung nào. Quy tắc được kiểm tra từ trên xuống dưới và quy tắc khớp đầu tiên được áp dụng; mục không khớp quy tắc nào sẽ vào khung Desktop. Khung chưa có sẽ được tạo.</value></data>
+  <data name="Search_ChooseEnterOpenEscClose" xml:space="preserve"><value>↑↓ chọn · Enter mở · Esc đóng</value></data>
+  <data name="Search_NoMatches" xml:space="preserve"><value>Không có kết quả</value></data>
+  <data name="Search_Title" xml:space="preserve"><value>Tìm trong khung</value></data>
+  <data name="Settings_AddATile" xml:space="preserve"><value>Thêm ô</value></data>
+  <data name="Settings_AddTile" xml:space="preserve"><value>Thêm ô  ▾</value></data>
+  <data name="Settings_AsksGitHubForNewVersionsAt" xml:space="preserve"><value>Hỏi GitHub xem có phiên bản mới không, khi khởi động và mỗi ngày một lần.</value></data>
+  <data name="Settings_AutoOrganizeNewDesktopItems" xml:space="preserve"><value>Tự động sắp xếp các mục mới trên màn hình nền</value></data>
+  <data name="Settings_BringFencesInFrontOfWindows" xml:space="preserve"><value>Đưa khung lên trước các cửa sổ</value></data>
+  <data name="Settings_CheckForUpdatesAutomatically" xml:space="preserve"><value>Tự động kiểm tra bản cập nhật</value></data>
+  <data name="Settings_ChooseWhichFenceAppsFoldersAnd" xml:space="preserve"><value>Chọn khung cho ứng dụng, thư mục và từng loại tệp.</value></data>
+  <data name="Settings_ClickTheBoxThenPressThe" xml:space="preserve"><value>Bấm vào ô nhập, rồi nhấn phím tắt mới.</value></data>
+  <data name="Settings_CurrentVersion" xml:space="preserve"><value>Phiên bản hiện tại</value></data>
+  <data name="Settings_DeleteAllFences" xml:space="preserve"><value>Xóa tất cả khung</value></data>
+  <data name="Settings_DeleteAllFencesEllipsis" xml:space="preserve"><value>Xóa tất cả khung…</value></data>
+  <data name="Settings_DeleteThisLayout" xml:space="preserve"><value>Xóa bố cục này</value></data>
+  <data name="Settings_DragTheWholeStack" xml:space="preserve"><value>Kéo cả chồng</value></data>
+  <data name="Settings_DraggingATitleBarMovesEvery" xml:space="preserve"><value>Kéo thanh tiêu đề sẽ di chuyển mọi khung trong chồng; giữ Alt để chỉ di chuyển khung đó. Dùng cùng với “Giữ các khung xếp chồng đi cùng nhau”.</value></data>
+  <data name="Settings_EditRules" xml:space="preserve"><value>Chỉnh sửa quy tắc…</value></data>
+  <data name="Settings_Export" xml:space="preserve"><value>Xuất…</value></data>
+  <data name="Settings_ExportYourFencesAndRulesTo" xml:space="preserve"><value>Xuất các khung và quy tắc ra một tệp, rồi nhập tệp đó trên PC kia. Các mục trong thư mục màn hình nền và thư mục người dùng cũng sẽ được tìm thấy ở đó.</value></data>
+  <data name="Settings_Fences" xml:space="preserve"><value>Khung</value></data>
+  <data name="Settings_FencesSnappedOneUnderAnotherForm" xml:space="preserve"><value>Các khung bám dính bên dưới nhau tạo thành một chồng: thu gọn một khung sẽ kéo các khung bên dưới lên. Giữ Alt trong khi kéo thanh tiêu đề để di chuyển cả chồng.</value></data>
+  <data name="Settings_GoBackToTheUsualTiles" xml:space="preserve"><value>Trở về các ô thông thường</value></data>
+  <data name="Settings_GraphLength" xml:space="preserve"><value>Độ dài biểu đồ</value></data>
+  <data name="Settings_HideFileExtensions" xml:space="preserve"><value>Ẩn phần mở rộng tên tệp</value></data>
+  <data name="Settings_HoldAltWhileDraggingToMove" xml:space="preserve"><value>Giữ Alt trong khi kéo để di chuyển tự do.</value></data>
+  <data name="Settings_HowMuchRecentHistoryTheGraphs" xml:space="preserve"><value>Khoảng thời gian gần đây mà biểu đồ thể hiện.</value></data>
+  <data name="Settings_HowOftenMonitorsTakeNewReadings" xml:space="preserve"><value>Tần suất trình theo dõi cập nhật số liệu. Cập nhật thưa hơn sẽ tốn ít điện hơn một chút.</value></data>
+  <data name="Settings_Import" xml:space="preserve"><value>Nhập…</value></data>
+  <data name="Settings_KeepStackedFencesTogether" xml:space="preserve"><value>Giữ các khung xếp chồng đi cùng nhau</value></data>
+  <data name="Settings_Layouts" xml:space="preserve"><value>Bố cục</value></data>
+  <data name="Settings_LineFencesUpOnA20" xml:space="preserve"><value>Căn khung theo lưới 20 pixel.</value></data>
+  <data name="Settings_MonitorToEdit" xml:space="preserve"><value>Trình theo dõi cần chỉnh sửa</value></data>
+  <data name="Settings_MoveToAnotherPC" xml:space="preserve"><value>Chuyển sang PC khác</value></data>
+  <data name="Settings_NetworkAndDiskSpeedsInMbps" xml:space="preserve"><value>Tốc độ mạng và ổ đĩa tính bằng Mbps, như các gói internet, thay vì MB/s.</value></data>
+  <data name="Settings_NetworkInfoTilesAlsoShowThe" xml:space="preserve"><value>Ô thông tin mạng cũng hiện địa chỉ mà internet nhìn thấy. Để tìm địa chỉ này, Pickets hỏi icanhazip.com của Cloudflare, và trang này cũng thấy địa chỉ của bạn: khi bạn bật tính năng này, khi kết nối thay đổi và nhiều nhất là 15 phút một lần.</value></data>
+  <data name="Settings_NewFilesGoToAFence" xml:space="preserve"><value>Tệp mới sẽ vào khung do quy tắc của bạn chọn.</value></data>
+  <data name="Settings_NewSystemMonitor" xml:space="preserve"><value>Trình theo dõi hệ thống mới</value></data>
+  <data name="Settings_NextDesktopProfile" xml:space="preserve"><value>Hồ sơ màn hình nền tiếp theo</value></data>
+  <data name="Settings_NoSavedLayoutsYetPicketsAlso" xml:space="preserve"><value>Chưa có bố cục nào được lưu. Pickets cũng tự động lưu một bố cục trước các thay đổi lớn.</value></data>
+  <data name="Settings_OneOpenFencePerStack" xml:space="preserve"><value>Mỗi chồng chỉ mở một khung</value></data>
+  <data name="Settings_OpenFolder" xml:space="preserve"><value>Mở thư mục</value></data>
+  <data name="Settings_OpenRolledUpFencesOnHover" xml:space="preserve"><value>Mở khung thu gọn khi di chuột qua</value></data>
+  <data name="Settings_OpeningAFenceInAStack" xml:space="preserve"><value>Mở một khung trong chồng sẽ thu gọn các khung còn lại. Dùng cùng với “Giữ các khung xếp chồng đi cùng nhau”.</value></data>
+  <data name="Settings_Organizing" xml:space="preserve"><value>Sắp xếp</value></data>
+  <data name="Settings_PreviewsInsteadOfGenericFileIcons" xml:space="preserve"><value>Bản xem trước thay cho biểu tượng tệp chung.</value></data>
+  <data name="Settings_ReadingsThisPCCantGiveAre" xml:space="preserve"><value>Các số liệu mà PC này không cung cấp được sẽ có màu xám. Bạn cũng có thể bấm chuột phải vào một ô trên trình theo dõi.</value></data>
+  <data name="Settings_ReadingsTurnAmberThenRedWhen" xml:space="preserve"><value>Số liệu chuyển sang màu hổ phách rồi đỏ khi CPU, GPU hoặc bộ nhớ bận, ổ đĩa sắp đầy hoặc pin yếu.</value></data>
+  <data name="Settings_Reset" xml:space="preserve"><value>Đặt lại</value></data>
+  <data name="Settings_RestTheMouseOnARolled" xml:space="preserve"><value>Dừng chuột trên khung đã thu gọn để xem nhanh bên trong.</value></data>
+  <data name="Settings_Rules" xml:space="preserve"><value>Quy tắc</value></data>
+  <data name="Settings_SaveCurrentLayout" xml:space="preserve"><value>Lưu bố cục hiện tại…</value></data>
+  <data name="Settings_ShowBudgetInsteadOfBudgetXlsx" xml:space="preserve"><value>Hiện “Budget” thay vì “Budget.xlsx”.</value></data>
+  <data name="Settings_ShowPictureAndVideoThumbnails" xml:space="preserve"><value>Hiện hình thu nhỏ của ảnh và video</value></data>
+  <data name="Settings_SnapToAGrid" xml:space="preserve"><value>Bám dính vào lưới</value></data>
+  <data name="Settings_SnapToScreenEdgesAndOther" xml:space="preserve"><value>Bám dính vào cạnh màn hình và các khung khác</value></data>
+  <data name="Settings_StartOver" xml:space="preserve"><value>Bắt đầu lại</value></data>
+  <data name="Settings_SwitchToYourNextSetOf" xml:space="preserve"><value>Chuyển sang bộ khung tiếp theo (các hồ sơ nằm trên Trang chủ).</value></data>
+  <data name="Settings_SystemMonitor" xml:space="preserve"><value>Trình theo dõi hệ thống</value></data>
+  <data name="Settings_TheyWorkFromAnyAppEven" xml:space="preserve"><value>Dùng được từ mọi ứng dụng, ngay cả khi Pickets đang ở khay hệ thống.</value></data>
+  <data name="Settings_Tiles" xml:space="preserve"><value>Ô</value></data>
+  <data name="Settings_UpdateEvery" xml:space="preserve"><value>Cập nhật mỗi</value></data>
+  <data name="Settings_Updates" xml:space="preserve"><value>Cập nhật</value></data>
+  <data name="Settings_UseCtrlAltShiftOrWin" xml:space="preserve"><value>Dùng Ctrl, Alt, Shift hoặc Win cùng với một phím.</value></data>
+  <data name="Settings_UseGlobalShortcuts" xml:space="preserve"><value>Dùng phím tắt toàn cục</value></data>
+  <data name="Settings_UseYourFencesWithoutMinimizingAnything" xml:space="preserve"><value>Dùng các khung mà không cần thu nhỏ gì cả. Bấm vào cửa sổ khác hoặc nhấn Esc để đưa chúng về sau.</value></data>
+  <data name="Settings_WarningColors" xml:space="preserve"><value>Màu cảnh báo</value></data>
+  <data name="Settings_YourNormalDesktopIconsComeBack" xml:space="preserve"><value>Các biểu tượng màn hình nền bình thường sẽ hiện lại. Bố cục hiện tại được lưu trước.</value></data>
+  <data name="Shortcuts_AddedSystemShortcutS" xml:space="preserve"><value>Đã thêm {0} lối tắt hệ thống.</value></data>
+  <data name="Shortcuts_CouldNotFindTheFolder" xml:space="preserve"><value>Không tìm thấy thư mục “{0}”.</value></data>
+  <data name="Shortcuts_TheSystemShortcutsCouldntBeAdded" xml:space="preserve"><value>Không thể thêm các lối tắt hệ thống.
+
+</value></data>
+  <data name="Shortcuts_ThisFolderCantBeReachedSo" xml:space="preserve"><value>Không thể truy cập thư mục này nên chưa thêm lối tắt nào.</value></data>
+  <data name="Startup_AnotherCopyOfPicketsIsStuck" xml:space="preserve"><value>Một bản Pickets khác đang bị treo và không phản hồi. Nếu Trình quản lý Tác vụ cũng không thể kết thúc nó, hãy khởi động lại Windows trước khi mở lại Pickets.</value></data>
+  <data name="Startup_PicketsCouldntBringYourDesktopIcons" xml:space="preserve"><value>Pickets không thể tự hiện lại các biểu tượng màn hình nền.
+
+Hãy bấm chuột phải vào chỗ trống trên màn hình nền và chọn Xem → Hiển thị biểu tượng màn hình nền.</value></data>
+  <data name="Startup_PicketsCouldntStartTheDetailsAre" xml:space="preserve"><value>Không thể khởi động Pickets: {0}
+
+Chi tiết nằm trong nhật ký lỗi:
+{1}</value></data>
+  <data name="Startup_PicketsIsRunningWhileItRuns" xml:space="preserve"><value>Pickets đang chạy. Trong lúc đó, các mục trên màn hình nền hiện trong khung thay vì dưới dạng biểu tượng.
+
+Để trở lại màn hình nền bình thường, hãy thoát Pickets từ biểu tượng trong khay hệ thống.</value></data>
+  <data name="Startup_UnexpectedErrorUIThreadDetailsWere" xml:space="preserve"><value>Lỗi không mong muốn (luồng giao diện). Chi tiết đã được ghi vào nhật ký.
+</value></data>
+  <data name="Startup_YourDesktopIconsAreBack" xml:space="preserve"><value>Các biểu tượng màn hình nền đã hiện lại.</value></data>
+  <data name="Tray_CheckForUpdates" xml:space="preserve"><value>Kiểm tra bản cập nhật…</value></data>
+  <data name="Tray_DeleteAllFences" xml:space="preserve"><value>Xóa tất cả khung…</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Thoát</value></data>
+  <data name="Tray_HideAllFences" xml:space="preserve"><value>Ẩn tất cả khung</value></data>
+  <data name="Tray_NewFolderPortal" xml:space="preserve"><value>Khung thư mục mới…</value></data>
+  <data name="Tray_NewSystemMonitor" xml:space="preserve"><value>Trình theo dõi hệ thống mới</value></data>
+  <data name="Tray_SearchFences" xml:space="preserve"><value>Tìm trong khung…</value></data>
+  <data name="Tray_ShowAllFences" xml:space="preserve"><value>Hiện tất cả khung</value></data>
+  <data name="Tray_StillRunningDoubleClickTheTray" xml:space="preserve"><value>Vẫn đang chạy. Bấm đúp vào biểu tượng trong khay để khôi phục.</value></data>
+  <data name="Tray_ToggleDesktopIcons" xml:space="preserve"><value>Bật/tắt biểu tượng màn hình nền</value></data>
+  <data name="Undo_NothingToUndo" xml:space="preserve"><value>Không có gì để hoàn tác</value></data>
+  <data name="Undo_Undo" xml:space="preserve"><value>Hoàn tác: {0}</value></data>
+  <data name="Undo_Undone" xml:space="preserve"><value>Đã hoàn tác: {0}</value></data>
+  <data name="Updates_CheckNow" xml:space="preserve"><value>Kiểm tra ngay</value></data>
+  <data name="Updates_DownloadingUpdate" xml:space="preserve"><value>Đang tải xuống bản cập nhật…</value></data>
+  <data name="Updates_InstallNow" xml:space="preserve"><value>Cài đặt ngay</value></data>
+  <data name="Updates_Install" xml:space="preserve"><value>Quá trình cài đặt sẽ đóng Pickets, cập nhật rồi mở lại. Các khung của bạn được giữ nguyên.</value></data>
+  <data name="Updates_InstallForEveryone" xml:space="preserve"><value>Quá trình cài đặt sẽ đóng Pickets, cập nhật (Windows sẽ hỏi quyền) rồi mở lại. Các khung của bạn được giữ nguyên.</value></data>
+  <data name="Updates_Later" xml:space="preserve"><value>Để sau</value></data>
+  <data name="Updates_NoReleaseNotes" xml:space="preserve"><value>Không có ghi chú phát hành.</value></data>
+  <data name="Updates_NothingArrivedFromTheServerFor" xml:space="preserve"><value>Máy chủ không gửi dữ liệu nào trong 60 giây.</value></data>
+  <data name="Updates_OpenDownloadPage" xml:space="preserve"><value>Mở trang tải xuống</value></data>
+  <data name="Updates_PicketsIsAvailable" xml:space="preserve"><value>Đã có Pickets {0}</value></data>
+  <data name="Updates_PicketsUpdate" xml:space="preserve"><value>Cập nhật Pickets</value></data>
+  <data name="Updates_SkipThisVersion" xml:space="preserve"><value>Bỏ qua phiên bản này</value></data>
+  <data name="Updates_TheDownloadedUpdateDidntMatchIts" xml:space="preserve"><value>Bản cập nhật đã tải xuống không khớp với mã kiểm tra được công bố nên không được cài đặt.</value></data>
+  <data name="Updates_TheUpdateCouldntBeDownloaded" xml:space="preserve"><value>Không thể tải xuống bản cập nhật: </value></data>
+  <data name="Updates_Portable" xml:space="preserve"><value>Bản này không được cài bằng trình cài đặt, nên hãy tải phiên bản mới từ trang phát hành.</value></data>
+  <data name="Updates_NoInstaller" xml:space="preserve"><value>Bản phát hành này không có trình cài đặt cho bản bạn đang dùng, nên hãy tải phiên bản mới từ trang phát hành.</value></data>
+  <data name="Updates_ThisReleaseHasNoInstallerForThisPC" xml:space="preserve"><value>Bản phát hành này không có trình cài đặt cho PC này.</value></data>
+  <data name="Updates_WhatsNew" xml:space="preserve"><value>Có gì mới</value></data>
+  <data name="Updates_YouHave" xml:space="preserve"><value>Bạn đang dùng phiên bản {0}. </value></data>
+  <data name="Welcome_DoubleClickAFencesTitle" xml:space="preserve"><value>Bấm đúp vào tiêu đề của khung</value></data>
+  <data name="Welcome_HideAllFences" xml:space="preserve"><value>Ẩn tất cả khung</value></data>
+  <data name="Welcome_HidesOrShowsAllFences" xml:space="preserve"><value>để ẩn hoặc hiện tất cả khung.</value></data>
+  <data name="Welcome_Manual" xml:space="preserve"><value>Tôi sẽ tự thiết lập</value></data>
+  <data name="Welcome_NothingChangesUntilYouSaySo" xml:space="preserve"><value>Không có gì thay đổi cho đến khi bạn đồng ý.</value></data>
+  <data name="Welcome_OnTheHomePageHidesOr" xml:space="preserve"><value>trên Trang chủ để ẩn hoặc hiện khung.</value></data>
+  <data name="Welcome_OnTheHomePageSearchesEvery" xml:space="preserve"><value>trên Trang chủ để tìm trong mọi khung. </value></data>
+  <data name="Welcome_Organize" xml:space="preserve"><value>Sắp xếp màn hình nền giúp tôi</value></data>
+  <data name="Welcome_RightDragOnEmptyDesktop" xml:space="preserve"><value>Kéo bằng chuột phải trên màn hình nền trống</value></data>
+  <data name="Welcome_SearchesEveryFence" xml:space="preserve"><value>để tìm trong mọi khung. </value></data>
+  <data name="Welcome_Title" xml:space="preserve"><value>Chào mừng bạn đến với Pickets</value></data>
+  <data name="Welcome_ToDrawANewFenceThen" xml:space="preserve"><value>để vẽ khung mới, rồi kéo các mục vào đó. Kéo bằng chuột trái để chọn các mục ở nhiều khung.</value></data>
+  <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>để thu gọn; di chuột qua để xem nhanh bên trong. Bấm chuột phải vào tiêu đề để chọn màu, cách sắp xếp và nhiều tùy chọn khác.</value></data>
+  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Muốn bắt đầu nhanh? Pickets có thể sắp xếp màn hình nền của bạn thành các khung Apps, Documents và System. Sau đó bạn có thể sắp xếp lại mọi thứ.</value></data>
+  <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Màn hình nền của bạn, gọn gàng trong từng khung.</value></data>
+  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Màn hình nền vẫn giữ nguyên cho đến khi bạn đặt các mục vào khung hoặc để Pickets sắp xếp. Từ lúc đó, các mục trên màn hình nền sẽ hiện trong khung (mục nào không thuộc khung khác sẽ hiện trong khung Desktop). Không có gì bị di chuyển hay sao chép, và các biểu tượng màn hình nền bình thường sẽ hiện lại khi bạn thoát.</value></data>
+</root>

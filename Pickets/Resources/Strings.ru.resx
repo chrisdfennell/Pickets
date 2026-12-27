@@ -1,0 +1,746 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language_Name" xml:space="preserve"><value>Русский</value></data>
+  <data name="Language_System" xml:space="preserve"><value>Как в системе</value></data>
+  <data name="Language_Label" xml:space="preserve"><value>Язык</value></data>
+  <data name="Language_Restart" xml:space="preserve"><value>Чтобы применить изменение, закройте и снова откройте Pickets.</value></data>
+  <data name="Language_Choice" xml:space="preserve"><value>Язык, {0}</value></data>
+  <data name="Nav_Home" xml:space="preserve"><value>Главная</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Параметры</value></data>
+  <data name="Nav_About" xml:space="preserve"><value>О программе</value></data>
+  <data name="Nav_Hide" xml:space="preserve"><value>Скрыть в трей</value></data>
+  <data name="Nav_HideHint" xml:space="preserve"><value>Pickets продолжит работать в трее</value></data>
+  <data name="Settings_Saved" xml:space="preserve"><value>Изменения сохраняются автоматически.</value></data>
+  <data name="Settings_General" xml:space="preserve"><value>Общие</value></data>
+  <data name="Theme_Label" xml:space="preserve"><value>Цветовой режим</value></data>
+  <data name="Theme_Hint" xml:space="preserve"><value>Светлый или темный вид этого окна, меню и рамок. «Системный» — как в параметрах Windows.</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Светлый</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Темный</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Системный</value></data>
+  <data name="Startup_Label" xml:space="preserve"><value>Запускать вместе с Windows</value></data>
+  <data name="Startup_Hint" xml:space="preserve"><value>Открывать Pickets при входе в систему.</value></data>
+  <data name="Peek_Label" xml:space="preserve"><value>Скрывать рамки двойным щелчком по рабочему столу</value></data>
+  <data name="Peek_Hint" xml:space="preserve"><value>Дважды щелкните пустое место рабочего стола, чтобы скрыть или показать все рамки.</value></data>
+  <data name="Icons_Label" xml:space="preserve"><value>Показывать значки рабочего стола двойным щелчком</value></data>
+  <data name="Icons_Hint" xml:space="preserve"><value>Двойной щелчок также показывает или скрывает обычные значки Windows за рамками.</value></data>
+  <data name="Tray_Restore" xml:space="preserve"><value>Открыть Pickets</value></data>
+  <data name="App_Version" xml:space="preserve"><value>Версия {0}</value></data>
+  <data name="About_AFreeOpenSourceAppThat" xml:space="preserve"><value>Бесплатное приложение с открытым исходным кодом. Оно раскладывает рабочий стол Windows по рамкам, которые можно двигать и растягивать. Файлы остаются на своих местах: рамки лишь определяют, где показывать каждый элемент.</value></data>
+  <data name="About_ChristopherFennellMITLicenseNotAffiliated" xml:space="preserve"><value>© Christopher Fennell · Лицензия MIT · Не связано с компанией Stardock и не одобрено ею. «Fences» — товарный знак соответствующего владельца.</value></data>
+  <data name="About_CopyASummaryForABug" xml:space="preserve"><value>Копирует сводку для сообщения об ошибке: версия, Windows, экраны, параметры и последние ошибки. Ваше имя и названия рамок не включаются.</value></data>
+  <data name="About_CopyDiagnostics" xml:space="preserve"><value>Копировать диагностику</value></data>
+  <data name="About_PrivacyPolicy" xml:space="preserve"><value>Политика конфиденциальности</value></data>
+  <data name="About_ReportAProblem" xml:space="preserve"><value>Сообщить о проблеме</value></data>
+  <data name="About_SourceCodeOnGitHub" xml:space="preserve"><value>Исходный код на GitHub</value></data>
+  <data name="About_Website" xml:space="preserve"><value>Веб-сайт</value></data>
+  <data name="About_WelcomeTour" xml:space="preserve"><value>Знакомство</value></data>
+  <data name="Command_Close" xml:space="preserve"><value>Закрыть</value></data>
+  <data name="Command_Delete" xml:space="preserve"><value>Удалить</value></data>
+  <data name="Command_DeleteFence" xml:space="preserve"><value>Удаление рамки</value></data>
+  <data name="Command_NewFence" xml:space="preserve"><value>Новая рамка</value></data>
+  <data name="Command_Rename" xml:space="preserve"><value>Переименовать</value></data>
+  <data name="Command_Restore" xml:space="preserve"><value>Восстановить</value></data>
+  <data name="Command_Search" xml:space="preserve"><value>Поиск по рамкам…</value></data>
+  <data name="Command_Undo" xml:space="preserve"><value>Отменить</value></data>
+  <data name="Count_Fences" xml:space="preserve"><value>Рамок: {0}</value></data>
+  <data name="Count_Files" xml:space="preserve"><value>файлы ({0})</value></data>
+  <data name="Count_Items" xml:space="preserve"><value>Элементов: {0}</value></data>
+  <data name="Count_OneFence" xml:space="preserve"><value>1 рамка</value></data>
+  <data name="Count_OneItem" xml:space="preserve"><value>1 элемент</value></data>
+  <data name="Count_Selected" xml:space="preserve"><value>выбранные элементы ({0})</value></data>
+  <data name="Desktop_ControlPanel" xml:space="preserve"><value>Панель управления</value></data>
+  <data name="Desktop_CreateFenceHere" xml:space="preserve"><value>Создать рамку здесь</value></data>
+  <data name="Desktop_CreateFolderPortalHere" xml:space="preserve"><value>Создать портал папки здесь…</value></data>
+  <data name="Desktop_CreateSystemMonitorHere" xml:space="preserve"><value>Создать системный монитор здесь</value></data>
+  <data name="Desktop_Network" xml:space="preserve"><value>Сеть</value></data>
+  <data name="Desktop_RecycleBin" xml:space="preserve"><value>Корзина</value></data>
+  <data name="Desktop_ThisPC" xml:space="preserve"><value>Этот компьютер</value></data>
+  <data name="Desktop_UsersFiles" xml:space="preserve"><value>Файлы пользователя</value></data>
+  <data name="Dialog_Cancel" xml:space="preserve"><value>Отмена</value></data>
+  <data name="Dialog_No" xml:space="preserve"><value>Нет</value></data>
+  <data name="Dialog_OK" xml:space="preserve"><value>ОК</value></data>
+  <data name="Dialog_Yes" xml:space="preserve"><value>Да</value></data>
+  <data name="Fence_ANameCantContainAnyOf" xml:space="preserve"><value>Имя не должно содержать следующих знаков:
+\ / : * ? " &lt; &gt; |</value></data>
+  <data name="Fence_AddRemoveRenameAndReorderTiles" xml:space="preserve"><value>Добавить, убрать, переименовать или переставить плитки в параметрах</value></data>
+  <data name="Fence_AddSystemShortcuts" xml:space="preserve"><value>Добавить системные ярлыки</value></data>
+  <data name="Fence_AddTab" xml:space="preserve"><value>Добавить вкладку</value></data>
+  <data name="Fence_AddTabEllipsis" xml:space="preserve"><value>Добавить вкладку…</value></data>
+  <data name="Fence_AddTabLabel" xml:space="preserve"><value>Новая вкладка</value></data>
+  <data name="Fence_AddedSystemItemsToThisFence" xml:space="preserve"><value>Системные элементы добавлены в эту рамку.</value></data>
+  <data name="Fence_Amber" xml:space="preserve"><value>Янтарный</value></data>
+  <data name="Fence_AndMore" xml:space="preserve"><value>
+…и еще {0}</value></data>
+  <data name="Fence_Back" xml:space="preserve"><value>Назад</value></data>
+  <data name="Fence_BackBackspace" xml:space="preserve"><value>Назад (Backspace)</value></data>
+  <data name="Fence_Background" xml:space="preserve"><value>Фон</value></data>
+  <data name="Fence_Blue" xml:space="preserve"><value>Синий</value></data>
+  <data name="Fence_ChangeFolder" xml:space="preserve"><value>Сменить папку…</value></data>
+  <data name="Fence_ChooseABackgroundPictureOrVideo" xml:space="preserve"><value>Выберите изображение или видео для фона</value></data>
+  <data name="Fence_ChooseImageOrVideo" xml:space="preserve"><value>Выбрать изображение или видео…</value></data>
+  <data name="Fence_ChooseTheFolderThisPortalShows" xml:space="preserve"><value>Выберите папку для этого портала</value></data>
+  <data name="Fence_ClickToShowDropTilesHere" xml:space="preserve"><value>Щелкните, чтобы показать · перетащите сюда элементы, чтобы переместить их на эту вкладку · щелкните правой кнопкой, чтобы открыть меню</value></data>
+  <data name="Fence_Close" xml:space="preserve"><value>Закрыть рамку</value></data>
+  <data name="Fence_CloseAll" xml:space="preserve"><value>Закрыть все</value></data>
+  <data name="Fence_CloseAllIn" xml:space="preserve"><value>Закрыть все в «{0}»</value></data>
+  <data name="Fence_CloseApps" xml:space="preserve"><value>Закрыть {0}?
+
+{1}
+
+Если в приложении есть несохраненные данные, оно сначала предложит их сохранить.</value></data>
+  <data name="Fence_CloseFence" xml:space="preserve"><value>Закрыть рамку</value></data>
+  <data name="Fence_CloseFenceReopenItFromThe" xml:space="preserve"><value>Закрыть рамку (снова открыть ее можно в окне Pickets)</value></data>
+  <data name="Fence_CloseTheRunningAppsThisFence" xml:space="preserve"><value>Закрыть работающие приложения, которые запускаются из этой рамки или вкладки. Каждое предложит сохранить данные</value></data>
+  <data name="Fence_Closed" xml:space="preserve"><value> (закрыта)</value></data>
+  <data name="Fence_CollapseExpand" xml:space="preserve"><value>Свернуть или развернуть</value></data>
+  <data name="Fence_Color" xml:space="preserve"><value>Цвет</value></data>
+  <data name="Fence_CreateAShortcutOnTheDesktop" xml:space="preserve"><value>Создать ярлык на рабочем столе</value></data>
+  <data name="Fence_Custom" xml:space="preserve"><value>Другой…</value></data>
+  <data name="Fence_Darken" xml:space="preserve"><value>Уровень затемнения</value></data>
+  <data name="Fence_DarkenLight" xml:space="preserve"><value>Слабый</value></data>
+  <data name="Fence_DateModified" xml:space="preserve"><value>Дата изменения</value></data>
+  <data name="Fence_Default" xml:space="preserve"><value>По умолчанию</value></data>
+  <data name="Fence_DeleteFence" xml:space="preserve"><value>Удалить рамку…</value></data>
+  <data name="Fence_DeleteRecycleBin" xml:space="preserve"><value>Удалить (в Корзину)</value></data>
+  <data name="Fence_DeleteTab" xml:space="preserve"><value>Удаление вкладки «{0}»</value></data>
+  <data name="Fence_DeleteTabItemsMoveToThe" xml:space="preserve"><value>Удалить вкладку (элементы перейдут на первую)</value></data>
+  <data name="Fence_DeleteTabLabel" xml:space="preserve"><value>Удаление вкладки</value></data>
+  <data name="Fence_DeleteTheTabItsItemsMove" xml:space="preserve"><value>Удалить вкладку «{0}»?
+
+Ее элементы перейдут на вкладку «{1}». С рабочего стола ничего не удаляется.</value></data>
+  <data name="Fence_DragItemsHere" xml:space="preserve"><value>Перетащите элементы сюда</value></data>
+  <data name="Fence_EditManageFenceRenameSortDelete" xml:space="preserve"><value>Настроить рамку (имя, сортировка, удаление…)</value></data>
+  <data name="Fence_EnterANewNameForThis" xml:space="preserve"><value>Введите новое имя рамки:</value></data>
+  <data name="Fence_ExtraLarge" xml:space="preserve"><value>Очень крупный</value></data>
+  <data name="Fence_FillCropToCover" xml:space="preserve"><value>Заполнить (с обрезкой)</value></data>
+  <data name="Fence_Filter" xml:space="preserve"><value>Фильтр…</value></data>
+  <data name="Fence_Fit" xml:space="preserve"><value>Размещение</value></data>
+  <data name="Fence_FitShowAll" xml:space="preserve"><value>По размеру (целиком)</value></data>
+  <data name="Fence_FitToContents" xml:space="preserve"><value>Подогнать по содержимому</value></data>
+  <data name="Fence_FoldersCantBeMovedOntoThe" xml:space="preserve"><value>Папки нельзя переместить на рабочий стол: создайте ярлык</value></data>
+  <data name="Fence_FrostedGlass" xml:space="preserve"><value>Матовое стекло</value></data>
+  <data name="Fence_Glass20" xml:space="preserve"><value>Стекло (20%)</value></data>
+  <data name="Fence_Green" xml:space="preserve"><value>Зеленый</value></data>
+  <data name="Fence_GrowAndShrinkWithTheItems" xml:space="preserve"><value>Высота меняется вместе с содержимым. Если задать высоту вручную, эта функция отключится</value></data>
+  <data name="Fence_High60" xml:space="preserve"><value>Высокая (60%)</value></data>
+  <data name="Fence_IconSize" xml:space="preserve"><value>Размер значков</value></data>
+  <data name="Fence_Icons" xml:space="preserve"><value>Значки</value></data>
+  <data name="Fence_InvalidName" xml:space="preserve"><value>Недопустимое имя</value></data>
+  <data name="Fence_Invisible0" xml:space="preserve"><value>Невидимый фон (0%)</value></data>
+  <data name="Fence_KeepFittedToContents" xml:space="preserve"><value>Всегда по содержимому</value></data>
+  <data name="Fence_Large" xml:space="preserve"><value>Крупный</value></data>
+  <data name="Fence_List" xml:space="preserve"><value>Список</value></data>
+  <data name="Fence_LockPositionAndSize" xml:space="preserve"><value>Закрепить положение и размер</value></data>
+  <data name="Fence_LockedCantBeMovedOrResized" xml:space="preserve"><value>Закреплено: нельзя переместить или изменить размер</value></data>
+  <data name="Fence_Manual" xml:space="preserve"><value>Вручную</value></data>
+  <data name="Fence_Medium" xml:space="preserve"><value>Средний</value></data>
+  <data name="Fence_Medium75" xml:space="preserve"><value>Средняя (75%)</value></data>
+  <data name="Fence_Menu" xml:space="preserve"><value>Меню рамки</value></data>
+  <data name="Fence_MoveOneTo" xml:space="preserve"><value>Перемещение 1 элемента в {0}</value></data>
+  <data name="Fence_MoveItemsTo" xml:space="preserve"><value>Перемещение элементов ({0}) в {1}</value></data>
+  <data name="Fence_MoveToFence" xml:space="preserve"><value>Переместить в рамку…</value></data>
+  <data name="Fence_MoveToNewFence" xml:space="preserve"><value>Переместить в новую рамку</value></data>
+  <data name="Fence_MoveToTheDesktop" xml:space="preserve"><value>Переместить на рабочий стол: {0}</value></data>
+  <data name="Fence_MoveToTheRecycleBinThis" xml:space="preserve"><value>Переместить {0} в Корзину?
+
+Файлы и папки будут удалены с компьютера, а не только из рамки.</value></data>
+  <data name="Fence_MuteVideoSound" xml:space="preserve"><value>Отключить звук видео</value></data>
+  <data name="Fence_Name" xml:space="preserve"><value>Имя</value></data>
+  <data name="Fence_NameForTheNewTab" xml:space="preserve"><value>Имя новой вкладки:</value></data>
+  <data name="Fence_NewFence" xml:space="preserve"><value>Новая рамка…</value></data>
+  <data name="Fence_NewName" xml:space="preserve"><value>Новое имя:</value></data>
+  <data name="Fence_NewNameForThisTab" xml:space="preserve"><value>Новое имя вкладки:</value></data>
+  <data name="Fence_None" xml:space="preserve"><value>Нет</value></data>
+  <data name="Fence_NoneOfTheAppsInThis" xml:space="preserve"><value>Ни одно приложение из этой рамки не запущено.</value></data>
+  <data name="Fence_Normal" xml:space="preserve"><value>Обычный</value></data>
+  <data name="Fence_NothingMatchesTheFilter" xml:space="preserve"><value>Нет элементов, подходящих под фильтр</value></data>
+  <data name="Fence_OneRowPerItemWithIts" xml:space="preserve"><value>Каждый элемент в отдельной строке с размером и датой</value></data>
+  <data name="Fence_Opaque" xml:space="preserve"><value>Без прозрачности</value></data>
+  <data name="Fence_OpenAll" xml:space="preserve"><value>Открыть все</value></data>
+  <data name="Fence_OpenAllIn" xml:space="preserve"><value>Открыть все в «{0}»</value></data>
+  <data name="Fence_OpenAllItems" xml:space="preserve"><value>Открыть все элементы ({0})?</value></data>
+  <data name="Fence_OpenEveryItemInThisFence" xml:space="preserve"><value>Открыть сразу все элементы этой рамки или вкладки</value></data>
+  <data name="Fence_OpenFileLocation" xml:space="preserve"><value>Открыть расположение файла</value></data>
+  <data name="Fence_OpenFolder" xml:space="preserve"><value>Открыть папку</value></data>
+  <data name="Fence_Opened" xml:space="preserve"><value>Развернута</value></data>
+  <data name="Fence_PickWhatToShowFenceMenu" xml:space="preserve"><value>Выберите, что показывать: меню рамки → Добавить плитку</value></data>
+  <data name="Fence_PicturesAndVideosJpgJpegPng" xml:space="preserve"><value>Изображения и видео|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.webp;*.tif;*.tiff;*.mp4;*.m4v;*.mov;*.wmv;*.avi;*.mkv;*.webm|Изображения|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.webp;*.tif;*.tiff|Видео|*.mp4;*.m4v;*.mov;*.wmv;*.avi;*.mkv;*.webm</value></data>
+  <data name="Fence_Pink" xml:space="preserve"><value>Розовый</value></data>
+  <data name="Fence_Purple" xml:space="preserve"><value>Фиолетовый</value></data>
+  <data name="Fence_QuickLookSpace" xml:space="preserve"><value>Быстрый просмотр	Пробел</value></data>
+  <data name="Fence_RearrangeItems" xml:space="preserve"><value>Изменение порядка элементов</value></data>
+  <data name="Fence_Red" xml:space="preserve"><value>Красный</value></data>
+  <data name="Fence_RemoveBackground" xml:space="preserve"><value>Убрать фон</value></data>
+  <data name="Fence_RemoveFromFence" xml:space="preserve"><value>Убрать из рамки</value></data>
+  <data name="Fence_Rename" xml:space="preserve"><value>Переименование рамки</value></data>
+  <data name="Fence_RenameEllipsis" xml:space="preserve"><value>Переименовать…</value></data>
+  <data name="Fence_RenameTab" xml:space="preserve"><value>Переименование вкладки</value></data>
+  <data name="Fence_RenameTabEllipsis" xml:space="preserve"><value>Переименовать вкладку…</value></data>
+  <data name="Fence_RenameTabLabel" xml:space="preserve"><value>Переименование вкладки</value></data>
+  <data name="Fence_ResizeTheFenceSoAllIts" xml:space="preserve"><value>Изменить размер рамки, чтобы все элементы помещались без прокрутки</value></data>
+  <data name="Fence_RollUpOrOpen" xml:space="preserve"><value>Свернуть или развернуть</value></data>
+  <data name="Fence_RolledUp" xml:space="preserve"><value>Свернута, {0}</value></data>
+  <data name="Fence_ShowInThisPortal" xml:space="preserve"><value>Показать «{0}» в этом портале</value></data>
+  <data name="Fence_Showing" xml:space="preserve"><value>{0}
+Показано: {1}</value></data>
+  <data name="Fence_Size" xml:space="preserve"><value>Размер</value></data>
+  <data name="Fence_Slight90" xml:space="preserve"><value>Слабая (90%)</value></data>
+  <data name="Fence_Small" xml:space="preserve"><value>Мелкий</value></data>
+  <data name="Fence_SortBy" xml:space="preserve"><value>Сортировка</value></data>
+  <data name="Fence_Stretch" xml:space="preserve"><value>Растянуть</value></data>
+  <data name="Fence_Strong" xml:space="preserve"><value>Сильный</value></data>
+  <data name="Fence_Tab" xml:space="preserve"><value>Вкладка {0}</value></data>
+  <data name="Fence_TabOf" xml:space="preserve"><value>Вкладка «{0}», {1} из {2}, </value></data>
+  <data name="Fence_Teal" xml:space="preserve"><value>Бирюзовый</value></data>
+  <data name="Fence_ThatFileCouldntBeUsedAs" xml:space="preserve"><value>Не удалось использовать этот файл как фон.</value></data>
+  <data name="Fence_ThatNameContainsInvalidCharactersFor" xml:space="preserve"><value>Имя содержит знаки, недопустимые в имени папки. Выберите другое.</value></data>
+  <data name="Fence_TheItemCouldntBeRenamed" xml:space="preserve"><value>Не удалось переименовать элемент:
+</value></data>
+  <data name="Fence_TheSelectedItem" xml:space="preserve"><value>выбранный элемент</value></data>
+  <data name="Fence_TheresAlreadyAnItemCalledThere" xml:space="preserve"><value>Элемент с именем «{0}» там уже есть.</value></data>
+  <data name="Fence_TheseApps" xml:space="preserve"><value>эти приложения ({0})</value></data>
+  <data name="Fence_DeleteFailed" xml:space="preserve"><value>Не удалось удалить эти элементы (возможно, они используются, нужны права администратора или удаление было отменено):
+
+{0}</value></data>
+  <data name="Fence_ThisFence" xml:space="preserve"><value>Эта рамка › {0}</value></data>
+  <data name="Fence_ThisFolderCantBeReachedIt" xml:space="preserve"><value>Папка недоступна:
+{0}
+
+Она появится снова, как только диск будет подключен или папка вернется на место.</value></data>
+  <data name="Fence_ThisFolderIsEmpty" xml:space="preserve"><value>Эта папка пуста</value></data>
+  <data name="Fence_TileSize" xml:space="preserve"><value>Размер плиток</value></data>
+  <data name="Fence_TitleSize" xml:space="preserve"><value>Размер заголовка</value></data>
+  <data name="Fence_ToOnlyTakeItemsOutOf" xml:space="preserve"><value>
+
+Чтобы только убрать элементы из рамки, щелкните их правой кнопкой и выберите «Убрать из рамки».</value></data>
+  <data name="Fence_Transparency" xml:space="preserve"><value>Прозрачность</value></data>
+  <data name="Fence_Type" xml:space="preserve"><value>Тип</value></data>
+  <data name="Fence_Unavailable" xml:space="preserve"><value> (недоступен)</value></data>
+  <data name="Fence_VeryHigh40" xml:space="preserve"><value>Очень высокая (40%)</value></data>
+  <data name="Fence_View" xml:space="preserve"><value>Вид</value></data>
+  <data name="Fence_WindowTitle" xml:space="preserve"><value>Рамка «{0}»</value></data>
+  <data name="Home_AFenceOfWhatYouOpened" xml:space="preserve"><value>Рамка с тем, что вы недавно открывали</value></data>
+  <data name="Home_ALiveViewOfAnyFolder" xml:space="preserve"><value>Содержимое любой папки прямо на рабочем столе</value></data>
+  <data name="Home_AnEmptyFenceAtYourMouse" xml:space="preserve"><value>Пустая рамка возле указателя мыши</value></data>
+  <data name="Home_AutoImportDesktop" xml:space="preserve"><value>Разобрать рабочий стол</value></data>
+  <data name="Home_DeleteFence" xml:space="preserve"><value>Удалить рамку…</value></data>
+  <data name="Home_FindAnyItem" xml:space="preserve"><value>Найти элемент</value></data>
+  <data name="Home_LiveCPUGPUMemoryNetworkAnd" xml:space="preserve"><value>CPU, GPU, память, сеть и другое в реальном времени</value></data>
+  <data name="Home_LocateOnScreen" xml:space="preserve"><value>Показать на экране</value></data>
+  <data name="Home_NewFence" xml:space="preserve"><value>Новая рамка</value></data>
+  <data name="Home_NewFolderPortal" xml:space="preserve"><value>Новый портал папки</value></data>
+  <data name="Home_QuitPickets" xml:space="preserve"><value>Выйти из Pickets</value></data>
+  <data name="Home_RecentFiles" xml:space="preserve"><value>Недавние файлы</value></data>
+  <data name="Home_RightDragOnEmptyDesktopTo" xml:space="preserve"><value>проведите правой кнопкой мыши по пустому месту рабочего стола, чтобы нарисовать рамку · дважды щелкните заголовок, чтобы свернуть ее · щелкните заголовок правой кнопкой, чтобы выбрать цвет, фон и другое.</value></data>
+  <data name="Home_ShowDesktopIcons" xml:space="preserve"><value>Значки рабочего стола</value></data>
+  <data name="Home_ShowOrHideWindowsOwnDesktop" xml:space="preserve"><value>Показать или скрыть обычные значки Windows за рамками</value></data>
+  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>По рамкам Apps, Documents и System</value></data>
+  <data name="Home_Tips" xml:space="preserve"><value>Советы:</value></data>
+  <data name="Home_YourFences" xml:space="preserve"><value>Ваши рамки</value></data>
+  <data name="Hotkey_IsAlreadyUsedFor" xml:space="preserve"><value>Сочетание {0} уже занято: «{1}».</value></data>
+  <data name="Hub_ClosePickets" xml:space="preserve"><value>Закрыть Pickets</value></data>
+  <data name="Hub_Closed" xml:space="preserve"><value> · закрыто: {0}</value></data>
+  <data name="Hub_ClosedLabel" xml:space="preserve"><value>Закрыта</value></data>
+  <data name="Hub_DeleteTheSavedLayout" xml:space="preserve"><value>Удалить сохраненный макет «{0}»?</value></data>
+  <data name="Hub_DesktopItems" xml:space="preserve"><value> · элементов рабочего стола: {0}</value></data>
+  <data name="Hub_DiagnosticsCopiedPasteThemIntoYour" xml:space="preserve"><value>Диагностика скопирована. Вставьте ее в сообщение об ошибке.
+
+Имена пользователя и компьютера заменены, названий рамок и файлов в ней нет, но все же просмотрите текст перед отправкой.</value></data>
+  <data name="Hub_ExportYourPicketsLayout" xml:space="preserve"><value>Экспорт макета Pickets</value></data>
+  <data name="Hub_FindAnyItem" xml:space="preserve"><value>Найти элемент ({0})</value></data>
+  <data name="Hub_FindAnyItemInAnyFence" xml:space="preserve"><value>Найти любой элемент в любой рамке</value></data>
+  <data name="Hub_FolderPortal" xml:space="preserve"><value>Портал папки · {0} · {1}</value></data>
+  <data name="Hub_Hidden" xml:space="preserve"><value>Скрыта</value></data>
+  <data name="Hub_ImportAPicketsLayout" xml:space="preserve"><value>Импорт макета Pickets</value></data>
+  <data name="Hub_ImportLayout" xml:space="preserve"><value>Импорт макета</value></data>
+  <data name="Hub_Maximize" xml:space="preserve"><value>Развернуть</value></data>
+  <data name="Hub_MinimizePicketsToTheTrayOr" xml:space="preserve"><value>Свернуть Pickets в трей или выйти?
+
+Рамки остаются на рабочем столе, только пока Pickets работает.</value></data>
+  <data name="Hub_MinimizeToTray" xml:space="preserve"><value>Свернуть в трей</value></data>
+  <data name="Hub_PickADifferentShortcut" xml:space="preserve"><value> Выберите другое сочетание клавиш.</value></data>
+  <data name="Hub_PicketsLayout" xml:space="preserve"><value>Макет Pickets {0:yyyy-MM-dd}</value></data>
+  <data name="Hub_PicketsLayoutJson" xml:space="preserve"><value>Макет Pickets|*.json</value></data>
+  <data name="Hub_PicketsLayoutJsonAllFiles" xml:space="preserve"><value>Макет Pickets|*.json|Все файлы|*.*</value></data>
+  <data name="Hub_PressAShortcut" xml:space="preserve"><value>Нажмите клавиши…</value></data>
+  <data name="Hub_RolledUp" xml:space="preserve"><value>Свернута</value></data>
+  <data name="Hub_Sandbox" xml:space="preserve"><value> · песочница</value></data>
+  <data name="Hub_ShowAllFences" xml:space="preserve"><value>Показать все рамки</value></data>
+  <data name="Hub_Shown" xml:space="preserve"><value>Показана</value></data>
+  <data name="Hub_SystemMonitor" xml:space="preserve"><value>Системный монитор · </value></data>
+  <data name="Hub_Tabs" xml:space="preserve"><value>{0} · вкладок: {1}</value></data>
+  <data name="Hub_ThatFileCouldntBeImported" xml:space="preserve"><value>Не удалось импортировать этот файл:
+</value></data>
+  <data name="Hub_TheDiagnosticsCouldntBeCopied" xml:space="preserve"><value>Не удалось скопировать диагностику:
+</value></data>
+  <data name="Hub_TheLayoutCouldntBeExported" xml:space="preserve"><value>Не удалось экспортировать макет:
+</value></data>
+  <data name="Hub_KeepNetworkPortals" xml:space="preserve"><value>В этом макете есть порталы папок с других компьютеров:
+
+{0}
+
+При их открытии выполняется подключение к этим компьютерам. Оставляйте порталы, только если компьютеры вам знакомы.
+
+Оставить эти порталы?</value></data>
+  <data name="Import_Summary" xml:space="preserve"><value>Рабочий стол разобран.
+
+Apps: {0}
+Documents: {1}
+System: {2}</value></data>
+  <data name="Input_Input" xml:space="preserve"><value>Ввод</value></data>
+  <data name="Item_1Byte" xml:space="preserve"><value>1 байт</value></data>
+  <data name="Item_Bytes" xml:space="preserve"><value>Байт: {0:N0}</value></data>
+  <data name="Keyboard_ALetterOrNumber" xml:space="preserve"><value>Буква или цифра</value></data>
+  <data name="Keyboard_AltWhileDragging" xml:space="preserve"><value>Alt при перетаскивании</value></data>
+  <data name="Keyboard_Anywhere" xml:space="preserve"><value>Везде</value></data>
+  <data name="Keyboard_ArrowKeysHomeEnd" xml:space="preserve"><value>Клавиши со стрелками, Home, End</value></data>
+  <data name="Keyboard_BackspaceAltLeft" xml:space="preserve"><value>Backspace, Alt+стрелка влево</value></data>
+  <data name="Keyboard_BiggerOrSmallerIcons" xml:space="preserve"><value>Увеличить или уменьшить значки</value></data>
+  <data name="Keyboard_BringFencesInFrontOfYour" xml:space="preserve"><value>Показать рамки поверх окон (Esc или щелчок в другом месте вернет их назад)</value></data>
+  <data name="Keyboard_ClearTheSelection" xml:space="preserve"><value>Снять выделение</value></data>
+  <data name="Keyboard_CloseThePreview" xml:space="preserve"><value>Закрыть просмотр</value></data>
+  <data name="Keyboard_CtrlDoubleClick" xml:space="preserve"><value>Ctrl+двойной щелчок</value></data>
+  <data name="Keyboard_CtrlMouseWheel" xml:space="preserve"><value>Ctrl+колесико мыши</value></data>
+  <data name="Keyboard_DoubleClickAMonitorTile" xml:space="preserve"><value>Двойной щелчок по плитке монитора</value></data>
+  <data name="Keyboard_DoubleClickATitle" xml:space="preserve"><value>Двойной щелчок по заголовку</value></data>
+  <data name="Keyboard_DragATitle" xml:space="preserve"><value>Перетаскивание заголовка</value></data>
+  <data name="Keyboard_DragOnTheDesktop" xml:space="preserve"><value>Перетаскивание по рабочему столу</value></data>
+  <data name="Keyboard_EscSpace" xml:space="preserve"><value>Esc, Пробел</value></data>
+  <data name="Keyboard_F6ShiftF6" xml:space="preserve"><value>F6, Shift+F6</value></data>
+  <data name="Keyboard_HideOrShowAllFences" xml:space="preserve"><value>Скрыть или показать все рамки</value></data>
+  <data name="Keyboard_InAFence" xml:space="preserve"><value>В рамке</value></data>
+  <data name="Keyboard_InASystemMonitor" xml:space="preserve"><value>В системном мониторе</value></data>
+  <data name="Keyboard_JumpToTheNextItemStarting" xml:space="preserve"><value>Перейти к следующему элементу на эту букву или цифру</value></data>
+  <data name="Keyboard_LeftRightUpDown" xml:space="preserve"><value>Клавиши со стрелками</value></data>
+  <data name="Keyboard_MenuKey" xml:space="preserve"><value>Клавиша меню</value></data>
+  <data name="Keyboard_MoveBetweenItems" xml:space="preserve"><value>Переход между элементами</value></data>
+  <data name="Keyboard_MoveBetweenTiles" xml:space="preserve"><value>Переход между плитками</value></data>
+  <data name="Keyboard_MoveFreelyNoSnappingAndOut" xml:space="preserve"><value>Двигать свободно: без привязки и отдельно от стопки</value></data>
+  <data name="Keyboard_MoveTheFenceAndTheFences" xml:space="preserve"><value>Переместить рамку и всю ее стопку</value></data>
+  <data name="Keyboard_MoveTheSelectedItemsToThe" xml:space="preserve"><value>Переместить выбранные элементы в Корзину</value></data>
+  <data name="Keyboard_NextOrPreviousFence" xml:space="preserve"><value>Следующая или предыдущая рамка</value></data>
+  <data name="Keyboard_NextOrPreviousTab" xml:space="preserve"><value>Следующая или предыдущая вкладка</value></data>
+  <data name="Keyboard_OpenAFolderInAPortal" xml:space="preserve"><value>Открыть папку из портала в Проводнике</value></data>
+  <data name="Keyboard_OpenDetailsForThatReading" xml:space="preserve"><value>Открыть подробности об этом показателе</value></data>
+  <data name="Keyboard_OpenDetailsTaskManagerTheDrive" xml:space="preserve"><value>Открыть подробности: Диспетчер задач, диск или параметры Windows</value></data>
+  <data name="Keyboard_OpenTheItem" xml:space="preserve"><value>Открыть элемент</value></data>
+  <data name="Keyboard_OpenTheSelectedItems" xml:space="preserve"><value>Открыть выбранные элементы</value></data>
+  <data name="Keyboard_PressF1InAFenceOr" xml:space="preserve"><value>Чтобы открыть этот список, нажмите F1 в рамке или в окне Pickets. Сочетания, которые работают везде, можно изменить в параметрах.</value></data>
+  <data name="Keyboard_PreviousOrNextItemInThe" xml:space="preserve"><value>Предыдущий или следующий элемент рамки</value></data>
+  <data name="Keyboard_QuickLookALargePreview" xml:space="preserve"><value>Быстрый просмотр в большом окне</value></data>
+  <data name="Keyboard_RemoveTheTile" xml:space="preserve"><value>Убрать плитку</value></data>
+  <data name="Keyboard_RenameGraphOnOrOffMove" xml:space="preserve"><value>Переименовать, включить или отключить график, переместить, убрать или добавить плитки</value></data>
+  <data name="Keyboard_RenameTheSelectedItemOrThe" xml:space="preserve"><value>Переименовать выбранный элемент (или рамку, если ничего не выбрано)</value></data>
+  <data name="Keyboard_RightClickAMonitorTile" xml:space="preserve"><value>Щелчок правой кнопкой по плитке монитора</value></data>
+  <data name="Keyboard_RollTheFenceUpOrOpen" xml:space="preserve"><value>Свернуть рамку или снова развернуть</value></data>
+  <data name="Keyboard_SearchEveryFence" xml:space="preserve"><value>Поиск по всем рамкам</value></data>
+  <data name="Keyboard_SelectEverythingInTheFence" xml:space="preserve"><value>Выделить все в рамке</value></data>
+  <data name="Keyboard_SelectItemsAcrossFencesRightDrag" xml:space="preserve"><value>Выделить элементы в разных рамках (правой кнопкой — нарисовать новую рамку)</value></data>
+  <data name="Keyboard_SelectMoreItems" xml:space="preserve"><value>Выделить еще элементы</value></data>
+  <data name="Keyboard_ShiftArrowKeys" xml:space="preserve"><value>Shift+клавиши со стрелками</value></data>
+  <data name="Keyboard_SwitchToTheNextDesktopProfile" xml:space="preserve"><value>Перейти к следующему профилю рабочего стола</value></data>
+  <data name="Keyboard_TheTilesMenuRenameGraphOn" xml:space="preserve"><value>Меню плитки: имя, график, перемещение, добавление плитки</value></data>
+  <data name="Keyboard_ThisList" xml:space="preserve"><value>Этот список</value></data>
+  <data name="Keyboard_Title" xml:space="preserve"><value>Сочетания клавиш</value></data>
+  <data name="Keyboard_TurnedOffInSettings" xml:space="preserve"><value> (отключено в параметрах)</value></data>
+  <data name="Keyboard_UndoTheLastMoveRemovalTab" xml:space="preserve"><value>Отменить последнее действие: перемещение, удаление рамки, изменение вкладок и другое</value></data>
+  <data name="Keyboard_UpOneFolderInAFolder" xml:space="preserve"><value>На папку вверх в портале папки</value></data>
+  <data name="Keyboard_WithTheMouse" xml:space="preserve"><value>Мышью</value></data>
+  <data name="Layout_Automatic" xml:space="preserve"><value>Сохранен автоматически · </value></data>
+  <data name="Layout_Details" xml:space="preserve"><value>{0:g} · {1}</value></data>
+  <data name="Layout_ThisFileDoesntContainAPickets" xml:space="preserve"><value>В этом файле нет макета Pickets.</value></data>
+  <data name="Main_AutoImport" xml:space="preserve"><value>Разбор рабочего стола</value></data>
+  <data name="Main_AutoImportFailed" xml:space="preserve"><value>Не удалось разобрать рабочий стол:
+</value></data>
+  <data name="Main_BeforeAutoImport" xml:space="preserve"><value>До разбора рабочего стола</value></data>
+  <data name="Main_BeforeDeletingAllFences" xml:space="preserve"><value>До удаления всех рамок</value></data>
+  <data name="Main_BeforeRestoring" xml:space="preserve"><value>До восстановления «{0}»</value></data>
+  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>До разбора рамки «Desktop»</value></data>
+  <data name="Main_ChooseAFolderToMirrorAs" xml:space="preserve"><value>Выберите папку для портала</value></data>
+  <data name="Main_CouldntCheckForUpdates" xml:space="preserve"><value>Не удалось проверить наличие обновлений:
+</value></data>
+  <data name="Main_DeleteAllFences" xml:space="preserve"><value>Удаление всех рамок</value></data>
+  <data name="Main_DeleteAllFencesAndPortalsNothing" xml:space="preserve"><value>Удалить все рамки и порталы?
+
+С рабочего стола ничего не удаляется: вернутся обычные значки. Порталы исчезнут, но их папки останутся на месте.
+
+Текущий макет сначала сохраняется, поэтому его можно вернуть: Параметры → Макеты.</value></data>
+  <data name="Main_DeleteFence" xml:space="preserve"><value>Удаление рамки «{0}»</value></data>
+  <data name="Main_DeleteFenceLabel" xml:space="preserve"><value>Удалить рамку «{0}»?
+
+С рабочего стола ничего не удаляется: ее элементы перейдут в рамку «{1}».</value></data>
+  <data name="Main_DeleteSystemMonitor" xml:space="preserve"><value>Удаление системного монитора «{0}»</value></data>
+  <data name="Main_DeleteTheSystemMonitor" xml:space="preserve"><value>Удалить системный монитор «{0}»?</value></data>
+  <data name="Main_Fence" xml:space="preserve"><value>Рамка</value></data>
+  <data name="Main_IsAlreadyUsedByAnotherApp" xml:space="preserve"><value>Сочетание {0} уже занято другим приложением.</value></data>
+  <data name="Main_IsntAValidShortcut" xml:space="preserve"><value>«{0}» — недопустимое сочетание клавиш.</value></data>
+  <data name="Main_Layout" xml:space="preserve"><value>Макет {0:m}</value></data>
+  <data name="Main_Move1ItemToANew" xml:space="preserve"><value>Перемещение 1 элемента в новую рамку</value></data>
+  <data name="Main_MoveItemsToANewFence" xml:space="preserve"><value>Перемещение элементов ({0}) в новую рамку</value></data>
+  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>Перемещено элементов из рамки «Desktop»: {0}. Рамок, в которые они попали: {1}.</value></data>
+  <data name="Main_NameThisLayout" xml:space="preserve"><value>Имя макета:</value></data>
+  <data name="Main_NoDesktopItemsWereFoundTo" xml:space="preserve"><value>На рабочем столе нечего раскладывать.</value></data>
+  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>В рамке «Desktop» нет элементов, подходящих под правила.</value></data>
+  <data name="Main_Portal" xml:space="preserve"><value>Портал</value></data>
+  <data name="Main_RemovePortal" xml:space="preserve"><value>Удаление портала «{0}»</value></data>
+  <data name="Main_RemovePortalLabel" xml:space="preserve"><value>Удаление портала</value></data>
+  <data name="Main_RemoveThePortalThisOnlyRemoves" xml:space="preserve"><value>Удалить портал «{0}»?
+
+Исчезнет только рамка. Сама папка не удаляется:
+{1}</value></data>
+  <data name="Main_RestoreLayout" xml:space="preserve"><value>Восстановление макета</value></data>
+  <data name="Main_RestoreFences" xml:space="preserve"><value>Восстановить макет «{0}»?
+
+Текущие рамки будут заменены рамками из этого макета. С рабочего стола ничего не удаляется, а текущий макет сначала сохраняется, чтобы к нему можно было вернуться.</value></data>
+  <data name="Main_RestoreFencesAndRules" xml:space="preserve"><value>Восстановить макет «{0}»?
+
+Текущие рамки и правила сортировки будут заменены рамками и правилами из этого макета. С рабочего стола ничего не удаляется, а текущий макет сначала сохраняется, чтобы к нему можно было вернуться.</value></data>
+  <data name="Main_SaveLayout" xml:space="preserve"><value>Сохранение макета</value></data>
+  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Разбор рамки «Desktop»</value></data>
+  <data name="Main_MonitorName" xml:space="preserve"><value>Система</value></data>
+  <data name="Main_System" xml:space="preserve"><value>Система ({0})</value></data>
+  <data name="Main_TheDamagedFileWasKeptAs" xml:space="preserve"><value>
+
+Поврежденный файл сохранен как:
+{0}</value></data>
+  <data name="Main_TheFenceHoldsTheDesktopItem" xml:space="preserve"><value>В рамке «{0}» показаны элементы рабочего стола, которых нет в других рамках ({1}), поэтому удалить ее нельзя, но можно скрыть.
+
+Скрыть ее? Она останется скрытой и после перезапуска. Элементы останутся на рабочем столе: их по-прежнему находит Ctrl+Alt+F, а вернуть рамку можно в окне Pickets на странице «Главная».</value></data>
+  <data name="Main_TheLayoutCouldntBeSaved" xml:space="preserve"><value>Не удалось сохранить макет:
+</value></data>
+  <data name="Main_TheUpdateCouldntBeStarted" xml:space="preserve"><value>Не удалось запустить обновление:
+</value></data>
+  <data name="Main_YourPicketsSettingsFileCouldntBe" xml:space="preserve"><value>Не удалось прочитать файл параметров Pickets, а резервной копии нет, поэтому Pickets запускается с новым макетом.</value></data>
+  <data name="Main_YourPicketsSettingsFileWasDamaged" xml:space="preserve"><value>Файл параметров Pickets был поврежден. Рамки восстановлены из последней резервной копии.</value></data>
+  <data name="Main_YoureUpToDateVersion" xml:space="preserve"><value>У вас последняя версия ({0}).</value></data>
+  <data name="Monitor_1Core" xml:space="preserve"><value>1 ядро</value></data>
+  <data name="Monitor_1Minute" xml:space="preserve"><value>1 мин</value></data>
+  <data name="Monitor_1Second" xml:space="preserve"><value>1 с</value></data>
+  <data name="Monitor_AddRemoveRenameAndReorderThis" xml:space="preserve"><value>Добавляйте, убирайте, переименовывайте и переставляйте плитки этого монитора.</value></data>
+  <data name="Monitor_AddTile" xml:space="preserve"><value>Добавить плитку</value></data>
+  <data name="Monitor_Added" xml:space="preserve"><value>Добавлено: {0}</value></data>
+  <data name="Monitor_AlmostFull" xml:space="preserve"><value>, место почти закончилось</value></data>
+  <data name="Monitor_AsksCloudflaresIcanhazipComForThe" xml:space="preserve"><value>Запрашивает у сервиса Cloudflare icanhazip.com адрес, который виден в интернете (сервис тоже видит ваш адрес)</value></data>
+  <data name="Monitor_Bar" xml:space="preserve"><value>Индикатор</value></data>
+  <data name="Monitor_Battery" xml:space="preserve"><value>Батарея</value></data>
+  <data name="Monitor_CPUCores" xml:space="preserve"><value>Ядра CPU</value></data>
+  <data name="Monitor_ChargeAndTimeLeft" xml:space="preserve"><value>Заряд и оставшееся время</value></data>
+  <data name="Monitor_Charging" xml:space="preserve"><value>Заряжается</value></data>
+  <data name="Monitor_ChooseAMonitorThenAddRemove" xml:space="preserve"><value>Выберите монитор, а затем добавляйте, убирайте, переименовывайте и переставляйте его плитки.</value></data>
+  <data name="Monitor_Clock" xml:space="preserve"><value>Часы</value></data>
+  <data name="Monitor_ConnectionNameAndIPAddress" xml:space="preserve"><value>Имя подключения и IP-адрес</value></data>
+  <data name="Monitor_DH" xml:space="preserve"><value>{0} д {1} ч</value></data>
+  <data name="Monitor_Disk" xml:space="preserve"><value>Диск {0}</value></data>
+  <data name="Monitor_DiskActivity" xml:space="preserve"><value>Активность дисков</value></data>
+  <data name="Monitor_DiskSpace" xml:space="preserve"><value>Место на диске</value></data>
+  <data name="Monitor_DoubleClickForMoreDetails" xml:space="preserve"><value>Дважды щелкните, чтобы узнать подробности</value></data>
+  <data name="Monitor_DownloadAndUploadSpeed" xml:space="preserve"><value>Скорость приема и отправки</value></data>
+  <data name="Monitor_EditTiles" xml:space="preserve"><value>Изменить плитки…</value></data>
+  <data name="Monitor_Free" xml:space="preserve"><value>Свободно {0}</value></data>
+  <data name="Monitor_FreeOf" xml:space="preserve"><value>{0}, свободно {1} из {2}</value></data>
+  <data name="Monitor_FreeSpaceOnADrive" xml:space="preserve"><value>Свободное место на диске</value></data>
+  <data name="Monitor_Graph" xml:space="preserve"><value>График</value></data>
+  <data name="Monitor_Graphics" xml:space="preserve"><value>Графика</value></data>
+  <data name="Monitor_GraphicsProcessorUsage" xml:space="preserve"><value>Загрузка графического процессора</value></data>
+  <data name="Monitor_H" xml:space="preserve"><value>{0} ч</value></data>
+  <data name="Monitor_HMin" xml:space="preserve"><value>{0} ч {1} мин</value></data>
+  <data name="Monitor_High" xml:space="preserve"><value>, высокая загрузка</value></data>
+  <data name="Monitor_Left" xml:space="preserve"><value>Осталось: {0}</value></data>
+  <data name="Monitor_LessThanAMinute" xml:space="preserve"><value>меньше минуты</value></data>
+  <data name="Monitor_LocalAddress" xml:space="preserve"><value>{0}, {1}, локальный адрес {2}</value></data>
+  <data name="Monitor_LogicalCores" xml:space="preserve"><value>Логических ядер: {0}</value></data>
+  <data name="Monitor_LookingUp" xml:space="preserve"><value>определяется…</value></data>
+  <data name="Monitor_Low" xml:space="preserve"><value>, низкий заряд</value></data>
+  <data name="Monitor_Memory" xml:space="preserve"><value>Память</value></data>
+  <data name="Monitor_MemoryInUse" xml:space="preserve"><value>Используемая память</value></data>
+  <data name="Monitor_Min" xml:space="preserve"><value>{0} мин</value></data>
+  <data name="Monitor_Minutes" xml:space="preserve"><value>{0} мин</value></data>
+  <data name="Monitor_MoveDown" xml:space="preserve"><value>Переместить вниз: {0}</value></data>
+  <data name="Monitor_MoveEarlier" xml:space="preserve"><value>Переместить ближе к началу</value></data>
+  <data name="Monitor_MoveLater" xml:space="preserve"><value>Переместить ближе к концу</value></data>
+  <data name="Monitor_MoveUp" xml:space="preserve"><value>Переместить вверх: {0}</value></data>
+  <data name="Monitor_NameLeaveEmptyForTheUsual" xml:space="preserve"><value>Имя (оставьте пустым, чтобы вернуть обычное):</value></data>
+  <data name="Monitor_NearlyFull" xml:space="preserve"><value>, мало места</value></data>
+  <data name="Monitor_NetworkInfo" xml:space="preserve"><value>Сведения о сети</value></data>
+  <data name="Monitor_NoInternetConnection" xml:space="preserve"><value>Нет подключения к интернету</value></data>
+  <data name="Monitor_NoTiles" xml:space="preserve"><value>нет плиток</value></data>
+  <data name="Monitor_NotAvailableOnThisPC" xml:space="preserve"><value>недоступно на этом компьютере</value></data>
+  <data name="Monitor_NotOnThisPC" xml:space="preserve"><value> (нет на этом компьютере)</value></data>
+  <data name="Monitor_Of" xml:space="preserve"><value>{0} из {1}</value></data>
+  <data name="Monitor_OfUsed" xml:space="preserve"><value>Занято {0:0}% из {1}</value></data>
+  <data name="Monitor_Offline" xml:space="preserve"><value>{0}, нет подключения</value></data>
+  <data name="Monitor_OfflineLabel" xml:space="preserve"><value>Нет сети</value></data>
+  <data name="Monitor_OnBattery" xml:space="preserve"><value>От батареи</value></data>
+  <data name="Monitor_OpenDetails" xml:space="preserve"><value>Открыть подробности</value></data>
+  <data name="Monitor_Percent" xml:space="preserve"><value>{0}, в процентах: {1:0}, {2}</value></data>
+  <data name="Monitor_PercentAcrossCoresBusiestPercent" xml:space="preserve"><value>{0}, средняя загрузка ядер ({2}) в процентах: {1:0}, самое загруженное: {3:0}</value></data>
+  <data name="Monitor_PercentLabel" xml:space="preserve"><value>{0}, в процентах: {1:0}</value></data>
+  <data name="Monitor_PercentUsed" xml:space="preserve"><value>{0}, занято в процентах: {1:0}, {2}</value></data>
+  <data name="Monitor_PluggedIn" xml:space="preserve"><value>От сети</value></data>
+  <data name="Monitor_PressEnterToOpenMoreDetails" xml:space="preserve"><value>Нажмите Enter, чтобы открыть подробности</value></data>
+  <data name="Monitor_ProcessorUsage" xml:space="preserve"><value>Загрузка процессора</value></data>
+  <data name="Monitor_Public" xml:space="preserve"><value>Внешний: {0}</value></data>
+  <data name="Monitor_PublicAddress" xml:space="preserve"><value>, внешний адрес {0}</value></data>
+  <data name="Monitor_PutTheUsualTilesBackOn" xml:space="preserve"><value>Вернуть обычные плитки в «{0}»?
+
+Ваши имена плиток и настройки этого монитора будут потеряны.</value></data>
+  <data name="Monitor_RW" xml:space="preserve"><value>Чт. {0} · Зап. {1}</value></data>
+  <data name="Monitor_ReadAndWriteSpeedOfYour" xml:space="preserve"><value>Скорость чтения и записи дисков</value></data>
+  <data name="Monitor_ReadingWriting" xml:space="preserve"><value>{0}, чтение {1}, запись {2}</value></data>
+  <data name="Monitor_TransferRate" xml:space="preserve"><value>{0}, прием {1}, отправка {2}</value></data>
+  <data name="Monitor_Remove" xml:space="preserve"><value>Убрать: {0}</value></data>
+  <data name="Monitor_RemoveTile" xml:space="preserve"><value>Убрать плитку</value></data>
+  <data name="Monitor_Removed" xml:space="preserve"><value>Убрано: {0}</value></data>
+  <data name="Monitor_Rename" xml:space="preserve"><value>Переименовать: {0}</value></data>
+  <data name="Monitor_RenameTile" xml:space="preserve"><value>Переименовать плитку…</value></data>
+  <data name="Monitor_RenameTileLabel" xml:space="preserve"><value>Переименование плитки</value></data>
+  <data name="Monitor_ResetTiles" xml:space="preserve"><value>Сбросить плитки</value></data>
+  <data name="Monitor_Seconds" xml:space="preserve"><value>{0} с</value></data>
+  <data name="Monitor_ShowBar" xml:space="preserve"><value>Показывать индикатор</value></data>
+  <data name="Monitor_ShowFor" xml:space="preserve"><value>Показывать {0}: {1}</value></data>
+  <data name="Monitor_ShowGraph" xml:space="preserve"><value>Показывать график</value></data>
+  <data name="Monitor_ShowPublicIP" xml:space="preserve"><value>Показывать внешний IP-адрес</value></data>
+  <data name="Monitor_ShowSpeedsInBits" xml:space="preserve"><value>Показывать скорость в битах</value></data>
+  <data name="Monitor_TimeAndDate" xml:space="preserve"><value>Время и дата</value></data>
+  <data name="Monitor_Unavailable" xml:space="preserve"><value>недоступен</value></data>
+  <data name="Monitor_Up" xml:space="preserve"><value>Работает: {0}</value></data>
+  <data name="Monitor_UsageOfEachProcessorCore" xml:space="preserve"><value>Загрузка каждого ядра процессора</value></data>
+  <data name="Monitor_VeryHigh" xml:space="preserve"><value>, очень высокая загрузка</value></data>
+  <data name="Monitor_VeryLow" xml:space="preserve"><value>, очень низкий заряд</value></data>
+  <data name="Monitor_WindowTitle" xml:space="preserve"><value>Системный монитор «{0}»</value></data>
+  <data name="Monitor_YouDontHaveASystemMonitor" xml:space="preserve"><value>У вас еще нет системного монитора. Добавьте его кнопкой «Новый системный монитор».</value></data>
+  <data name="Portal_AnyTime" xml:space="preserve"><value>За все время</value></data>
+  <data name="Portal_ChangedWithin" xml:space="preserve"><value>Изменено</value></data>
+  <data name="Portal_FileNames" xml:space="preserve"><value>Имена файлов</value></data>
+  <data name="Portal_FilterPortal" xml:space="preserve"><value>Фильтр портала</value></data>
+  <data name="Portal_FilterThisPortal" xml:space="preserve"><value>Фильтр этого портала</value></data>
+  <data name="Portal_ForExamplePdfDocxOrScreenshot" xml:space="preserve"><value>Например: .pdf .docx  или  screenshot*  или  счет. Пока задан фильтр по имени, вложенные папки скрыты.</value></data>
+  <data name="Portal_Last24Hours" xml:space="preserve"><value>За 24 часа</value></data>
+  <data name="Portal_Last30Days" xml:space="preserve"><value>За 30 дней</value></data>
+  <data name="Portal_Last7Days" xml:space="preserve"><value>За 7 дней</value></data>
+  <data name="Portal_Last90Days" xml:space="preserve"><value>За 90 дней</value></data>
+  <data name="Portal_LastDays" xml:space="preserve"><value>За {0} дн.</value></data>
+  <data name="Portal_LastYear" xml:space="preserve"><value>За год</value></data>
+  <data name="Portal_Save" xml:space="preserve"><value>Сохранить</value></data>
+  <data name="Portal_ShowEverything" xml:space="preserve"><value>Показать все</value></data>
+  <data name="Portal_ShowOnlySomeOfTheFolders" xml:space="preserve"><value>Показывайте только часть содержимого папки, например одни PDF или только новое. Чтобы видеть все, оставьте оба поля без изменений.</value></data>
+  <data name="Portal_WindowTitle" xml:space="preserve"><value>Портал папки «{0}»</value></data>
+  <data name="Preview_CloseSpaceOrEsc" xml:space="preserve"><value>Закрыть (Пробел или Esc)</value></data>
+  <data name="Preview_File" xml:space="preserve"><value>Файл {0}</value></data>
+  <data name="Preview_FileLabel" xml:space="preserve"><value>Файл</value></data>
+  <data name="Preview_FolderModified" xml:space="preserve"><value>Папка · изменена {0:g} · {1}</value></data>
+  <data name="Preview_Modified" xml:space="preserve"><value>{0} · {1} · изменен {2:g} · {3}</value></data>
+  <data name="Preview_Next" xml:space="preserve"><value>Далее (→)</value></data>
+  <data name="Preview_NoPreviewForThisKindOf" xml:space="preserve"><value>Для файлов этого типа нет просмотра. Нажмите Enter, чтобы открыть файл.</value></data>
+  <data name="Preview_Open" xml:space="preserve"><value>Открыть</value></data>
+  <data name="Preview_OpenEnter" xml:space="preserve"><value>Открыть (Enter)</value></data>
+  <data name="Preview_PlayPause" xml:space="preserve"><value>Пуск / пауза</value></data>
+  <data name="Preview_PressEnterToOpenIt" xml:space="preserve"><value>Нажмите Enter, чтобы открыть.</value></data>
+  <data name="Preview_PreviewShowsTheFirst256KB" xml:space="preserve"><value>
+
+… (показаны первые 256 КБ)</value></data>
+  <data name="Preview_Previous" xml:space="preserve"><value>Назад (←)</value></data>
+  <data name="Preview_Title" xml:space="preserve"><value>Быстрый просмотр</value></data>
+  <data name="Preview_WindowsItem" xml:space="preserve"><value>Элемент Windows</value></data>
+  <data name="Profile_At" xml:space="preserve"><value>в {0}</value></data>
+  <data name="Profile_AtOnWeekdays" xml:space="preserve"><value>в {0} по будням</value></data>
+  <data name="Profile_DeleteTheProfileAndItsFence" xml:space="preserve"><value>Удалить профиль «{0}» и его набор рамок?
+
+С рабочего стола ничего не удаляется.</value></data>
+  <data name="Profile_GoesToTheNextOne" xml:space="preserve"><value> ({0} — следующий профиль)</value></data>
+  <data name="Profile_IsntATimeUse24Hour" xml:space="preserve"><value>«{0}» — это не время. Введите время в 24-часовом формате, например 9:00 или 17:30.</value></data>
+  <data name="Profile_KeepSeveralFenceArrangementsLikeWork" xml:space="preserve"><value>Храните несколько наборов рамок, например «Работа» и «Дом», и переключайтесь между ними</value></data>
+  <data name="Profile_Main" xml:space="preserve"><value>Основной</value></data>
+  <data name="Profile_MakeAProfile" xml:space="preserve"><value>Создать профиль…</value></data>
+  <data name="Profile_Name" xml:space="preserve"><value>Имя:</value></data>
+  <data name="Profile_NameYourCurrentFences" xml:space="preserve"><value>Назовите текущий набор рамок</value></data>
+  <data name="Profile_NewProfile" xml:space="preserve"><value>Новый профиль…</value></data>
+  <data name="Profile_NewProfileLabel" xml:space="preserve"><value>Новый профиль</value></data>
+  <data name="Profile_Profile" xml:space="preserve"><value>Профиль {0}</value></data>
+  <data name="Profile_Profiles" xml:space="preserve"><value>Профили</value></data>
+  <data name="Profile_Rename" xml:space="preserve"><value>Переименовать «{0}»…</value></data>
+  <data name="Profile_RenameProfile" xml:space="preserve"><value>Переименование профиля</value></data>
+  <data name="Profile_StartsAsACopyOfYour" xml:space="preserve"><value>Сначала «{0}» — копия текущего набора рамок. Расположите их как удобно: у каждого профиля рамки свои, и при переключении они сохраняются.</value></data>
+  <data name="Profile_SwitchAutomatically" xml:space="preserve"><value>Включать автоматически</value></data>
+  <data name="Profile_SwitchBetweenYourFenceArrangements" xml:space="preserve"><value>Переключение между наборами рамок</value></data>
+  <data name="Profile_SwitchToAutomatically" xml:space="preserve"><value>Автоматическое включение «{0}»</value></data>
+  <data name="Profile_SwitchedToYourFences" xml:space="preserve"><value>Включен набор рамок «{0}».</value></data>
+  <data name="Profile_Switches" xml:space="preserve"><value>включается {0}</value></data>
+  <data name="Profile_TheresAlreadyAProfileCalled" xml:space="preserve"><value>Профиль «{0}» уже есть.</value></data>
+  <data name="Profile_TimeOfDayEG9" xml:space="preserve"><value>Время суток, например 9:00 или 17:30 (пусто = никогда).
+Только по будням — допишите слово weekdays: 9:00 weekdays</value></data>
+  <data name="Profile_Work" xml:space="preserve"><value>Работа</value></data>
+  <data name="Rules_AddRule" xml:space="preserve"><value>＋  Добавить правило</value></data>
+  <data name="Rules_AnythingElse" xml:space="preserve"><value>Все остальное</value></data>
+  <data name="Rules_AppsAndAppShortcuts" xml:space="preserve"><value>Приложения и ярлыки</value></data>
+  <data name="Rules_AutoOrganizeNewDesktopItemsUsing" xml:space="preserve"><value>Раскладывать новые элементы рабочего стола по этим правилам</value></data>
+  <data name="Rules_AutoOrganizeRules" xml:space="preserve"><value>Правила сортировки</value></data>
+  <data name="Rules_ChooseAnExistingFence" xml:space="preserve"><value>Выбрать существующую рамку</value></data>
+  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Число дней, например 30 (совет: чтобы применить правило к уже имеющимся элементам, нажмите «Сохранить и разобрать рамку “Desktop”»)</value></data>
+  <data name="Rules_DeleteRule" xml:space="preserve"><value>Удалить правило</value></data>
+  <data name="Rules_FenceToPutMatchingItemsIn" xml:space="preserve"><value>Рамка для подходящих элементов</value></data>
+  <data name="Rules_FileTypesEGPngJpg" xml:space="preserve"><value>Типы файлов, например .png .jpg .gif</value></data>
+  <data name="Rules_FilesOfType" xml:space="preserve"><value>Файлы типа…</value></data>
+  <data name="Rules_Folders" xml:space="preserve"><value>Папки</value></data>
+  <data name="Rules_LargerThanMB" xml:space="preserve"><value>Больше (МБ)…</value></data>
+  <data name="Rules_MoveDown" xml:space="preserve"><value>Переместить вниз</value></data>
+  <data name="Rules_MoveUp" xml:space="preserve"><value>Переместить вверх</value></data>
+  <data name="Rules_NamesEGInvoiceScreenshotAnything" xml:space="preserve"><value>Имена, например счет* screenshot* (* = что угодно)</value></data>
+  <data name="Rules_NamesLike" xml:space="preserve"><value>С именем…</value></data>
+  <data name="Rules_NeedsANumberOfDaysLike" xml:space="preserve"><value>укажите число дней, например 30</value></data>
+  <data name="Rules_NeedsANumberOfDaysUp" xml:space="preserve"><value>укажите число дней не больше {0}</value></data>
+  <data name="Rules_NeedsASizeInMBLike" xml:space="preserve"><value>укажите размер в МБ, например 100</value></data>
+  <data name="Rules_NeedsASizeInMBUp" xml:space="preserve"><value>укажите размер в МБ не больше {0}</value></data>
+  <data name="Rules_NeedsAtLeastOneFileType" xml:space="preserve"><value>укажите хотя бы один тип файлов, например .png или .pdf</value></data>
+  <data name="Rules_NeedsAtLeastOneNameLike" xml:space="preserve"><value>укажите хотя бы одно имя, например счет* или screenshot*</value></data>
+  <data name="Rules_NoFencesYetTypeAName" xml:space="preserve"><value>(рамок пока нет — введите имя)</value></data>
+  <data name="Rules_NotChangedInDays" xml:space="preserve"><value>Не менялись (дней)…</value></data>
+  <data name="Rules_ResetToDefaults" xml:space="preserve"><value>Вернуть стандартные</value></data>
+  <data name="Rules_Rule" xml:space="preserve"><value>Правило {0}: {1}.</value></data>
+  <data name="Rules_RuleNeedsAFenceToPut" xml:space="preserve"><value>Правило {0}: укажите рамку для элементов.</value></data>
+  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Сохранить и разобрать рамку «Desktop»</value></data>
+  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Сохранить правила и разложить по ним элементы, которые уже лежат в рамке «Desktop»</value></data>
+  <data name="Rules_SizeInMBEG100" xml:space="preserve"><value>Размер в МБ, например 100</value></data>
+  <data name="Rules_WhatThisRuleMatches" xml:space="preserve"><value>К чему применяется правило</value></data>
+  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>Когда на рабочем столе появляется что-то новое, эти правила решают, в какую рамку это попадет. Они проверяются сверху вниз, срабатывает первое подходящее; все остальное попадает в рамку «Desktop». Если нужной рамки еще нет, она будет создана.</value></data>
+  <data name="Search_ChooseEnterOpenEscClose" xml:space="preserve"><value>↑↓ выбрать · Enter открыть · Esc закрыть</value></data>
+  <data name="Search_NoMatches" xml:space="preserve"><value>Ничего не найдено</value></data>
+  <data name="Search_Title" xml:space="preserve"><value>Поиск по рамкам</value></data>
+  <data name="Settings_AddATile" xml:space="preserve"><value>Добавить плитку</value></data>
+  <data name="Settings_AddTile" xml:space="preserve"><value>Добавить плитку  ▾</value></data>
+  <data name="Settings_AsksGitHubForNewVersionsAt" xml:space="preserve"><value>Проверяет новые версии на GitHub при запуске и раз в день.</value></data>
+  <data name="Settings_AutoOrganizeNewDesktopItems" xml:space="preserve"><value>Раскладывать новые элементы по рамкам</value></data>
+  <data name="Settings_BringFencesInFrontOfWindows" xml:space="preserve"><value>Показать рамки поверх окон</value></data>
+  <data name="Settings_CheckForUpdatesAutomatically" xml:space="preserve"><value>Проверять обновления автоматически</value></data>
+  <data name="Settings_ChooseWhichFenceAppsFoldersAnd" xml:space="preserve"><value>Выберите, в какие рамки попадают приложения, папки и типы файлов.</value></data>
+  <data name="Settings_ClickTheBoxThenPressThe" xml:space="preserve"><value>Щелкните поле и нажмите новое сочетание клавиш.</value></data>
+  <data name="Settings_CurrentVersion" xml:space="preserve"><value>Текущая версия</value></data>
+  <data name="Settings_DeleteAllFences" xml:space="preserve"><value>Удалить все рамки</value></data>
+  <data name="Settings_DeleteAllFencesEllipsis" xml:space="preserve"><value>Удалить все рамки…</value></data>
+  <data name="Settings_DeleteThisLayout" xml:space="preserve"><value>Удалить этот макет</value></data>
+  <data name="Settings_DragTheWholeStack" xml:space="preserve"><value>Перетаскивать всю стопку</value></data>
+  <data name="Settings_DraggingATitleBarMovesEvery" xml:space="preserve"><value>Перетаскивание за заголовок двигает все рамки стопки; удерживайте Alt, чтобы сдвинуть только одну. Нужен параметр «Держать стопки вместе».</value></data>
+  <data name="Settings_EditRules" xml:space="preserve"><value>Изменить правила…</value></data>
+  <data name="Settings_Export" xml:space="preserve"><value>Экспорт…</value></data>
+  <data name="Settings_ExportYourFencesAndRulesTo" xml:space="preserve"><value>Экспортируйте рамки и правила в файл, а затем импортируйте его на другом компьютере. Элементы на рабочем столе и в папках пользователя найдутся и там.</value></data>
+  <data name="Settings_Fences" xml:space="preserve"><value>Рамки</value></data>
+  <data name="Settings_FencesSnappedOneUnderAnotherForm" xml:space="preserve"><value>Рамки, привязанные одна под другой, образуют стопку: если свернуть одну, нижние поднимутся. Чтобы переместить всю стопку, перетаскивайте заголовок с нажатой клавишей Alt.</value></data>
+  <data name="Settings_GoBackToTheUsualTiles" xml:space="preserve"><value>Вернуть обычные плитки</value></data>
+  <data name="Settings_GraphLength" xml:space="preserve"><value>Период графиков</value></data>
+  <data name="Settings_HideFileExtensions" xml:space="preserve"><value>Скрывать расширения файлов</value></data>
+  <data name="Settings_HoldAltWhileDraggingToMove" xml:space="preserve"><value>Удерживайте Alt при перетаскивании, чтобы двигать свободно.</value></data>
+  <data name="Settings_HowMuchRecentHistoryTheGraphs" xml:space="preserve"><value>За какое время графики показывают данные.</value></data>
+  <data name="Settings_HowOftenMonitorsTakeNewReadings" xml:space="preserve"><value>Как часто мониторы обновляют показатели. Чем реже, тем меньше расход энергии.</value></data>
+  <data name="Settings_Import" xml:space="preserve"><value>Импорт…</value></data>
+  <data name="Settings_KeepStackedFencesTogether" xml:space="preserve"><value>Держать стопки вместе</value></data>
+  <data name="Settings_Layouts" xml:space="preserve"><value>Макеты</value></data>
+  <data name="Settings_LineFencesUpOnA20" xml:space="preserve"><value>Выравнивать рамки по сетке с шагом 20 пикселей.</value></data>
+  <data name="Settings_MonitorToEdit" xml:space="preserve"><value>Монитор для настройки</value></data>
+  <data name="Settings_MoveToAnotherPC" xml:space="preserve"><value>Перенос на другой компьютер</value></data>
+  <data name="Settings_NetworkAndDiskSpeedsInMbps" xml:space="preserve"><value>Скорость сети и дисков в Mbps, как в тарифах на интернет, а не в MB/s.</value></data>
+  <data name="Settings_NetworkInfoTilesAlsoShowThe" xml:space="preserve"><value>Плитки «Сведения о сети» показывают и адрес, который виден в интернете. Чтобы узнать его, Pickets обращается к сервису Cloudflare icanhazip.com, который тоже видит ваш адрес: при включении этого параметра, при смене подключения и не чаще чем раз в 15 минут.</value></data>
+  <data name="Settings_NewFilesGoToAFence" xml:space="preserve"><value>Новые файлы попадают в рамку, выбранную вашими правилами.</value></data>
+  <data name="Settings_NewSystemMonitor" xml:space="preserve"><value>Новый системный монитор</value></data>
+  <data name="Settings_NextDesktopProfile" xml:space="preserve"><value>Следующий профиль рабочего стола</value></data>
+  <data name="Settings_NoSavedLayoutsYetPicketsAlso" xml:space="preserve"><value>Сохраненных макетов пока нет. Перед большими изменениями Pickets сохраняет макет автоматически.</value></data>
+  <data name="Settings_OneOpenFencePerStack" xml:space="preserve"><value>Одна развернутая рамка в стопке</value></data>
+  <data name="Settings_OpenFolder" xml:space="preserve"><value>Открыть папку</value></data>
+  <data name="Settings_OpenRolledUpFencesOnHover" xml:space="preserve"><value>Разворачивать свернутые рамки при наведении</value></data>
+  <data name="Settings_OpeningAFenceInAStack" xml:space="preserve"><value>Когда разворачивается одна рамка стопки, остальные сворачиваются. Нужен параметр «Держать стопки вместе».</value></data>
+  <data name="Settings_Organizing" xml:space="preserve"><value>Сортировка</value></data>
+  <data name="Settings_PreviewsInsteadOfGenericFileIcons" xml:space="preserve"><value>Эскизы вместо обычных значков файлов.</value></data>
+  <data name="Settings_ReadingsThisPCCantGiveAre" xml:space="preserve"><value>Показатели, недоступные на этом компьютере, затенены. Плитку можно также щелкнуть правой кнопкой прямо на мониторе.</value></data>
+  <data name="Settings_ReadingsTurnAmberThenRedWhen" xml:space="preserve"><value>Показатели становятся желтыми, а затем красными, когда CPU, GPU или память сильно загружены, диск почти заполнен или батарея разряжена.</value></data>
+  <data name="Settings_Reset" xml:space="preserve"><value>Сбросить</value></data>
+  <data name="Settings_RestTheMouseOnARolled" xml:space="preserve"><value>Задержите указатель на свернутой рамке, чтобы заглянуть внутрь.</value></data>
+  <data name="Settings_Rules" xml:space="preserve"><value>Правила</value></data>
+  <data name="Settings_SaveCurrentLayout" xml:space="preserve"><value>Сохранить текущий макет…</value></data>
+  <data name="Settings_ShowBudgetInsteadOfBudgetXlsx" xml:space="preserve"><value>Показывать «Бюджет» вместо «Бюджет.xlsx».</value></data>
+  <data name="Settings_ShowPictureAndVideoThumbnails" xml:space="preserve"><value>Показывать эскизы изображений и видео</value></data>
+  <data name="Settings_SnapToAGrid" xml:space="preserve"><value>Привязывать к сетке</value></data>
+  <data name="Settings_SnapToScreenEdgesAndOther" xml:space="preserve"><value>Привязывать к краям экрана и другим рамкам</value></data>
+  <data name="Settings_StartOver" xml:space="preserve"><value>Начать заново</value></data>
+  <data name="Settings_SwitchToYourNextSetOf" xml:space="preserve"><value>Переход к следующему набору рамок (профили находятся на странице «Главная»).</value></data>
+  <data name="Settings_SystemMonitor" xml:space="preserve"><value>Системный монитор</value></data>
+  <data name="Settings_TheyWorkFromAnyAppEven" xml:space="preserve"><value>Они работают в любом приложении, даже когда Pickets в трее.</value></data>
+  <data name="Settings_Tiles" xml:space="preserve"><value>Плитки</value></data>
+  <data name="Settings_UpdateEvery" xml:space="preserve"><value>Интервал обновления</value></data>
+  <data name="Settings_Updates" xml:space="preserve"><value>Обновления</value></data>
+  <data name="Settings_UseCtrlAltShiftOrWin" xml:space="preserve"><value>Используйте Ctrl, Alt, Shift или Win вместе с другой клавишей.</value></data>
+  <data name="Settings_UseGlobalShortcuts" xml:space="preserve"><value>Глобальные сочетания клавиш</value></data>
+  <data name="Settings_UseYourFencesWithoutMinimizingAnything" xml:space="preserve"><value>Пользуйтесь рамками, не сворачивая окна. Щелкните другое окно или нажмите Esc, чтобы вернуть их назад.</value></data>
+  <data name="Settings_WarningColors" xml:space="preserve"><value>Цвета предупреждений</value></data>
+  <data name="Settings_YourNormalDesktopIconsComeBack" xml:space="preserve"><value>Вернутся обычные значки рабочего стола. Текущий макет сначала сохраняется.</value></data>
+  <data name="Shortcuts_AddedSystemShortcutS" xml:space="preserve"><value>Добавлено системных ярлыков: {0}.</value></data>
+  <data name="Shortcuts_CouldNotFindTheFolder" xml:space="preserve"><value>Не удалось найти папку «{0}».</value></data>
+  <data name="Shortcuts_TheSystemShortcutsCouldntBeAdded" xml:space="preserve"><value>Не удалось добавить системные ярлыки.
+
+</value></data>
+  <data name="Shortcuts_ThisFolderCantBeReachedSo" xml:space="preserve"><value>Папка недоступна, поэтому ярлыки не добавлены.</value></data>
+  <data name="Startup_AnotherCopyOfPicketsIsStuck" xml:space="preserve"><value>Другая копия Pickets зависла и не отвечает. Если ее не удается завершить и в Диспетчере задач, перезагрузите Windows, прежде чем снова запускать Pickets.</value></data>
+  <data name="Startup_PicketsCouldntBringYourDesktopIcons" xml:space="preserve"><value>Pickets не удалось самостоятельно вернуть значки рабочего стола.
+
+Щелкните правой кнопкой пустое место рабочего стола и выберите Вид → Отображать значки рабочего стола.</value></data>
+  <data name="Startup_PicketsCouldntStartTheDetailsAre" xml:space="preserve"><value>Не удалось запустить Pickets: {0}
+
+Подробности в журнале ошибок:
+{1}</value></data>
+  <data name="Startup_PicketsIsRunningWhileItRuns" xml:space="preserve"><value>Pickets работает. Пока это так, элементы рабочего стола показаны в рамках, а не обычными значками.
+
+Чтобы вернуть обычный рабочий стол, выйдите из Pickets через значок в трее.</value></data>
+  <data name="Startup_UnexpectedErrorUIThreadDetailsWere" xml:space="preserve"><value>Непредвиденная ошибка (поток интерфейса). Подробности записаны в журнал.
+</value></data>
+  <data name="Startup_YourDesktopIconsAreBack" xml:space="preserve"><value>Значки рабочего стола снова на месте.</value></data>
+  <data name="Tray_CheckForUpdates" xml:space="preserve"><value>Проверить обновления…</value></data>
+  <data name="Tray_DeleteAllFences" xml:space="preserve"><value>Удалить все рамки…</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Выход</value></data>
+  <data name="Tray_HideAllFences" xml:space="preserve"><value>Скрыть все рамки</value></data>
+  <data name="Tray_NewFolderPortal" xml:space="preserve"><value>Новый портал папки…</value></data>
+  <data name="Tray_NewSystemMonitor" xml:space="preserve"><value>Новый системный монитор</value></data>
+  <data name="Tray_SearchFences" xml:space="preserve"><value>Поиск по рамкам…</value></data>
+  <data name="Tray_ShowAllFences" xml:space="preserve"><value>Показать все рамки</value></data>
+  <data name="Tray_StillRunningDoubleClickTheTray" xml:space="preserve"><value>Приложение еще работает. Чтобы открыть окно, дважды щелкните значок в трее.</value></data>
+  <data name="Tray_ToggleDesktopIcons" xml:space="preserve"><value>Показать или скрыть значки</value></data>
+  <data name="Undo_NothingToUndo" xml:space="preserve"><value>Нечего отменять</value></data>
+  <data name="Undo_Undo" xml:space="preserve"><value>Отменить: {0}</value></data>
+  <data name="Undo_Undone" xml:space="preserve"><value>Отменено: {0}</value></data>
+  <data name="Updates_CheckNow" xml:space="preserve"><value>Проверить сейчас</value></data>
+  <data name="Updates_DownloadingUpdate" xml:space="preserve"><value>Скачивание обновления…</value></data>
+  <data name="Updates_InstallNow" xml:space="preserve"><value>Установить сейчас</value></data>
+  <data name="Updates_Install" xml:space="preserve"><value>При установке Pickets закроется, обновится и запустится снова. Рамки сохранятся.</value></data>
+  <data name="Updates_InstallForEveryone" xml:space="preserve"><value>При установке Pickets закроется, обновится (Windows запросит разрешение) и запустится снова. Рамки сохранятся.</value></data>
+  <data name="Updates_Later" xml:space="preserve"><value>Позже</value></data>
+  <data name="Updates_NoReleaseNotes" xml:space="preserve"><value>Нет заметок о выпуске.</value></data>
+  <data name="Updates_NothingArrivedFromTheServerFor" xml:space="preserve"><value>Сервер не присылал данные 60 секунд.</value></data>
+  <data name="Updates_OpenDownloadPage" xml:space="preserve"><value>Открыть страницу скачивания</value></data>
+  <data name="Updates_PicketsIsAvailable" xml:space="preserve"><value>Доступна версия Pickets {0}</value></data>
+  <data name="Updates_PicketsUpdate" xml:space="preserve"><value>Обновление Pickets</value></data>
+  <data name="Updates_SkipThisVersion" xml:space="preserve"><value>Пропустить эту версию</value></data>
+  <data name="Updates_TheDownloadedUpdateDidntMatchIts" xml:space="preserve"><value>Контрольная сумма скачанного обновления не совпала с опубликованной, поэтому оно не установлено.</value></data>
+  <data name="Updates_TheUpdateCouldntBeDownloaded" xml:space="preserve"><value>Не удалось скачать обновление: </value></data>
+  <data name="Updates_Portable" xml:space="preserve"><value>Эта копия установлена не через установщик, поэтому скачайте новую версию со страницы выпуска.</value></data>
+  <data name="Updates_NoInstaller" xml:space="preserve"><value>В этом выпуске нет установщика для вашей копии, поэтому скачайте новую версию со страницы выпуска.</value></data>
+  <data name="Updates_ThisReleaseHasNoInstallerForThisPC" xml:space="preserve"><value>В этом выпуске нет установщика для вашего компьютера.</value></data>
+  <data name="Updates_WhatsNew" xml:space="preserve"><value>Что нового</value></data>
+  <data name="Updates_YouHave" xml:space="preserve"><value>У вас версия {0}. </value></data>
+  <data name="Welcome_DoubleClickAFencesTitle" xml:space="preserve"><value>Дважды щелкните заголовок рамки,</value></data>
+  <data name="Welcome_HideAllFences" xml:space="preserve"><value>Скрыть все рамки</value></data>
+  <data name="Welcome_HidesOrShowsAllFences" xml:space="preserve"><value>— скрыть или показать все рамки.</value></data>
+  <data name="Welcome_Manual" xml:space="preserve"><value>Я все настрою вручную</value></data>
+  <data name="Welcome_NothingChangesUntilYouSaySo" xml:space="preserve"><value>Без вашего решения ничего не изменится.</value></data>
+  <data name="Welcome_OnTheHomePageHidesOr" xml:space="preserve"><value>— там же: скрывает или показывает рамки.</value></data>
+  <data name="Welcome_OnTheHomePageSearchesEvery" xml:space="preserve"><value>— на странице «Главная»: ищет во всех рамках. </value></data>
+  <data name="Welcome_Organize" xml:space="preserve"><value>Разобрать рабочий стол за меня</value></data>
+  <data name="Welcome_RightDragOnEmptyDesktop" xml:space="preserve"><value>Проведите правой кнопкой мыши по пустому месту рабочего стола,</value></data>
+  <data name="Welcome_SearchesEveryFence" xml:space="preserve"><value>— поиск по всем рамкам. </value></data>
+  <data name="Welcome_Title" xml:space="preserve"><value>Добро пожаловать в Pickets</value></data>
+  <data name="Welcome_ToDrawANewFenceThen" xml:space="preserve"><value>чтобы нарисовать рамку, а затем перетащите в нее элементы. Левой кнопкой можно выделять элементы в разных рамках.</value></data>
+  <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>чтобы свернуть ее; наведите указатель, чтобы заглянуть внутрь. Щелкните заголовок правой кнопкой, чтобы выбрать цвет, сортировку и другое.</value></data>
+  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Хотите начать быстрее? Pickets может разложить рабочий стол по рамкам Apps, Documents и System. Потом все можно переставить.</value></data>
+  <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Ваш рабочий стол, разложенный по рамкам.</value></data>
+  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Рабочий стол останется прежним, пока вы не положите элементы в рамку или не поручите это Pickets. После этого элементы рабочего стола показываются в рамках (все, чего нет в других рамках, — в рамке «Desktop»). Ничего не перемещается и не копируется, а при выходе возвращаются обычные значки.</value></data>
+</root>
