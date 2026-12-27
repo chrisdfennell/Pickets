@@ -51,8 +51,8 @@ app in front of the same lawn, and `tools/DemoVideo` draws its frames instead of
 - **One yard**: a tile of lawn repeats behind the whole page and continues the first picture. Nothing on it is a card or a
   band. Longer text stands on the board wall. Each section is laid out in hundredths of the composition (`--u`), which
   grows to 2600 px; below 1180 px the same pieces follow each other in their own order and sizes.
-- **Track**: straight and bent pieces of pressed grass, joined on a grid, run under the windows from the first picture to
-  the wall. On a phone it runs down one side and crosses over between sections.
+- **Track**: one drawn line with lazy bends, thick and thin, kept as a mask (`art/yard/trail.py`) that shows pressed grass.
+  It runs under the windows from the first picture to the wall, and again to the pen. On a phone it runs down one side and crosses over between sections.
 - **First screen**: labels are placed in percent of the picture and sized with it.
 - **Features**: every fence is a cut-out of the real app, drawn alone with nothing behind it, and lies on the lawn. The tour
   hangs on a clothesline. The rest is running text in four groups.
