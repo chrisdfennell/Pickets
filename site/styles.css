@@ -315,6 +315,7 @@ source { display: none; }
 @media (max-width: 1179px) and (prefers-color-scheme: dark) {
   .lawn { --down: url("yard/track-small-down-dusk.webp"); --flat: url("yard/track-small-flat-dusk.webp"); --left: url("yard/track-small-left-dusk.webp"); --rd: url("yard/track-small-rd-dusk.webp"); --track: brightness(2); }
 }
+@media (max-width: 385px) { .site-nav { gap: 0 14px; } .site-nav a { font-size: 16px; } }
 @media (max-width: 520px) { .site-nav a[href^="https://github.com"] { display: none; } } /* one line; GitHub is on the page and in the footer */
 
 @media (max-width: 760px) { .lawn :is(.notes-pen, .photos-pen) { display: none; } } /* less to load on a phone */
