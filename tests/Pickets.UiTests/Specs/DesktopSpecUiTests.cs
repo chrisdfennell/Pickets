@@ -1112,6 +1112,8 @@ namespace Pickets.UiTests.Specs
         private static AutomationElement WaitForWindow(int processId, string name) =>
             Retry(() => AutomationElement.RootElement.FindFirst(TreeScope.Children, new AndCondition(
                 new PropertyCondition(AutomationElement.ProcessIdProperty, processId),
+                // At startup the same handle can first appear as a Win32 window with no children.
+                new PropertyCondition(AutomationElement.FrameworkIdProperty, "WPF"),
                 new PropertyCondition(AutomationElement.NameProperty, name))), timeoutMs: 30000);
 
         private static T Retry<T>(Func<T?> attempt, int timeoutMs = 10000) where T : class
