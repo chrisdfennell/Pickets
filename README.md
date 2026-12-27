@@ -11,7 +11,7 @@
 
 *Formerly **OpenFences**.* A free, open-source alternative to Stardock Fences.
 
-**Website:** [chrisdfennell.github.io/Pickets](https://chrisdfennell.github.io/Pickets/) · [Privacy policy](https://chrisdfennell.github.io/Pickets/privacy.html) · [Download](https://github.com/chrisdfennell/Pickets/releases/latest)
+**Website:** [pickets.win](https://pickets.win/) · [Privacy policy](https://pickets.win/privacy.html) · [Download](https://github.com/chrisdfennell/Pickets/releases/latest)
 
 Pickets organizes your Windows desktop into movable, resizable **fences**. Your real desktop items show up as tiles inside fences. Nothing is copied or moved and no shortcuts are created: a fence only decides where each desktop item appears, and quitting Pickets brings your normal desktop back. Until you put items in a fence (or let Auto-Import do it), Pickets leaves your desktop alone.
 
@@ -153,7 +153,7 @@ After that, Pickets checks GitHub for new versions and installs them when you sa
 - **Coming from OpenFences:** `%AppData%\OpenFences` is moved to `%AppData%\Pickets` on first start.
 - **Uninstall:** quit Pickets (your desktop icons reappear), uninstall it from Windows Settings, and optionally delete `%AppData%\Pickets`.
 
-Pickets collects no personal data and has no telemetry; see the [privacy policy](https://chrisdfennell.github.io/Pickets/privacy.html).
+Pickets collects no personal data and has no telemetry; see the [privacy policy](https://pickets.win/privacy.html).
 
 ---
 

@@ -340,7 +340,7 @@ namespace Pickets.Tests.Specs
             Assert.Contains("uses: actions/upload-pages-artifact", pages); // REL-060 to GitHub Pages
             Assert.Contains("path: site\n", pages); // REL-060 the site/ folder
             Assert.Contains("uses: actions/deploy-pages", pages); // REL-060
-            Assert.Contains("https://chrisdfennell.github.io/Pickets/", pages); // REL-060 the address
+            Assert.Contains("https://pickets.win/", pages); // REL-060 the address
         }
 
         [Fact]
@@ -538,7 +538,7 @@ namespace Pickets.Tests.Specs
 
         // ---- The website's languages (site-text/, tools/build-site.ps1, run by pages.yml) ----
 
-        private const string SiteAddress = "https://chrisdfennell.github.io/Pickets/";
+        private const string SiteAddress = "https://pickets.win/";
 
         /// <summary>The app's languages by culture, "en" for the neutral texts: every value of its text file.</summary>
         private static readonly Dictionary<string, Dictionary<string, string>> AppTexts =

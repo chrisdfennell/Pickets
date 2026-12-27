@@ -117,10 +117,10 @@ namespace Pickets.Tests.Specs
             // APP-007 each link button and the page it opens
             Assert.Equal(new Dictionary<string, string?>
             {
-                ["Website"] = "https://chrisdfennell.github.io/Pickets/",
+                ["Website"] = "https://pickets.win/",
                 ["Source code on GitHub"] = "https://github.com/chrisdfennell/Pickets",
                 ["Report a problem"] = "https://github.com/chrisdfennell/Pickets/issues",
-                ["Privacy policy"] = "https://chrisdfennell.github.io/Pickets/privacy.html",
+                ["Privacy policy"] = "https://pickets.win/privacy.html",
             }, links);
         }
 
