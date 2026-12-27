@@ -56,6 +56,7 @@
   <data name="Desktop_CreateFenceHere" xml:space="preserve"><value>在此新建分区</value></data>
   <data name="Desktop_CreateFolderPortalHere" xml:space="preserve"><value>在此新建文件夹窗口…</value></data>
   <data name="Desktop_CreateSystemMonitorHere" xml:space="preserve"><value>在此新建系统监视器</value></data>
+  <data name="Desktop_Label" xml:space="preserve"><value>桌面</value><comment>Display name of the built-in Desktop fence.</comment></data>
   <data name="Desktop_Network" xml:space="preserve"><value>网络</value></data>
   <data name="Desktop_RecycleBin" xml:space="preserve"><value>回收站</value></data>
   <data name="Desktop_ThisPC" xml:space="preserve"><value>此电脑</value></data>
@@ -320,7 +321,7 @@
   <data name="Main_BeforeAutoImport" xml:space="preserve"><value>自动导入前</value></data>
   <data name="Main_BeforeDeletingAllFences" xml:space="preserve"><value>删除所有分区前</value></data>
   <data name="Main_BeforeRestoring" xml:space="preserve"><value>恢复“{0}”前</value></data>
-  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>整理桌面分区前</value></data>
+  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>整理{0}分区前</value></data>
   <data name="Main_ChooseAFolderToMirrorAs" xml:space="preserve"><value>选择要在文件夹窗口中显示的文件夹</value></data>
   <data name="Main_CouldntCheckForUpdates" xml:space="preserve"><value>无法检查更新：&#xA;</value></data>
   <data name="Main_DeleteAllFences" xml:space="preserve"><value>删除所有分区</value></data>
@@ -335,10 +336,10 @@
   <data name="Main_Layout" xml:space="preserve"><value>布局 {0:MMM d}</value></data>
   <data name="Main_Move1ItemToANew" xml:space="preserve"><value>将 1 个项目移至新分区</value></data>
   <data name="Main_MoveItemsToANewFence" xml:space="preserve"><value>将 {0} 个项目移至新分区</value></data>
-  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>已将 {0} 个项目从桌面分区移至 {1} 个分区。</value></data>
+  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>已将 {0} 个项目从{2}分区移至 {1} 个分区。</value></data>
   <data name="Main_NameThisLayout" xml:space="preserve"><value>布局名称：</value></data>
   <data name="Main_NoDesktopItemsWereFoundTo" xml:space="preserve"><value>未找到可整理的桌面项目。</value></data>
-  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>桌面分区中没有匹配规则的项目。</value></data>
+  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>{0}分区中没有匹配规则的项目。</value></data>
   <data name="Main_Portal" xml:space="preserve"><value>文件夹窗口</value></data>
   <data name="Main_RemovePortal" xml:space="preserve"><value>移除文件夹窗口“{0}”</value></data>
   <data name="Main_RemovePortalLabel" xml:space="preserve"><value>移除文件夹窗口</value></data>
@@ -347,7 +348,7 @@
   <data name="Main_RestoreFences" xml:space="preserve"><value>恢复布局“{0}”？&#xA;&#xA;当前分区将替换为此布局中的分区。桌面内容不会被删除，当前布局会先保存以便恢复。</value><comment>{0} = saved layout name</comment></data>
   <data name="Main_RestoreFencesAndRules" xml:space="preserve"><value>恢复布局“{0}”？&#xA;&#xA;当前分区将替换为此布局中的分区，自动整理规则也将替换为此布局的规则。桌面内容不会被删除，当前布局会先保存以便恢复。</value><comment>{0} = saved layout name</comment></data>
   <data name="Main_SaveLayout" xml:space="preserve"><value>保存布局</value></data>
-  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>整理桌面分区</value></data>
+  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>整理{0}分区</value></data>
   <data name="Main_MonitorName" xml:space="preserve"><value>系统监视器</value></data>
   <data name="Main_System" xml:space="preserve"><value>系统监视器 ({0})</value></data>
   <data name="Main_TheDamagedFileWasKeptAs" xml:space="preserve"><value>&#xA;&#xA;损坏的文件保存在：&#xA;{0}</value></data>
@@ -513,7 +514,7 @@
   <data name="Rules_AutoOrganizeNewDesktopItemsUsing" xml:space="preserve"><value>按以下规则自动整理新的桌面项目</value></data>
   <data name="Rules_AutoOrganizeRules" xml:space="preserve"><value>自动整理规则</value></data>
   <data name="Rules_ChooseAnExistingFence" xml:space="preserve"><value>选择现有分区</value></data>
-  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>天数，例如 30（提示：使用“保存并立即整理桌面分区”可应用于现有项目）</value></data>
+  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>天数，例如 30（提示：使用“保存并立即整理{0}分区”可应用于现有项目）</value></data>
   <data name="Rules_DeleteRule" xml:space="preserve"><value>删除规则</value></data>
   <data name="Rules_FenceToPutMatchingItemsIn" xml:space="preserve"><value>选择接收匹配项目的分区</value></data>
   <data name="Rules_FileTypesEGPngJpg" xml:space="preserve"><value>文件类型，例如 .png .jpg .gif</value></data>
@@ -535,11 +536,11 @@
   <data name="Rules_ResetToDefaults" xml:space="preserve"><value>恢复默认值</value></data>
   <data name="Rules_Rule" xml:space="preserve"><value>规则 {0} {1}。</value></data>
   <data name="Rules_RuleNeedsAFenceToPut" xml:space="preserve"><value>规则 {0} 需要指定接收项目的分区。</value></data>
-  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>保存并立即整理桌面分区</value></data>
-  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>先保存，再按规则移动桌面分区中的现有项目</value></data>
+  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>保存并立即整理{0}分区</value></data>
+  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>先保存，再按规则移动{0}分区中的现有项目</value></data>
   <data name="Rules_SizeInMBEG100" xml:space="preserve"><value>大小（MB），例如 100</value></data>
   <data name="Rules_WhatThisRuleMatches" xml:space="preserve"><value>此规则匹配的内容</value></data>
-  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>桌面出现新项目时，规则决定它进入哪个分区。规则从上到下检查，首个匹配项生效。未匹配的项目进入桌面分区。分区不存在时会自动创建。</value></data>
+  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>桌面出现新项目时，规则决定它进入哪个分区。规则从上到下检查，首个匹配项生效。未匹配的项目进入{0}分区。分区不存在时会自动创建。</value></data>
   <data name="Search_ChooseEnterOpenEscClose" xml:space="preserve"><value>↑↓ 选择 · Enter 打开 · Esc 关闭</value></data>
   <data name="Search_NoMatches" xml:space="preserve"><value>无匹配结果</value></data>
   <data name="Search_Title" xml:space="preserve"><value>搜索分区</value></data>
@@ -665,5 +666,5 @@
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>可折叠分区，悬停可预览内容。右键单击标题可设置颜色、排序等。</value></data>
   <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>想快速开始吗？Pickets 可将桌面整理为应用、文档和系统分区。之后仍可自由调整。</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>将桌面整理为分区。</value></data>
-  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>在你将项目放入分区或让 Pickets 整理之前，桌面保持原样。此后桌面项目会显示在分区中，未归入其他分区的项目显示在桌面分区。项目不会移动或复制，退出后恢复正常桌面图标。</value></data>
+  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>在你将项目放入分区或让 Pickets 整理之前，桌面保持原样。此后桌面项目会显示在分区中，未归入其他分区的项目显示在{0}分区。项目不会移动或复制，退出后恢复正常桌面图标。</value></data>
 </root>

@@ -219,7 +219,7 @@ namespace Pickets
 
             var rows = _openWindows
                 .OrderBy(w => w.IsClosedByUser)
-                .ThenBy(w => w.FenceName, StringComparer.CurrentCultureIgnoreCase)
+                .ThenBy(w => w.DisplayName, StringComparer.CurrentCultureIgnoreCase)
                 .Select(w =>
                 {
                     string state; Brush stateBrush;
@@ -238,7 +238,7 @@ namespace Pickets
                     string items = n == 1 ? Loc.Get("Count_OneItem") : Loc.Format("Count_Items", n);
                     return new FenceRow(w)
                     {
-                        Name = w.FenceName,
+                        Name = w.DisplayName,
                         Details = w.IsPortal ? Loc.Format("Hub_FolderPortal", items, w.FolderPath)
                                 : w.IsMonitor ? Loc.Get("Hub_SystemMonitor") + w.MonitorSummary
                                 : w.TabCount > 0 ? Loc.Format("Hub_Tabs", items, w.TabCount) : items,

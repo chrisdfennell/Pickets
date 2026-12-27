@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -10,6 +11,10 @@ namespace Pickets.Services
     /// </summary>
     internal static class DesktopTakeover
     {
+        // DESK-043: a user-named fence keeps its name, even when closed.
+        public static string DesktopLabel(IEnumerable<string> names, string translated) =>
+            names.Contains(translated, StringComparer.OrdinalIgnoreCase) ? MainWindow.CatchAllFenceName : translated;
+
         /// <summary>Whether Pickets has taken over: the saved answer, or for a config from before
         /// it was saved, whether any fence holds desktop items.</summary>
         public static bool IsTakenOver(bool? saved, IEnumerable<FenceModel> fences) =>

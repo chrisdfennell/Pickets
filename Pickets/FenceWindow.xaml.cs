@@ -525,6 +525,19 @@ namespace Pickets
         // ---------- Real fence: owned desktop items (by path) ----------
 
         public string FenceName => _model.Name;
+        internal bool IsCatchAllFence => IsRealIcon &&
+            string.Equals(FenceName, MainWindow.CatchAllFenceName, StringComparison.OrdinalIgnoreCase);
+
+        private string _desktopLabel = Loc.Get("Desktop_Label");
+        internal string DisplayName => IsCatchAllFence ? _desktopLabel : FenceName;
+
+        internal void SetDesktopLabel(string label)
+        {
+            if (_desktopLabel == label) return;
+            _desktopLabel = label;
+            UpdateTitle();
+            UpdateAccessibleName();
+        }
 
         /// <summary>The fence's saved settings (MainWindow matches windows to models with it).</summary>
         internal FenceModel Model => _model;
@@ -547,11 +560,12 @@ namespace Pickets
         /// <summary>The window's title isn't shown, but it's what a screen reader calls the fence.</summary>
         private void UpdateAccessibleName()
         {
-            Title = _model.IsPortal ? Loc.Format("Portal_WindowTitle", _model.Name)
-                  : _model.IsMonitor ? Loc.Format("Monitor_WindowTitle", _model.Name)
-                  : Loc.Format("Fence_WindowTitle", _model.Name);
-            System.Windows.Automation.AutomationProperties.SetName(Items, _model.Name);
-            System.Windows.Automation.AutomationProperties.SetName(MonitorItems, _model.Name);
+            var name = DisplayName;
+            Title = _model.IsPortal ? Loc.Format("Portal_WindowTitle", name)
+                  : _model.IsMonitor ? Loc.Format("Monitor_WindowTitle", name)
+                  : Loc.Format("Fence_WindowTitle", name);
+            System.Windows.Automation.AutomationProperties.SetName(Items, name);
+            System.Windows.Automation.AutomationProperties.SetName(MonitorItems, name);
         }
 
         /// <summary>Say something without moving focus (rolled up, tab switched, undone…).</summary>
@@ -1064,7 +1078,7 @@ namespace Pickets
 
         private void UpdateTitle() => TitleText.Text = _model.IsPortal
             ? "🗁 " + _model.Name + (IsPortalUnavailable ? Loc.Get("Fence_Unavailable") : "")
-            : _model.Name;
+            : DisplayName;
 
         private void ShowPortalUnavailable(string folder)
         {
@@ -2047,13 +2061,14 @@ namespace Pickets
         /// come without an icon), with where to find it.</summary>
         public IEnumerable<(FenceItem Item, string Where)> SearchableItems()
         {
-            foreach (var i in ItemsSource) yield return (i, HasTabs ? $"{FenceName} › {_model.Tabs[_model.ActiveTab].Name}" : FenceName);
+            var name = DisplayName;
+            foreach (var i in ItemsSource) yield return (i, HasTabs ? $"{name} › {_model.Tabs[_model.ActiveTab].Name}" : name);
             if (!HasTabs) yield break;
             foreach (var p in _model.ItemPaths)
             {
                 int tab = Pickets.Services.FenceTabs.TabOf(_model, p);
                 if (tab == _model.ActiveTab) continue;
-                yield return (new FenceItem { Path = p, DisplayName = LabelFor(p) }, $"{FenceName} › {_model.Tabs[tab].Name}");
+                yield return (new FenceItem { Path = p, DisplayName = LabelFor(p) }, $"{name} › {_model.Tabs[tab].Name}");
             }
         }
 
@@ -2068,7 +2083,7 @@ namespace Pickets
         public void TakeItems(IReadOnlyList<string> paths, int tab = -1)
         {
             if (!IsRealIcon || paths.Count == 0) return;
-            string where = tab >= 0 && HasTabs ? $"“{_model.Tabs[tab].Name}”" : $"“{FenceName}”";
+            string where = tab >= 0 && HasTabs ? $"“{_model.Tabs[tab].Name}”" : $"“{DisplayName}”";
             Undoable(MoveDescription(paths.Count, where), () =>
             {
                 AssignToThisFence(paths);
@@ -2105,13 +2120,13 @@ namespace Pickets
             }
 
             var others = AllFences.Where(f => f != this && !f.IsPortal && !f.IsMonitor)
-                                  .OrderBy(f => f.FenceName, StringComparer.CurrentCultureIgnoreCase).ToList();
+                                  .OrderBy(f => f.DisplayName, StringComparer.CurrentCultureIgnoreCase).ToList();
             if (menu.Items.Count > 0 && others.Count > 0) menu.Items.Add(new Separator());
             foreach (var f in others)
             {
                 var target = f;
                 var tabs = target.TabNames;
-                var mi = new MenuItem { Header = target.FenceName + (target.IsClosedByUser ? Loc.Get("Fence_Closed") : "") };
+                var mi = new MenuItem { Header = target.DisplayName + (target.IsClosedByUser ? Loc.Get("Fence_Closed") : "") };
                 if (tabs.Count > 0)
                 {
                     for (int i = 0; i < tabs.Count; i++)
@@ -2419,9 +2434,6 @@ namespace Pickets
         /// <summary>True when "Remove from fence" means something here: a real fence other than
         /// the catch-all (where removed items go) with a selection.</summary>
         public bool CanRemoveSelected => IsRealIcon && !IsCatchAllFence && SelectedCount > 0;
-
-        private bool IsCatchAllFence =>
-            string.Equals(_model.Name, MainWindow.CatchAllFenceName, StringComparison.OrdinalIgnoreCase);
 
         /// <summary>The one delete confirmation. It says plainly that real files are deleted
         /// (to the Recycle Bin), and points at "Remove from fence" when that applies.</summary>
@@ -2999,7 +3011,7 @@ namespace Pickets
 
         private void Rename_Click(object sender, RoutedEventArgs e)
         {
-            var prompt = new InputDialog(Loc.Get("Fence_Rename"), Loc.Get("Fence_EnterANewNameForThis"), _model.Name)
+            var prompt = new InputDialog(Loc.Get("Fence_Rename"), Loc.Get("Fence_EnterANewNameForThis"), DisplayName)
             {
                 Owner = this
             };
@@ -3007,6 +3019,7 @@ namespace Pickets
             {
                 var newName = prompt.Value.Trim();
                 if (string.IsNullOrWhiteSpace(newName) ||
+                    string.Equals(newName, DisplayName, StringComparison.OrdinalIgnoreCase) ||
                     string.Equals(newName, _model.Name, StringComparison.OrdinalIgnoreCase))
                     return;
 

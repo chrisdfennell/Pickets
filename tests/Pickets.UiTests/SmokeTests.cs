@@ -143,7 +143,7 @@ namespace Pickets.UiTests
             {
                 var welcome = Retry(() => FindWindow(app.Id, FirstRun.Text("Welcome_Title")), timeoutMs: 30000);
                 Thread.Sleep(1500); // time for anything that would take over to happen
-                Assert.Null(FindWindow(app.Id, FirstRun.Fence("Desktop"))); // DESK-001 no Desktop fence on a first start
+                Assert.Null(FindWindow(app.Id, FirstRun.Fence(FirstRun.Text("Desktop_Label")))); // DESK-001 no Desktop fence on a first start
 
                 Click(welcome, FirstRun.Text("Welcome_Manual"));
                 var main = WaitForWindow(app.Id, "Pickets");
@@ -184,7 +184,7 @@ namespace Pickets.UiTests
                 // ORG-067 the rest to Documents
                 Assert.Equal(new[] { "Notes.txt" }, TileNames(WaitForWindow(app.Id, FirstRun.Fence("Documents")), "Documents"));
                 // ORG-067 and no Desktop fence is made
-                Assert.Null(FindWindow(app.Id, FirstRun.Fence("Desktop")));
+                Assert.Null(FindWindow(app.Id, FirstRun.Fence(FirstRun.Text("Desktop_Label"))));
             }
             finally
             {

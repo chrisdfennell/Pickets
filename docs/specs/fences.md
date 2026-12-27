@@ -24,6 +24,8 @@ Pickets writes it to config.json (see CFG); pixel sizes are at 100 % scaling and
 - **FENCE-012** A name with a character Windows doesn't allow in file names (such as `\ / : * ? " < > |`) is refused
   with `That name contains invalid characters for a folder. Please choose a different name.` (titled `Invalid
   Name`), and the fence keeps its old name.
+- **FENCE-013** Rename starts with the displayed Desktop label (DESK-042). Accepting it unchanged leaves the
+  saved name alone. An explicit different name still follows FENCE-010 through FENCE-012.
 
 ## The fence menu
 - **FENCE-020** Right-clicking a fence's title bar, or clicking its ✎ button, opens the fence menu. Among its entries:

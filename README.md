@@ -77,7 +77,7 @@ After that, Pickets checks GitHub for new versions and installs them when you sa
 
 ### Make it yours
 
-- **Language.** Choose **Settings → General → Language**, then quit and reopen Pickets. [Simplified Chinese](docs/TRANSLATING.md) covers Pickets windows, menus, dialogs and screen-reader labels.
+- **Language.** Choose **Settings → General → Language**, then quit and reopen Pickets. [Simplified Chinese](docs/TRANSLATING.md) covers Pickets windows, menus, dialogs and screen-reader labels. The Desktop fence appears as 桌面 unless another fence already has that name.
 - **Light or dark.** Pickets follows Windows' light or dark app mode, or pick one in Settings. The Pickets window, menus, dialogs and fences all switch; fences keep any color you gave them, with text that stays readable.
 - **Style each fence.** Colors (presets or any custom color), title size, transparency, **frosted glass**, or a **picture or looping video background** (fill, fit or stretch, optional darkening, sound on or off per video).
 - **Thumbnails.** Pictures and videos show a preview instead of a generic icon; file extensions can be hidden. Hover a tile for its full name, type, size, date and folder.

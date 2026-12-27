@@ -57,6 +57,9 @@ Taking over the desktop and the Desktop fence itself are DESK; the welcome dialo
   deletes it; the numbers follow the new order.
 - **ORG-027** "Reset to defaults" puts the default rules (ORG-010) into the dialog; nothing is saved until Save.
 - **ORG-028** Cancel closes the dialog and changes neither the rules nor the auto-organize setting.
+- **ORG-029** The rules dialog shows the Desktop label (DESK-042, DESK-043) in the fence menu, existing
+  targets and sort instructions. Picking it saves the original fence name. Typing a target saves that text,
+  trimmed, even when it matches the translation.
 
 ## Saving the rules
 - **ORG-030** Save checks the rules top to bottom and stops at the first problem with a warning titled

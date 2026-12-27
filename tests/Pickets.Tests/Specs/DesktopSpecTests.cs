@@ -40,6 +40,15 @@ namespace Pickets.Tests.Specs
         // ----- Taking over -----
 
         [Fact]
+        public void Desktop_label_checks_all_names_ignoring_case()
+        {
+            var names = new[] { "Desktop", "BUREAU" };
+            // DESK-043 the layout already uses the French translation
+            Assert.Equal("Desktop", DesktopTakeover.DesktopLabel(names, "Bureau"));
+            Assert.Equal("桌面", DesktopTakeover.DesktopLabel(names, "桌面"));
+        }
+
+        [Fact]
         public void Without_a_saved_answer_only_items_in_a_fence_for_desktop_items_count()
         {
             var portal = new FenceModel { Name = "P", IsPortal = true, FolderPath = @"C:\Docs", ItemPaths = new() { @"C:\Docs\a.txt" } };
