@@ -9,4 +9,4 @@
 - [x] T007 [US1] Read every catalog a second time and correct it.
 - [x] T008 Update README.md and docs/TRANSLATING.md.
 - [x] T009 Look at the longest languages in a sandbox and shorten what is cut off.
-- [ ] T010 Run the Release unit and sandbox UI suites and the strict spec check.
+- [x] T010 Run the Release unit and sandbox UI suites and the strict spec check.
