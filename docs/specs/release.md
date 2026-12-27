@@ -73,7 +73,7 @@ Releasing by hand is described in `docs/RELEASING.md`.
 ## Website
 - **REL-060** The website in `site/` is published to GitHub Pages (`https://chrisdfennell.github.io/Pickets/`) by
   `.github/workflows/pages.yml`, on every push to `master` that changes `site/`, `Pickets/Docs/` (the screenshots and
-  videos it copies in), `Pickets/Assets/open-fence.png`,
+  videos it copies in), `Pickets/Assets/open-fence.png`, `site-text/` or `tools/build-site.ps1` (REL-070),
   `tools/download-stats.ps1` (REL-064) or the workflow, and when started by hand.
 - **REL-061** The website's Download section and README's Install section name all six files a release ships
   (REL-022): `Pickets-x64-user.msi`, `Pickets-arm64-user.msi`, `Pickets-x64.msi`, `Pickets-arm64.msi`,
@@ -86,7 +86,8 @@ Releasing by hand is described in `docs/RELEASING.md`.
   KEY-001); it says undo keeps up to 30 steps (UNDO-011).
 - **REL-064** When the website is published, `.github/workflows/pages.yml` reads every release of the repository from
   GitHub's API with the workflow's own token, and `tools/download-stats.ps1` writes the counts into the Download
-  section of `site/index.html`, between `<!-- downloads:start -->` and `<!-- downloads:end -->`. First comes the
+  section of `site/index.html` and of every translated page (REL-070, in its own language: REL-073), between
+  `<!-- downloads:start -->` and `<!-- downloads:end -->`. First comes the
   total of every file's download count over all releases that aren't drafts: "1,655 downloads in total" (thousands
   separated by commas; "1 download in total" for one).
 - **REL-065** Below the total, "Downloads per version", collapsed until clicked, is a table of every release that
@@ -99,3 +100,29 @@ Releasing by hand is described in `docs/RELEASING.md`.
   can't be read or the page has no markers, the counting step fails and nothing is published (the previous site
   stays up). A copy of `site/` that was never published shows "Download counts are added when the site is
   published." in their place.
+- **REL-068** The website's Languages section says that Pickets speaks 27 languages and names each one by its own
+  name, the `Language_Name` of the English texts and of every bundled translation (APP-130), so the number and the
+  names are always those of the app. It also says that a new installation starts in the Windows display language when
+  it is one of them, and that Settings → General → Language, then quitting and reopening Pickets, switches
+  (APP-120).
+
+## Website languages
+- **REL-070** Next to the English page there is one page per bundled translation (APP-130), at `<culture>/index.html`,
+  for example `de/` and `zh-Hant/`. `tools/build-site.ps1` writes them when the website is published, from
+  `site/index.html` and `site-text/<culture>.json`; they are not kept in the repository. Each has the English page's
+  sections, links, pictures, file names, commands and shortcuts, and every other text in its own language. A missing
+  or unknown text, or a missing or repeated placeholder, stops publishing with an error that names the language and
+  the text.
+- **REL-071** Every page, the privacy policy included, has a language picker in its header: a list of the 27
+  languages, each a plain link in its own name, that opens and closes without JavaScript. The page's own language
+  is marked as the current one. Nobody is sent to another language automatically.
+- **REL-072** Every page states its language (`<html lang>`), has its title and description in that language, names
+  itself as the canonical address and lists all 27 pages as `hreflang` alternates, with the English page as
+  `x-default`.
+- **REL-073** On a translated page the download counts (REL-064 to REL-067) are in the page's language: the sentence,
+  the table's title and headings, the numbers and the dates and times (in UTC). A page in a language without texts
+  fails the counting step.
+- **REL-074** The privacy policy is in English only. Every link to it on a translated page says that it is in English.
+- **REL-075** No page of the website has a script or sets a cookie, and none loads anything from another host.
+- **REL-076** The pages fit from 360 px wide to a desktop window without scrolling sideways, whatever the length
+  of the words. Japanese, Korean and Chinese pages use fonts made for that language.

@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Writes GitHub's release download counts into the website's Download section (REL-064..REL-067).
+    Writes GitHub's release download counts into the Download section of a page of the website (REL-064..REL-067, REL-073).
 
 .DESCRIPTION
     pages.yml runs this when it publishes the site: it reads the release list that
@@ -9,6 +9,8 @@
     the total and a collapsed per-version table. The numbers become part of the page, so visitors' browsers load
     nothing for them. Anything unexpected stops the script with an error and leaves the page as it was, so the
     workflow publishes nothing rather than a page without counts.
+
+    The page's <html lang> decides the language: English, or the texts, dates and numbers of site-text/<lang>.json.
 
 .EXAMPLE
     gh api --paginate --slurp "repos/chrisdfennell/Pickets/releases?per_page=100" > releases.json
@@ -28,9 +30,22 @@ $inv = [Globalization.CultureInfo]::InvariantCulture
 $startMarker = '<!-- downloads:start -->'
 $endMarker = '<!-- downloads:end -->'
 
-function Format-Count([long]$n) { $n.ToString('N0', $inv) }
-function Format-Day([DateTimeOffset]$d) { $d.UtcDateTime.ToString('MMM d, yyyy', $inv) }
-function Format-Time([DateTimeOffset]$d) { $d.UtcDateTime.ToString("MMM d, yyyy 'at' HH:mm 'UTC'", $inv) }
+$page = Get-Content -Raw -LiteralPath $Html
+$lang = [regex]::Match($page, '<html[^>]* lang="([^"]+)"').Groups[1].Value
+$english = $lang -in '', 'en'
+if ($english) {
+    $culture = $inv
+    $text = @{ date_format = 'MMM d, yyyy'; time_format = "MMM d, yyyy 'at' HH:mm 'UTC'"; stats_table = 'Downloads per version'
+               stats_version = 'Version'; stats_released = 'Released'; stats_downloads = 'Downloads' }
+}
+else {
+    $culture = [Globalization.CultureInfo]::GetCultureInfo($lang)
+    $text = Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot "../site-text/$lang.json") | ConvertFrom-Json -AsHashtable
+}
+
+function Format-Count([long]$n) { $n.ToString('N0', $culture) }
+function Format-Day([DateTimeOffset]$d) { $d.UtcDateTime.ToString($text.date_format, $culture) }
+function Format-Time([DateTimeOffset]$d) { $d.UtcDateTime.ToString($text.time_format, $culture) }
 function Encode([string]$s) { [System.Net.WebUtility]::HtmlEncode($s) }
 function Add-Up($values) { [long]$sum = 0; foreach ($v in $values) { $sum += [long]$v }; $sum }
 
@@ -65,14 +80,20 @@ $rows = @(
 )
 $total = Add-Up ($rows | ForEach-Object { $_.Downloads })
 $totalText = if ($total -eq 1) { '1 download in total' } else { "$(Format-Count $total) downloads in total" }
+$sentence = if ($english) {
+    "<strong>$totalText</strong>. Counted on $(Format-Time $Now) from GitHub's counts of release downloads, which include updates Pickets installs itself and installs through winget."
+}
+else {
+    (Encode $text.stats).Replace('&lt;0&gt;', '<strong>').Replace('&lt;/0&gt;', '</strong>').Replace('{0}', (Format-Count $total)).Replace('{1}', (Format-Time $Now))
+}
 
 $lines = [System.Collections.Generic.List[string]]::new()
 $lines.Add('<div class="downloads">')
-$lines.Add("  <p><strong>$totalText</strong>. Counted on $(Format-Time $Now) from GitHub's counts of release downloads, which include updates Pickets installs itself and installs through winget.</p>")
+$lines.Add("  <p>$sentence</p>")
 $lines.Add('  <details>')
-$lines.Add('    <summary>Downloads per version</summary>')
+$lines.Add("    <summary>$(Encode $text.stats_table)</summary>")
 $lines.Add('    <table>')
-$lines.Add('      <thead><tr><th scope="col">Version</th><th scope="col">Released</th><th scope="col">Downloads</th></tr></thead>')
+$lines.Add("      <thead><tr><th scope=""col"">$(Encode $text.stats_version)</th><th scope=""col"">$(Encode $text.stats_released)</th><th scope=""col"">$(Encode $text.stats_downloads)</th></tr></thead>")
 $lines.Add('      <tbody>')
 foreach ($r in $rows) {
     $lines.Add("        <tr><td>$(Encode $r.Tag)</td><td>$(Format-Day $r.Published)</td><td>$(Format-Count $r.Downloads)</td></tr>")
@@ -82,7 +103,6 @@ $lines.Add('    </table>')
 $lines.Add('  </details>')
 $lines.Add('</div>')
 
-$page = Get-Content -Raw -LiteralPath $Html
 $start = $page.IndexOf($startMarker, [StringComparison]::Ordinal)
 $end = $page.IndexOf($endMarker, [StringComparison]::Ordinal)
 if ($start -lt 0 -or $end -lt $start -or

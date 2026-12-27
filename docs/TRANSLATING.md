@@ -50,3 +50,23 @@ later can start out partial. Use
 `Loc.Format("App_Version", version)` for a complete sentence with an argument. Explain arguments
 in a resource comment. Include accessible names and hints. Keep stored identifiers, file paths
 and names supplied by the user out of the catalog.
+
+## The website
+
+The [website](https://chrisdfennell.github.io/Pickets/) has a page in every bundled language.
+[site/index.html](../site/index.html) is the English page and the template; the other languages' texts are in
+`site-text/<culture>.json`. The translated pages are written when the site is published and aren't in the repository.
+
+- In a text, `{0}` and `{1}` stand for the shortcuts, file names or commands of the English sentence, and
+  `<0>words</0>` puts its first link or bold part around your words. Keep each one once, in any order.
+- Use the names the app shows in that language, for example for Quick Look and the settings.
+- `date_format` and `time_format` are .NET date formats for the download counts.
+- A new text on the page needs a `data-t` name and that text in every language. A new language also needs its link in
+  both language lists and an `hreflang` line on the page, and its link in the list in `site/privacy.html`.
+
+To see the pages, build them into a copy (the pictures come from `Pickets/Docs`):
+
+```powershell
+Copy-Item site $env:TEMP\pickets-site -Recurse
+pwsh tools/build-site.ps1 -Site $env:TEMP\pickets-site
+```
