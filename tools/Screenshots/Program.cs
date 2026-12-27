@@ -66,9 +66,13 @@ internal static class Program
                 SaveCloseUp("screenshot-tabs.webp", 620, 480, (Fence("Archive"), 50, 40), (Fence("Documents"), 50, 130));
                 SaveWelcome("screenshot-welcome.webp");
                 SaveAppWindow(fences, "screenshot-app.webp");
+                SaveAlone(fences, "dark");
                 UsePalette("Light");
                 SaveAppWindow(fences, "screenshot-app-light.webp");
+                foreach (var f in fences) f.ApplyTheme();
+                SaveAlone(fences, "light");
                 UsePalette("Dark");
+                foreach (var f in fences) f.ApplyTheme();
                 SaveQuickLook(fences, "screenshot-quicklook.webp");
                 SaveMonitors(monitors, "screenshot-monitor.webp");
                 SaveMonitorSettings(monitors[0], "screenshot-monitor-settings.webp");
@@ -184,6 +188,12 @@ internal static class Program
                 Name = "Recent files", IsPortal = true, FolderPath = _demo, View = FenceView.List,
                 Sort = FenceSort.DateModified, PortalFilter = ".pdf .txt .mp3 .mp4 .jpg .png .zip",
                 Left = 1090, Top = 130, Width = 300, Height = 330
+            },
+            // A picture behind the icons.
+            new FenceModel
+            {
+                Name = "Photos", BackgroundMedia = D("Mountains.png"), BackgroundDim = 0.1,
+                ItemPaths = new[] { "Mountains.png", "Team Photo.jpg" }.Select(D).ToList(), Left = -5000, Top = 0, Width = 380, Height = 250
             },
             // A system monitor in list view.
             new FenceModel
@@ -310,6 +320,15 @@ internal static class Program
         foreach (var (fence, x, y) in fences)
             Place(scene, Snapshot(fence), new Point(x, y), fence.ActualWidth, fence.ActualHeight);
         Save(scene, file);
+    }
+
+    // Every fence by itself on nothing, for the website: there the page's own lawn shows through it.
+    private static void SaveAlone(List<FenceWindow> fences, string theme)
+    {
+        System.Windows.Input.Keyboard.ClearFocus();
+        Flush();
+        foreach (var f in fences)
+            Write((BitmapSource)Snapshot(f, 2).Source, $"fence-{f.FenceName.ToLowerInvariant().Replace(' ', '-')}-{theme}.webp");
     }
 
     private static void SaveDesktop(List<FenceWindow> fences, string file, string? search)
@@ -466,6 +485,8 @@ internal static class Program
         {
             Source = new Uri($"pack://application:,,,/Pickets;component/Themes/Palette.{name}.xaml")
         };
+        // Fences paint their own title bars and ask the app which theme it is.
+        typeof(Theme).GetProperty(nameof(Theme.IsLight))!.SetValue(null, name == "Light");
         Flush();
     }
 
@@ -557,11 +578,11 @@ internal static class Program
 
     // Renders the window's content element (rendering a transparent, off-screen Window itself
     // comes out empty).
-    private static Image Snapshot(Window w)
+    private static Image Snapshot(Window w, double scale = Dpi / 96)
     {
         var root = (FrameworkElement)w.Content;
-        var bmp = new RenderTargetBitmap((int)Math.Ceiling(root.ActualWidth * Dpi / 96),
-                                         (int)Math.Ceiling(root.ActualHeight * Dpi / 96), Dpi, Dpi, PixelFormats.Pbgra32);
+        var bmp = new RenderTargetBitmap((int)Math.Ceiling(root.ActualWidth * scale),
+                                         (int)Math.Ceiling(root.ActualHeight * scale), 96 * scale, 96 * scale, PixelFormats.Pbgra32);
         bmp.Render(root);
         return new Image { Source = bmp, Width = root.ActualWidth, Height = root.ActualHeight };
     }
