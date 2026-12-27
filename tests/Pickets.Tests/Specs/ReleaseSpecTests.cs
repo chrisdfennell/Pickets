@@ -593,7 +593,7 @@ namespace Pickets.Tests.Specs
         [Fact]
         public void The_website_names_every_language_of_the_app()
         {
-            int at = SiteHtml.IndexOf("<section id=\"languages\">", StringComparison.Ordinal);
+            int at = SiteHtml.IndexOf("<section id=\"languages\"", StringComparison.Ordinal);
             Assert.True(at >= 0, "REL-068 the website has a Languages section");
             var section = SiteHtml.Substring(at, SiteHtml.IndexOf("</section>", at, StringComparison.Ordinal) - at);
             Assert.Contains($"Pickets speaks {AppTexts.Count} languages", Visible(section)); // REL-068 as many as the app has
@@ -706,7 +706,7 @@ namespace Pickets.Tests.Specs
                 var header = html.Substring(0, html.IndexOf("</header>", StringComparison.Ordinal));
                 Assert.Contains("<details class=\"lang-picker\">", header); // REL-071 opens and closes without JavaScript, closed at first
                 var lists = new List<string> { LanguageList(header, "<details class=\"lang-picker\">") };
-                if (page != "privacy.html") lists.Add(LanguageList(html, "<section id=\"languages\">"));
+                if (page != "privacy.html") lists.Add(LanguageList(html, "<section id=\"languages\""));
                 foreach (var list in lists)
                 {
                     var links = Regex.Matches(list, "<li><a href=\"([^\"]*)\" lang=\"([^\"]*)\" hreflang=\"([^\"]*)\"( aria-current=\"page\")?>([^<]*)</a></li>").ToList();
@@ -887,19 +887,19 @@ namespace Pickets.Tests.Specs
                 Assert.True(string.Concat(found.Select(m => m.Groups[2].Value)) == "1234" && Regex.Matches(html, "runaway-").Count == 4, $"REL-081 {page} shows it four times, in order");
                 Assert.True(found.Select(m => m.Groups[3].Value).Where(a => a.Length > 5).Distinct().Count() == 4, $"REL-081 {page} says what is seen each time");
                 var sections = found.Select(m => Regex.Matches(html.Substring(0, m.Index), "<section id=\"(\\w+)\"").Last().Groups[1].Value);
-                Assert.True(sections.SequenceEqual(new[] { "features", "more", "languages", "download" }), $"REL-081 {page}: " + string.Join(", ", sections));
+                Assert.True(sections.SequenceEqual(new[] { "features", "search", "languages", "download" }), $"REL-081 {page}: " + string.Join(", ", sections));
             }
         }
 
         [Fact]
-        public void The_smaller_features_are_a_list_in_four_groups()
+        public void The_smaller_features_are_running_text_in_four_groups()
         {
             var list = Regex.Match(SiteHtml, "<section id=\"more\".*?</section>", RegexOptions.Singleline).Value;
-            var groups = Regex.Matches(list, "<h3 [^>]*>([^<]*)</h3>\\s*<dl>(.*?)</dl>", RegexOptions.Singleline)
-                .Select(g => g.Groups[1].Value + ": " + string.Join(", ", Regex.Matches(g.Groups[2].Value, "<dt data-t=\"(\\w+)_h\"").Select(m => m.Groups[1].Value)));
+            var groups = Regex.Matches(list, "<div><h3 [^>]*>([^<]*)</h3>(.*?)</div>", RegexOptions.Singleline)
+                .Select(g => g.Groups[1].Value + ": " + string.Join(", ", Regex.Matches(g.Groups[2].Value, "<p><b data-t=\"(\\w+)_h\">[^<]+</b> <span data-t=\"\\1_p\">").Select(m => m.Groups[1].Value)));
             Assert.Equal("Where fences stay: snap, stacks, screens | While you work: front, showdesktop, openall | " +
                          "Keeping and undoing: layouts, profiles, undo | Looks and accessibility: theme, access, windows", string.Join(" | ", groups)); // REL-082
-            Assert.True(!Regex.IsMatch(list, "<svg|aria-hidden"), "REL-082 a plain list, without icons");
+            Assert.True(!Regex.IsMatch(list, "<svg|aria-hidden"), "REL-082 plain text, without icons");
         }
 
         [Fact]
@@ -912,6 +912,13 @@ namespace Pickets.Tests.Specs
                 Assert.True(Regex.IsMatch(SiteHtml, "<img [^>]*src=\"[^\"]*" + Regex.Escape(name)), "REL-083 by day: " + name);
             foreach (Match day in Regex.Matches(SiteCss, @"url\(""(yard/[\w-]+)-day\.webp""\)"))
                 Assert.True(SiteCss.Contains($"url(\"{day.Groups[1].Value}-dusk.webp\")"), "REL-083 has a dusk version: " + day.Value);
+            var root = CfgSpecKit.RepoRoot();
+            var fences = Regex.Matches(SiteHtml, "<source media=\"([^\"]*)\" srcset=\"assets/(fence-[\\w-]+)-dark\\.webp\"><img [^>]*src=\"assets/(fence-[\\w-]+)-light\\.webp\"").ToList();
+            Assert.True(fences.Count > 10 && fences.All(f => f.Groups[1].Value == dark && f.Groups[2].Value == f.Groups[3].Value), "REL-083 the app's fences are in the light or dark theme");
+            Assert.True(fences.All(f => new[] { "dark", "light" }.All(t => File.Exists(Path.Combine(root, "Pickets", "Docs", $"{f.Groups[2].Value}-{t}.webp")))), "REL-083 both pictures of every fence are there");
+            Assert.True(Regex.Matches(SiteHtml, "assets/fence-").Count == 2 * fences.Count, "REL-083 no fence in one theme only");
+            foreach (Match piece in Regex.Matches(SiteHtml + SiteCss, @"yard/[\w-]+\.webp"))
+                Assert.True(File.Exists(Path.Combine(root, "site", piece.Value)), "REL-083 the picture is there: " + piece.Value);
             Assert.True(SiteCss.Contains("@media " + dark), "REL-083 the colors follow the setting");
         }
 
@@ -967,6 +974,7 @@ namespace Pickets.Tests.Specs
             {
                 var code = CfgSpecKit.ReadRepoFile($@"tools\{tool}\Program.cs");
                 Assert.True(code.Contains("Path.Combine(\"site\", \"yard\", \"wallpaper-day.webp\")"), $"REL-087 {tool} uses the website's lawn");
+                if (tool == "Screenshots") Assert.True(code.Contains("SaveAlone(fences, monitors, \"light\")") && code.Contains("PixelFormats.Pbgra32"), "REL-087 every fence also by itself, with nothing behind it");
                 Assert.True(!Regex.IsMatch(code, "gdigrab|CopyFromScreen|ddagrab"), $"REL-087 {tool} doesn't record the screen");
             }
             Assert.True(File.Exists(Path.Combine(CfgSpecKit.RepoRoot(), "site", "yard", "wallpaper-day.webp")), "REL-087 the lawn is there");

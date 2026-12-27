@@ -38,6 +38,13 @@ description: "Task list for the website as a backyard"
 - [x] T012 [US2] The lawn, the close-ups and the drawn frames in tools/Screenshots and tools/DemoVideo
 - [ ] T013 [US2] New pictures and videos in Pickets/Docs with the final lawn
 
+## Phase 4b: The page as one yard (second draft)
+
+- [x] T017 [US1] [US2] [US3] REL-080 to REL-084 and REL-087 say what the new layout shows; the tests for them seen failing
+- [x] T018 [US2] Fences and windows by themselves in tools/Screenshots, light and dark
+- [x] T019 [US1] [US2] [US3] Lawn, wall, track and clothesline in site/index.html and site/styles.css, English
+- [ ] T020 [US2] The changed English texts in site-text/ for 26 languages, once the English page is approved
+
 ## Phase 5: Validate
 
 - [ ] T014 Look at the pages at 360 to 5120 px, day and dusk, in English, German, Finnish, Hungarian, Russian and Japanese

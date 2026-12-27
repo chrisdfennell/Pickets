@@ -16,6 +16,9 @@
   --shed: #1c3322;
   --grass: #34491f;
   --page: 1240px;
+  --u: calc(min(100vw, 2600px) / 100); /* one percent of the composition, which spreads up to 2600 px */
+  --tile: calc(71.111 * var(--u));      /* the ground, at the size of the grass in the picture on top */
+  --shade: rgb(8 18 4 / .55);
   --gutter: clamp(20px, 4vw, 48px);
   --font: "National Park", "Nunito Cyrillic", "Segoe UI", system-ui, sans-serif;
   color-scheme: light dark;
@@ -40,6 +43,7 @@
     --key: #2e3d40;
     --shed: #16201c;
     --grass: #10190d;
+    --shade: rgb(0 0 0 / .72);
   }
 }
 
@@ -78,10 +82,6 @@ picture { display: contents; }
 source { display: none; }
 
 .wrap { max-width: calc(var(--page) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
-section { padding: clamp(64px, 8vw, 120px) 0; }
-
-/* The app's own pictures: a thin edge, like the window they show. */
-.shot { display: block; width: 100%; border-radius: 6px; }
 
 /* ---------- Header ---------- */
 .site-header { position: relative; z-index: 2; background: var(--paint); }
@@ -113,12 +113,23 @@ section { padding: clamp(64px, 8vw, 120px) 0; }
   .site-nav { order: 1; width: 100%; margin: 0; gap: 0 20px; }
 }
 
+/* ---------- The yard: one lawn from the first screen to the footer ---------- */
+.yard, .site-footer { background: var(--grass) url("yard/ground-day-1440.webp") 50% calc(60.764 * var(--u)) / var(--tile); }
+.yard { display: block; overflow: hidden; }
+@media (min-width: 1800px), (min-resolution: 1.5dppx) and (min-width: 1000px) { .yard, .site-footer { background-image: url("yard/ground-day-2880.webp"); } }
+@media (prefers-color-scheme: dark) { .yard, .site-footer { background-image: url("yard/ground-dusk-1440.webp"); } }
+@media (max-width: 760px) { .yard, .site-footer { background-image: url("yard/ground-day-720.webp"); } }
+@media (max-width: 760px) and (prefers-color-scheme: dark) { .yard, .site-footer { background-image: url("yard/ground-dusk-720.webp"); } }
+@media (prefers-color-scheme: dark) and (min-width: 1800px) { .yard, .site-footer { background-image: url("yard/ground-dusk-2880.webp"); } }
+.lawn { position: relative; color: #fff; }
+.lawn a { color: #fff; }
+.lawn :focus-visible { outline-color: #fff; }
+
 /* ---------- Hero: the yard from above ---------- */
-/* lawn-*.webp repeats without a seam and is cut from the same grass as the picture. */
-.hero { position: relative; overflow: hidden; background: var(--grass) url("yard/lawn-day.webp") top center; color: #fff; }
-@media (prefers-color-scheme: dark) { .hero { background-image: url("yard/lawn-dusk.webp"); } }
+.hero { position: relative; color: #fff; }
 .stage { position: relative; container-type: inline-size; }
 .stage img { display: block; width: 100%; height: auto; }
+.hero-more { display: none; }
 
 .hero h1 { font-size: clamp(36px, 4.1vw, 60px); line-height: 1.06; letter-spacing: -0.015em; }
 .hero .lead { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; margin-top: 20px; max-width: 34em; text-wrap: pretty; }
@@ -140,138 +151,298 @@ section { padding: clamp(64px, 8vw, 120px) 0; }
 /* the lamp lights the boards unevenly, so the wood is darker behind the letters */
 @media (prefers-color-scheme: dark) { .sign { color: #fff3da; background: linear-gradient(rgb(36 22 12 / .5) 0 0) center / 94% 84% no-repeat; } }
 :is(:lang(hu), :lang(nl), :lang(ru), :lang(uk)) .sign b { font-size: 1.3cqw; }
-.sign-documents { left: 51%; top: 38.7%; width: 11.7%; height: 5.4%; }
-.sign-pictures { left: 84.3%; top: 38.6%; width: 12.1%; height: 5.3%; }
-.sign-folders { left: 69.3%; top: 89.9%; width: 13.8%; height: 5.3%; }
+.sign-documents { left: 51.1%; top: 38.6%; width: 11.7%; height: 5.6%; }
+.sign-pictures { left: 84.4%; top: 38.4%; width: 11.9%; height: 5.5%; }
+.sign-folders { left: 69.3%; top: 89.9%; width: 13.8%; height: 5.4%; }
 
 @media (min-width: 1180px) {
-  /* The picture keeps its shape and stays inside the first screen; left of it the lawn goes on. */
-  .hero { --w: clamp(1190px, min(100vw, (100svh - 140px) * 1.92), 2100px); min-height: calc(var(--w) / 1.92); display: grid; align-items: start; }
-  .stage { position: absolute; top: 0; right: max(0px, (100vw - 2100px) / 2); width: var(--w); mask-image: linear-gradient(to right, transparent, #000 14%); }
-  .hero .wrap { position: relative; width: 100%; padding-block: calc(var(--w) * .055) 40px; }
-  .hero-text { max-width: min(560px, calc(var(--w) * .4)); }
-  .hero .lead { max-width: 25em; }
+  .hero { width: calc(100 * var(--u)); height: calc(52.083 * var(--u)); margin: 0 auto; }
+  .stage, .hero-more, .hero-more i { position: absolute; left: 0; top: 0; width: 100%; }
+  .hero-more { display: block; }
+  .hero-more .foot { top: calc(52.05 * var(--u)); height: calc(14.583 * var(--u)); background: url("yard/hero-foot-day-1440.webp") 0 0 / 100% 100%; }
+  .hero .wrap { position: relative; width: 100%; max-width: none; padding: calc(4.6 * var(--u)) calc(7 * var(--u)) 0; }
+  .hero-text { max-width: calc(39 * var(--u)); }
+  .site-header .wrap { max-width: none; width: calc(100 * var(--u)); padding-inline: calc(7 * var(--u)); }
+  .hero .btn { font-size: clamp(19px, calc(1.3 * var(--u)), 32px); } .hero .btn-primary { padding: .75em 1.25em; }
+  .hero h1 { font-size: clamp(44px, calc(4.05 * var(--u)), 105px); }
+  .hero .lead { font-size: clamp(18px, calc(1.42 * var(--u)), 34px); max-width: 25em; }
 }
-@media (min-width: 2101px) { .stage { mask-image: linear-gradient(to right, transparent, #000 14%, #000 98.6%, transparent); } }
+@media (min-width: 1800px) { .hero-more .foot { background-image: url("yard/hero-foot-day-2880.webp"); } }
+@media (min-width: 2601px) {
+  .hero-more :is(.side-left, .side-right) { width: calc(38.889 * var(--u)); height: calc(66.667 * var(--u)); background: url("yard/hero-left-day.webp") 0 0 / 100% 100%; }
+  .hero-more .side-left { left: calc(-38.87 * var(--u)); }
+  .hero-more .side-right { left: calc(99.98 * var(--u)); background-image: url("yard/hero-right-day.webp"); }
+}
+@media (prefers-color-scheme: dark) and (min-width: 1180px) { .hero-more .foot { background-image: url("yard/hero-foot-dusk-1440.webp"); } }
+@media (prefers-color-scheme: dark) and (min-width: 1800px) { .hero-more .foot { background-image: url("yard/hero-foot-dusk-2880.webp"); } }
+@media (prefers-color-scheme: dark) and (min-width: 2601px) {
+  .hero-more .side-left { background-image: url("yard/hero-left-dusk.webp"); }
+  .hero-more .side-right { background-image: url("yard/hero-right-dusk.webp"); }
+}
 @media (max-width: 1179px) {
-  .hero::before { content: ""; position: absolute; inset: 0; background: var(--grass); opacity: .6; } /* calmer grass behind small text */
-  .hero > * { position: relative; }
-  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
-  .stage { order: 1; mask-image: linear-gradient(to right, transparent, #000 12%); }
-  .hero .wrap { width: 100%; padding-block: 40px; }
-  .sign-documents { left: 18.8%; top: 73.4%; width: 36.6%; height: 9%; rotate: -1deg; }
+  .hero .wrap { position: relative; padding-block: 36px 0; }
+  .hero-text { max-width: 640px; }
+  .hero .wrap::before { content: ""; position: absolute; inset: 0 -50vw -40px; background: rgb(18 36 6 / .42); mask-image: linear-gradient(#000 80%, transparent); }
+  .hero-text { position: relative; }
+  .hero { display: flex; flex-direction: column-reverse; }
+  .stage { max-width: 900px; width: 100%; margin: 0 auto; mask-image: linear-gradient(transparent, #000 22%, #000 97%, transparent); }
+  .sign-documents { left: 18.4%; top: 75.2%; width: 36.8%; height: 7.2%; rotate: -1.2deg; }
   .sign-documents b { font-size: 5.2cqw; }
   :is(:lang(hu), :lang(nl), :lang(ru), :lang(uk)) .sign-documents b { font-size: 4.2cqw; }
   .sign-pictures, .sign-folders { display: none; }
 }
-@media (max-width: 760px) {
-  .hero { grid-template-columns: minmax(0, 1fr); }
-  .hero .wrap { padding-block: 40px 0; }
-  .stage { mask-image: linear-gradient(transparent, #000 18%); }
+@media (min-width: 761px) and (max-width: 1179px) { .stage { mask-image: linear-gradient(transparent, #000 22%, #000 97%, transparent), linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); mask-composite: intersect; } }
+
+/* ---------- What lies on the lawn ---------- */
+.plot { position: relative; padding: 56px var(--gutter); }
+.plot h2 { font-size: clamp(34px, 9vw, 46px); line-height: 1.04; letter-spacing: -.02em; }
+.plot h3 { font-size: 27px; line-height: 1.12; }
+.plot p { font-size: 19px; line-height: 1.5; margin-top: .8em; text-wrap: pretty; }
+.lawn img, .lawn video { display: block; }
+.stray { height: auto; }
+
+/* A window lies flat: a tight shadow where it touches the grass, a longer one away from the sun. */
+.fence { width: 100%; height: auto; border-radius: 9px; box-shadow: 0 1px 3px var(--shade), 5px 8px 16px var(--shade); }
+.far { display: none; }
+
+/* Words that need calm grass stand on a mown strip of their own, as dark as the others and leaning like them. */
+.mown, .say { position: relative; }
+.mown::before { content: ""; position: absolute; z-index: -1; inset: -70px -60px; background: rgb(16 34 5 / .46); transform: skewX(-18.4deg); filter: blur(5px); mask-image: linear-gradient(transparent, #000 70px, #000 calc(100% - 70px), transparent); }
+.plot { z-index: 0; }
+@media (prefers-color-scheme: dark) { .mown::before { opacity: .4; } }
+
+.stray-2 { filter: brightness(.86); }
+@media (prefers-color-scheme: dark) { .stray { filter: brightness(.62) saturate(.9); } }
+
+/* ---------- The track of the file that got out ---------- */
+.trail { display: none; }
+
+/* The tour hangs on the clothesline. */
+.line { position: relative; }
+.line .posts { width: 100%; height: auto; }
+.line video { position: absolute; left: 14.3%; top: 16.4%; width: 71.4%; height: auto; }
+
+/* A pen with a window in it: back fence, window, front fence. */
+.pen { position: relative; }
+.pen .back { width: 100%; height: auto; }
+@media (max-width: 1179px) {
+  .pen .front { position: absolute; inset: 0; width: 100%; height: auto; }
+  .pen .projects { position: absolute; left: 12%; top: 31%; width: 50%; }
 }
 
-.rail { border-bottom: 1px solid var(--line); }
-.rail .wrap { display: flex; flex-wrap: wrap; gap: 4px 40px; justify-content: space-between; padding-block: 16px; }
-.rail p { margin: 0; font-size: 17px; color: var(--soft); max-width: none; }
-.rail code { color: var(--ink); user-select: all; }
-
-/* ---------- The file that got out: in four places, and nowhere else ---------- */
-.stray { display: block; width: 100%; height: auto; }
-.opening { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 24px 64px; align-items: end; }
-@media (max-width: 760px) {
-  .opening { grid-template-columns: minmax(0, 1fr); }
-  .opening .stray { width: 220px; justify-self: end; }
+/* ---------- The white board wall: where there is more to read ---------- */
+.wall { position: relative; z-index: 2; background: linear-gradient(#5a5a56 0 0), url("yard/clapboard-day.webp") 50% 0 / clamp(1000px, var(--tile), 1850px); background-blend-mode: screen; }
+.wall::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: clamp(12px, var(--u), 24px); background: linear-gradient(#fff, #eceee9 70%, #b9beb6); box-shadow: 0 6px 14px rgb(30 34 30 / .38), 0 -10px 22px var(--shade); }
+.wall::after { content: ""; position: absolute; left: 0; right: 0; bottom: calc(-.036 * clamp(1000px, var(--tile), 1850px)); height: calc(.1074 * clamp(1000px, var(--tile), 1850px)); background: url("yard/grass-edge-day.webp") 50% 0 / clamp(1000px, var(--tile), 1850px) 100% repeat-x; pointer-events: none; mask-image: linear-gradient(#000 80%, transparent 97%); }
+.wall-on::before, #download .wall::after { display: none; }
+@media (prefers-color-scheme: dark) {
+  .wall { background: url("yard/clapboard-dusk.webp") 50% 0 / clamp(1000px, var(--tile), 1850px), radial-gradient(max(70vw, 700px) 760px at 82% 0, #a2835a, #6b5f52 45%, transparent), #434d50; background-blend-mode: multiply, normal, normal; }
+  .wall-on { background: url("yard/clapboard-dusk.webp") 50% 0 / clamp(1000px, var(--tile), 1850px), #434d50; background-blend-mode: multiply; }
+  .wall::before { background: linear-gradient(#a99c84, #7d7363 70%, #3f3b35); }
+  .wall::after { background-image: url("yard/grass-edge-dusk.webp"); }
 }
+.wall .plot { padding-block: 72px 56px; }
+.wall p { font-size: 18px; }
+.wall .btn-primary { margin-top: 24px; }
 
-/* ---------- Tour ---------- */
-.tour { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: 32px 56px; align-items: end; }
-@media (max-width: 960px) { .tour { grid-template-columns: minmax(0, 1fr); } }
+/* Everything else: columns of plain text, the name of each thing in bold */
+.jobs > div { margin-top: 40px; }
+.jobs h3 { font-size: 27px; }
+.jobs b { font-weight: 700; margin-right: .3em; }
+.jobs b::after { content: ""; }
 
-/* ---------- Features ---------- */
-#features { padding-top: 0; }
-.large { font-size: clamp(20px, 1.9vw, 24px); line-height: 1.5; max-width: 40em; text-wrap: pretty; }
-
-.f-items { margin: 24px 0 0; }
-.f-items figcaption { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 8px 56px; margin-top: 24px; }
-.f-items figcaption p { margin: 0; }
-
-.f-sort { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 56px; align-items: center; margin-top: clamp(72px, 8vw, 120px); }
-
-.f-pair { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 72px 72px; align-items: start; margin-top: clamp(72px, 8vw, 120px); }
-.f-portal h3 { margin-top: 24px; }
-.f-tabs .shot { margin: 28px 0; }
-
-.f-search { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px 56px; margin-top: clamp(72px, 8vw, 120px); }
-.f-search h3 { font-size: clamp(28px, 2.8vw, 40px); line-height: 1.12; }
-.f-search p:first-child { margin-top: 0; }
-.f-search .shot { grid-column: 1 / -1; margin-top: 8px; aspect-ratio: 2.5; object-fit: cover; object-position: top; }
-
-.f-look .shot { aspect-ratio: 1.4; object-fit: cover; }
-.f-look { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 56px; align-items: end; margin-top: clamp(72px, 8vw, 120px); }
-
-@media (max-width: 860px) {
-  .f-items figcaption, .f-sort, .f-pair, .f-search, .f-look { grid-template-columns: minmax(0, 1fr); }
-}
-
-/* ---------- Backgrounds, monitor, app window ---------- */
-#backgrounds { background: var(--lawn); }
-.bg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 56px; align-items: start; }
-.bg p { margin: 4px 0 0; }
-.bg .shot { grid-column: 1 / -1; margin-top: 16px; }
-
-.monitor { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 56px 72px; align-items: start; }
-.monitor-main .shot { margin: 32px 0 28px; }
-.monitor-settings h3 { margin-top: 24px; }
-
-#app { padding-top: 0; }
-.app { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 56px; align-items: center; }
-.app .shot { border: 1px solid var(--line); }
-@media (max-width: 860px) { .bg, .monitor, .app { grid-template-columns: minmax(0, 1fr); } }
-
-/* ---------- Everything else, as a list ---------- */
-.lawn { background: var(--lawn); }
-.more { margin-top: 40px; }
-.more h3 { padding-top: 20px; border-top: 2px solid var(--ink); margin-top: 48px; }
-.more dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 48px; margin: 20px 0 0; }
-.more dt { font-weight: 700; font-size: 19px; line-height: 1.35; }
-.more dd { margin: 6px 0 0; font-size: 17px; line-height: 1.55; }
-@media (max-width: 960px) { .more dl { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
-
-/* ---------- Languages ---------- */
-.languages { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px 72px; align-items: start; }
-.languages .stray { max-width: 320px; margin-top: 24px; }
-.lang-list { columns: 3 180px; column-gap: 32px; margin: 0; padding: 0; list-style: none; }
-.lang-list li { break-inside: avoid; border-bottom: 1px solid var(--line); }
-.lang-list a { display: block; padding: 10px 0; color: var(--ink); text-decoration: none; line-height: 1.4; }
-.lang-list a:hover { text-decoration: underline; }
+/* The languages, each in its own letters, one after the other */
+.lang-list { margin: 28px 0 0; padding: 0; list-style: none; font-size: 22px; line-height: 1.3; display: flex; flex-wrap: wrap; gap: 2px 22px; }
+.lang-list a { display: inline-block; padding: 6px 0; color: var(--ink); text-decoration-color: color-mix(in srgb, var(--ink) 35%, transparent); }
 .lang-list a[aria-current] { font-weight: 700; }
-@media (max-width: 860px) { .languages { grid-template-columns: minmax(0, 1fr); } .languages .stray { max-width: 220px; margin-left: auto; } }
+#languages { z-index: 1; }
+.stray-3 { width: 200px; margin: 8px 0 -84px auto; position: relative; z-index: 1; display: block; }
 
 /* ---------- Download ---------- */
-#download { background: var(--lawn); }
-#download .opening { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: center; }
-#download .opening .btn { margin-top: 28px; }
-.steps { margin-top: 40px; }
-.step { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 4px 56px; padding: 24px 0; border-top: 1px solid var(--line); }
-.lawn .step, #download .step { border-color: color-mix(in srgb, var(--ink) 28%, transparent); }
-.step h3 { font-size: 21px; grid-row: 1 / span 2; }
-.step p { margin: 0; grid-column: 2; max-width: 72ch; }
-.step p + p { margin-top: 8px; }
-.callout { margin: 32px 0 0; padding: 24px 28px; background: var(--paint); border-radius: 6px; max-width: 80ch; }
-.callout strong { display: block; font-size: 20px; margin-bottom: 4px; }
-@media (max-width: 760px) {
-  #download .opening { grid-template-columns: minmax(0, 1fr); }
-  #download .opening .stray { width: 280px; }
-  .step { grid-template-columns: minmax(0, 1fr); }
-  .step h3, .step p { grid-area: auto; }
+.lawn-2 .btn { margin: 26px 0 8px; font-size: 22px; padding: 18px 30px; background: #fff; color: #18221a; }
+.lawn-2 .btn:hover { background: #e6eedd; }
+.stray-4 { width: min(100%, 420px); margin: 24px auto 0; }
+.step { margin-top: 34px; }
+.step h3 { font-size: 24px; }
+.step p { margin-top: .4em; }
+.callout { max-width: 72ch; }
+.callout strong { display: block; }
+
+/* ---------- Open source and signing ---------- */
+.notes b { margin-right: .3em; }
+.roles h3 { font-size: 20px; margin-top: 28px; }
+.roles p { margin-top: .3em; }
+
+@media (max-width: 1179px) {
+  .lawn { z-index: 0; } .lawn .plot { z-index: auto; }
+  .plot > * { max-width: 760px; margin-inline: auto; }
+  .lawn .plot > * + * { margin-top: 28px; }
+  .line { width: calc(100% + 2 * var(--gutter)); max-width: none !important; margin-inline: calc(-1 * var(--gutter)) !important; }
+  .stray-1 { width: 88%; margin-left: -6% !important; }
+  .notes-pen { width: 104%; max-width: none; } .photos-pen { width: 96%; margin: 28px -20px 0 auto; }
+  .keep { display: grid; }
+  .keep .weekend { width: 92%; margin-left: -34px; }
+  .keep .recent { width: 66%; margin: -34px -10px 0 auto; }
+  .mess { display: flex; height: 120px; }
+  .mess img { width: 27vw; max-width: 190px; height: auto; margin-right: -3vw; }
+  .mess :nth-child(2n) img { translate: 0 26px; rotate: 24deg; } .mess :nth-child(n+5) { display: none; }
+  .three .apps { width: 78%; } .three .docs { width: 96%; margin: -22px -32px 0 auto; } .three .system { width: 74%; margin: -16px 0 0 10px; }
+  .pen { width: 158%; max-width: none !important; margin-left: -9% !important; }
+  .tabbed .docs { width: 108%; max-width: none; margin-left: -14px; } .tabbed .archive { width: 62%; margin: 28px 0 0 auto; }
+  .found { display: grid; } .found .apps { width: 76%; margin-left: -40px; } .found .docs { width: 92%; margin: -70px -44px 0 auto; } .found .box { width: 100%; margin-top: -120px; z-index: 1; }
+  .stray-2 { width: 62%; margin-left: -20px !important; }
+  .looked .card { width: 122%; max-width: none; }
+  .watched .big { width: 100%; } .watched .small { width: 72%; margin: -24px -28px 0 auto; position: relative; }
+  .window { margin-top: 28px; } .mown + picture .fence { margin-top: 28px; }
+  .settings { width: 74%; margin-left: 0 !important; } .window { width: 118% !important; max-width: none !important; margin-left: -6% !important; }
+  /* on a small screen the track shows between one thing and the next */
+  .lawn .plot + .plot::before { content: ""; position: absolute; z-index: -1; top: -100px; left: 52%; width: 250px; height: 250px; filter: brightness(1.2); background: url("yard/track-straight-day.webp") 0 0 / 100% 100%; mask-image: linear-gradient(transparent, #000 20%, #000 85%, transparent); }
+  .lawn .plot:nth-of-type(2n) + .plot::before { left: -8%; scale: -1 1; }
+}
+@media (max-width: 1179px) and (prefers-color-scheme: dark) {
+  .lawn .plot + .plot::before { background-image: url("yard/track-straight-dusk.webp"); filter: brightness(1.25); }
 }
 
-/* ---------- The small print: open source and signing ---------- */
-.fine + .fine { padding-top: 0; }
-.fine h2 { font-size: clamp(28px, 2.6vw, 36px); }
-.fine .steps { margin: 28px 0; }
-.fine .step { padding: 16px 0; }
-.fine .step h3 { font-size: 18px; line-height: 1.6; }
+@media (max-width: 760px) { .lawn :is(.notes-pen, .photos-pen) { display: none; } } /* less to load on a phone */
+
+/* Wide enough for the whole yard: every thing has its place, in hundredths of the composition. */
+@media (min-width: 1180px) {
+  .plot { width: calc(100 * var(--u)); height: calc(var(--h) * var(--u)); margin: 0 auto; padding: 0; }
+  .lawn .plot > :not(.laid, .mess, .far, picture), .laid img, .mess img, .far img, .plot > picture > img, .pen {
+    position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); max-width: none; height: auto; margin: 0; }
+  .plot h2 { font-size: clamp(38px, calc(3.9 * var(--u)), 100px); }
+  .plot h3 { font-size: clamp(26px, calc(2.4 * var(--u)), 62px); }
+  .lawn .plot p { font-size: clamp(18px, calc(1.42 * var(--u)), 33px); }
+  .lawn .plot .aside { font-size: clamp(17px, calc(1.25 * var(--u)), 29px); }
+  .fence { border-radius: calc(.7 * var(--u)); box-shadow: 0 1px 3px var(--shade), calc(.3 * var(--u)) calc(.5 * var(--u)) calc(1.1 * var(--u)) var(--shade); }
+  .mown::before { inset: calc(-9 * var(--u)) calc(-3.4 * var(--u)); filter: blur(calc(.35 * var(--u))); mask-image: linear-gradient(transparent, #000 calc(9 * var(--u)), #000 calc(100% - 9 * var(--u)), transparent); }
+
+  .trail { display: block; position: absolute; z-index: 0; left: calc(50vw - 50 * var(--u)); top: 0; }
+  .trail { left: calc(50% - 50 * var(--u)); }
+  .trail i { position: absolute; width: calc(22.24 * var(--u)); height: calc(22.24 * var(--u)); left: calc((var(--x) - 11.12) * var(--u)); top: calc((var(--y) - 11.12) * var(--u)); background: url("yard/track-straight-day.webp") 0 0 / 100% 100%; filter: brightness(1.18); }
+  .trail .start { background-image: url("yard/track-start-day.webp"); }
+  .trail .left { background-image: url("yard/track-left-day.webp"); }
+  .trail .right { background-image: url("yard/track-right-day.webp"); }
+  .trail i:nth-child(2n):not([class^="turn"], .left, .right) { scale: -1 1; }
+  .trail .flat { rotate: 90deg; }
+  .trail .turn-ld { background-image: url("yard/track-left-day.webp"); scale: 1 -1; }   /* from the left, then down */
+  .trail .turn-rd { background-image: url("yard/track-right-day.webp"); scale: 1 -1; }  /* from the right, then down */
+  .hero { z-index: 0; } .hero-text { z-index: 1; position: relative; }
+  .trail { z-index: 1; } .lawn > .plot { z-index: 2; }
+
+  #tour { --h: 56; }
+  #tour .say { --x: 74; --y: 25; --w: 24; translate: 0 -50%; }
+  .lawn .plot > .line { --x: -1; --y: 3; --w: 73; }
+  #tour .aside { --x: 40; --y: 47.6; --w: 52; }
+
+  #features { --h: 78; }
+  .stray-1 { --x: 18; --y: 6; --w: 27; }
+  #features .say { --x: 51; --y: 4; --w: 43; }
+  .keep .weekend { --x: 4; --y: 27; --w: 37; } .keep .recent { --x: 74; --y: 37; --w: 23; } .notes-pen { --x: 45; --y: 24; --w: 46.5; }
+  #features .one { --x: 11; --y: 60; --w: 34; }
+
+  #sort { --h: 64; }
+  #sort h2 { --x: 60; --y: 4; --w: 38; font-size: clamp(56px, calc(6.4 * var(--u)), 166px); line-height: .95; }
+  .mess .m1 { --x: 4; --y: 1; } .mess .m2 { --x: 17; --y: 5; } .mess .m3 { --x: 31; --y: -2; rotate: 48deg; } .mess .m4 { --x: 41; --y: 7; } .mess .m5 { --x: 5; --y: 13; rotate: -31deg; } .mess .m6 { --x: 26; --y: 12; rotate: -80deg; }
+  .mess img { --w: 14.6; }
+  .three .apps { --x: 3; --y: 26; --w: 30; } .three .docs { --x: 28; --y: 31; --w: 36; } .three .system { --x: 66; --y: 25; --w: 29; }
+  #sort .mown { --x: 68; --y: 41; --w: 25; }
+
+  #portals { --h: 72; }
+  #portals .say { --x: 14.5; --y: 6; --w: 24; }
+  .pen { --x: 32; --y: 3; --w: 100; }
+  .pen .back, .pen .front { --x: 0; --y: 0; --w: 100; } .pen .projects { --x: 12; --y: 18; --w: 52; }
+
+  #tabs { --h: 58; }
+  .tabbed .docs { --x: 44; --y: 2; --w: 46; } .tabbed .archive { --x: 20; --y: 43; --w: 34; }
+  #tabs .say { --x: 15; --y: 6; --w: 26; }
+  #tabs .rolled { --x: 60; --y: 36; --w: 32; }
+
+  #search { --h: 78; }
+  .found .apps { --x: 15; --y: 4; --w: 38; } .found .docs { --x: 51; --y: -2; --w: 47; } .found .box { --x: 33; --y: 15; --w: 40; z-index: 1; }
+  .stray-2 { --x: -1; --y: 41; --w: 21; }
+  #search h2 { --x: 23; --y: 36; --w: 74; font-size: clamp(44px, calc(4.6 * var(--u)), 120px); }
+  #search .mown { --x: 23; --y: 43; --w: 68; columns: 2; column-gap: calc(4 * var(--u)); }
+  #search .mown p { margin: 0; break-inside: avoid; }
+
+  #look { --h: 52; }
+  .looked .card { --x: 40; --y: -1; --w: 64; }
+  #look .mown { --x: 7; --y: 8; --w: 28; }
+
+  #backgrounds { --h: 62; }
+  #backgrounds video { --x: 3; --y: 4; --w: 60; }
+  .photos-pen { --x: 68; --y: 12; --w: 46.5; }
+  #backgrounds .mown { --x: 14; --y: 41; --w: 55; }
+  #backgrounds .mown p { max-width: 58ch; }
+
+  #monitor { --h: 74; }
+  #monitor .mown { --x: 7; --y: 6; --w: 31; }
+  .watched .big { --x: 43; --y: 2; --w: 53; } .watched .small { --x: 44; --y: 49; --w: 28; }
+
+  #app { --h: 80; }
+  #app .settings { --x: 6; --y: -3; --w: 30; }
+  #app .tuned { --x: 41; --y: -1; --w: 30; }
+  #app .window { --x: 45; --y: 24; --w: 52; }
+  #app .tuned + picture + .mown { --x: 9; --y: 45; --w: 30; }
+
+  .wall .plot { height: auto; padding: calc(8 * var(--u)) calc(7 * var(--u)) calc(7 * var(--u)); }
+  .wall p { font-size: clamp(18px, calc(1.32 * var(--u)), 30px); }
+  #more h2 { font-size: clamp(44px, calc(5.4 * var(--u)), 140px); max-width: 12em; }
+  .jobs { display: grid; grid-template-columns: 42fr 34fr; column-gap: calc(10 * var(--u)); }
+  .jobs > div { margin-top: calc(4 * var(--u)); }
+  .jobs > div:nth-child(2n) { margin-top: calc(9 * var(--u)); }
+  .jobs > div:first-child p { font-size: clamp(20px, calc(1.6 * var(--u)), 36px); }
+  .jobs h3 { font-size: clamp(26px, calc(2.4 * var(--u)), 60px); }
+  .wall #languages { padding-top: 0; padding-right: calc(5 * var(--u)); }
+  #languages > div { width: calc(52 * var(--u)); }
+  .lang-list { font-size: clamp(22px, calc(2.1 * var(--u)), 52px); gap: .1em 1.1em; width: calc(62 * var(--u)); }
+  .plot > .stray-3 { position: absolute; z-index: 3; right: calc(8 * var(--u)); bottom: calc(-6 * var(--u)); width: calc(21 * var(--u)); margin: 0; }
+
+  .lawn-2 .plot { --h: 48; }
+  .lawn-2 .say { --x: 7; --y: 9; --w: 46; }
+  .lawn-2 h2 { font-size: clamp(44px, calc(5 * var(--u)), 130px); }
+  .lawn-2 .btn { font-size: clamp(20px, calc(1.8 * var(--u)), 42px); padding: .8em 1.4em; }
+  .stray-4 { --x: 59; --y: 7; --w: 34; }
+  .steps { display: grid; grid-template-columns: 5fr 3fr; column-gap: calc(9 * var(--u)); align-items: start; }
+  .step { margin-top: calc(3 * var(--u)); }
+  .wall .step h3 { font-size: clamp(22px, calc(1.9 * var(--u)), 46px); }
+  .steps > p { grid-column: 1 / -1; }
+
+  .wall-on .plot { padding-top: calc(3 * var(--u)); }
+  .notes { columns: 2; column-gap: calc(8 * var(--u)); margin-top: calc(2 * var(--u)); }
+  .notes p { break-inside: avoid; margin: 0 0 1em; }
+  #source > p { font-size: clamp(20px, calc(1.7 * var(--u)), 40px); max-width: 46em; }
+  #signing { display: grid; grid-template-columns: 30fr 48fr; column-gap: calc(8 * var(--u)); }
+  #signing h2 { font-size: clamp(30px, calc(2.8 * var(--u)), 70px); }
+  #signing > p { margin-top: 0; }
+  #signing .roles { grid-column: 2; }
+  #signing > p:last-child { grid-column: 2; margin-top: 1.6em; }
+}
+
+@media (min-width: 2200px) { .site-header .wrap { min-height: 88px; } .site-nav a, .lang-picker { font-size: 21px; } .brand { font-size: 30px; } .site-footer .wrap { font-size: 21px; } }
+
+/* On a very wide screen the yard goes on to both sides. */
+@media (min-width: 3000px) {
+  .far { display: block; }
+  #tour .far-1 { --x: -34; --y: 10; --w: 24; } #tour .far-2 { --x: 104; --y: 14; --w: 46.5; } #tour .far-3 { --x: -20; --y: 34; --w: 17; }
+  #features .far-1 { --x: 112; --y: 26; --w: 24.3; } #features .far-2 { --x: -36; --y: 22; --w: 26; } #features .far-3 { --x: -22; --y: 44; --w: 14.6; }
+  #sort .far-1 { --x: 106; --y: 12; --w: 30; } #sort .far-2 { --x: -44; --y: 14; --w: 46.5; }
+  #portals .far-1 { --x: -44; --y: 26; --w: 42.4; }
+  #tabs .far-1 { --x: 104; --y: 14; --w: 30; } #tabs .far-2 { --x: -26; --y: 26; --w: 14.6; rotate: 40deg; }
+  #search .far-1 { --x: -38; --y: 14; --w: 34; } #search .far-2 { --x: 110; --y: 26; --w: 24.3; }
+  #look .far-1 { --x: -26; --y: 16; --w: 14.6; }
+  #backgrounds .far-1 { --x: 106; --y: 42; --w: 42.4; } #backgrounds .far-2 { --x: -34; --y: 20; --w: 25; }
+  #monitor .far-1 { --x: -40; --y: 26; --w: 32; } #monitor .far-2 { --x: 104; --y: 26; --w: 46.5; }
+  #app .far-1 { --x: -45; --y: 20; --w: 46.5; } #app .far-2 { --x: 106; --y: 20; --w: 23; }
+  #download .far-1 { --x: 102; --y: 14; --w: 45.8; } #download .far-2 { --x: -32; --y: 14; --w: 24.3; }
+}
+
+@media (prefers-color-scheme: dark) and (min-width: 1180px) {
+  .trail i { background-image: url("yard/track-straight-dusk.webp"); filter: brightness(1.25); }
+  .trail .start { background-image: url("yard/track-start-dusk.webp"); }
+  .trail :is(.left, .turn-ld) { background-image: url("yard/track-left-dusk.webp"); }
+  .trail :is(.right, .turn-rd) { background-image: url("yard/track-right-dusk.webp"); }
+}
 
 /* ---------- Keys and code ---------- */
 code { font-family: "Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, monospace; font-size: .86em; font-weight: 600; overflow-wrap: anywhere; }
@@ -291,33 +462,40 @@ kbd {
 /* ---------- Long-form pages (privacy) ---------- */
 .doc { max-width: calc(760px + 2 * var(--gutter)); padding: 56px var(--gutter) 96px; margin: 0 auto; }
 .doc h1 { font-size: clamp(40px, 5vw, 60px); line-height: 1.05; letter-spacing: -0.015em; }
-.doc .updated { color: var(--soft); margin: 12px 0 0; }
+.doc .updated { color: var(--soft); margin: 12px 0 28px; }
 .doc h2 { font-size: 30px; margin: 56px 0 0; }
 .doc h3 { font-size: 21px; margin: 32px 0 0; }
 .doc p, .doc ul { margin: 14px 0 0; }
 .doc ul { padding-left: 22px; }
 .doc li { margin: 8px 0; }
-.doc .callout { background: var(--lawn); }
+.doc .callout { font-size: 1.18em; margin-bottom: 28px; }
 .doc .callout strong { display: inline; font-size: inherit; }
 .doc table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 17px; line-height: 1.5; display: block; overflow-x: auto; }
 .doc th, .doc td { text-align: left; border-bottom: 1px solid var(--line); padding: 12px 20px 12px 0; vertical-align: top; }
 
 /* ---------- Footer: the fence at the end of the yard ---------- */
-.fence-run { height: 104px; background: url("yard/fence-run-day.webp") center bottom / auto 100% repeat-x; margin-bottom: -1px; }
-@media (prefers-color-scheme: dark) { .fence-run { background-image: url("yard/fence-run-dusk.webp"); } }
-.site-footer .wrap { padding-top: 32px; padding-bottom: 40px; display: flex; gap: 16px 48px; flex-wrap: wrap; justify-content: space-between; }
-.site-footer > .wrap { max-width: none; background: var(--shed); color: #e9efe3; font-size: 17px; padding-inline: max(var(--gutter), (100% - var(--page)) / 2); }
+.site-footer { position: relative; color: #fff; padding-top: 88px; display: flex; flex-direction: column-reverse; }
+.site-footer .wrap { position: relative; display: flex; gap: 16px 48px; flex-wrap: wrap; justify-content: space-between; font-size: 17px; padding-bottom: 28px; width: 100%; max-width: calc(100 * var(--u)); }
+.site-footer::before { content: ""; position: absolute; inset: 0; background: rgb(16 34 5 / .5); }
+@media (prefers-color-scheme: dark) { .site-footer::before { opacity: .3; } }
 .site-footer span { max-width: 60ch; }
 .site-footer nav { display: flex; gap: 8px 24px; flex-wrap: wrap; }
 .site-footer a { color: #fff; }
 .site-footer :focus-visible { outline-color: #fff; }
+.fence-run { position: relative; height: clamp(110px, 12vw, 240px); background: url("yard/fence-run-day.webp") center 0 / auto 100% repeat-x; }
+@media (prefers-color-scheme: dark) { .fence-run { background-image: url("yard/fence-run-dusk.webp"); } }
+@media (max-width: 760px) { .fence-run { background-image: url("yard/fence-run-day-1000.webp"); } }
+@media (max-width: 760px) and (prefers-color-scheme: dark) { .fence-run { background-image: url("yard/fence-run-dusk-1000.webp"); } }
 
 @media (min-width: 2400px) { :root { --page: 1360px; } body { font-size: 19px; } }
 
 /* Windows high contrast: its own colors everywhere, and text on the picture gets a plain ground. */
 @media (forced-colors: active) {
-  .hero-text, .sign b { background: Canvas; color: CanvasText; padding: 8px; }
+  .hero-text, .say, .mown, .lawn h2, .site-footer .wrap, .wall .plot, .sign b { background: Canvas; color: CanvasText; padding: 8px; }
   .btn { border: 2px solid ButtonText; padding: 12px 20px; }
-  .callout, .shot { border: 1px solid CanvasText; }
+  .fence { border: 1px solid CanvasText; }
   kbd { border-color: CanvasText; }
 }
+
+/* This pen's shadow reaches the edge of its picture */
+.far img[src*="pen-music"] { mask-image: linear-gradient(to right, #000 86%, transparent 99%); }

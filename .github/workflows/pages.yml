@@ -33,7 +33,7 @@ jobs:
       - name: Assemble site
         run: |
           mkdir -p site/assets
-          cp Pickets/Docs/screenshot-*.webp Pickets/Docs/backgrounds-demo.mp4 Pickets/Docs/pickets-tour.mp4 site/assets/
+          cp Pickets/Docs/screenshot-*.webp Pickets/Docs/fence-*.webp Pickets/Docs/backgrounds-demo.mp4 Pickets/Docs/pickets-tour.mp4 site/assets/
           cp Pickets/Assets/open-fence.png site/assets/
 
       # site/<culture>/index.html for every language in site-text/ (REL-070). A wrong translation stops here.

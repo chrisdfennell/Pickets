@@ -48,9 +48,14 @@ app in front of the same lawn, and `tools/DemoVideo` draws its frames instead of
 
 - **World**: painted white, grass, weathered wood and dark ink by day; slate, dark grass and lamp light at dusk. Orange
   belongs to the document that got out and is used nowhere else.
-- **First screen**: the picture keeps its shape and its height fits the window. The lawn goes on in a second picture where
-  the window is wider. Labels are placed in percent of the picture and sized with it.
-- **Features**: six blocks, each laid out for its picture. The rest is a definition list in four groups.
+- **One yard**: a tile of lawn repeats behind the whole page and continues the first picture. Nothing on it is a card or a
+  band. Longer text stands on the board wall. Each section is laid out in hundredths of the composition (`--u`), which
+  grows to 2600 px; below 1180 px the same pieces follow each other in their own order and sizes.
+- **Track**: straight and bent pieces of pressed grass, joined on a grid, run under the windows from the first picture to
+  the wall. On a phone the track shows between one thing and the next.
+- **First screen**: labels are placed in percent of the picture and sized with it.
+- **Features**: every fence is a cut-out of the real app, drawn alone with nothing behind it, and lies on the lawn. The tour
+  hangs on a clothesline. The rest is running text in four groups.
 - **Lettering**: National Park, drawn after the routed signs of the US parks, for headings and text. The Cyrillic letters
   come from Nunito, whose strokes end round as well.
 - **`srcset`**: `build-site.ps1` puts `../` in front of these addresses too.

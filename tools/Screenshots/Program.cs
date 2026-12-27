@@ -71,6 +71,7 @@ internal static class Program
                 SaveAppWindow(fences, "screenshot-app-light.webp");
                 foreach (var f in fences.Concat(monitors)) f.ApplyTheme();
                 SaveAlone(fences, monitors, "light");
+                SaveMonitorSettings(monitors[0], "screenshot-monitor-settings-light.webp");
                 UsePalette("Dark");
                 foreach (var f in fences.Concat(monitors)) f.ApplyTheme();
                 SaveQuickLook(fences, "screenshot-quicklook.webp");
@@ -366,6 +367,9 @@ internal static class Program
     // A dialog's content by itself, 2x, on nothing.
     private static void SaveCard(FrameworkElement card, double width, string file, double height = double.NaN)
     {
+        // The dialog keeps room around it for its shadow; on the website the page casts the shadow.
+        card.Margin = new Thickness(0);
+        card.Effect = null;
         var scene = new Canvas { Width = width };
         Place(scene, card, new Point(0, 0), width, height);
         scene.Measure(new Size(width, 2000));
