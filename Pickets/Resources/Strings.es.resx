@@ -239,7 +239,7 @@ Si solo quieres sacar elementos de un recuadro, haz clic con el botón derecho y
   <data name="Home_RightDragOnEmptyDesktopTo" xml:space="preserve"><value>arrastra con el botón derecho en una zona vacía del escritorio para dibujar un recuadro · haz doble clic en un título para contraerlo · haz clic con el botón derecho en un título para ver colores, fondos y mucho más.</value></data>
   <data name="Home_ShowDesktopIcons" xml:space="preserve"><value>Mostrar iconos del escritorio</value></data>
   <data name="Home_ShowOrHideWindowsOwnDesktop" xml:space="preserve"><value>Muestra u oculta los iconos del escritorio de Windows que hay detrás de los recuadros</value></data>
-  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Reparte todo en Apps, Documents y System</value></data>
+  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Reparte todo en Aplicaciones, Documentos y Sistema</value></data>
   <data name="Home_Tips" xml:space="preserve"><value>Consejos:</value></data>
   <data name="Home_YourFences" xml:space="preserve"><value>Tus recuadros</value></data>
   <data name="Hotkey_IsAlreadyUsedFor" xml:space="preserve"><value>{0} ya se usa para «{1}».</value></data>
@@ -287,11 +287,14 @@ Tus recuadros solo permanecen en el escritorio mientras Pickets está en ejecuci
 Al abrirlos se establece conexión con esos equipos. Consérvalos solo si los conoces.
 
 ¿Conservar estos portales?</value></data>
+  <data name="Import_Apps" xml:space="preserve"><value>Aplicaciones</value></data>
+  <data name="Import_Documents" xml:space="preserve"><value>Documentos</value></data>
+  <data name="Import_System" xml:space="preserve"><value>Sistema</value></data>
   <data name="Import_Summary" xml:space="preserve"><value>Importación automática completada.
 
-Apps: {0}
-Documents: {1}
-System: {2}</value></data>
+Aplicaciones: {0}
+Documentos: {1}
+Sistema: {2}</value></data>
   <data name="Input_Input" xml:space="preserve"><value>Entrada</value></data>
   <data name="Item_1Byte" xml:space="preserve"><value>1 byte</value></data>
   <data name="Item_Bytes" xml:space="preserve"><value>{0:N0} bytes</value></data>
@@ -741,7 +744,7 @@ Para recuperar el escritorio normal, sal de Pickets desde su icono de la bandeja
   <data name="Welcome_Title" xml:space="preserve"><value>Te damos la bienvenida a Pickets</value></data>
   <data name="Welcome_ToDrawANewFenceThen" xml:space="preserve"><value>para dibujar un recuadro y luego arrastra elementos a su interior. Si arrastras con el botón izquierdo, seleccionas elementos de varios recuadros.</value></data>
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>para contraerlo; pasa el ratón por encima para echar un vistazo a su contenido. Haz clic con el botón derecho en el título para cambiar el color, el orden y mucho más.</value></data>
-  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>¿Quieres ir más rápido? Pickets puede repartir el contenido del escritorio en los recuadros Apps, Documents y System. Después podrás reorganizarlo todo.</value></data>
+  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>¿Quieres ir más rápido? Pickets puede repartir el contenido del escritorio en los recuadros Aplicaciones, Documentos y Sistema. Después podrás reorganizarlo todo.</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Tu escritorio, ordenado en recuadros.</value></data>
   <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>El escritorio se queda como está hasta que pongas elementos en un recuadro o dejes que Pickets los ordene. A partir de entonces, los elementos del escritorio se muestran dentro de recuadros (lo que no esté en otro aparece en el recuadro {0}). No se mueve ni se copia nada, y los iconos normales vuelven al salir de Pickets.</value></data>
 </root>

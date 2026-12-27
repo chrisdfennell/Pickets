@@ -239,7 +239,7 @@
   <data name="Home_RightDragOnEmptyDesktopTo" xml:space="preserve"><value>바탕 화면의 빈 곳을 마우스 오른쪽 단추로 끌면 펜스를 그릴 수 있습니다 · 제목을 두 번 클릭하면 접힙니다 · 제목을 마우스 오른쪽 단추로 클릭하면 색, 배경 등을 바꿀 수 있습니다.</value></data>
   <data name="Home_ShowDesktopIcons" xml:space="preserve"><value>바탕 화면 아이콘 표시</value></data>
   <data name="Home_ShowOrHideWindowsOwnDesktop" xml:space="preserve"><value>펜스 뒤에 있는 Windows 바탕 화면 아이콘을 표시하거나 숨깁니다</value></data>
-  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Apps, Documents, System 펜스로 분류</value></data>
+  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>앱, 문서, 시스템 펜스로 분류</value></data>
   <data name="Home_Tips" xml:space="preserve"><value>팁:</value></data>
   <data name="Home_YourFences" xml:space="preserve"><value>내 펜스</value></data>
   <data name="Hotkey_IsAlreadyUsedFor" xml:space="preserve"><value>{0} 키는 이미 “{1}”에 사용 중입니다.</value></data>
@@ -287,11 +287,14 @@
 포털을 열면 해당 컴퓨터에 연결됩니다. 아는 컴퓨터인 경우에만 유지하세요.
 
 이 포털을 유지하시겠습니까?</value></data>
+  <data name="Import_Apps" xml:space="preserve"><value>앱</value></data>
+  <data name="Import_Documents" xml:space="preserve"><value>문서</value></data>
+  <data name="Import_System" xml:space="preserve"><value>시스템</value></data>
   <data name="Import_Summary" xml:space="preserve"><value>자동 가져오기를 완료했습니다.
 
-Apps: {0}
-Documents: {1}
-System: {2}</value></data>
+앱: {0}
+문서: {1}
+시스템: {2}</value></data>
   <data name="Input_Input" xml:space="preserve"><value>입력</value></data>
   <data name="Item_1Byte" xml:space="preserve"><value>1바이트</value></data>
   <data name="Item_Bytes" xml:space="preserve"><value>{0:N0}바이트</value></data>
@@ -741,7 +744,7 @@ System: {2}</value></data>
   <data name="Welcome_Title" xml:space="preserve"><value>Pickets에 오신 것을 환영합니다</value></data>
   <data name="Welcome_ToDrawANewFenceThen" xml:space="preserve"><value>새 펜스를 그립니다. 그런 다음 항목을 끌어다 놓으세요. 왼쪽 단추로 끌면 여러 펜스에 걸쳐 항목을 선택할 수 있습니다.</value></data>
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>펜스가 접힙니다. 마우스 포인터를 올리면 안을 들여다볼 수 있습니다. 색, 정렬 등을 바꾸려면 제목을 마우스 오른쪽 단추로 클릭하세요.</value></data>
-  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>빠르게 시작하고 싶으세요? Pickets가 바탕 화면을 Apps, Documents, System 펜스로 분류해 드립니다. 나중에 자유롭게 다시 배치할 수 있습니다.</value></data>
+  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>빠르게 시작하고 싶으세요? Pickets가 바탕 화면을 앱, 문서, 시스템 펜스로 분류해 드립니다. 나중에 자유롭게 다시 배치할 수 있습니다.</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>바탕 화면을 펜스로 깔끔하게 정리하세요.</value></data>
   <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>펜스에 항목을 넣거나 Pickets에 정리를 맡기기 전까지 바탕 화면은 그대로입니다. 그 후에는 바탕 화면 항목이 펜스 안에 표시되며, 다른 펜스에 없는 항목은 {0} 펜스에 표시됩니다. 파일을 옮기거나 복사하지 않으며, Pickets를 끝내면 원래의 바탕 화면 아이콘이 다시 표시됩니다.</value></data>
 </root>

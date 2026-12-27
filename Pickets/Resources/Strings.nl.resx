@@ -239,7 +239,7 @@ Wil je items alleen uit een vak halen? Klik er dan met de rechtermuisknop op en 
   <data name="Home_RightDragOnEmptyDesktopTo" xml:space="preserve"><value>sleep met de rechtermuisknop op een leeg deel van het bureaublad om een vak te tekenen · dubbelklik op een titel om het vak in te klappen · klik met de rechtermuisknop op een titel voor kleuren, achtergronden en meer.</value></data>
   <data name="Home_ShowDesktopIcons" xml:space="preserve"><value>Pictogrammen weergeven</value></data>
   <data name="Home_ShowOrHideWindowsOwnDesktop" xml:space="preserve"><value>De bureaubladpictogrammen van Windows achter de vakken weergeven of verbergen</value></data>
-  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Sorteren in Apps, Documents en System</value></data>
+  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Sorteren in Apps, Documenten en Systeem</value></data>
   <data name="Home_Tips" xml:space="preserve"><value>Tips:</value></data>
   <data name="Home_YourFences" xml:space="preserve"><value>Je vakken</value></data>
   <data name="Hotkey_IsAlreadyUsedFor" xml:space="preserve"><value>{0} wordt al gebruikt voor “{1}”.</value></data>
@@ -287,11 +287,14 @@ Je vakken blijven alleen op het bureaublad zolang Pickets actief is.</value></da
 Als je ze opent, wordt er verbinding gemaakt met die computers. Behoud ze alleen als je die computers kent.
 
 Wil je deze portalen behouden?</value></data>
+  <data name="Import_Apps" xml:space="preserve"><value>Apps</value></data>
+  <data name="Import_Documents" xml:space="preserve"><value>Documenten</value></data>
+  <data name="Import_System" xml:space="preserve"><value>Systeem</value></data>
   <data name="Import_Summary" xml:space="preserve"><value>Het automatisch importeren is voltooid.
 
 Apps: {0}
-Documents: {1}
-System: {2}</value></data>
+Documenten: {1}
+Systeem: {2}</value></data>
   <data name="Input_Input" xml:space="preserve"><value>Invoer</value></data>
   <data name="Item_1Byte" xml:space="preserve"><value>1 byte</value></data>
   <data name="Item_Bytes" xml:space="preserve"><value>{0:N0} bytes</value></data>
@@ -741,7 +744,7 @@ Wil je je gewone bureaublad terug? Sluit Pickets dan af via het pictogram in het
   <data name="Welcome_Title" xml:space="preserve"><value>Welkom bij Pickets</value></data>
   <data name="Welcome_ToDrawANewFenceThen" xml:space="preserve"><value>om een nieuw vak te tekenen en sleep er dan items in. Met de linkermuisknop selecteer je items in meerdere vakken.</value></data>
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>om het in te klappen; wijs het aan om erin te kijken. Klik met de rechtermuisknop op de titel voor kleur, sorteren en meer.</value></data>
-  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Wil je snel beginnen? Pickets kan je bureaublad sorteren in de vakken Apps, Documents en System. Daarna kun je alles nog anders ordenen.</value></data>
+  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Wil je snel beginnen? Pickets kan je bureaublad sorteren in de vakken Apps, Documenten en Systeem. Daarna kun je alles nog anders ordenen.</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Je bureaublad, gesorteerd in vakken.</value></data>
   <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Je bureaublad blijft zoals het is totdat je items in een vak zet of Pickets het laat sorteren. Vanaf dan staan je bureaubladitems in vakken (alles wat niet in een ander vak zit, staat in het vak {0}). Er wordt niets verplaatst of gekopieerd en je gewone bureaubladpictogrammen komen terug als je Pickets afsluit.</value></data>
 </root>

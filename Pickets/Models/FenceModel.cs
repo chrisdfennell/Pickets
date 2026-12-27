@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace Pickets
 {
     public enum FenceSort { Name, Type, DateModified, Size, Manual }
@@ -12,6 +14,10 @@ namespace Pickets
     public class FenceModel
     {
         public string Name { get; set; } = "Fence";
+
+        // ORG-068: only Auto-Import can mark a new fence. Never infer this from its name.
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? AutoImportId { get; set; }
 
         // Portals only: the real folder this fence mirrors. Normal (real-icon) fences
         // don't use a backing folder anymore — they own real desktop icons by name.
@@ -77,7 +83,7 @@ namespace Pickets
         public System.Collections.Generic.List<string>? Metrics { get; set; }
 
         /// <summary>An ordinary fence: one that owns desktop items (not a portal or a monitor).</summary>
-        [System.Text.Json.Serialization.JsonIgnore]
+        [JsonIgnore]
         public bool HoldsDesktopItems => !IsPortal && !IsMonitor;
 
         public FenceSort Sort { get; set; } = FenceSort.Name;

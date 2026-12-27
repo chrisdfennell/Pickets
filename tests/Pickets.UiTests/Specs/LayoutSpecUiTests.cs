@@ -146,7 +146,8 @@ namespace Pickets.UiTests.Specs
             {
                 K.Click(K.WaitForWindow(app.Id, FirstRun.Text("Welcome_Title")), FirstRun.Text("Welcome_Organize"));
                 K.Click(K.WaitForMessage(app.Id, "Pickets", FirstRun.ImportDone), FirstRun.Text("Dialog_OK"));
-                K.WaitForWindow(app.Id, FirstRun.Fence("Apps"));
+                var appsTitle = FirstRun.Fence(FirstRun.Text("Import_Apps"));
+                K.WaitForWindow(app.Id, appsTitle);
 
                 // LAYOUT-006 a layout was saved before Auto-Import
                 var auto = LayoutFile(layouts, FirstRun.Text("Main_BeforeAutoImport"));
@@ -162,10 +163,11 @@ namespace Pickets.UiTests.Specs
                 // LAYOUT-004 newest first
                 Assert.True(TopOf(main, FirstRun.Text("Main_BeforeAutoImport")) < TopOf(main, "Old auto 10") && TopOf(main, "Old auto 10") < TopOf(main, "From my old PC"),
                             "LAYOUT-004 the list is newest first");
-                // LAYOUT-004 APP-121 the date follows regional settings, independently of the UI language
+                // LAYOUT-004 APP-133 the first-run language selects the layout date format
                 K.Find(main, ControlType.Text, FirstRun.Text("Layout_Automatic") +
-                    $"{new DateTime(2020, 1, 10):MMM d, yyyy h:mm tt} · " + FirstRun.Text("Count_OneFence"));
-                K.Find(main, ControlType.Text, $"{new DateTime(2019, 6, 1):MMM d, yyyy h:mm tt} · " + FirstRun.Format("Count_Fences", 2));
+                    FirstRun.Format("Layout_Details", new DateTime(2020, 1, 10), FirstRun.Text("Count_OneFence")));
+                K.Find(main, ControlType.Text,
+                    FirstRun.Format("Layout_Details", new DateTime(2019, 6, 1), FirstRun.Format("Count_Fences", 2)));
                 Assert.Null(K.TryFind(main, ControlType.Text, "(unreadable)"));
                 var restoreButtons = main.FindAll(TreeScope.Descendants, new AndCondition(
                     new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Button),
@@ -198,13 +200,13 @@ namespace Pickets.UiTests.Specs
                 Assert.Equal(prompt, ask.Current.HelpText);
                 K.Click(ask, FirstRun.Text("Dialog_Cancel"));
                 Assert.Null(LayoutFile(layouts, FirstRun.Format("Main_BeforeRestoring", "From my old PC"))); // LAYOUT-010 Cancel changes nothing
-                Assert.NotNull(K.FindWindow(app.Id, FirstRun.Fence("Apps"))); // LAYOUT-010
+                Assert.NotNull(K.FindWindow(app.Id, appsTitle)); // LAYOUT-010
 
                 K.Invoke(Row(main, "From my old PC").FindFirst(TreeScope.Descendants, new PropertyCondition(AutomationElement.NameProperty, FirstRun.Text("Command_Restore"))));
                 K.Click(K.WaitForMessage(app.Id, FirstRun.Text("Main_RestoreLayout"), prompt), FirstRun.Text("Dialog_OK"));
                 // LAYOUT-010 OK replaces the fences; LAYOUT-011 an item that no longer exists is dropped
                 Assert.Equal(new[] { "Notes.txt" }, K.TileNames(K.WaitForWindow(app.Id, FirstRun.Fence("Imported")), "Imported"));
-                Assert.True(K.WaitFor(() => K.FindWindow(app.Id, FirstRun.Fence("Apps")) == null), "LAYOUT-010 instead of the fences that were on screen");
+                Assert.True(K.WaitFor(() => K.FindWindow(app.Id, appsTitle) == null), "LAYOUT-010 instead of the fences that were on screen");
                 // LAYOUT-011 desktop items the layout doesn't place go to the Desktop fence
                 var desktopLabel = FirstRun.Text("Desktop_Label");
                 Assert.Equal(new[] { "Setup.exe" }, K.TileNames(K.WaitForWindow(app.Id, FirstRun.Fence(desktopLabel)), desktopLabel));

@@ -239,7 +239,7 @@ Wenn Sie Elemente nur aus einem Bereich herausnehmen möchten, klicken Sie mit d
   <data name="Home_RightDragOnEmptyDesktopTo" xml:space="preserve"><value>Mit der rechten Maustaste auf dem freien Desktop ziehen, um einen Bereich zu zeichnen · Auf einen Titel doppelklicken, um den Bereich einzuklappen · Mit der rechten Maustaste auf einen Titel klicken, um Farben, Hintergründe und mehr zu ändern.</value></data>
   <data name="Home_ShowDesktopIcons" xml:space="preserve"><value>Desktopsymbole anzeigen</value></data>
   <data name="Home_ShowOrHideWindowsOwnDesktop" xml:space="preserve"><value>Die Windows-Desktopsymbole hinter den Bereichen ein- oder ausblenden</value></data>
-  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>In „Apps“, „Documents“ und „System“ sortieren</value></data>
+  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>In „Apps“, „Dokumente“ und „System“ sortieren</value></data>
   <data name="Home_Tips" xml:space="preserve"><value>Tipps:</value></data>
   <data name="Home_YourFences" xml:space="preserve"><value>Ihre Bereiche</value></data>
   <data name="Hotkey_IsAlreadyUsedFor" xml:space="preserve"><value>{0} wird bereits für „{1}“ verwendet.</value></data>
@@ -287,10 +287,13 @@ Ihre Bereiche bleiben nur auf dem Desktop, solange Pickets ausgeführt wird.</va
 Beim Öffnen wird eine Verbindung mit diesen Computern hergestellt. Behalten Sie die Portale nur, wenn Sie die Computer kennen.
 
 Möchten Sie diese Portale behalten?</value></data>
+  <data name="Import_Apps" xml:space="preserve"><value>Apps</value></data>
+  <data name="Import_Documents" xml:space="preserve"><value>Dokumente</value></data>
+  <data name="Import_System" xml:space="preserve"><value>System</value></data>
   <data name="Import_Summary" xml:space="preserve"><value>Der automatische Import ist abgeschlossen.
 
 Apps: {0}
-Documents: {1}
+Dokumente: {1}
 System: {2}</value></data>
   <data name="Input_Input" xml:space="preserve"><value>Eingabe</value></data>
   <data name="Item_1Byte" xml:space="preserve"><value>1 Byte</value></data>
@@ -741,7 +744,7 @@ Um Ihren normalen Desktop zurückzubekommen, beenden Sie Pickets über das Symbo
   <data name="Welcome_Title" xml:space="preserve"><value>Willkommen bei Pickets</value></data>
   <data name="Welcome_ToDrawANewFenceThen" xml:space="preserve"><value>um einen neuen Bereich zu zeichnen, und ziehen Sie dann Elemente hinein. Mit der linken Maustaste wählen Sie Elemente in mehreren Bereichen aus.</value></data>
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>um ihn einzuklappen; zeigen Sie darauf, um hineinzusehen. Ein Rechtsklick auf den Titel bietet Farben, Sortierung und mehr.</value></data>
-  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Möchten Sie schneller loslegen? Pickets kann Ihren Desktop in die Bereiche „Apps“, „Documents“ und „System“ sortieren. Danach können Sie alles neu anordnen.</value></data>
+  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Möchten Sie schneller loslegen? Pickets kann Ihren Desktop in die Bereiche „Apps“, „Dokumente“ und „System“ sortieren. Danach können Sie alles neu anordnen.</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Ihr Desktop, in Bereiche sortiert.</value></data>
   <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Ihr Desktop bleibt, wie er ist, bis Sie Elemente in einen Bereich legen oder Pickets ihn sortieren lassen. Ab dann erscheinen Ihre Desktopelemente in Bereichen (was in keinem anderen Bereich liegt, steht im Bereich „{0}“). Nichts wird verschoben oder kopiert, und Ihre normalen Desktopsymbole erscheinen wieder, wenn Sie Pickets beenden.</value></data>
 </root>
