@@ -2,7 +2,7 @@
 
 **Branch**: `site-backyard` | **Date**: 2026-12-27 | **Spec**: [spec.md](spec.md)
 
-**Input**: Feature specification from `/specs/062-website-backyard/spec.md`
+**Input**: Feature specification from `/specs/063-website-backyard/spec.md`
 
 ## Summary
 

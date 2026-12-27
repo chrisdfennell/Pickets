@@ -5,7 +5,7 @@ description: "Task list for the website as a backyard"
 
 # Tasks: The website as a backyard
 
-**Input**: Design documents from `/specs/062-website-backyard/`
+**Input**: Design documents from `/specs/063-website-backyard/`
 
 **Prerequisites**: plan.md, spec.md (Living Spec Changes: REL-080 to REL-088 new)
 
