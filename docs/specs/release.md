@@ -156,3 +156,5 @@ Releasing by hand is described in `docs/RELEASING.md`.
   screen.
 - **REL-088** Keyboard focus is outlined on every link, button, video and list of the website, and Windows
   high-contrast themes keep every text readable, the text on the first picture included. [manual]
+- **REL-089** A link to any of the website's language pages, shared where links get a preview, shows the fenced lawn with
+  the name Pickets (`site/share.jpg`, 1200 x 630) and that page's own title, first sentence and address.

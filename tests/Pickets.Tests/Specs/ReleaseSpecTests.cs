@@ -980,5 +980,30 @@ namespace Pickets.Tests.Specs
             }
             Assert.True(File.Exists(Path.Combine(CfgSpecKit.RepoRoot(), "art", "yard", "wallpaper-day.webp")), "REL-087 the lawn is there");
         }
+
+        [Fact]
+        public void A_shared_link_shows_the_lawn_and_the_pages_own_words()
+        {
+            var picture = File.ReadAllBytes(Path.Combine(CfgSpecKit.RepoRoot(), "site", "share.jpg"));
+            Assert.True(JpegSize(picture) == (1200, 630) && picture.Length < 1_000_000, $"REL-089 the picture is 1200 x 630 and light: {JpegSize(picture)}, {picture.Length} bytes");
+            foreach (var culture in Translations.Append("en"))
+            {
+                var page = BuiltSite.Value[PageOf(culture)];
+                string Meta(string name) => System.Net.WebUtility.HtmlDecode(Regex.Match(page, $"<meta (?:property|name)=\"{name}\" content=\"([^\"]*)\">|<meta (?:property|name)=\"{name}\" content=\"([^\"]*)\" data-t").Groups.Cast<Group>().Skip(1).First(g => g.Success).Value);
+                Assert.True(Meta("og:image") == SiteAddress + "share.jpg" && Meta("og:image:width") == "1200" && Meta("og:image:height") == "630", $"REL-089 {culture} names the picture");
+                Assert.True(Meta("twitter:card") == "summary_large_image", $"REL-089 {culture} asks for the large picture");
+                Assert.True(Meta("og:url") == SiteAddress + (culture == "en" ? "" : culture + "/"), $"REL-089 {culture} gives its own address: {Meta("og:url")}");
+                Assert.True(Meta("og:title") == System.Net.WebUtility.HtmlDecode(Regex.Match(page, "<title[^>]*>(.*?)</title>").Groups[1].Value), $"REL-089 {culture} has its own title");
+                var lead = System.Net.WebUtility.HtmlDecode(Regex.Match(page, "<p class=\"lead\"[^>]*>(.*?)</p>").Groups[1].Value);
+                Assert.True(lead.Length > 20 && Meta("og:description") == lead, $"REL-089 {culture} has its own first sentence: {Meta("og:description")}");
+            }
+
+            static (int, int) JpegSize(byte[] b)
+            {
+                for (int i = 2; i + 9 < b.Length; i += 2 + (b[i + 2] << 8 | b[i + 3]))
+                    if (b[i + 1] is 0xC0 or 0xC2) return (b[i + 7] << 8 | b[i + 8], b[i + 5] << 8 | b[i + 6]);
+                return (0, 0);
+            }
+        }
     }
 }
