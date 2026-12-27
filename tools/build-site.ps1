@@ -94,7 +94,7 @@ foreach ($file in Get-ChildItem -LiteralPath $TextFolder -Filter '*.json' | Sort
     $page = $page.Replace($link, "<a href=""./"" lang=""$culture"" hreflang=""$culture"" aria-current=""page"">")
     $page = [regex]::Replace($page, '(?<=<span class="lang-now">)[^<]*', $name.Groups[1].Value)
     $page = $page.Replace('<html lang="en">', "<html lang=""$culture"">")
-    $page = [regex]::Replace($page, '(?<=<link rel="canonical" href="[^"]*)(?=")', "$culture/")
+    $page = [regex]::Replace($page, '(?<=<(?:link rel="canonical" href|meta property="og:url" content)="[^"]*)(?=")', "$culture/")
 
     # The privacy policy is in English only, and every link to it says so.
     $page = [regex]::Replace($page, '(<a\b[^>]* href="\.\./privacy\.html")([^>]*>[^<]*)', "`$1 hreflang=""en""`$2$(Encode $texts['in_english'])")
