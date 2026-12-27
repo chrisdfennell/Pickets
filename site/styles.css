@@ -236,7 +236,7 @@ source { display: none; }
 .wall::after { content: ""; position: absolute; left: 0; right: 0; bottom: calc(-.036 * clamp(1000px, var(--tile), 1850px)); height: calc(.1074 * clamp(1000px, var(--tile), 1850px)); background: url("yard/grass-edge-day.webp") 50% 0 / clamp(1000px, var(--tile), 1850px) 100% repeat-x; pointer-events: none; mask-image: linear-gradient(#000 80%, transparent 97%); }
 .wall-on::before, #download .wall::after { display: none; }
 @media (prefers-color-scheme: dark) {
-  .wall { background: url("yard/clapboard-dusk.webp") 50% 0 / clamp(1000px, var(--tile), 1850px), radial-gradient(max(70vw, 700px) 760px at 82% 0, #a2835a, #6b5f52 45%, transparent), #434d50; background-blend-mode: multiply, normal, normal; }
+  .wall { background: url("yard/clapboard-dusk.webp") 50% 0 / clamp(1000px, var(--tile), 1850px), radial-gradient(max(70vw, 700px) 760px at 82% 0, #7f6645, #564e42 45%, transparent), #434d50; background-blend-mode: multiply, normal, normal; }
   .wall-on { background: url("yard/clapboard-dusk.webp") 50% 0 / clamp(1000px, var(--tile), 1850px), #434d50; background-blend-mode: multiply; }
   .wall::before { background: linear-gradient(#a99c84, #7d7363 70%, #3f3b35); }
   .wall::after { background-image: url("yard/grass-edge-dusk.webp"); }
@@ -492,6 +492,7 @@ kbd {
 /* Windows high contrast: its own colors everywhere, and text on the picture gets a plain ground. */
 @media (forced-colors: active) {
   .hero-text, .say, .mown, .lawn h2, .site-footer .wrap, .wall .plot, .sign b { background: Canvas; color: CanvasText; padding: 8px; }
+  .mown::before { display: none; }
   .btn { border: 2px solid ButtonText; padding: 12px 20px; }
   .fence { border: 1px solid CanvasText; }
   kbd { border-color: CanvasText; }
