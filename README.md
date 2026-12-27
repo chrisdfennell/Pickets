@@ -1,3 +1,4 @@
+[![Downloads](https://chrisdfennell.github.io/img/badges/pickets.svg)](https://github.com/chrisdfennell/Pickets/releases)
 [![.NET 8](https://chrisdfennell.github.io/img/badges/pickets-net.svg)](https://dotnet.microsoft.com/download/dotnet/8.0)
 ![WPF](https://chrisdfennell.github.io/img/badges/pickets-wpf.svg)
 ![Windows 10 and 11](https://chrisdfennell.github.io/img/badges/pickets-windows.svg)
