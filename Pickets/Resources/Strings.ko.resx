@@ -1,0 +1,747 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language_Name" xml:space="preserve"><value>한국어</value></data>
+  <data name="Language_System" xml:space="preserve"><value>시스템 기본값</value></data>
+  <data name="Language_Label" xml:space="preserve"><value>언어</value></data>
+  <data name="Language_Restart" xml:space="preserve"><value>변경 내용을 적용하려면 Pickets를 끝낸 후 다시 여세요.</value></data>
+  <data name="Language_Choice" xml:space="preserve"><value>언어, {0}</value></data>
+  <data name="Nav_Home" xml:space="preserve"><value>홈</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>설정</value></data>
+  <data name="Nav_About" xml:space="preserve"><value>정보</value></data>
+  <data name="Nav_Hide" xml:space="preserve"><value>트레이로 숨기기</value></data>
+  <data name="Nav_HideHint" xml:space="preserve"><value>Pickets를 시스템 트레이에서 계속 실행합니다</value></data>
+  <data name="Settings_Saved" xml:space="preserve"><value>변경 내용은 자동으로 저장됩니다.</value></data>
+  <data name="Settings_General" xml:space="preserve"><value>일반</value></data>
+  <data name="Theme_Label" xml:space="preserve"><value>테마</value></data>
+  <data name="Theme_Hint" xml:space="preserve"><value>이 창과 메뉴, 펜스를 밝게 또는 어둡게 표시합니다. 시스템을 선택하면 Windows 설정을 따릅니다.</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>밝게</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>어둡게</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>시스템</value></data>
+  <data name="Startup_Label" xml:space="preserve"><value>Windows 시작 시 실행</value></data>
+  <data name="Startup_Hint" xml:space="preserve"><value>로그인하면 Pickets를 엽니다.</value></data>
+  <data name="Peek_Label" xml:space="preserve"><value>바탕 화면을 두 번 클릭하여 펜스 숨기기</value></data>
+  <data name="Peek_Hint" xml:space="preserve"><value>바탕 화면의 빈 곳을 두 번 클릭하면 모든 펜스를 숨기거나 표시합니다.</value></data>
+  <data name="Icons_Label" xml:space="preserve"><value>바탕 화면을 두 번 클릭하여 바탕 화면 아이콘 표시</value></data>
+  <data name="Icons_Hint" xml:space="preserve"><value>펜스 뒤에 있는 Windows 바탕 화면 아이콘도 함께 표시하거나 숨깁니다.</value></data>
+  <data name="Tray_Restore" xml:space="preserve"><value>Pickets 열기</value></data>
+  <data name="App_Version" xml:space="preserve"><value>버전 {0}</value></data>
+  <data name="About_AFreeOpenSourceAppThat" xml:space="preserve"><value>Windows 바탕 화면을 펜스로 정리하는 무료 오픈 소스 앱입니다. 펜스는 아이콘을 모아 두는 상자로, 자유롭게 옮기고 크기를 조정할 수 있습니다. 파일은 원래 위치에 그대로 있으며, 펜스는 각 항목이 표시되는 위치만 정합니다.</value></data>
+  <data name="About_ChristopherFennellMITLicenseNotAffiliated" xml:space="preserve"><value>© Christopher Fennell · MIT 라이선스 · Stardock과 제휴 관계가 아니며 Stardock의 보증을 받지 않습니다. “Fences”는 해당 소유자의 상표입니다.</value></data>
+  <data name="About_CopyASummaryForABug" xml:space="preserve"><value>버그 신고에 사용할 요약 정보(버전, Windows, 디스플레이, 설정, 최근 오류)를 복사합니다. 사용자 이름과 펜스 이름은 포함되지 않습니다.</value></data>
+  <data name="About_CopyDiagnostics" xml:space="preserve"><value>진단 정보 복사</value></data>
+  <data name="About_PrivacyPolicy" xml:space="preserve"><value>개인정보 처리방침</value></data>
+  <data name="About_ReportAProblem" xml:space="preserve"><value>문제 신고</value></data>
+  <data name="About_SourceCodeOnGitHub" xml:space="preserve"><value>GitHub의 소스 코드</value></data>
+  <data name="About_Website" xml:space="preserve"><value>웹 사이트</value></data>
+  <data name="About_WelcomeTour" xml:space="preserve"><value>시작 안내</value></data>
+  <data name="Command_Close" xml:space="preserve"><value>닫기</value></data>
+  <data name="Command_Delete" xml:space="preserve"><value>삭제</value></data>
+  <data name="Command_DeleteFence" xml:space="preserve"><value>펜스 삭제</value></data>
+  <data name="Command_NewFence" xml:space="preserve"><value>새 펜스</value></data>
+  <data name="Command_Rename" xml:space="preserve"><value>이름 바꾸기</value></data>
+  <data name="Command_Restore" xml:space="preserve"><value>복원</value></data>
+  <data name="Command_Search" xml:space="preserve"><value>펜스 검색…</value></data>
+  <data name="Command_Undo" xml:space="preserve"><value>실행 취소</value></data>
+  <data name="Count_Fences" xml:space="preserve"><value>펜스 {0}개</value></data>
+  <data name="Count_Files" xml:space="preserve"><value>파일 {0}개</value></data>
+  <data name="Count_Items" xml:space="preserve"><value>항목 {0}개</value></data>
+  <data name="Count_OneFence" xml:space="preserve"><value>펜스 1개</value></data>
+  <data name="Count_OneItem" xml:space="preserve"><value>항목 1개</value></data>
+  <data name="Count_Selected" xml:space="preserve"><value>선택한 항목 {0}개</value></data>
+  <data name="Desktop_ControlPanel" xml:space="preserve"><value>제어판</value></data>
+  <data name="Desktop_CreateFenceHere" xml:space="preserve"><value>여기에 펜스 만들기</value></data>
+  <data name="Desktop_CreateFolderPortalHere" xml:space="preserve"><value>여기에 폴더 포털 만들기…</value></data>
+  <data name="Desktop_CreateSystemMonitorHere" xml:space="preserve"><value>여기에 시스템 모니터 만들기</value></data>
+  <data name="Desktop_Label" xml:space="preserve"><value>바탕 화면</value></data>
+  <data name="Desktop_Network" xml:space="preserve"><value>네트워크</value></data>
+  <data name="Desktop_RecycleBin" xml:space="preserve"><value>휴지통</value></data>
+  <data name="Desktop_ThisPC" xml:space="preserve"><value>내 PC</value></data>
+  <data name="Desktop_UsersFiles" xml:space="preserve"><value>사용자의 파일</value></data>
+  <data name="Dialog_Cancel" xml:space="preserve"><value>취소</value></data>
+  <data name="Dialog_No" xml:space="preserve"><value>아니요</value></data>
+  <data name="Dialog_OK" xml:space="preserve"><value>확인</value></data>
+  <data name="Dialog_Yes" xml:space="preserve"><value>예</value></data>
+  <data name="Fence_ANameCantContainAnyOf" xml:space="preserve"><value>이름에는 다음 문자를 사용할 수 없습니다.
+\ / : * ? " &lt; &gt; |</value></data>
+  <data name="Fence_AddRemoveRenameAndReorderTiles" xml:space="preserve"><value>설정에서 타일을 추가, 제거하거나 이름과 순서를 바꿉니다</value></data>
+  <data name="Fence_AddSystemShortcuts" xml:space="preserve"><value>시스템 바로 가기 추가</value></data>
+  <data name="Fence_AddTab" xml:space="preserve"><value>탭 추가</value></data>
+  <data name="Fence_AddTabEllipsis" xml:space="preserve"><value>탭 추가…</value></data>
+  <data name="Fence_AddTabLabel" xml:space="preserve"><value>탭 추가</value></data>
+  <data name="Fence_AddedSystemItemsToThisFence" xml:space="preserve"><value>이 펜스에 시스템 항목을 추가했습니다.</value></data>
+  <data name="Fence_Amber" xml:space="preserve"><value>주황</value></data>
+  <data name="Fence_AndMore" xml:space="preserve"><value>
+…외 {0}개</value></data>
+  <data name="Fence_Back" xml:space="preserve"><value>뒤로</value></data>
+  <data name="Fence_BackBackspace" xml:space="preserve"><value>뒤로(Backspace)</value></data>
+  <data name="Fence_Background" xml:space="preserve"><value>배경</value></data>
+  <data name="Fence_Blue" xml:space="preserve"><value>파랑</value></data>
+  <data name="Fence_ChangeFolder" xml:space="preserve"><value>폴더 변경…</value></data>
+  <data name="Fence_ChooseABackgroundPictureOrVideo" xml:space="preserve"><value>배경으로 사용할 사진 또는 비디오 선택</value></data>
+  <data name="Fence_ChooseImageOrVideo" xml:space="preserve"><value>사진 또는 비디오 선택…</value></data>
+  <data name="Fence_ChooseTheFolderThisPortalShows" xml:space="preserve"><value>이 포털에 표시할 폴더 선택</value></data>
+  <data name="Fence_ClickToShowDropTilesHere" xml:space="preserve"><value>클릭하여 표시 · 항목을 여기에 놓으면 이 탭으로 이동 · 마우스 오른쪽 단추를 클릭하면 옵션 표시</value></data>
+  <data name="Fence_Close" xml:space="preserve"><value>펜스 닫기</value></data>
+  <data name="Fence_CloseAll" xml:space="preserve"><value>모두 닫기</value></data>
+  <data name="Fence_CloseAllIn" xml:space="preserve"><value>“{0}”의 앱 모두 닫기</value></data>
+  <data name="Fence_CloseApps" xml:space="preserve"><value>{0} 닫기
+
+{1}
+
+닫으시겠습니까? 저장하지 않은 작업이 있는 앱은 먼저 저장할지 묻습니다.</value></data>
+  <data name="Fence_CloseFence" xml:space="preserve"><value>펜스 닫기</value></data>
+  <data name="Fence_CloseFenceReopenItFromThe" xml:space="preserve"><value>펜스 닫기(Pickets 창에서 다시 열 수 있음)</value></data>
+  <data name="Fence_CloseTheRunningAppsThisFence" xml:space="preserve"><value>이 펜스(또는 이 탭)에서 시작하는 앱 중 실행 중인 앱을 닫습니다. 저장할 작업이 있으면 각 앱이 묻습니다</value></data>
+  <data name="Fence_Closed" xml:space="preserve"><value> (닫힘)</value></data>
+  <data name="Fence_CollapseExpand" xml:space="preserve"><value>접기/펼치기</value></data>
+  <data name="Fence_Color" xml:space="preserve"><value>색</value></data>
+  <data name="Fence_CreateAShortcutOnTheDesktop" xml:space="preserve"><value>바탕 화면에 바로 가기 만들기</value></data>
+  <data name="Fence_Custom" xml:space="preserve"><value>사용자 지정…</value></data>
+  <data name="Fence_Darken" xml:space="preserve"><value>어둡게 하기</value></data>
+  <data name="Fence_DarkenLight" xml:space="preserve"><value>약하게</value></data>
+  <data name="Fence_DateModified" xml:space="preserve"><value>수정한 날짜</value></data>
+  <data name="Fence_Default" xml:space="preserve"><value>기본값</value></data>
+  <data name="Fence_DeleteFence" xml:space="preserve"><value>펜스 삭제…</value></data>
+  <data name="Fence_DeleteRecycleBin" xml:space="preserve"><value>삭제(휴지통)</value></data>
+  <data name="Fence_DeleteTab" xml:space="preserve"><value>“{0}” 탭 삭제</value></data>
+  <data name="Fence_DeleteTabItemsMoveToThe" xml:space="preserve"><value>탭 삭제(항목은 첫 번째 탭으로 이동)</value></data>
+  <data name="Fence_DeleteTabLabel" xml:space="preserve"><value>탭 삭제</value></data>
+  <data name="Fence_DeleteTheTabItsItemsMove" xml:space="preserve"><value>“{0}” 탭을 삭제하시겠습니까?
+
+이 탭의 항목은 “{1}” 탭으로 이동합니다. 바탕 화면에서는 아무것도 삭제되지 않습니다.</value></data>
+  <data name="Fence_DragItemsHere" xml:space="preserve"><value>여기로 항목 끌어오기</value></data>
+  <data name="Fence_EditManageFenceRenameSortDelete" xml:space="preserve"><value>펜스 편집 및 관리(이름 바꾸기, 정렬, 삭제 등)</value></data>
+  <data name="Fence_EnterANewNameForThis" xml:space="preserve"><value>이 펜스의 새 이름:</value></data>
+  <data name="Fence_ExtraLarge" xml:space="preserve"><value>아주 크게</value></data>
+  <data name="Fence_FillCropToCover" xml:space="preserve"><value>채우기(넘치면 자르기)</value></data>
+  <data name="Fence_Filter" xml:space="preserve"><value>필터…</value></data>
+  <data name="Fence_Fit" xml:space="preserve"><value>맞춤</value></data>
+  <data name="Fence_FitShowAll" xml:space="preserve"><value>맞춤(전체 표시)</value></data>
+  <data name="Fence_FitToContents" xml:space="preserve"><value>내용에 맞추기</value></data>
+  <data name="Fence_FoldersCantBeMovedOntoThe" xml:space="preserve"><value>폴더는 바탕 화면으로 이동할 수 없습니다. 바로 가기를 만드세요</value></data>
+  <data name="Fence_FrostedGlass" xml:space="preserve"><value>반투명 유리</value></data>
+  <data name="Fence_Glass20" xml:space="preserve"><value>유리(20%)</value></data>
+  <data name="Fence_Green" xml:space="preserve"><value>녹색</value></data>
+  <data name="Fence_GrowAndShrinkWithTheItems" xml:space="preserve"><value>안에 있는 항목에 맞춰 높이가 바뀝니다. 높이를 직접 조정하면 꺼집니다</value></data>
+  <data name="Fence_High60" xml:space="preserve"><value>높음(60%)</value></data>
+  <data name="Fence_IconSize" xml:space="preserve"><value>아이콘 크기</value></data>
+  <data name="Fence_Icons" xml:space="preserve"><value>아이콘</value></data>
+  <data name="Fence_InvalidName" xml:space="preserve"><value>잘못된 이름</value></data>
+  <data name="Fence_Invisible0" xml:space="preserve"><value>투명(0%)</value></data>
+  <data name="Fence_KeepFittedToContents" xml:space="preserve"><value>항상 내용에 맞추기</value></data>
+  <data name="Fence_Large" xml:space="preserve"><value>크게</value></data>
+  <data name="Fence_List" xml:space="preserve"><value>목록</value></data>
+  <data name="Fence_LockPositionAndSize" xml:space="preserve"><value>위치 및 크기 잠금</value></data>
+  <data name="Fence_LockedCantBeMovedOrResized" xml:space="preserve"><value>잠김: 이동하거나 크기를 조정할 수 없습니다</value></data>
+  <data name="Fence_Manual" xml:space="preserve"><value>수동</value></data>
+  <data name="Fence_Medium" xml:space="preserve"><value>보통</value></data>
+  <data name="Fence_Medium75" xml:space="preserve"><value>보통(75%)</value></data>
+  <data name="Fence_Menu" xml:space="preserve"><value>펜스 메뉴</value></data>
+  <data name="Fence_MoveOneTo" xml:space="preserve"><value>항목 1개 이동({0})</value></data>
+  <data name="Fence_MoveItemsTo" xml:space="preserve"><value>항목 {0}개 이동({1})</value></data>
+  <data name="Fence_MoveToFence" xml:space="preserve"><value>펜스로 이동…</value></data>
+  <data name="Fence_MoveToNewFence" xml:space="preserve"><value>새 펜스로 이동</value></data>
+  <data name="Fence_MoveToTheDesktop" xml:space="preserve"><value>바탕 화면으로 이동: {0}</value></data>
+  <data name="Fence_MoveToTheRecycleBinThis" xml:space="preserve"><value>{0}를 휴지통으로 이동하시겠습니까?
+
+펜스에서 빼는 것이 아니라 실제 파일이나 폴더를 컴퓨터에서 삭제합니다.</value></data>
+  <data name="Fence_MuteVideoSound" xml:space="preserve"><value>비디오 음소거</value></data>
+  <data name="Fence_Name" xml:space="preserve"><value>이름</value></data>
+  <data name="Fence_NameForTheNewTab" xml:space="preserve"><value>새 탭의 이름:</value></data>
+  <data name="Fence_NewFence" xml:space="preserve"><value>새 펜스…</value></data>
+  <data name="Fence_NewName" xml:space="preserve"><value>새 이름:</value></data>
+  <data name="Fence_NewNameForThisTab" xml:space="preserve"><value>이 탭의 새 이름:</value></data>
+  <data name="Fence_None" xml:space="preserve"><value>없음</value></data>
+  <data name="Fence_NoneOfTheAppsInThis" xml:space="preserve"><value>이 펜스의 앱 중 실행 중인 앱이 없습니다.</value></data>
+  <data name="Fence_Normal" xml:space="preserve"><value>기본</value></data>
+  <data name="Fence_NothingMatchesTheFilter" xml:space="preserve"><value>필터와 일치하는 항목이 없습니다</value></data>
+  <data name="Fence_OneRowPerItemWithIts" xml:space="preserve"><value>항목을 한 줄에 하나씩 크기, 날짜와 함께 표시합니다</value></data>
+  <data name="Fence_Opaque" xml:space="preserve"><value>불투명</value></data>
+  <data name="Fence_OpenAll" xml:space="preserve"><value>모두 열기</value></data>
+  <data name="Fence_OpenAllIn" xml:space="preserve"><value>“{0}”의 항목 모두 열기</value></data>
+  <data name="Fence_OpenAllItems" xml:space="preserve"><value>항목 {0}개를 모두 여시겠습니까?</value></data>
+  <data name="Fence_OpenEveryItemInThisFence" xml:space="preserve"><value>이 펜스(또는 이 탭)의 모든 항목을 한꺼번에 엽니다</value></data>
+  <data name="Fence_OpenFileLocation" xml:space="preserve"><value>파일 위치 열기</value></data>
+  <data name="Fence_OpenFolder" xml:space="preserve"><value>폴더 열기</value></data>
+  <data name="Fence_Opened" xml:space="preserve"><value>펼쳤습니다</value></data>
+  <data name="Fence_PickWhatToShowFenceMenu" xml:space="preserve"><value>표시할 내용 선택: 펜스 메뉴 → 타일 추가</value></data>
+  <data name="Fence_PicturesAndVideosJpgJpegPng" xml:space="preserve"><value>사진 및 비디오|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.webp;*.tif;*.tiff;*.mp4;*.m4v;*.mov;*.wmv;*.avi;*.mkv;*.webm|사진|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.webp;*.tif;*.tiff|비디오|*.mp4;*.m4v;*.mov;*.wmv;*.avi;*.mkv;*.webm</value></data>
+  <data name="Fence_Pink" xml:space="preserve"><value>분홍</value></data>
+  <data name="Fence_Purple" xml:space="preserve"><value>보라</value></data>
+  <data name="Fence_QuickLookSpace" xml:space="preserve"><value>빠른 미리 보기	스페이스바</value></data>
+  <data name="Fence_RearrangeItems" xml:space="preserve"><value>항목 순서 바꾸기</value></data>
+  <data name="Fence_Red" xml:space="preserve"><value>빨강</value></data>
+  <data name="Fence_RemoveBackground" xml:space="preserve"><value>배경 제거</value></data>
+  <data name="Fence_RemoveFromFence" xml:space="preserve"><value>펜스에서 빼기</value></data>
+  <data name="Fence_Rename" xml:space="preserve"><value>펜스 이름 바꾸기</value></data>
+  <data name="Fence_RenameEllipsis" xml:space="preserve"><value>이름 바꾸기…</value></data>
+  <data name="Fence_RenameTab" xml:space="preserve"><value>탭 이름 바꾸기</value></data>
+  <data name="Fence_RenameTabEllipsis" xml:space="preserve"><value>탭 이름 바꾸기…</value></data>
+  <data name="Fence_RenameTabLabel" xml:space="preserve"><value>탭 이름 바꾸기</value></data>
+  <data name="Fence_ResizeTheFenceSoAllIts" xml:space="preserve"><value>스크롤하지 않아도 모든 항목이 보이도록 펜스 크기를 조정합니다</value></data>
+  <data name="Fence_RollUpOrOpen" xml:space="preserve"><value>접기/펼치기</value></data>
+  <data name="Fence_RolledUp" xml:space="preserve"><value>접었습니다, {0}</value></data>
+  <data name="Fence_ShowInThisPortal" xml:space="preserve"><value>이 포털에 “{0}” 표시</value></data>
+  <data name="Fence_Showing" xml:space="preserve"><value>{0}
+표시 대상: {1}</value></data>
+  <data name="Fence_Size" xml:space="preserve"><value>크기</value></data>
+  <data name="Fence_Slight90" xml:space="preserve"><value>낮음(90%)</value></data>
+  <data name="Fence_Small" xml:space="preserve"><value>작게</value></data>
+  <data name="Fence_SortBy" xml:space="preserve"><value>정렬 기준</value></data>
+  <data name="Fence_Stretch" xml:space="preserve"><value>늘이기</value></data>
+  <data name="Fence_Strong" xml:space="preserve"><value>강하게</value></data>
+  <data name="Fence_Tab" xml:space="preserve"><value>탭 {0}</value></data>
+  <data name="Fence_TabOf" xml:space="preserve"><value>{0} 탭, {2}개 중 {1}번째, </value></data>
+  <data name="Fence_Teal" xml:space="preserve"><value>청록</value></data>
+  <data name="Fence_ThatFileCouldntBeUsedAs" xml:space="preserve"><value>이 파일은 배경으로 사용할 수 없습니다.</value></data>
+  <data name="Fence_ThatNameContainsInvalidCharactersFor" xml:space="preserve"><value>폴더 이름에 사용할 수 없는 문자가 있습니다. 다른 이름을 입력하세요.</value></data>
+  <data name="Fence_TheItemCouldntBeRenamed" xml:space="preserve"><value>항목의 이름을 바꾸지 못했습니다.
+</value></data>
+  <data name="Fence_TheSelectedItem" xml:space="preserve"><value>선택한 항목 1개</value></data>
+  <data name="Fence_TheresAlreadyAnItemCalledThere" xml:space="preserve"><value>이름이 “{0}”인 항목이 이미 있습니다.</value></data>
+  <data name="Fence_TheseApps" xml:space="preserve"><value>앱 {0}개</value></data>
+  <data name="Fence_DeleteFailed" xml:space="preserve"><value>다음 항목을 삭제하지 못했습니다. 사용 중이거나 관리자 권한이 필요하거나 삭제가 취소되었을 수 있습니다.
+
+{0}</value></data>
+  <data name="Fence_ThisFence" xml:space="preserve"><value>이 펜스 › {0}</value></data>
+  <data name="Fence_ThisFolderCantBeReachedIt" xml:space="preserve"><value>이 폴더에 액세스할 수 없습니다.
+{0}
+
+드라이브가 연결되거나 폴더가 다시 생기면 자동으로 다시 표시됩니다.</value></data>
+  <data name="Fence_ThisFolderIsEmpty" xml:space="preserve"><value>이 폴더는 비어 있습니다</value></data>
+  <data name="Fence_TileSize" xml:space="preserve"><value>타일 크기</value></data>
+  <data name="Fence_TitleSize" xml:space="preserve"><value>제목 크기</value></data>
+  <data name="Fence_ToOnlyTakeItemsOutOf" xml:space="preserve"><value>
+
+펜스에서 빼기만 하려면 항목을 마우스 오른쪽 단추로 클릭하고 “펜스에서 빼기”를 선택하세요.</value></data>
+  <data name="Fence_Transparency" xml:space="preserve"><value>투명도</value></data>
+  <data name="Fence_Type" xml:space="preserve"><value>유형</value></data>
+  <data name="Fence_Unavailable" xml:space="preserve"><value> (사용할 수 없음)</value></data>
+  <data name="Fence_VeryHigh40" xml:space="preserve"><value>매우 높음(40%)</value></data>
+  <data name="Fence_View" xml:space="preserve"><value>보기</value></data>
+  <data name="Fence_WindowTitle" xml:space="preserve"><value>{0} 펜스</value></data>
+  <data name="Home_AFenceOfWhatYouOpened" xml:space="preserve"><value>최근에 연 파일을 모은 펜스</value></data>
+  <data name="Home_ALiveViewOfAnyFolder" xml:space="preserve"><value>원하는 폴더의 내용을 실시간으로 표시</value></data>
+  <data name="Home_AnEmptyFenceAtYourMouse" xml:space="preserve"><value>마우스 포인터 위치에 빈 펜스 만들기</value></data>
+  <data name="Home_AutoImportDesktop" xml:space="preserve"><value>바탕 화면 자동 가져오기</value></data>
+  <data name="Home_DeleteFence" xml:space="preserve"><value>펜스 삭제…</value></data>
+  <data name="Home_FindAnyItem" xml:space="preserve"><value>모든 항목 찾기</value></data>
+  <data name="Home_LiveCPUGPUMemoryNetworkAnd" xml:space="preserve"><value>CPU, GPU, 메모리, 네트워크 등을 실시간으로 표시</value></data>
+  <data name="Home_LocateOnScreen" xml:space="preserve"><value>화면에서 위치 찾기</value></data>
+  <data name="Home_NewFence" xml:space="preserve"><value>새 펜스</value></data>
+  <data name="Home_NewFolderPortal" xml:space="preserve"><value>새 폴더 포털</value></data>
+  <data name="Home_QuitPickets" xml:space="preserve"><value>Pickets 끝내기</value></data>
+  <data name="Home_RecentFiles" xml:space="preserve"><value>최근 파일</value></data>
+  <data name="Home_RightDragOnEmptyDesktopTo" xml:space="preserve"><value>바탕 화면의 빈 곳을 마우스 오른쪽 단추로 끌면 펜스를 그릴 수 있습니다 · 제목을 두 번 클릭하면 접힙니다 · 제목을 마우스 오른쪽 단추로 클릭하면 색, 배경 등을 바꿀 수 있습니다.</value></data>
+  <data name="Home_ShowDesktopIcons" xml:space="preserve"><value>바탕 화면 아이콘 표시</value></data>
+  <data name="Home_ShowOrHideWindowsOwnDesktop" xml:space="preserve"><value>펜스 뒤에 있는 Windows 바탕 화면 아이콘을 표시하거나 숨깁니다</value></data>
+  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Apps, Documents, System 펜스로 분류</value></data>
+  <data name="Home_Tips" xml:space="preserve"><value>팁:</value></data>
+  <data name="Home_YourFences" xml:space="preserve"><value>내 펜스</value></data>
+  <data name="Hotkey_IsAlreadyUsedFor" xml:space="preserve"><value>{0} 키는 이미 “{1}”에 사용 중입니다.</value></data>
+  <data name="Hub_ClosePickets" xml:space="preserve"><value>Pickets 닫기</value></data>
+  <data name="Hub_Closed" xml:space="preserve"><value> · 닫힌 펜스 {0}개</value></data>
+  <data name="Hub_ClosedLabel" xml:space="preserve"><value>닫힘</value></data>
+  <data name="Hub_DeleteTheSavedLayout" xml:space="preserve"><value>저장된 “{0}” 레이아웃을 삭제하시겠습니까?</value></data>
+  <data name="Hub_DesktopItems" xml:space="preserve"><value> · 바탕 화면 항목 {0}개</value></data>
+  <data name="Hub_DiagnosticsCopiedPasteThemIntoYour" xml:space="preserve"><value>진단 정보를 복사했습니다. 버그 신고에 붙여 넣으세요.
+
+사용자 이름과 PC 이름은 다른 값으로 바뀌고 펜스와 파일 이름은 포함되지 않지만, 공유하기 전에 내용을 한번 확인하세요.</value></data>
+  <data name="Hub_ExportYourPicketsLayout" xml:space="preserve"><value>Pickets 레이아웃 내보내기</value></data>
+  <data name="Hub_FindAnyItem" xml:space="preserve"><value>모든 항목 찾기({0})</value></data>
+  <data name="Hub_FindAnyItemInAnyFence" xml:space="preserve"><value>모든 펜스에서 항목 찾기</value></data>
+  <data name="Hub_FolderPortal" xml:space="preserve"><value>폴더 포털 · {0} · {1}</value></data>
+  <data name="Hub_Hidden" xml:space="preserve"><value>숨김</value></data>
+  <data name="Hub_ImportAPicketsLayout" xml:space="preserve"><value>Pickets 레이아웃 가져오기</value></data>
+  <data name="Hub_ImportLayout" xml:space="preserve"><value>레이아웃 가져오기</value></data>
+  <data name="Hub_Maximize" xml:space="preserve"><value>최대화</value></data>
+  <data name="Hub_MinimizePicketsToTheTrayOr" xml:space="preserve"><value>Pickets를 트레이로 최소화하시겠습니까, 아니면 끝내시겠습니까?
+
+펜스는 Pickets가 실행 중일 때만 바탕 화면에 표시됩니다.</value></data>
+  <data name="Hub_MinimizeToTray" xml:space="preserve"><value>트레이로 최소화</value></data>
+  <data name="Hub_PickADifferentShortcut" xml:space="preserve"><value> 다른 바로 가기 키를 선택하세요.</value></data>
+  <data name="Hub_PicketsLayout" xml:space="preserve"><value>Pickets 레이아웃 {0:yyyy-MM-dd}</value></data>
+  <data name="Hub_PicketsLayoutJson" xml:space="preserve"><value>Pickets 레이아웃|*.json</value></data>
+  <data name="Hub_PicketsLayoutJsonAllFiles" xml:space="preserve"><value>Pickets 레이아웃|*.json|모든 파일|*.*</value></data>
+  <data name="Hub_PressAShortcut" xml:space="preserve"><value>바로 가기 키 누르기…</value></data>
+  <data name="Hub_RolledUp" xml:space="preserve"><value>접힘</value></data>
+  <data name="Hub_Sandbox" xml:space="preserve"><value> · sandbox</value></data>
+  <data name="Hub_ShowAllFences" xml:space="preserve"><value>모든 펜스 표시</value></data>
+  <data name="Hub_Shown" xml:space="preserve"><value>표시됨</value></data>
+  <data name="Hub_SystemMonitor" xml:space="preserve"><value>시스템 모니터 · </value></data>
+  <data name="Hub_Tabs" xml:space="preserve"><value>{0} · 탭 {1}개</value></data>
+  <data name="Hub_ThatFileCouldntBeImported" xml:space="preserve"><value>이 파일을 가져오지 못했습니다.
+</value></data>
+  <data name="Hub_TheDiagnosticsCouldntBeCopied" xml:space="preserve"><value>진단 정보를 복사하지 못했습니다.
+</value></data>
+  <data name="Hub_TheLayoutCouldntBeExported" xml:space="preserve"><value>레이아웃을 내보내지 못했습니다.
+</value></data>
+  <data name="Hub_KeepNetworkPortals" xml:space="preserve"><value>이 레이아웃에는 다른 컴퓨터의 폴더를 표시하는 폴더 포털이 있습니다.
+
+{0}
+
+포털을 열면 해당 컴퓨터에 연결됩니다. 아는 컴퓨터인 경우에만 유지하세요.
+
+이 포털을 유지하시겠습니까?</value></data>
+  <data name="Import_Summary" xml:space="preserve"><value>자동 가져오기를 완료했습니다.
+
+Apps: {0}
+Documents: {1}
+System: {2}</value></data>
+  <data name="Input_Input" xml:space="preserve"><value>입력</value></data>
+  <data name="Item_1Byte" xml:space="preserve"><value>1바이트</value></data>
+  <data name="Item_Bytes" xml:space="preserve"><value>{0:N0}바이트</value></data>
+  <data name="Keyboard_ALetterOrNumber" xml:space="preserve"><value>문자 또는 숫자</value></data>
+  <data name="Keyboard_AltWhileDragging" xml:space="preserve"><value>Alt 키를 누른 채 끌기</value></data>
+  <data name="Keyboard_Anywhere" xml:space="preserve"><value>어디서나</value></data>
+  <data name="Keyboard_ArrowKeysHomeEnd" xml:space="preserve"><value>화살표 키, Home, End</value></data>
+  <data name="Keyboard_BackspaceAltLeft" xml:space="preserve"><value>Backspace, Alt+왼쪽 화살표</value></data>
+  <data name="Keyboard_BiggerOrSmallerIcons" xml:space="preserve"><value>아이콘을 크게 또는 작게</value></data>
+  <data name="Keyboard_BringFencesInFrontOfYour" xml:space="preserve"><value>펜스를 창 앞으로 가져오기(Esc 키를 누르거나 다른 곳을 클릭하면 뒤로 돌아감)</value></data>
+  <data name="Keyboard_ClearTheSelection" xml:space="preserve"><value>선택 취소</value></data>
+  <data name="Keyboard_CloseThePreview" xml:space="preserve"><value>미리 보기 닫기</value></data>
+  <data name="Keyboard_CtrlDoubleClick" xml:space="preserve"><value>Ctrl+두 번 클릭</value></data>
+  <data name="Keyboard_CtrlMouseWheel" xml:space="preserve"><value>Ctrl+마우스 휠</value></data>
+  <data name="Keyboard_DoubleClickAMonitorTile" xml:space="preserve"><value>타일 두 번 클릭</value></data>
+  <data name="Keyboard_DoubleClickATitle" xml:space="preserve"><value>제목 두 번 클릭</value></data>
+  <data name="Keyboard_DragATitle" xml:space="preserve"><value>제목 끌기</value></data>
+  <data name="Keyboard_DragOnTheDesktop" xml:space="preserve"><value>바탕 화면에서 끌기</value></data>
+  <data name="Keyboard_EscSpace" xml:space="preserve"><value>Esc, 스페이스바</value></data>
+  <data name="Keyboard_F6ShiftF6" xml:space="preserve"><value>F6, Shift+F6</value></data>
+  <data name="Keyboard_HideOrShowAllFences" xml:space="preserve"><value>모든 펜스 숨기기 또는 표시</value></data>
+  <data name="Keyboard_InAFence" xml:space="preserve"><value>펜스에서</value></data>
+  <data name="Keyboard_InASystemMonitor" xml:space="preserve"><value>시스템 모니터에서</value></data>
+  <data name="Keyboard_JumpToTheNextItemStarting" xml:space="preserve"><value>해당 문자로 시작하는 다음 항목으로 이동</value></data>
+  <data name="Keyboard_LeftRightUpDown" xml:space="preserve"><value>화살표 키</value></data>
+  <data name="Keyboard_MenuKey" xml:space="preserve"><value>메뉴 키</value></data>
+  <data name="Keyboard_MoveBetweenItems" xml:space="preserve"><value>항목 간 이동</value></data>
+  <data name="Keyboard_MoveBetweenTiles" xml:space="preserve"><value>타일 간 이동</value></data>
+  <data name="Keyboard_MoveFreelyNoSnappingAndOut" xml:space="preserve"><value>자동 맞춤 없이 자유롭게 이동하고 스택에서 분리</value></data>
+  <data name="Keyboard_MoveTheFenceAndTheFences" xml:space="preserve"><value>펜스 이동(같은 스택의 펜스도 함께)</value></data>
+  <data name="Keyboard_MoveTheSelectedItemsToThe" xml:space="preserve"><value>선택한 항목을 휴지통으로 이동</value></data>
+  <data name="Keyboard_NextOrPreviousFence" xml:space="preserve"><value>다음 또는 이전 펜스</value></data>
+  <data name="Keyboard_NextOrPreviousTab" xml:space="preserve"><value>다음 또는 이전 탭</value></data>
+  <data name="Keyboard_OpenAFolderInAPortal" xml:space="preserve"><value>포털에 있는 폴더를 파일 탐색기에서 열기</value></data>
+  <data name="Keyboard_OpenDetailsForThatReading" xml:space="preserve"><value>시스템 모니터에서 해당 측정값의 세부 정보 열기</value></data>
+  <data name="Keyboard_OpenDetailsTaskManagerTheDrive" xml:space="preserve"><value>세부 정보 열기(작업 관리자, 드라이브 또는 Windows 설정)</value></data>
+  <data name="Keyboard_OpenTheItem" xml:space="preserve"><value>항목 열기</value></data>
+  <data name="Keyboard_OpenTheSelectedItems" xml:space="preserve"><value>선택한 항목 열기</value></data>
+  <data name="Keyboard_PressF1InAFenceOr" xml:space="preserve"><value>펜스나 Pickets 창에서 F1 키를 누르면 이 목록이 표시됩니다. 어디서나 사용할 수 있는 바로 가기 키는 설정에서 바꿀 수 있습니다.</value></data>
+  <data name="Keyboard_PreviousOrNextItemInThe" xml:space="preserve"><value>펜스의 이전 또는 다음 항목</value></data>
+  <data name="Keyboard_QuickLookALargePreview" xml:space="preserve"><value>빠른 미리 보기(큰 미리 보기)</value></data>
+  <data name="Keyboard_RemoveTheTile" xml:space="preserve"><value>타일 제거</value></data>
+  <data name="Keyboard_RenameGraphOnOrOffMove" xml:space="preserve"><value>타일 이름 바꾸기, 그래프 켜기/끄기, 이동, 제거, 추가</value></data>
+  <data name="Keyboard_RenameTheSelectedItemOrThe" xml:space="preserve"><value>선택한 항목의 이름 바꾸기(선택한 항목이 없으면 펜스 이름)</value></data>
+  <data name="Keyboard_RightClickAMonitorTile" xml:space="preserve"><value>타일을 마우스 오른쪽 단추로 클릭</value></data>
+  <data name="Keyboard_RollTheFenceUpOrOpen" xml:space="preserve"><value>펜스 접기 또는 펼치기</value></data>
+  <data name="Keyboard_SearchEveryFence" xml:space="preserve"><value>모든 펜스에서 검색</value></data>
+  <data name="Keyboard_SelectEverythingInTheFence" xml:space="preserve"><value>펜스의 항목 모두 선택</value></data>
+  <data name="Keyboard_SelectItemsAcrossFencesRightDrag" xml:space="preserve"><value>여러 펜스에 걸쳐 항목 선택(마우스 오른쪽 단추로 끌면 새 펜스 그리기)</value></data>
+  <data name="Keyboard_SelectMoreItems" xml:space="preserve"><value>항목 더 선택</value></data>
+  <data name="Keyboard_ShiftArrowKeys" xml:space="preserve"><value>Shift+화살표 키</value></data>
+  <data name="Keyboard_SwitchToTheNextDesktopProfile" xml:space="preserve"><value>다음 바탕 화면 프로필로 전환</value></data>
+  <data name="Keyboard_TheTilesMenuRenameGraphOn" xml:space="preserve"><value>타일 메뉴: 이름 바꾸기, 그래프 켜기/끄기, 이동, 타일 추가</value></data>
+  <data name="Keyboard_ThisList" xml:space="preserve"><value>이 목록</value></data>
+  <data name="Keyboard_Title" xml:space="preserve"><value>바로 가기 키</value></data>
+  <data name="Keyboard_TurnedOffInSettings" xml:space="preserve"><value> (설정에서 꺼짐)</value></data>
+  <data name="Keyboard_UndoTheLastMoveRemovalTab" xml:space="preserve"><value>마지막으로 한 이동, 빼기, 탭 변경 또는 펜스 삭제를 실행 취소</value></data>
+  <data name="Keyboard_UpOneFolderInAFolder" xml:space="preserve"><value>폴더 포털에서 상위 폴더로 이동</value></data>
+  <data name="Keyboard_WithTheMouse" xml:space="preserve"><value>마우스로</value></data>
+  <data name="Layout_Automatic" xml:space="preserve"><value>자동 저장됨 · </value></data>
+  <data name="Layout_Details" xml:space="preserve"><value>{0:g} · {1}</value></data>
+  <data name="Layout_ThisFileDoesntContainAPickets" xml:space="preserve"><value>이 파일에는 Pickets 레이아웃이 없습니다.</value></data>
+  <data name="Main_AutoImport" xml:space="preserve"><value>자동 가져오기</value></data>
+  <data name="Main_AutoImportFailed" xml:space="preserve"><value>자동 가져오기에 실패했습니다.
+</value></data>
+  <data name="Main_BeforeAutoImport" xml:space="preserve"><value>자동 가져오기 전</value></data>
+  <data name="Main_BeforeDeletingAllFences" xml:space="preserve"><value>모든 펜스 삭제 전</value></data>
+  <data name="Main_BeforeRestoring" xml:space="preserve"><value>“{0}” 복원 전</value></data>
+  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>{0} 펜스 정리 전</value></data>
+  <data name="Main_ChooseAFolderToMirrorAs" xml:space="preserve"><value>포털로 표시할 폴더 선택</value></data>
+  <data name="Main_CouldntCheckForUpdates" xml:space="preserve"><value>업데이트를 확인하지 못했습니다.
+</value></data>
+  <data name="Main_DeleteAllFences" xml:space="preserve"><value>모든 펜스 삭제</value></data>
+  <data name="Main_DeleteAllFencesAndPortalsNothing" xml:space="preserve"><value>모든 펜스와 포털을 삭제하시겠습니까?
+
+바탕 화면에서는 아무것도 삭제되지 않으며 원래의 바탕 화면 아이콘이 다시 표시됩니다. 포털은 제거되지만 해당 폴더는 그대로 유지됩니다.
+
+현재 레이아웃을 먼저 저장하므로 설정 → 레이아웃에서 되돌릴 수 있습니다.</value></data>
+  <data name="Main_DeleteFence" xml:space="preserve"><value>“{0}” 펜스 삭제</value></data>
+  <data name="Main_DeleteFenceLabel" xml:space="preserve"><value>“{0}” 펜스를 삭제하시겠습니까?
+
+바탕 화면에서는 아무것도 삭제되지 않습니다. 이 펜스의 항목은 “{1}” 펜스로 이동합니다.</value></data>
+  <data name="Main_DeleteSystemMonitor" xml:space="preserve"><value>“{0}” 시스템 모니터 삭제</value></data>
+  <data name="Main_DeleteTheSystemMonitor" xml:space="preserve"><value>“{0}” 시스템 모니터를 삭제하시겠습니까?</value></data>
+  <data name="Main_Fence" xml:space="preserve"><value>펜스</value></data>
+  <data name="Main_IsAlreadyUsedByAnotherApp" xml:space="preserve"><value>{0} 키는 이미 다른 앱에서 사용 중입니다.</value></data>
+  <data name="Main_IsntAValidShortcut" xml:space="preserve"><value>“{0}” 키는 바로 가기 키로 사용할 수 없습니다.</value></data>
+  <data name="Main_Layout" xml:space="preserve"><value>레이아웃 {0:m}</value></data>
+  <data name="Main_Move1ItemToANew" xml:space="preserve"><value>항목 1개를 새 펜스로 이동</value></data>
+  <data name="Main_MoveItemsToANewFence" xml:space="preserve"><value>항목 {0}개를 새 펜스로 이동</value></data>
+  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>{2} 펜스의 항목 {0}개를 펜스 {1}개로 옮겼습니다.</value></data>
+  <data name="Main_NameThisLayout" xml:space="preserve"><value>이 레이아웃의 이름:</value></data>
+  <data name="Main_NoDesktopItemsWereFoundTo" xml:space="preserve"><value>정리할 바탕 화면 항목이 없습니다.</value></data>
+  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>{0} 펜스에 규칙과 일치하는 항목이 없습니다.</value></data>
+  <data name="Main_Portal" xml:space="preserve"><value>포털</value></data>
+  <data name="Main_RemovePortal" xml:space="preserve"><value>“{0}” 포털 제거</value></data>
+  <data name="Main_RemovePortalLabel" xml:space="preserve"><value>포털 제거</value></data>
+  <data name="Main_RemoveThePortalThisOnlyRemoves" xml:space="preserve"><value>“{0}” 포털을 제거하시겠습니까?
+
+펜스만 제거됩니다. 다음 폴더는 삭제되지 않습니다.
+{1}</value></data>
+  <data name="Main_RestoreLayout" xml:space="preserve"><value>레이아웃 복원</value></data>
+  <data name="Main_RestoreFences" xml:space="preserve"><value>“{0}” 레이아웃을 복원하시겠습니까?
+
+현재 펜스가 이 레이아웃의 펜스로 바뀝니다. 바탕 화면에서는 아무것도 삭제되지 않으며, 현재 레이아웃을 먼저 저장하므로 되돌릴 수 있습니다.</value></data>
+  <data name="Main_RestoreFencesAndRules" xml:space="preserve"><value>“{0}” 레이아웃을 복원하시겠습니까?
+
+현재 펜스와 자동 정리 규칙이 이 레이아웃의 펜스와 규칙으로 바뀝니다. 바탕 화면에서는 아무것도 삭제되지 않으며, 현재 레이아웃을 먼저 저장하므로 되돌릴 수 있습니다.</value></data>
+  <data name="Main_SaveLayout" xml:space="preserve"><value>레이아웃 저장</value></data>
+  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>{0} 펜스 정리</value></data>
+  <data name="Main_MonitorName" xml:space="preserve"><value>시스템</value></data>
+  <data name="Main_System" xml:space="preserve"><value>시스템({0})</value></data>
+  <data name="Main_TheDamagedFileWasKeptAs" xml:space="preserve"><value>
+
+손상된 파일은 다음 위치에 보관했습니다.
+{0}</value></data>
+  <data name="Main_TheFenceHoldsTheDesktopItem" xml:space="preserve"><value>“{0}” 펜스에는 다른 펜스에 없는 바탕 화면 항목 {1}개가 있어 제거할 수 없습니다. 대신 숨길 수는 있습니다.
+
+숨기시겠습니까? 다시 시작해도 숨겨진 상태로 유지됩니다. 항목은 바탕 화면에 그대로 있으며 Ctrl+Alt+F로 찾을 수 있고, 펜스는 Pickets 창(홈)에서 다시 표시할 수 있습니다.</value></data>
+  <data name="Main_TheLayoutCouldntBeSaved" xml:space="preserve"><value>레이아웃을 저장하지 못했습니다.
+</value></data>
+  <data name="Main_TheUpdateCouldntBeStarted" xml:space="preserve"><value>업데이트를 시작하지 못했습니다.
+</value></data>
+  <data name="Main_YourPicketsSettingsFileCouldntBe" xml:space="preserve"><value>Pickets 설정 파일을 읽을 수 없고 백업도 없어서 새 레이아웃으로 시작합니다.</value></data>
+  <data name="Main_YourPicketsSettingsFileWasDamaged" xml:space="preserve"><value>Pickets 설정 파일이 손상되어 마지막 백업에서 펜스를 복원했습니다.</value></data>
+  <data name="Main_YoureUpToDateVersion" xml:space="preserve"><value>최신 버전입니다(버전 {0}).</value></data>
+  <data name="Monitor_1Core" xml:space="preserve"><value>코어 1개</value></data>
+  <data name="Monitor_1Minute" xml:space="preserve"><value>1분</value></data>
+  <data name="Monitor_1Second" xml:space="preserve"><value>1초</value></data>
+  <data name="Monitor_AddRemoveRenameAndReorderThis" xml:space="preserve"><value>이 시스템 모니터의 타일을 추가, 제거하거나 이름과 순서를 바꿉니다.</value></data>
+  <data name="Monitor_AddTile" xml:space="preserve"><value>타일 추가</value></data>
+  <data name="Monitor_Added" xml:space="preserve"><value>추가됨: {0}</value></data>
+  <data name="Monitor_AlmostFull" xml:space="preserve"><value>, 거의 가득 참</value></data>
+  <data name="Monitor_AsksCloudflaresIcanhazipComForThe" xml:space="preserve"><value>인터넷에서 보이는 내 주소를 Cloudflare의 icanhazip.com에 확인합니다(이 서비스에도 내 주소가 전달됩니다)</value></data>
+  <data name="Monitor_Bar" xml:space="preserve"><value>막대</value></data>
+  <data name="Monitor_Battery" xml:space="preserve"><value>배터리</value></data>
+  <data name="Monitor_CPUCores" xml:space="preserve"><value>CPU 코어</value></data>
+  <data name="Monitor_ChargeAndTimeLeft" xml:space="preserve"><value>배터리 잔량 및 남은 시간</value></data>
+  <data name="Monitor_Charging" xml:space="preserve"><value>충전 중</value></data>
+  <data name="Monitor_ChooseAMonitorThenAddRemove" xml:space="preserve"><value>시스템 모니터를 선택한 다음 타일을 추가, 제거하거나 이름과 순서를 바꾸세요.</value></data>
+  <data name="Monitor_Clock" xml:space="preserve"><value>시계</value></data>
+  <data name="Monitor_ConnectionNameAndIPAddress" xml:space="preserve"><value>연결 이름 및 IP 주소</value></data>
+  <data name="Monitor_DH" xml:space="preserve"><value>{0}일 {1}시간</value></data>
+  <data name="Monitor_Disk" xml:space="preserve"><value>디스크 {0}</value></data>
+  <data name="Monitor_DiskActivity" xml:space="preserve"><value>디스크 활동</value></data>
+  <data name="Monitor_DiskSpace" xml:space="preserve"><value>디스크 공간</value></data>
+  <data name="Monitor_DoubleClickForMoreDetails" xml:space="preserve"><value>자세히 보려면 두 번 클릭하세요</value></data>
+  <data name="Monitor_DownloadAndUploadSpeed" xml:space="preserve"><value>다운로드 및 업로드 속도</value></data>
+  <data name="Monitor_EditTiles" xml:space="preserve"><value>타일 편집…</value></data>
+  <data name="Monitor_Free" xml:space="preserve"><value>{0} 남음</value></data>
+  <data name="Monitor_FreeOf" xml:space="preserve"><value>{0}, {2} 중 {1} 사용 가능</value></data>
+  <data name="Monitor_FreeSpaceOnADrive" xml:space="preserve"><value>드라이브의 남은 공간</value></data>
+  <data name="Monitor_Graph" xml:space="preserve"><value>그래프</value></data>
+  <data name="Monitor_Graphics" xml:space="preserve"><value>그래픽</value></data>
+  <data name="Monitor_GraphicsProcessorUsage" xml:space="preserve"><value>GPU 사용률</value></data>
+  <data name="Monitor_H" xml:space="preserve"><value>{0}시간</value></data>
+  <data name="Monitor_HMin" xml:space="preserve"><value>{0}시간 {1}분</value></data>
+  <data name="Monitor_High" xml:space="preserve"><value>, 높음</value></data>
+  <data name="Monitor_Left" xml:space="preserve"><value>{0} 남음</value></data>
+  <data name="Monitor_LessThanAMinute" xml:space="preserve"><value>1분 미만</value></data>
+  <data name="Monitor_LocalAddress" xml:space="preserve"><value>{0}, {1}, 로컬 주소 {2}</value></data>
+  <data name="Monitor_LogicalCores" xml:space="preserve"><value>논리 코어 {0}개</value></data>
+  <data name="Monitor_LookingUp" xml:space="preserve"><value>확인 중…</value></data>
+  <data name="Monitor_Low" xml:space="preserve"><value>, 부족</value></data>
+  <data name="Monitor_Memory" xml:space="preserve"><value>메모리</value></data>
+  <data name="Monitor_MemoryInUse" xml:space="preserve"><value>사용 중인 메모리</value></data>
+  <data name="Monitor_Min" xml:space="preserve"><value>{0}분</value></data>
+  <data name="Monitor_Minutes" xml:space="preserve"><value>{0}분</value></data>
+  <data name="Monitor_MoveDown" xml:space="preserve"><value>{0} 아래로 이동</value></data>
+  <data name="Monitor_MoveEarlier" xml:space="preserve"><value>앞으로 이동</value></data>
+  <data name="Monitor_MoveLater" xml:space="preserve"><value>뒤로 이동</value></data>
+  <data name="Monitor_MoveUp" xml:space="preserve"><value>{0} 위로 이동</value></data>
+  <data name="Monitor_NameLeaveEmptyForTheUsual" xml:space="preserve"><value>이름(비워 두면 기본 이름):</value></data>
+  <data name="Monitor_NearlyFull" xml:space="preserve"><value>, 공간 부족</value></data>
+  <data name="Monitor_NetworkInfo" xml:space="preserve"><value>네트워크 정보</value></data>
+  <data name="Monitor_NoInternetConnection" xml:space="preserve"><value>인터넷 연결 없음</value></data>
+  <data name="Monitor_NoTiles" xml:space="preserve"><value>타일 없음</value></data>
+  <data name="Monitor_NotAvailableOnThisPC" xml:space="preserve"><value>이 PC에서는 사용할 수 없음</value></data>
+  <data name="Monitor_NotOnThisPC" xml:space="preserve"><value> (이 PC에 없음)</value></data>
+  <data name="Monitor_Of" xml:space="preserve"><value>{0}/{1}</value></data>
+  <data name="Monitor_OfUsed" xml:space="preserve"><value>{1} 중 {0:0}% 사용</value></data>
+  <data name="Monitor_Offline" xml:space="preserve"><value>{0}, 오프라인</value></data>
+  <data name="Monitor_OfflineLabel" xml:space="preserve"><value>오프라인</value></data>
+  <data name="Monitor_OnBattery" xml:space="preserve"><value>배터리 사용 중</value></data>
+  <data name="Monitor_OpenDetails" xml:space="preserve"><value>세부 정보 열기</value></data>
+  <data name="Monitor_Percent" xml:space="preserve"><value>{0}, {1:0}퍼센트, {2}</value></data>
+  <data name="Monitor_PercentAcrossCoresBusiestPercent" xml:space="preserve"><value>{0}, 코어 {2}개 평균 {1:0}퍼센트, 최고 {3:0}퍼센트</value></data>
+  <data name="Monitor_PercentLabel" xml:space="preserve"><value>{0}, {1:0}퍼센트</value></data>
+  <data name="Monitor_PercentUsed" xml:space="preserve"><value>{0}, {1:0}퍼센트 사용 중, {2}</value></data>
+  <data name="Monitor_PluggedIn" xml:space="preserve"><value>전원 연결됨</value></data>
+  <data name="Monitor_PressEnterToOpenMoreDetails" xml:space="preserve"><value>자세히 보려면 Enter 키를 누르세요</value></data>
+  <data name="Monitor_ProcessorUsage" xml:space="preserve"><value>CPU 사용률</value></data>
+  <data name="Monitor_Public" xml:space="preserve"><value>공용 {0}</value></data>
+  <data name="Monitor_PublicAddress" xml:space="preserve"><value>, 공용 주소 {0}</value></data>
+  <data name="Monitor_PutTheUsualTilesBackOn" xml:space="preserve"><value>“{0}”의 타일을 기본값으로 되돌리시겠습니까?
+
+이 시스템 모니터에서 직접 바꾼 타일 이름과 설정이 사라집니다.</value></data>
+  <data name="Monitor_RW" xml:space="preserve"><value>R {0} · W {1}</value></data>
+  <data name="Monitor_ReadAndWriteSpeedOfYour" xml:space="preserve"><value>드라이브의 읽기 및 쓰기 속도</value></data>
+  <data name="Monitor_ReadingWriting" xml:space="preserve"><value>{0}, 읽기 {1}, 쓰기 {2}</value></data>
+  <data name="Monitor_TransferRate" xml:space="preserve"><value>{0}, 받기 {1}, 보내기 {2}</value></data>
+  <data name="Monitor_Remove" xml:space="preserve"><value>{0} 제거</value></data>
+  <data name="Monitor_RemoveTile" xml:space="preserve"><value>타일 제거</value></data>
+  <data name="Monitor_Removed" xml:space="preserve"><value>제거됨: {0}</value></data>
+  <data name="Monitor_Rename" xml:space="preserve"><value>{0} 이름 바꾸기</value></data>
+  <data name="Monitor_RenameTile" xml:space="preserve"><value>타일 이름 바꾸기…</value></data>
+  <data name="Monitor_RenameTileLabel" xml:space="preserve"><value>타일 이름 바꾸기</value></data>
+  <data name="Monitor_ResetTiles" xml:space="preserve"><value>타일 초기화</value></data>
+  <data name="Monitor_Seconds" xml:space="preserve"><value>{0}초</value></data>
+  <data name="Monitor_ShowBar" xml:space="preserve"><value>막대 표시</value></data>
+  <data name="Monitor_ShowFor" xml:space="preserve"><value>{1} {0} 표시</value></data>
+  <data name="Monitor_ShowGraph" xml:space="preserve"><value>그래프 표시</value></data>
+  <data name="Monitor_ShowPublicIP" xml:space="preserve"><value>공용 IP 표시</value></data>
+  <data name="Monitor_ShowSpeedsInBits" xml:space="preserve"><value>속도를 비트 단위로 표시</value></data>
+  <data name="Monitor_TimeAndDate" xml:space="preserve"><value>시간 및 날짜</value></data>
+  <data name="Monitor_Unavailable" xml:space="preserve"><value>확인할 수 없음</value></data>
+  <data name="Monitor_Up" xml:space="preserve"><value>작동 시간 {0}</value></data>
+  <data name="Monitor_UsageOfEachProcessorCore" xml:space="preserve"><value>CPU 코어별 사용률</value></data>
+  <data name="Monitor_VeryHigh" xml:space="preserve"><value>, 매우 높음</value></data>
+  <data name="Monitor_VeryLow" xml:space="preserve"><value>, 매우 부족</value></data>
+  <data name="Monitor_WindowTitle" xml:space="preserve"><value>{0} 시스템 모니터</value></data>
+  <data name="Monitor_YouDontHaveASystemMonitor" xml:space="preserve"><value>아직 시스템 모니터가 없습니다. “새 시스템 모니터”를 선택하여 추가하세요.</value></data>
+  <data name="Portal_AnyTime" xml:space="preserve"><value>전체 기간</value></data>
+  <data name="Portal_ChangedWithin" xml:space="preserve"><value>수정한 날짜</value></data>
+  <data name="Portal_FileNames" xml:space="preserve"><value>파일 이름</value></data>
+  <data name="Portal_FilterPortal" xml:space="preserve"><value>포털 필터</value></data>
+  <data name="Portal_FilterThisPortal" xml:space="preserve"><value>이 포털 필터링</value></data>
+  <data name="Portal_ForExamplePdfDocxOrScreenshot" xml:space="preserve"><value>예: .pdf .docx, screenshot* 또는 invoice. 이름 필터를 설정하면 하위 폴더는 표시되지 않습니다.</value></data>
+  <data name="Portal_Last24Hours" xml:space="preserve"><value>지난 24시간</value></data>
+  <data name="Portal_Last30Days" xml:space="preserve"><value>지난 30일</value></data>
+  <data name="Portal_Last7Days" xml:space="preserve"><value>지난 7일</value></data>
+  <data name="Portal_Last90Days" xml:space="preserve"><value>지난 90일</value></data>
+  <data name="Portal_LastDays" xml:space="preserve"><value>지난 {0}일</value></data>
+  <data name="Portal_LastYear" xml:space="preserve"><value>지난 1년</value></data>
+  <data name="Portal_Save" xml:space="preserve"><value>저장</value></data>
+  <data name="Portal_ShowEverything" xml:space="preserve"><value>모두 표시</value></data>
+  <data name="Portal_ShowOnlySomeOfTheFolders" xml:space="preserve"><value>PDF만 또는 새 파일만 보는 것처럼 폴더 내용의 일부만 표시합니다. 모두 표시하려면 두 항목을 그대로 두세요.</value></data>
+  <data name="Portal_WindowTitle" xml:space="preserve"><value>{0} 폴더 포털</value></data>
+  <data name="Preview_CloseSpaceOrEsc" xml:space="preserve"><value>닫기(스페이스바 또는 Esc)</value></data>
+  <data name="Preview_File" xml:space="preserve"><value>{0} 파일</value></data>
+  <data name="Preview_FileLabel" xml:space="preserve"><value>파일</value></data>
+  <data name="Preview_FolderModified" xml:space="preserve"><value>폴더 · 수정한 날짜 {0:g} · {1}</value></data>
+  <data name="Preview_Modified" xml:space="preserve"><value>{0} · {1} · 수정한 날짜 {2:g} · {3}</value></data>
+  <data name="Preview_Next" xml:space="preserve"><value>다음(→)</value></data>
+  <data name="Preview_NoPreviewForThisKindOf" xml:space="preserve"><value>이 형식의 파일은 미리 볼 수 없습니다. 열려면 Enter 키를 누르세요.</value></data>
+  <data name="Preview_Open" xml:space="preserve"><value>열기</value></data>
+  <data name="Preview_OpenEnter" xml:space="preserve"><value>열기(Enter)</value></data>
+  <data name="Preview_PlayPause" xml:space="preserve"><value>재생/일시 중지</value></data>
+  <data name="Preview_PressEnterToOpenIt" xml:space="preserve"><value>열려면 Enter 키를 누르세요.</value></data>
+  <data name="Preview_PreviewShowsTheFirst256KB" xml:space="preserve"><value>
+
+…(처음 256KB만 미리 볼 수 있습니다)</value></data>
+  <data name="Preview_Previous" xml:space="preserve"><value>이전(←)</value></data>
+  <data name="Preview_Title" xml:space="preserve"><value>빠른 미리 보기</value></data>
+  <data name="Preview_WindowsItem" xml:space="preserve"><value>Windows 항목</value></data>
+  <data name="Profile_At" xml:space="preserve"><value>{0}</value></data>
+  <data name="Profile_AtOnWeekdays" xml:space="preserve"><value>평일 {0}</value></data>
+  <data name="Profile_DeleteTheProfileAndItsFence" xml:space="preserve"><value>“{0}” 프로필과 해당 펜스 배치를 삭제하시겠습니까?
+
+바탕 화면에서는 아무것도 삭제되지 않습니다.</value></data>
+  <data name="Profile_GoesToTheNextOne" xml:space="preserve"><value> ({0} 키를 누르면 다음 프로필로 전환)</value></data>
+  <data name="Profile_IsntATimeUse24Hour" xml:space="preserve"><value>시간 형식이 잘못되었습니다: “{0}”. 9:00 또는 17:30과 같이 24시간 형식으로 입력하세요.</value></data>
+  <data name="Profile_KeepSeveralFenceArrangementsLikeWork" xml:space="preserve"><value>업무용, 가정용처럼 여러 펜스 배치를 만들어 두고 전환합니다</value></data>
+  <data name="Profile_Main" xml:space="preserve"><value>기본</value></data>
+  <data name="Profile_MakeAProfile" xml:space="preserve"><value>프로필 만들기…</value></data>
+  <data name="Profile_Name" xml:space="preserve"><value>이름:</value></data>
+  <data name="Profile_NameYourCurrentFences" xml:space="preserve"><value>현재 펜스의 이름 지정</value></data>
+  <data name="Profile_NewProfile" xml:space="preserve"><value>새 프로필…</value></data>
+  <data name="Profile_NewProfileLabel" xml:space="preserve"><value>새 프로필</value></data>
+  <data name="Profile_Profile" xml:space="preserve"><value>프로필 {0}</value></data>
+  <data name="Profile_Profiles" xml:space="preserve"><value>프로필</value></data>
+  <data name="Profile_Rename" xml:space="preserve"><value>“{0}” 이름 바꾸기…</value></data>
+  <data name="Profile_RenameProfile" xml:space="preserve"><value>프로필 이름 바꾸기</value></data>
+  <data name="Profile_StartsAsACopyOfYour" xml:space="preserve"><value>“{0}” 프로필은 현재 펜스를 복사하여 만들어집니다. 원하는 대로 배치하세요. 펜스 배치는 프로필마다 따로 유지됩니다.</value></data>
+  <data name="Profile_SwitchAutomatically" xml:space="preserve"><value>자동으로 전환</value></data>
+  <data name="Profile_SwitchBetweenYourFenceArrangements" xml:space="preserve"><value>펜스 배치를 전환합니다</value></data>
+  <data name="Profile_SwitchToAutomatically" xml:space="preserve"><value>“{0}” 프로필로 자동 전환</value></data>
+  <data name="Profile_SwitchedToYourFences" xml:space="preserve"><value>“{0}” 펜스로 전환했습니다.</value></data>
+  <data name="Profile_Switches" xml:space="preserve"><value>{0}에 전환</value></data>
+  <data name="Profile_TheresAlreadyAProfileCalled" xml:space="preserve"><value>이름이 “{0}”인 프로필이 이미 있습니다.</value></data>
+  <data name="Profile_TimeOfDayEG9" xml:space="preserve"><value>시간(예: 9:00 또는 17:30, 비워 두면 전환 안 함)
+주말을 제외하려면 다음과 같이 입력: 9:00 weekdays</value></data>
+  <data name="Profile_Work" xml:space="preserve"><value>업무</value></data>
+  <data name="Rules_AddRule" xml:space="preserve"><value>＋  규칙 추가</value></data>
+  <data name="Rules_AnythingElse" xml:space="preserve"><value>그 외 모든 항목</value></data>
+  <data name="Rules_AppsAndAppShortcuts" xml:space="preserve"><value>앱 및 앱 바로 가기</value></data>
+  <data name="Rules_AutoOrganizeNewDesktopItemsUsing" xml:space="preserve"><value>이 규칙에 따라 새 바탕 화면 항목 자동 정리</value></data>
+  <data name="Rules_AutoOrganizeRules" xml:space="preserve"><value>자동 정리 규칙</value></data>
+  <data name="Rules_ChooseAnExistingFence" xml:space="preserve"><value>기존 펜스 선택</value></data>
+  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>일수(예: 30). 팁: 이미 있는 항목에도 적용하려면 “저장하고 지금 {0} 펜스 정리”를 사용하세요</value></data>
+  <data name="Rules_DeleteRule" xml:space="preserve"><value>규칙 삭제</value></data>
+  <data name="Rules_FenceToPutMatchingItemsIn" xml:space="preserve"><value>일치하는 항목을 넣을 펜스</value></data>
+  <data name="Rules_FileTypesEGPngJpg" xml:space="preserve"><value>파일 형식(예: .png .jpg .gif)</value></data>
+  <data name="Rules_FilesOfType" xml:space="preserve"><value>파일 형식…</value></data>
+  <data name="Rules_Folders" xml:space="preserve"><value>폴더</value></data>
+  <data name="Rules_LargerThanMB" xml:space="preserve"><value>다음보다 큰 파일(MB)…</value></data>
+  <data name="Rules_MoveDown" xml:space="preserve"><value>아래로 이동</value></data>
+  <data name="Rules_MoveUp" xml:space="preserve"><value>위로 이동</value></data>
+  <data name="Rules_NamesEGInvoiceScreenshotAnything" xml:space="preserve"><value>이름(예: invoice* screenshot*), *는 모든 문자를 나타냅니다</value></data>
+  <data name="Rules_NamesLike" xml:space="preserve"><value>이름 패턴…</value></data>
+  <data name="Rules_NeedsANumberOfDaysLike" xml:space="preserve"><value>일수(예: 30)를 입력하세요</value></data>
+  <data name="Rules_NeedsANumberOfDaysUp" xml:space="preserve"><value>일수를 {0} 이하로 입력하세요</value></data>
+  <data name="Rules_NeedsASizeInMBLike" xml:space="preserve"><value>크기를 MB 단위(예: 100)로 입력하세요</value></data>
+  <data name="Rules_NeedsASizeInMBUp" xml:space="preserve"><value>크기를 {0}MB 이하로 입력하세요</value></data>
+  <data name="Rules_NeedsAtLeastOneFileType" xml:space="preserve"><value>파일 형식(예: .png 또는 .pdf)을 하나 이상 입력하세요</value></data>
+  <data name="Rules_NeedsAtLeastOneNameLike" xml:space="preserve"><value>이름(예: invoice* 또는 screenshot*)을 하나 이상 입력하세요</value></data>
+  <data name="Rules_NoFencesYetTypeAName" xml:space="preserve"><value>(아직 펜스가 없습니다. 이름을 입력하세요)</value></data>
+  <data name="Rules_NotChangedInDays" xml:space="preserve"><value>변경되지 않은 기간(일)…</value></data>
+  <data name="Rules_ResetToDefaults" xml:space="preserve"><value>기본값으로 되돌리기</value></data>
+  <data name="Rules_Rule" xml:space="preserve"><value>규칙 {0}: {1}.</value></data>
+  <data name="Rules_RuleNeedsAFenceToPut" xml:space="preserve"><value>규칙 {0}: 항목을 넣을 펜스를 지정하세요.</value></data>
+  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>저장하고 지금 {0} 펜스 정리</value></data>
+  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>저장한 다음, 이미 {0} 펜스에 있는 항목을 이 규칙에 맞는 펜스로 옮깁니다</value></data>
+  <data name="Rules_SizeInMBEG100" xml:space="preserve"><value>크기(MB, 예: 100)</value></data>
+  <data name="Rules_WhatThisRuleMatches" xml:space="preserve"><value>이 규칙을 적용할 대상</value></data>
+  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>바탕 화면에 새 항목이 생기면 이 규칙에 따라 어느 펜스에 넣을지 정합니다. 위에서부터 차례로 확인하여 처음 일치하는 규칙을 적용하며, 일치하는 규칙이 없는 항목은 {0} 펜스로 갑니다. 아직 없는 펜스는 새로 만듭니다.</value></data>
+  <data name="Search_ChooseEnterOpenEscClose" xml:space="preserve"><value>↑↓ 선택 · Enter 열기 · Esc 닫기</value></data>
+  <data name="Search_NoMatches" xml:space="preserve"><value>일치하는 항목 없음</value></data>
+  <data name="Search_Title" xml:space="preserve"><value>펜스 검색</value></data>
+  <data name="Settings_AddATile" xml:space="preserve"><value>타일 추가</value></data>
+  <data name="Settings_AddTile" xml:space="preserve"><value>타일 추가  ▾</value></data>
+  <data name="Settings_AsksGitHubForNewVersionsAt" xml:space="preserve"><value>시작할 때와 하루에 한 번 GitHub에서 새 버전을 확인합니다.</value></data>
+  <data name="Settings_AutoOrganizeNewDesktopItems" xml:space="preserve"><value>새 바탕 화면 항목 자동 정리</value></data>
+  <data name="Settings_BringFencesInFrontOfWindows" xml:space="preserve"><value>펜스를 창 앞으로 가져오기</value></data>
+  <data name="Settings_CheckForUpdatesAutomatically" xml:space="preserve"><value>자동으로 업데이트 확인</value></data>
+  <data name="Settings_ChooseWhichFenceAppsFoldersAnd" xml:space="preserve"><value>앱, 폴더, 파일 형식별로 넣을 펜스를 선택합니다.</value></data>
+  <data name="Settings_ClickTheBoxThenPressThe" xml:space="preserve"><value>상자를 클릭한 다음 새 바로 가기 키를 누르세요.</value></data>
+  <data name="Settings_CurrentVersion" xml:space="preserve"><value>현재 버전</value></data>
+  <data name="Settings_DeleteAllFences" xml:space="preserve"><value>모든 펜스 삭제</value></data>
+  <data name="Settings_DeleteAllFencesEllipsis" xml:space="preserve"><value>모든 펜스 삭제…</value></data>
+  <data name="Settings_DeleteThisLayout" xml:space="preserve"><value>이 레이아웃 삭제</value></data>
+  <data name="Settings_DragTheWholeStack" xml:space="preserve"><value>스택 전체 끌기</value></data>
+  <data name="Settings_DraggingATitleBarMovesEvery" xml:space="preserve"><value>제목 표시줄을 끌면 스택의 모든 펜스가 함께 움직입니다. 하나만 옮기려면 Alt 키를 누른 채 끄세요. “스택의 펜스 함께 유지”를 켜야 작동합니다.</value></data>
+  <data name="Settings_EditRules" xml:space="preserve"><value>규칙 편집…</value></data>
+  <data name="Settings_Export" xml:space="preserve"><value>내보내기…</value></data>
+  <data name="Settings_ExportYourFencesAndRulesTo" xml:space="preserve"><value>펜스와 규칙을 파일로 내보낸 다음 다른 PC에서 가져오세요. 바탕 화면과 사용자 폴더의 항목은 새 PC에서도 찾아 줍니다.</value></data>
+  <data name="Settings_Fences" xml:space="preserve"><value>펜스</value></data>
+  <data name="Settings_FencesSnappedOneUnderAnotherForm" xml:space="preserve"><value>위아래로 맞붙은 펜스는 스택이 됩니다. 하나를 접으면 아래쪽 펜스가 위로 올라옵니다. 스택 전체를 옮기려면 Alt 키를 누른 채 제목 표시줄을 끄세요.</value></data>
+  <data name="Settings_GoBackToTheUsualTiles" xml:space="preserve"><value>기본 타일로 되돌립니다</value></data>
+  <data name="Settings_GraphLength" xml:space="preserve"><value>그래프 길이</value></data>
+  <data name="Settings_HideFileExtensions" xml:space="preserve"><value>파일 확장명 숨기기</value></data>
+  <data name="Settings_HoldAltWhileDraggingToMove" xml:space="preserve"><value>Alt 키를 누른 채 끌면 자유롭게 옮길 수 있습니다.</value></data>
+  <data name="Settings_HowMuchRecentHistoryTheGraphs" xml:space="preserve"><value>그래프에 표시할 최근 기록의 길이입니다.</value></data>
+  <data name="Settings_HowOftenMonitorsTakeNewReadings" xml:space="preserve"><value>시스템 모니터가 새 값을 측정하는 간격입니다. 간격이 길수록 전력을 조금 덜 사용합니다.</value></data>
+  <data name="Settings_Import" xml:space="preserve"><value>가져오기…</value></data>
+  <data name="Settings_KeepStackedFencesTogether" xml:space="preserve"><value>스택의 펜스 함께 유지</value></data>
+  <data name="Settings_Layouts" xml:space="preserve"><value>레이아웃</value></data>
+  <data name="Settings_LineFencesUpOnA20" xml:space="preserve"><value>펜스를 20픽셀 간격의 그리드에 맞춥니다.</value></data>
+  <data name="Settings_MonitorToEdit" xml:space="preserve"><value>편집할 시스템 모니터</value></data>
+  <data name="Settings_MoveToAnotherPC" xml:space="preserve"><value>다른 PC로 옮기기</value></data>
+  <data name="Settings_NetworkAndDiskSpeedsInMbps" xml:space="preserve"><value>네트워크 및 디스크 속도를 MB/s 대신 인터넷 요금제처럼 Mbps로 표시합니다.</value></data>
+  <data name="Settings_NetworkInfoTilesAlsoShowThe" xml:space="preserve"><value>네트워크 정보 타일에 인터넷에서 보이는 내 주소도 표시합니다. 이 주소를 알아내기 위해 Pickets가 Cloudflare의 icanhazip.com에 확인하며, 이 서비스에도 내 주소가 전달됩니다. 이 설정을 켤 때와 연결이 바뀔 때 확인하고, 그 외에는 많아야 15분에 한 번 확인합니다.</value></data>
+  <data name="Settings_NewFilesGoToAFence" xml:space="preserve"><value>새 파일을 규칙에 맞는 펜스에 넣습니다.</value></data>
+  <data name="Settings_NewSystemMonitor" xml:space="preserve"><value>새 시스템 모니터</value></data>
+  <data name="Settings_NextDesktopProfile" xml:space="preserve"><value>다음 바탕 화면 프로필</value></data>
+  <data name="Settings_NoSavedLayoutsYetPicketsAlso" xml:space="preserve"><value>아직 저장된 레이아웃이 없습니다. 크게 변경하기 전에는 Pickets가 자동으로도 저장합니다.</value></data>
+  <data name="Settings_OneOpenFencePerStack" xml:space="preserve"><value>스택마다 펜스 하나만 펼치기</value></data>
+  <data name="Settings_OpenFolder" xml:space="preserve"><value>폴더 열기</value></data>
+  <data name="Settings_OpenRolledUpFencesOnHover" xml:space="preserve"><value>마우스로 가리키면 접힌 펜스 열기</value></data>
+  <data name="Settings_OpeningAFenceInAStack" xml:space="preserve"><value>스택에서 펜스 하나를 펼치면 나머지는 접힙니다. “스택의 펜스 함께 유지”를 켜야 작동합니다.</value></data>
+  <data name="Settings_Organizing" xml:space="preserve"><value>정리</value></data>
+  <data name="Settings_PreviewsInsteadOfGenericFileIcons" xml:space="preserve"><value>일반 파일 아이콘 대신 미리 보기를 표시합니다.</value></data>
+  <data name="Settings_ReadingsThisPCCantGiveAre" xml:space="preserve"><value>이 PC에서 측정할 수 없는 값은 흐리게 표시됩니다. 시스템 모니터에서 타일을 마우스 오른쪽 단추로 클릭해도 됩니다.</value></data>
+  <data name="Settings_ReadingsTurnAmberThenRedWhen" xml:space="preserve"><value>CPU, GPU, 메모리 사용률이 높거나 드라이브가 거의 찼거나 배터리가 부족하면 값이 주황색으로, 더 심해지면 빨간색으로 바뀝니다.</value></data>
+  <data name="Settings_Reset" xml:space="preserve"><value>초기화</value></data>
+  <data name="Settings_RestTheMouseOnARolled" xml:space="preserve"><value>접힌 펜스에 마우스 포인터를 올리면 안을 들여다볼 수 있습니다.</value></data>
+  <data name="Settings_Rules" xml:space="preserve"><value>규칙</value></data>
+  <data name="Settings_SaveCurrentLayout" xml:space="preserve"><value>현재 레이아웃 저장…</value></data>
+  <data name="Settings_ShowBudgetInsteadOfBudgetXlsx" xml:space="preserve"><value>“예산.xlsx” 대신 “예산”으로 표시합니다.</value></data>
+  <data name="Settings_ShowPictureAndVideoThumbnails" xml:space="preserve"><value>사진 및 비디오 미리 보기 표시</value></data>
+  <data name="Settings_SnapToAGrid" xml:space="preserve"><value>그리드에 맞추기</value></data>
+  <data name="Settings_SnapToScreenEdgesAndOther" xml:space="preserve"><value>화면 가장자리와 다른 펜스에 맞추기</value></data>
+  <data name="Settings_StartOver" xml:space="preserve"><value>처음부터 다시 시작</value></data>
+  <data name="Settings_SwitchToYourNextSetOf" xml:space="preserve"><value>다음 프로필의 펜스로 전환합니다(프로필은 홈에 있습니다).</value></data>
+  <data name="Settings_SystemMonitor" xml:space="preserve"><value>시스템 모니터</value></data>
+  <data name="Settings_TheyWorkFromAnyAppEven" xml:space="preserve"><value>어떤 앱을 쓰고 있든, Pickets가 트레이에 있을 때도 작동합니다.</value></data>
+  <data name="Settings_Tiles" xml:space="preserve"><value>타일</value></data>
+  <data name="Settings_UpdateEvery" xml:space="preserve"><value>업데이트 간격</value></data>
+  <data name="Settings_Updates" xml:space="preserve"><value>업데이트</value></data>
+  <data name="Settings_UseCtrlAltShiftOrWin" xml:space="preserve"><value>Ctrl, Alt, Shift 또는 Win 키를 다른 키와 함께 사용하세요.</value></data>
+  <data name="Settings_UseGlobalShortcuts" xml:space="preserve"><value>전역 바로 가기 키 사용</value></data>
+  <data name="Settings_UseYourFencesWithoutMinimizingAnything" xml:space="preserve"><value>창을 최소화하지 않고 펜스를 사용합니다. 다른 창을 클릭하거나 Esc 키를 누르면 뒤로 돌아갑니다.</value></data>
+  <data name="Settings_WarningColors" xml:space="preserve"><value>경고 색</value></data>
+  <data name="Settings_YourNormalDesktopIconsComeBack" xml:space="preserve"><value>원래의 바탕 화면 아이콘이 다시 표시됩니다. 현재 레이아웃을 먼저 저장합니다.</value></data>
+  <data name="Shortcuts_AddedSystemShortcutS" xml:space="preserve"><value>시스템 바로 가기 {0}개를 추가했습니다.</value></data>
+  <data name="Shortcuts_CouldNotFindTheFolder" xml:space="preserve"><value>“{0}” 폴더를 찾을 수 없습니다.</value></data>
+  <data name="Shortcuts_TheSystemShortcutsCouldntBeAdded" xml:space="preserve"><value>시스템 바로 가기를 추가하지 못했습니다.
+
+</value></data>
+  <data name="Shortcuts_ThisFolderCantBeReachedSo" xml:space="preserve"><value>이 폴더에 액세스할 수 없어 바로 가기를 추가하지 않았습니다.</value></data>
+  <data name="Startup_AnotherCopyOfPicketsIsStuck" xml:space="preserve"><value>이미 실행 중인 Pickets가 응답하지 않습니다. 작업 관리자에서도 끝낼 수 없으면 Windows를 다시 시작한 후 Pickets를 다시 실행하세요.</value></data>
+  <data name="Startup_PicketsCouldntBringYourDesktopIcons" xml:space="preserve"><value>Pickets가 바탕 화면 아이콘을 자동으로 되돌리지 못했습니다.
+
+바탕 화면의 빈 곳을 마우스 오른쪽 단추로 클릭하고 보기 → 바탕 화면 아이콘 표시를 선택하세요.</value></data>
+  <data name="Startup_PicketsCouldntStartTheDetailsAre" xml:space="preserve"><value>Pickets를 시작하지 못했습니다. {0}
+
+자세한 내용은 오류 로그에 있습니다.
+{1}</value></data>
+  <data name="Startup_PicketsIsRunningWhileItRuns" xml:space="preserve"><value>Pickets가 실행 중입니다. 실행 중에는 바탕 화면 항목이 바탕 화면 아이콘 대신 펜스 안에 표시됩니다.
+
+원래의 바탕 화면으로 돌아가려면 트레이 아이콘에서 Pickets를 끝내세요.</value></data>
+  <data name="Startup_UnexpectedErrorUIThreadDetailsWere" xml:space="preserve"><value>예기치 않은 오류가 발생했습니다(UI 스레드). 자세한 내용을 로그에 기록했습니다.
+</value></data>
+  <data name="Startup_YourDesktopIconsAreBack" xml:space="preserve"><value>바탕 화면 아이콘이 다시 표시됩니다.</value></data>
+  <data name="Tray_CheckForUpdates" xml:space="preserve"><value>업데이트 확인…</value></data>
+  <data name="Tray_DeleteAllFences" xml:space="preserve"><value>모든 펜스 삭제…</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>끝내기</value></data>
+  <data name="Tray_HideAllFences" xml:space="preserve"><value>모든 펜스 숨기기</value></data>
+  <data name="Tray_NewFolderPortal" xml:space="preserve"><value>새 폴더 포털…</value></data>
+  <data name="Tray_NewSystemMonitor" xml:space="preserve"><value>새 시스템 모니터</value></data>
+  <data name="Tray_SearchFences" xml:space="preserve"><value>펜스 검색…</value></data>
+  <data name="Tray_ShowAllFences" xml:space="preserve"><value>모든 펜스 표시</value></data>
+  <data name="Tray_StillRunningDoubleClickTheTray" xml:space="preserve"><value>계속 실행 중입니다. 다시 열려면 트레이 아이콘을 두 번 클릭하세요.</value></data>
+  <data name="Tray_ToggleDesktopIcons" xml:space="preserve"><value>바탕 화면 아이콘 표시/숨기기</value></data>
+  <data name="Undo_NothingToUndo" xml:space="preserve"><value>실행 취소할 작업이 없습니다</value></data>
+  <data name="Undo_Undo" xml:space="preserve"><value>실행 취소: {0}</value></data>
+  <data name="Undo_Undone" xml:space="preserve"><value>실행 취소됨: {0}</value></data>
+  <data name="Updates_CheckNow" xml:space="preserve"><value>지금 확인</value></data>
+  <data name="Updates_DownloadingUpdate" xml:space="preserve"><value>업데이트 다운로드 중…</value></data>
+  <data name="Updates_InstallNow" xml:space="preserve"><value>지금 설치</value></data>
+  <data name="Updates_Install" xml:space="preserve"><value>설치하면 Pickets가 닫히고 업데이트된 후 다시 시작됩니다. 펜스는 그대로 유지됩니다.</value></data>
+  <data name="Updates_InstallForEveryone" xml:space="preserve"><value>설치하면 Pickets가 닫히고 업데이트된 후(Windows에서 권한을 요청합니다) 다시 시작됩니다. 펜스는 그대로 유지됩니다.</value></data>
+  <data name="Updates_Later" xml:space="preserve"><value>나중에</value></data>
+  <data name="Updates_NoReleaseNotes" xml:space="preserve"><value>릴리스 정보가 없습니다.</value></data>
+  <data name="Updates_NothingArrivedFromTheServerFor" xml:space="preserve"><value>60초 동안 서버에서 응답이 없었습니다.</value></data>
+  <data name="Updates_OpenDownloadPage" xml:space="preserve"><value>다운로드 페이지 열기</value></data>
+  <data name="Updates_PicketsIsAvailable" xml:space="preserve"><value>Pickets {0} 버전을 사용할 수 있습니다</value></data>
+  <data name="Updates_PicketsUpdate" xml:space="preserve"><value>Pickets 업데이트</value></data>
+  <data name="Updates_SkipThisVersion" xml:space="preserve"><value>이 버전 건너뛰기</value></data>
+  <data name="Updates_TheDownloadedUpdateDidntMatchIts" xml:space="preserve"><value>다운로드한 업데이트가 게시된 체크섬과 일치하지 않아 설치하지 않았습니다.</value></data>
+  <data name="Updates_TheUpdateCouldntBeDownloaded" xml:space="preserve"><value>업데이트를 다운로드하지 못했습니다. </value></data>
+  <data name="Updates_Portable" xml:space="preserve"><value>이 앱은 설치 프로그램으로 설치한 것이 아니므로 릴리스 페이지에서 새 버전을 다운로드하세요.</value></data>
+  <data name="Updates_NoInstaller" xml:space="preserve"><value>이 릴리스에는 사용 중인 앱에 맞는 설치 프로그램이 없으므로 릴리스 페이지에서 새 버전을 다운로드하세요.</value></data>
+  <data name="Updates_ThisReleaseHasNoInstallerForThisPC" xml:space="preserve"><value>이 릴리스에는 이 PC에 맞는 설치 프로그램이 없습니다.</value></data>
+  <data name="Updates_WhatsNew" xml:space="preserve"><value>새로운 기능</value></data>
+  <data name="Updates_YouHave" xml:space="preserve"><value>현재 버전은 {0}입니다. </value></data>
+  <data name="Welcome_DoubleClickAFencesTitle" xml:space="preserve"><value>펜스 제목 두 번 클릭:</value></data>
+  <data name="Welcome_HideAllFences" xml:space="preserve"><value>모든 펜스 숨기기</value></data>
+  <data name="Welcome_HidesOrShowsAllFences" xml:space="preserve"><value>모든 펜스를 숨기거나 표시합니다.</value></data>
+  <data name="Welcome_Manual" xml:space="preserve"><value>직접 설정하기</value></data>
+  <data name="Welcome_NothingChangesUntilYouSaySo" xml:space="preserve"><value>허락 없이는 아무것도 바뀌지 않습니다.</value></data>
+  <data name="Welcome_OnTheHomePageHidesOr" xml:space="preserve"><value>(홈의 단추): 펜스를 숨기거나 표시합니다.</value></data>
+  <data name="Welcome_OnTheHomePageSearchesEvery" xml:space="preserve"><value>(홈의 단추): 모든 펜스에서 검색합니다. </value></data>
+  <data name="Welcome_Organize" xml:space="preserve"><value>바탕 화면 정리 맡기기</value></data>
+  <data name="Welcome_RightDragOnEmptyDesktop" xml:space="preserve"><value>바탕 화면의 빈 곳을 마우스 오른쪽 단추로 끌기:</value></data>
+  <data name="Welcome_SearchesEveryFence" xml:space="preserve"><value>모든 펜스에서 검색합니다. </value></data>
+  <data name="Welcome_Title" xml:space="preserve"><value>Pickets에 오신 것을 환영합니다</value></data>
+  <data name="Welcome_ToDrawANewFenceThen" xml:space="preserve"><value>새 펜스를 그립니다. 그런 다음 항목을 끌어다 놓으세요. 왼쪽 단추로 끌면 여러 펜스에 걸쳐 항목을 선택할 수 있습니다.</value></data>
+  <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>펜스가 접힙니다. 마우스 포인터를 올리면 안을 들여다볼 수 있습니다. 색, 정렬 등을 바꾸려면 제목을 마우스 오른쪽 단추로 클릭하세요.</value></data>
+  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>빠르게 시작하고 싶으세요? Pickets가 바탕 화면을 Apps, Documents, System 펜스로 분류해 드립니다. 나중에 자유롭게 다시 배치할 수 있습니다.</value></data>
+  <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>바탕 화면을 펜스로 깔끔하게 정리하세요.</value></data>
+  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>펜스에 항목을 넣거나 Pickets에 정리를 맡기기 전까지 바탕 화면은 그대로입니다. 그 후에는 바탕 화면 항목이 펜스 안에 표시되며, 다른 펜스에 없는 항목은 {0} 펜스에 표시됩니다. 파일을 옮기거나 복사하지 않으며, Pickets를 끝내면 원래의 바탕 화면 아이콘이 다시 표시됩니다.</value></data>
+</root>

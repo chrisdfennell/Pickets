@@ -463,7 +463,7 @@
                     </DockPanel>
                     <Border Style="{StaticResource Hub.Card}">
                         <StackPanel>
-                            <TextBlock x:Name="NoLayoutsText" Margin="16,14" Foreground="{DynamicResource Hub.Muted}"
+                            <TextBlock x:Name="NoLayoutsText" Margin="16,14" TextWrapping="Wrap" Foreground="{DynamicResource Hub.Muted}"
                                        Text="{controls:Tr Settings_NoSavedLayoutsYetPicketsAlso}"/>
                             <ItemsControl x:Name="LayoutList">
                                 <ItemsControl.ItemTemplate>
@@ -483,7 +483,7 @@
                     </Border>
                     <Border Style="{StaticResource Hub.Card}" Margin="0,8,0,0">
                         <DockPanel Style="{StaticResource Hub.SettingRow}">
-                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="12,0,0,0">
                                 <Button Style="{StaticResource Hub.SecondaryButton}" Content="{controls:Tr Settings_Import}" Click="ImportLayout_Click"/>
                                 <Button Style="{StaticResource Hub.SecondaryButton}" Margin="8,0,0,0" Content="{controls:Tr Settings_Export}" Click="ExportLayout_Click"/>
                             </StackPanel>
@@ -514,7 +514,7 @@
                     <TextBlock Text="{controls:Tr Settings_StartOver}" Style="{StaticResource Hub.SectionTitle}" Margin="0,26,0,10"/>
                     <Border Style="{StaticResource Hub.Card}">
                         <DockPanel Style="{StaticResource Hub.SettingRow}">
-                            <Button DockPanel.Dock="Right" Style="{StaticResource Hub.DangerButton}" Content="{controls:Tr Settings_DeleteAllFencesEllipsis}" Click="DeleteAllFences_Click"/>
+                            <Button DockPanel.Dock="Right" Margin="12,0,0,0" Style="{StaticResource Hub.DangerButton}" Content="{controls:Tr Settings_DeleteAllFencesEllipsis}" Click="DeleteAllFences_Click"/>
                             <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="{controls:Tr Settings_DeleteAllFences}"/>
                                 <TextBlock Style="{StaticResource Hub.LocalizedRowText}" Text="{controls:Tr Settings_YourNormalDesktopIconsComeBack}"/></StackPanel>
                         </DockPanel>

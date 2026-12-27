@@ -1,0 +1,747 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language_Name" xml:space="preserve"><value>Français (France)</value></data>
+  <data name="Language_System" xml:space="preserve"><value>Langue du système</value></data>
+  <data name="Language_Label" xml:space="preserve"><value>Langue</value></data>
+  <data name="Language_Restart" xml:space="preserve"><value>Quittez Pickets puis rouvrez-le pour appliquer ce changement.</value></data>
+  <data name="Language_Choice" xml:space="preserve"><value>Langue, {0}</value></data>
+  <data name="Nav_Home" xml:space="preserve"><value>Accueil</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Paramètres</value></data>
+  <data name="Nav_About" xml:space="preserve"><value>À propos</value></data>
+  <data name="Nav_Hide" xml:space="preserve"><value>Masquer la fenêtre</value></data>
+  <data name="Nav_HideHint" xml:space="preserve"><value>Laisser Pickets actif dans la zone de notification</value></data>
+  <data name="Settings_Saved" xml:space="preserve"><value>Les modifications sont enregistrées automatiquement.</value></data>
+  <data name="Settings_General" xml:space="preserve"><value>Général</value></data>
+  <data name="Theme_Label" xml:space="preserve"><value>Thème</value></data>
+  <data name="Theme_Hint" xml:space="preserve"><value>Aspect clair ou sombre de cette fenêtre, des menus et des cadres. « Système » suit le réglage de Windows.</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Clair</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Sombre</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Système</value></data>
+  <data name="Startup_Label" xml:space="preserve"><value>Démarrer avec Windows</value></data>
+  <data name="Startup_Hint" xml:space="preserve"><value>Ouvrir Pickets à l’ouverture de votre session.</value></data>
+  <data name="Peek_Label" xml:space="preserve"><value>Double-cliquer sur le Bureau pour masquer les cadres</value></data>
+  <data name="Peek_Hint" xml:space="preserve"><value>Double-cliquez sur une zone vide du Bureau pour masquer ou afficher tous les cadres.</value></data>
+  <data name="Icons_Label" xml:space="preserve"><value>Double-cliquer sur le Bureau pour afficher ses icônes</value></data>
+  <data name="Icons_Hint" xml:space="preserve"><value>Affiche ou masque aussi les icônes du Bureau de Windows derrière les cadres.</value></data>
+  <data name="Tray_Restore" xml:space="preserve"><value>Restaurer Pickets</value></data>
+  <data name="App_Version" xml:space="preserve"><value>Version {0}</value></data>
+  <data name="About_AFreeOpenSourceAppThat" xml:space="preserve"><value>Une application gratuite et open source qui range votre Bureau Windows dans des cadres que vous déplacez et redimensionnez à volonté. Vos fichiers restent où ils sont : les cadres décident seulement où chaque élément s’affiche.</value></data>
+  <data name="About_ChristopherFennellMITLicenseNotAffiliated" xml:space="preserve"><value>© Christopher Fennell · Licence MIT · Sans lien avec Stardock ni approbation de sa part. « Fences » est une marque de son propriétaire respectif.</value></data>
+  <data name="About_CopyASummaryForABug" xml:space="preserve"><value>Copier un résumé pour un rapport de bogue : version, Windows, écrans, paramètres et erreurs récentes. Votre nom et ceux des cadres n’y figurent pas.</value></data>
+  <data name="About_CopyDiagnostics" xml:space="preserve"><value>Copier le diagnostic</value></data>
+  <data name="About_PrivacyPolicy" xml:space="preserve"><value>Politique de confidentialité</value></data>
+  <data name="About_ReportAProblem" xml:space="preserve"><value>Signaler un problème</value></data>
+  <data name="About_SourceCodeOnGitHub" xml:space="preserve"><value>Code source sur GitHub</value></data>
+  <data name="About_Website" xml:space="preserve"><value>Site web</value></data>
+  <data name="About_WelcomeTour" xml:space="preserve"><value>Visite guidée</value></data>
+  <data name="Command_Close" xml:space="preserve"><value>Fermer</value></data>
+  <data name="Command_Delete" xml:space="preserve"><value>Supprimer</value></data>
+  <data name="Command_DeleteFence" xml:space="preserve"><value>Supprimer le cadre</value></data>
+  <data name="Command_NewFence" xml:space="preserve"><value>Nouveau cadre</value></data>
+  <data name="Command_Rename" xml:space="preserve"><value>Renommer</value></data>
+  <data name="Command_Restore" xml:space="preserve"><value>Restaurer</value></data>
+  <data name="Command_Search" xml:space="preserve"><value>Rechercher dans les cadres…</value></data>
+  <data name="Command_Undo" xml:space="preserve"><value>Annuler</value></data>
+  <data name="Count_Fences" xml:space="preserve"><value>{0} cadres</value></data>
+  <data name="Count_Files" xml:space="preserve"><value>{0} fichiers</value></data>
+  <data name="Count_Items" xml:space="preserve"><value>{0} éléments</value></data>
+  <data name="Count_OneFence" xml:space="preserve"><value>1 cadre</value></data>
+  <data name="Count_OneItem" xml:space="preserve"><value>1 élément</value></data>
+  <data name="Count_Selected" xml:space="preserve"><value>les {0} éléments sélectionnés</value></data>
+  <data name="Desktop_ControlPanel" xml:space="preserve"><value>Panneau de configuration</value></data>
+  <data name="Desktop_CreateFenceHere" xml:space="preserve"><value>Créer un cadre ici</value></data>
+  <data name="Desktop_CreateFolderPortalHere" xml:space="preserve"><value>Créer un portail de dossier ici…</value></data>
+  <data name="Desktop_CreateSystemMonitorHere" xml:space="preserve"><value>Créer un moniteur système ici</value></data>
+  <data name="Desktop_Label" xml:space="preserve"><value>Bureau</value></data>
+  <data name="Desktop_Network" xml:space="preserve"><value>Réseau</value></data>
+  <data name="Desktop_RecycleBin" xml:space="preserve"><value>Corbeille</value></data>
+  <data name="Desktop_ThisPC" xml:space="preserve"><value>Ce PC</value></data>
+  <data name="Desktop_UsersFiles" xml:space="preserve"><value>Fichiers de l’utilisateur</value></data>
+  <data name="Dialog_Cancel" xml:space="preserve"><value>Annuler</value></data>
+  <data name="Dialog_No" xml:space="preserve"><value>Non</value></data>
+  <data name="Dialog_OK" xml:space="preserve"><value>OK</value></data>
+  <data name="Dialog_Yes" xml:space="preserve"><value>Oui</value></data>
+  <data name="Fence_ANameCantContainAnyOf" xml:space="preserve"><value>Un nom ne peut contenir aucun de ces caractères :
+\ / : * ? " &lt; &gt; |</value></data>
+  <data name="Fence_AddRemoveRenameAndReorderTiles" xml:space="preserve"><value>Ajouter, retirer, renommer et réorganiser les vignettes dans les Paramètres</value></data>
+  <data name="Fence_AddSystemShortcuts" xml:space="preserve"><value>Ajouter des raccourcis système</value></data>
+  <data name="Fence_AddTab" xml:space="preserve"><value>Ajouter un onglet</value></data>
+  <data name="Fence_AddTabEllipsis" xml:space="preserve"><value>Ajouter un onglet…</value></data>
+  <data name="Fence_AddTabLabel" xml:space="preserve"><value>Ajouter un onglet</value></data>
+  <data name="Fence_AddedSystemItemsToThisFence" xml:space="preserve"><value>Les éléments système ont été ajoutés à ce cadre.</value></data>
+  <data name="Fence_Amber" xml:space="preserve"><value>Ambre</value></data>
+  <data name="Fence_AndMore" xml:space="preserve"><value>
+…et {0} de plus</value></data>
+  <data name="Fence_Back" xml:space="preserve"><value>Retour</value></data>
+  <data name="Fence_BackBackspace" xml:space="preserve"><value>Retour (Retour arrière)</value></data>
+  <data name="Fence_Background" xml:space="preserve"><value>Arrière-plan</value></data>
+  <data name="Fence_Blue" xml:space="preserve"><value>Bleu</value></data>
+  <data name="Fence_ChangeFolder" xml:space="preserve"><value>Changer de dossier…</value></data>
+  <data name="Fence_ChooseABackgroundPictureOrVideo" xml:space="preserve"><value>Choisir une image ou une vidéo d’arrière-plan</value></data>
+  <data name="Fence_ChooseImageOrVideo" xml:space="preserve"><value>Choisir une image ou une vidéo…</value></data>
+  <data name="Fence_ChooseTheFolderThisPortalShows" xml:space="preserve"><value>Choisir le dossier affiché par ce portail</value></data>
+  <data name="Fence_ClickToShowDropTilesHere" xml:space="preserve"><value>Cliquez pour afficher · déposez des éléments ici pour les mettre dans cet onglet · clic droit pour les options</value></data>
+  <data name="Fence_Close" xml:space="preserve"><value>Fermer le cadre</value></data>
+  <data name="Fence_CloseAll" xml:space="preserve"><value>Tout fermer</value></data>
+  <data name="Fence_CloseAllIn" xml:space="preserve"><value>Tout fermer dans « {0} »</value></data>
+  <data name="Fence_CloseApps" xml:space="preserve"><value>Fermer {0} ?
+
+{1}
+
+Les applications dont le travail n’est pas enregistré vous proposeront d’abord de l’enregistrer.</value></data>
+  <data name="Fence_CloseFence" xml:space="preserve"><value>Fermer le cadre</value></data>
+  <data name="Fence_CloseFenceReopenItFromThe" xml:space="preserve"><value>Fermer le cadre (à rouvrir depuis la fenêtre de Pickets)</value></data>
+  <data name="Fence_CloseTheRunningAppsThisFence" xml:space="preserve"><value>Fermer les applications en cours lancées par ce cadre (ou cet onglet). Chacune propose toujours d’enregistrer votre travail</value></data>
+  <data name="Fence_Closed" xml:space="preserve"><value> (fermé)</value></data>
+  <data name="Fence_CollapseExpand" xml:space="preserve"><value>Replier / Déplier</value></data>
+  <data name="Fence_Color" xml:space="preserve"><value>Couleur</value></data>
+  <data name="Fence_CreateAShortcutOnTheDesktop" xml:space="preserve"><value>Créer un raccourci sur le Bureau</value></data>
+  <data name="Fence_Custom" xml:space="preserve"><value>Personnalisée…</value></data>
+  <data name="Fence_Darken" xml:space="preserve"><value>Assombrir</value></data>
+  <data name="Fence_DarkenLight" xml:space="preserve"><value>Léger</value></data>
+  <data name="Fence_DateModified" xml:space="preserve"><value>Date de modification</value></data>
+  <data name="Fence_Default" xml:space="preserve"><value>Par défaut</value></data>
+  <data name="Fence_DeleteFence" xml:space="preserve"><value>Supprimer le cadre…</value></data>
+  <data name="Fence_DeleteRecycleBin" xml:space="preserve"><value>Supprimer (Corbeille)</value></data>
+  <data name="Fence_DeleteTab" xml:space="preserve"><value>Supprimer l’onglet « {0} »</value></data>
+  <data name="Fence_DeleteTabItemsMoveToThe" xml:space="preserve"><value>Supprimer l’onglet (son contenu passe dans le premier)</value></data>
+  <data name="Fence_DeleteTabLabel" xml:space="preserve"><value>Supprimer l’onglet</value></data>
+  <data name="Fence_DeleteTheTabItsItemsMove" xml:space="preserve"><value>Supprimer l’onglet « {0} » ?
+
+Ses éléments passent dans l’onglet « {1} ». Rien n’est supprimé de votre Bureau.</value></data>
+  <data name="Fence_DragItemsHere" xml:space="preserve"><value>Faites glisser des éléments ici</value></data>
+  <data name="Fence_EditManageFenceRenameSortDelete" xml:space="preserve"><value>Gérer le cadre (renommer, trier, supprimer…)</value></data>
+  <data name="Fence_EnterANewNameForThis" xml:space="preserve"><value>Nouveau nom de ce cadre :</value></data>
+  <data name="Fence_ExtraLarge" xml:space="preserve"><value>Très grand</value></data>
+  <data name="Fence_FillCropToCover" xml:space="preserve"><value>Remplir (rogner)</value></data>
+  <data name="Fence_Filter" xml:space="preserve"><value>Filtrer…</value></data>
+  <data name="Fence_Fit" xml:space="preserve"><value>Ajustement</value></data>
+  <data name="Fence_FitShowAll" xml:space="preserve"><value>Ajuster (tout afficher)</value></data>
+  <data name="Fence_FitToContents" xml:space="preserve"><value>Ajuster au contenu</value></data>
+  <data name="Fence_FoldersCantBeMovedOntoThe" xml:space="preserve"><value>Impossible de déplacer un dossier sur le Bureau : utilisez « Créer un raccourci »</value></data>
+  <data name="Fence_FrostedGlass" xml:space="preserve"><value>Verre dépoli</value></data>
+  <data name="Fence_Glass20" xml:space="preserve"><value>Verre (20 %)</value></data>
+  <data name="Fence_Green" xml:space="preserve"><value>Vert</value></data>
+  <data name="Fence_GrowAndShrinkWithTheItems" xml:space="preserve"><value>La hauteur suit le nombre d’éléments. La modifier à la main désactive cette option</value></data>
+  <data name="Fence_High60" xml:space="preserve"><value>Élevée (60 %)</value></data>
+  <data name="Fence_IconSize" xml:space="preserve"><value>Taille des icônes</value></data>
+  <data name="Fence_Icons" xml:space="preserve"><value>Icônes</value></data>
+  <data name="Fence_InvalidName" xml:space="preserve"><value>Nom non valide</value></data>
+  <data name="Fence_Invisible0" xml:space="preserve"><value>Invisible (0 %)</value></data>
+  <data name="Fence_KeepFittedToContents" xml:space="preserve"><value>Toujours ajuster au contenu</value></data>
+  <data name="Fence_Large" xml:space="preserve"><value>Grand</value></data>
+  <data name="Fence_List" xml:space="preserve"><value>Liste</value></data>
+  <data name="Fence_LockPositionAndSize" xml:space="preserve"><value>Verrouiller la position et la taille</value></data>
+  <data name="Fence_LockedCantBeMovedOrResized" xml:space="preserve"><value>Verrouillé : ni déplacement ni redimensionnement</value></data>
+  <data name="Fence_Manual" xml:space="preserve"><value>Manuel</value></data>
+  <data name="Fence_Medium" xml:space="preserve"><value>Moyen</value></data>
+  <data name="Fence_Medium75" xml:space="preserve"><value>Moyenne (75 %)</value></data>
+  <data name="Fence_Menu" xml:space="preserve"><value>Menu du cadre</value></data>
+  <data name="Fence_MoveOneTo" xml:space="preserve"><value>Déplacer 1 élément vers {0}</value></data>
+  <data name="Fence_MoveItemsTo" xml:space="preserve"><value>Déplacer {0} éléments vers {1}</value></data>
+  <data name="Fence_MoveToFence" xml:space="preserve"><value>Déplacer vers un cadre…</value></data>
+  <data name="Fence_MoveToNewFence" xml:space="preserve"><value>Déplacer vers un nouveau cadre</value></data>
+  <data name="Fence_MoveToTheDesktop" xml:space="preserve"><value>Déplacer {0} vers le Bureau</value></data>
+  <data name="Fence_MoveToTheRecycleBinThis" xml:space="preserve"><value>Placer {0} dans la Corbeille ?
+
+Les fichiers ou dossiers eux-mêmes sont supprimés de votre ordinateur, pas seulement du cadre.</value></data>
+  <data name="Fence_MuteVideoSound" xml:space="preserve"><value>Couper le son de la vidéo</value></data>
+  <data name="Fence_Name" xml:space="preserve"><value>Nom</value></data>
+  <data name="Fence_NameForTheNewTab" xml:space="preserve"><value>Nom du nouvel onglet :</value></data>
+  <data name="Fence_NewFence" xml:space="preserve"><value>Nouveau cadre…</value></data>
+  <data name="Fence_NewName" xml:space="preserve"><value>Nouveau nom :</value></data>
+  <data name="Fence_NewNameForThisTab" xml:space="preserve"><value>Nouveau nom de cet onglet :</value></data>
+  <data name="Fence_None" xml:space="preserve"><value>Aucun</value></data>
+  <data name="Fence_NoneOfTheAppsInThis" xml:space="preserve"><value>Aucune application de ce cadre n’est en cours d’exécution.</value></data>
+  <data name="Fence_Normal" xml:space="preserve"><value>Normal</value></data>
+  <data name="Fence_NothingMatchesTheFilter" xml:space="preserve"><value>Rien ne correspond au filtre</value></data>
+  <data name="Fence_OneRowPerItemWithIts" xml:space="preserve"><value>Une ligne par élément, avec sa taille et sa date</value></data>
+  <data name="Fence_Opaque" xml:space="preserve"><value>Opaque</value></data>
+  <data name="Fence_OpenAll" xml:space="preserve"><value>Tout ouvrir</value></data>
+  <data name="Fence_OpenAllIn" xml:space="preserve"><value>Tout ouvrir dans « {0} »</value></data>
+  <data name="Fence_OpenAllItems" xml:space="preserve"><value>Ouvrir les {0} éléments ?</value></data>
+  <data name="Fence_OpenEveryItemInThisFence" xml:space="preserve"><value>Ouvrir d’un coup tous les éléments de ce cadre (ou de cet onglet)</value></data>
+  <data name="Fence_OpenFileLocation" xml:space="preserve"><value>Ouvrir l’emplacement du fichier</value></data>
+  <data name="Fence_OpenFolder" xml:space="preserve"><value>Ouvrir le dossier</value></data>
+  <data name="Fence_Opened" xml:space="preserve"><value>Déplié</value></data>
+  <data name="Fence_PickWhatToShowFenceMenu" xml:space="preserve"><value>Choisissez quoi afficher : menu du cadre → Ajouter une vignette</value></data>
+  <data name="Fence_PicturesAndVideosJpgJpegPng" xml:space="preserve"><value>Images et vidéos|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.webp;*.tif;*.tiff;*.mp4;*.m4v;*.mov;*.wmv;*.avi;*.mkv;*.webm|Images|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.webp;*.tif;*.tiff|Vidéos|*.mp4;*.m4v;*.mov;*.wmv;*.avi;*.mkv;*.webm</value></data>
+  <data name="Fence_Pink" xml:space="preserve"><value>Rose</value></data>
+  <data name="Fence_Purple" xml:space="preserve"><value>Violet</value></data>
+  <data name="Fence_QuickLookSpace" xml:space="preserve"><value>Aperçu rapide	Espace</value></data>
+  <data name="Fence_RearrangeItems" xml:space="preserve"><value>Réorganiser les éléments</value></data>
+  <data name="Fence_Red" xml:space="preserve"><value>Rouge</value></data>
+  <data name="Fence_RemoveBackground" xml:space="preserve"><value>Retirer l’arrière-plan</value></data>
+  <data name="Fence_RemoveFromFence" xml:space="preserve"><value>Retirer du cadre</value></data>
+  <data name="Fence_Rename" xml:space="preserve"><value>Renommer le cadre</value></data>
+  <data name="Fence_RenameEllipsis" xml:space="preserve"><value>Renommer…</value></data>
+  <data name="Fence_RenameTab" xml:space="preserve"><value>Renommer l’onglet</value></data>
+  <data name="Fence_RenameTabEllipsis" xml:space="preserve"><value>Renommer l’onglet…</value></data>
+  <data name="Fence_RenameTabLabel" xml:space="preserve"><value>Renommer l’onglet</value></data>
+  <data name="Fence_ResizeTheFenceSoAllIts" xml:space="preserve"><value>Redimensionner le cadre pour voir tout son contenu sans défilement</value></data>
+  <data name="Fence_RollUpOrOpen" xml:space="preserve"><value>Replier ou déplier</value></data>
+  <data name="Fence_RolledUp" xml:space="preserve"><value>Replié, {0}</value></data>
+  <data name="Fence_ShowInThisPortal" xml:space="preserve"><value>Afficher « {0} » dans ce portail</value></data>
+  <data name="Fence_Showing" xml:space="preserve"><value>{0}
+Affichage : {1}</value></data>
+  <data name="Fence_Size" xml:space="preserve"><value>Taille</value></data>
+  <data name="Fence_Slight90" xml:space="preserve"><value>Légère (90 %)</value></data>
+  <data name="Fence_Small" xml:space="preserve"><value>Petit</value></data>
+  <data name="Fence_SortBy" xml:space="preserve"><value>Trier par</value></data>
+  <data name="Fence_Stretch" xml:space="preserve"><value>Étirer</value></data>
+  <data name="Fence_Strong" xml:space="preserve"><value>Fort</value></data>
+  <data name="Fence_Tab" xml:space="preserve"><value>Onglet {0}</value></data>
+  <data name="Fence_TabOf" xml:space="preserve"><value>Onglet {0}, {1} sur {2}, </value></data>
+  <data name="Fence_Teal" xml:space="preserve"><value>Bleu canard</value></data>
+  <data name="Fence_ThatFileCouldntBeUsedAs" xml:space="preserve"><value>Impossible d’utiliser ce fichier comme arrière-plan.</value></data>
+  <data name="Fence_ThatNameContainsInvalidCharactersFor" xml:space="preserve"><value>Ce nom contient des caractères non autorisés pour un dossier. Choisissez-en un autre.</value></data>
+  <data name="Fence_TheItemCouldntBeRenamed" xml:space="preserve"><value>Impossible de renommer l’élément :
+</value></data>
+  <data name="Fence_TheSelectedItem" xml:space="preserve"><value>l’élément sélectionné</value></data>
+  <data name="Fence_TheresAlreadyAnItemCalledThere" xml:space="preserve"><value>Un élément nommé « {0} » s’y trouve déjà.</value></data>
+  <data name="Fence_TheseApps" xml:space="preserve"><value>ces {0} applications</value></data>
+  <data name="Fence_DeleteFailed" xml:space="preserve"><value>Impossible de supprimer ces éléments (ils sont peut-être en cours d’utilisation, des droits d’administrateur sont nécessaires ou la suppression a été annulée) :
+
+{0}</value></data>
+  <data name="Fence_ThisFence" xml:space="preserve"><value>Ce cadre › {0}</value></data>
+  <data name="Fence_ThisFolderCantBeReachedIt" xml:space="preserve"><value>Ce dossier est inaccessible :
+{0}
+
+Il réapparaîtra de lui-même dès que le lecteur sera connecté (ou le dossier de retour).</value></data>
+  <data name="Fence_ThisFolderIsEmpty" xml:space="preserve"><value>Ce dossier est vide</value></data>
+  <data name="Fence_TileSize" xml:space="preserve"><value>Taille des vignettes</value></data>
+  <data name="Fence_TitleSize" xml:space="preserve"><value>Taille du titre</value></data>
+  <data name="Fence_ToOnlyTakeItemsOutOf" xml:space="preserve"><value>
+
+Pour simplement sortir des éléments d’un cadre, faites plutôt un clic droit et choisissez « Retirer du cadre ».</value></data>
+  <data name="Fence_Transparency" xml:space="preserve"><value>Transparence</value></data>
+  <data name="Fence_Type" xml:space="preserve"><value>Type</value></data>
+  <data name="Fence_Unavailable" xml:space="preserve"><value> (indisponible)</value></data>
+  <data name="Fence_VeryHigh40" xml:space="preserve"><value>Très élevée (40 %)</value></data>
+  <data name="Fence_View" xml:space="preserve"><value>Affichage</value></data>
+  <data name="Fence_WindowTitle" xml:space="preserve"><value>Cadre {0}</value></data>
+  <data name="Home_AFenceOfWhatYouOpened" xml:space="preserve"><value>Un cadre avec ce que vous avez ouvert récemment</value></data>
+  <data name="Home_ALiveViewOfAnyFolder" xml:space="preserve"><value>Le contenu d’un dossier, en direct</value></data>
+  <data name="Home_AnEmptyFenceAtYourMouse" xml:space="preserve"><value>Un cadre vide sous le pointeur de la souris</value></data>
+  <data name="Home_AutoImportDesktop" xml:space="preserve"><value>Importer le Bureau</value></data>
+  <data name="Home_DeleteFence" xml:space="preserve"><value>Supprimer le cadre…</value></data>
+  <data name="Home_FindAnyItem" xml:space="preserve"><value>Trouver un élément</value></data>
+  <data name="Home_LiveCPUGPUMemoryNetworkAnd" xml:space="preserve"><value>Processeur, GPU, mémoire, réseau et plus, en direct</value></data>
+  <data name="Home_LocateOnScreen" xml:space="preserve"><value>Repérer à l’écran</value></data>
+  <data name="Home_NewFence" xml:space="preserve"><value>Nouveau cadre</value></data>
+  <data name="Home_NewFolderPortal" xml:space="preserve"><value>Nouveau portail de dossier</value></data>
+  <data name="Home_QuitPickets" xml:space="preserve"><value>Quitter Pickets</value></data>
+  <data name="Home_RecentFiles" xml:space="preserve"><value>Fichiers récents</value></data>
+  <data name="Home_RightDragOnEmptyDesktopTo" xml:space="preserve"><value>faites glisser avec le bouton droit sur une zone vide du Bureau pour dessiner un cadre · double-cliquez sur un titre pour replier le cadre · clic droit sur un titre pour les couleurs, les arrière-plans et plus encore.</value></data>
+  <data name="Home_ShowDesktopIcons" xml:space="preserve"><value>Afficher les icônes du Bureau</value></data>
+  <data name="Home_ShowOrHideWindowsOwnDesktop" xml:space="preserve"><value>Afficher ou masquer les icônes du Bureau de Windows derrière les cadres</value></data>
+  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Trier dans Apps, Documents et System</value></data>
+  <data name="Home_Tips" xml:space="preserve"><value>Astuces :</value></data>
+  <data name="Home_YourFences" xml:space="preserve"><value>Vos cadres</value></data>
+  <data name="Hotkey_IsAlreadyUsedFor" xml:space="preserve"><value>{0} sert déjà pour « {1} ».</value></data>
+  <data name="Hub_ClosePickets" xml:space="preserve"><value>Fermer Pickets</value></data>
+  <data name="Hub_Closed" xml:space="preserve"><value> · fermés : {0}</value></data>
+  <data name="Hub_ClosedLabel" xml:space="preserve"><value>Fermé</value></data>
+  <data name="Hub_DeleteTheSavedLayout" xml:space="preserve"><value>Supprimer la disposition enregistrée « {0} » ?</value></data>
+  <data name="Hub_DesktopItems" xml:space="preserve"><value> · éléments du Bureau : {0}</value></data>
+  <data name="Hub_DiagnosticsCopiedPasteThemIntoYour" xml:space="preserve"><value>Diagnostic copié. Collez-le dans votre rapport de bogue.
+
+Votre nom d’utilisateur et le nom du PC sont remplacés, et les noms des cadres et des fichiers n’y figurent pas, mais jetez-y un œil avant de le partager.</value></data>
+  <data name="Hub_ExportYourPicketsLayout" xml:space="preserve"><value>Exporter votre disposition Pickets</value></data>
+  <data name="Hub_FindAnyItem" xml:space="preserve"><value>Trouver un élément ({0})</value></data>
+  <data name="Hub_FindAnyItemInAnyFence" xml:space="preserve"><value>Trouver un élément dans n’importe quel cadre</value></data>
+  <data name="Hub_FolderPortal" xml:space="preserve"><value>Portail de dossier · {0} · {1}</value></data>
+  <data name="Hub_Hidden" xml:space="preserve"><value>Masqué</value></data>
+  <data name="Hub_ImportAPicketsLayout" xml:space="preserve"><value>Importer une disposition Pickets</value></data>
+  <data name="Hub_ImportLayout" xml:space="preserve"><value>Importer une disposition</value></data>
+  <data name="Hub_Maximize" xml:space="preserve"><value>Agrandir</value></data>
+  <data name="Hub_MinimizePicketsToTheTrayOr" xml:space="preserve"><value>Réduire Pickets dans la zone de notification ou le quitter ?
+
+Vos cadres ne restent sur le Bureau que tant que Pickets est actif.</value></data>
+  <data name="Hub_MinimizeToTray" xml:space="preserve"><value>Réduire dans la zone de notification</value></data>
+  <data name="Hub_PickADifferentShortcut" xml:space="preserve"><value> Choisissez un autre raccourci.</value></data>
+  <data name="Hub_PicketsLayout" xml:space="preserve"><value>Disposition Pickets {0:yyyy-MM-dd}</value></data>
+  <data name="Hub_PicketsLayoutJson" xml:space="preserve"><value>Disposition Pickets|*.json</value></data>
+  <data name="Hub_PicketsLayoutJsonAllFiles" xml:space="preserve"><value>Disposition Pickets|*.json|Tous les fichiers|*.*</value></data>
+  <data name="Hub_PressAShortcut" xml:space="preserve"><value>Appuyez sur un raccourci…</value></data>
+  <data name="Hub_RolledUp" xml:space="preserve"><value>Replié</value></data>
+  <data name="Hub_Sandbox" xml:space="preserve"><value> · sandbox</value></data>
+  <data name="Hub_ShowAllFences" xml:space="preserve"><value>Afficher tous les cadres</value></data>
+  <data name="Hub_Shown" xml:space="preserve"><value>Affiché</value></data>
+  <data name="Hub_SystemMonitor" xml:space="preserve"><value>Moniteur système · </value></data>
+  <data name="Hub_Tabs" xml:space="preserve"><value>{0} · {1} onglets</value></data>
+  <data name="Hub_ThatFileCouldntBeImported" xml:space="preserve"><value>Impossible d’importer ce fichier :
+</value></data>
+  <data name="Hub_TheDiagnosticsCouldntBeCopied" xml:space="preserve"><value>Impossible de copier le diagnostic :
+</value></data>
+  <data name="Hub_TheLayoutCouldntBeExported" xml:space="preserve"><value>Impossible d’exporter la disposition :
+</value></data>
+  <data name="Hub_KeepNetworkPortals" xml:space="preserve"><value>Cette disposition contient des portails vers des dossiers d’autres ordinateurs :
+
+{0}
+
+Les ouvrir établit une connexion à ces ordinateurs. Ne les conservez que si vous les connaissez.
+
+Conserver ces portails ?</value></data>
+  <data name="Import_Summary" xml:space="preserve"><value>Importation automatique terminée.
+
+Applications : {0}
+Documents : {1}
+Système : {2}</value></data>
+  <data name="Input_Input" xml:space="preserve"><value>Saisie</value></data>
+  <data name="Item_1Byte" xml:space="preserve"><value>1 octet</value></data>
+  <data name="Item_Bytes" xml:space="preserve"><value>{0:N0} octets</value></data>
+  <data name="Keyboard_ALetterOrNumber" xml:space="preserve"><value>Une lettre ou un chiffre</value></data>
+  <data name="Keyboard_AltWhileDragging" xml:space="preserve"><value>Alt pendant le glissement</value></data>
+  <data name="Keyboard_Anywhere" xml:space="preserve"><value>Partout</value></data>
+  <data name="Keyboard_ArrowKeysHomeEnd" xml:space="preserve"><value>Flèches, Origine, Fin</value></data>
+  <data name="Keyboard_BackspaceAltLeft" xml:space="preserve"><value>Retour arrière, Alt+Gauche</value></data>
+  <data name="Keyboard_BiggerOrSmallerIcons" xml:space="preserve"><value>Agrandir ou réduire les icônes</value></data>
+  <data name="Keyboard_BringFencesInFrontOfYour" xml:space="preserve"><value>Mettre les cadres devant vos fenêtres (Échap ou un clic ailleurs les renvoie derrière)</value></data>
+  <data name="Keyboard_ClearTheSelection" xml:space="preserve"><value>Annuler la sélection</value></data>
+  <data name="Keyboard_CloseThePreview" xml:space="preserve"><value>Fermer l’aperçu</value></data>
+  <data name="Keyboard_CtrlDoubleClick" xml:space="preserve"><value>Ctrl+double-clic</value></data>
+  <data name="Keyboard_CtrlMouseWheel" xml:space="preserve"><value>Ctrl + molette de la souris</value></data>
+  <data name="Keyboard_DoubleClickAMonitorTile" xml:space="preserve"><value>Double-clic sur une vignette du moniteur</value></data>
+  <data name="Keyboard_DoubleClickATitle" xml:space="preserve"><value>Double-clic sur un titre</value></data>
+  <data name="Keyboard_DragATitle" xml:space="preserve"><value>Faire glisser un titre</value></data>
+  <data name="Keyboard_DragOnTheDesktop" xml:space="preserve"><value>Faire glisser sur le Bureau</value></data>
+  <data name="Keyboard_EscSpace" xml:space="preserve"><value>Échap, Espace</value></data>
+  <data name="Keyboard_F6ShiftF6" xml:space="preserve"><value>F6, Shift+F6</value></data>
+  <data name="Keyboard_HideOrShowAllFences" xml:space="preserve"><value>Masquer ou afficher tous les cadres</value></data>
+  <data name="Keyboard_InAFence" xml:space="preserve"><value>Dans un cadre</value></data>
+  <data name="Keyboard_InASystemMonitor" xml:space="preserve"><value>Dans un moniteur système</value></data>
+  <data name="Keyboard_JumpToTheNextItemStarting" xml:space="preserve"><value>Aller à l’élément suivant qui commence ainsi</value></data>
+  <data name="Keyboard_LeftRightUpDown" xml:space="preserve"><value>Gauche, Droite, Haut, Bas</value></data>
+  <data name="Keyboard_MenuKey" xml:space="preserve"><value>Touche Menu</value></data>
+  <data name="Keyboard_MoveBetweenItems" xml:space="preserve"><value>Passer d’un élément à l’autre</value></data>
+  <data name="Keyboard_MoveBetweenTiles" xml:space="preserve"><value>Passer d’une vignette à l’autre</value></data>
+  <data name="Keyboard_MoveFreelyNoSnappingAndOut" xml:space="preserve"><value>Déplacer librement : sans alignement, et hors de la pile</value></data>
+  <data name="Keyboard_MoveTheFenceAndTheFences" xml:space="preserve"><value>Déplacer le cadre (et ceux empilés avec lui)</value></data>
+  <data name="Keyboard_MoveTheSelectedItemsToThe" xml:space="preserve"><value>Placer les éléments sélectionnés dans la Corbeille</value></data>
+  <data name="Keyboard_NextOrPreviousFence" xml:space="preserve"><value>Cadre suivant ou précédent</value></data>
+  <data name="Keyboard_NextOrPreviousTab" xml:space="preserve"><value>Onglet suivant ou précédent</value></data>
+  <data name="Keyboard_OpenAFolderInAPortal" xml:space="preserve"><value>Ouvrir un dossier d’un portail dans l’Explorateur de fichiers</value></data>
+  <data name="Keyboard_OpenDetailsForThatReading" xml:space="preserve"><value>Ouvrir les détails de cette mesure</value></data>
+  <data name="Keyboard_OpenDetailsTaskManagerTheDrive" xml:space="preserve"><value>Ouvrir les détails : Gestionnaire des tâches, lecteur ou Paramètres Windows</value></data>
+  <data name="Keyboard_OpenTheItem" xml:space="preserve"><value>Ouvrir l’élément</value></data>
+  <data name="Keyboard_OpenTheSelectedItems" xml:space="preserve"><value>Ouvrir les éléments sélectionnés</value></data>
+  <data name="Keyboard_PressF1InAFenceOr" xml:space="preserve"><value>Appuyez sur F1 dans un cadre ou dans la fenêtre de Pickets pour voir cette liste. Les raccourcis qui fonctionnent partout se changent dans les Paramètres.</value></data>
+  <data name="Keyboard_PreviousOrNextItemInThe" xml:space="preserve"><value>Élément précédent ou suivant du cadre</value></data>
+  <data name="Keyboard_QuickLookALargePreview" xml:space="preserve"><value>Aperçu rapide : un grand aperçu</value></data>
+  <data name="Keyboard_RemoveTheTile" xml:space="preserve"><value>Retirer la vignette</value></data>
+  <data name="Keyboard_RenameGraphOnOrOffMove" xml:space="preserve"><value>Renommer, activer ou non le graphique, déplacer, retirer ou ajouter des vignettes</value></data>
+  <data name="Keyboard_RenameTheSelectedItemOrThe" xml:space="preserve"><value>Renommer l’élément sélectionné (ou le cadre, si rien n’est sélectionné)</value></data>
+  <data name="Keyboard_RightClickAMonitorTile" xml:space="preserve"><value>Clic droit sur une vignette du moniteur</value></data>
+  <data name="Keyboard_RollTheFenceUpOrOpen" xml:space="preserve"><value>Replier le cadre ou le déplier</value></data>
+  <data name="Keyboard_SearchEveryFence" xml:space="preserve"><value>Rechercher dans tous les cadres</value></data>
+  <data name="Keyboard_SelectEverythingInTheFence" xml:space="preserve"><value>Tout sélectionner dans le cadre</value></data>
+  <data name="Keyboard_SelectItemsAcrossFencesRightDrag" xml:space="preserve"><value>Sélectionner des éléments dans plusieurs cadres (avec le bouton droit : dessiner un nouveau cadre)</value></data>
+  <data name="Keyboard_SelectMoreItems" xml:space="preserve"><value>Étendre la sélection</value></data>
+  <data name="Keyboard_ShiftArrowKeys" xml:space="preserve"><value>Shift + flèches</value></data>
+  <data name="Keyboard_SwitchToTheNextDesktopProfile" xml:space="preserve"><value>Passer au profil de Bureau suivant</value></data>
+  <data name="Keyboard_TheTilesMenuRenameGraphOn" xml:space="preserve"><value>Menu de la vignette : renommer, activer ou non le graphique, déplacer, ajouter une vignette</value></data>
+  <data name="Keyboard_ThisList" xml:space="preserve"><value>Cette liste</value></data>
+  <data name="Keyboard_Title" xml:space="preserve"><value>Raccourcis clavier</value></data>
+  <data name="Keyboard_TurnedOffInSettings" xml:space="preserve"><value> (désactivé dans les Paramètres)</value></data>
+  <data name="Keyboard_UndoTheLastMoveRemovalTab" xml:space="preserve"><value>Annuler le dernier déplacement, retrait, changement d’onglet ou la suppression d’un cadre</value></data>
+  <data name="Keyboard_UpOneFolderInAFolder" xml:space="preserve"><value>Remonter d’un dossier dans un portail</value></data>
+  <data name="Keyboard_WithTheMouse" xml:space="preserve"><value>Avec la souris</value></data>
+  <data name="Layout_Automatic" xml:space="preserve"><value>Enregistrement automatique · </value></data>
+  <data name="Layout_Details" xml:space="preserve"><value>{0:g} · {1}</value></data>
+  <data name="Layout_ThisFileDoesntContainAPickets" xml:space="preserve"><value>Ce fichier ne contient pas de disposition Pickets.</value></data>
+  <data name="Main_AutoImport" xml:space="preserve"><value>Importation automatique</value></data>
+  <data name="Main_AutoImportFailed" xml:space="preserve"><value>Échec de l’importation automatique :
+</value></data>
+  <data name="Main_BeforeAutoImport" xml:space="preserve"><value>Avant l’importation automatique</value></data>
+  <data name="Main_BeforeDeletingAllFences" xml:space="preserve"><value>Avant la suppression de tous les cadres</value></data>
+  <data name="Main_BeforeRestoring" xml:space="preserve"><value>Avant la restauration de « {0} »</value></data>
+  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>Avant le tri du cadre {0}</value></data>
+  <data name="Main_ChooseAFolderToMirrorAs" xml:space="preserve"><value>Choisir un dossier à afficher dans un portail</value></data>
+  <data name="Main_CouldntCheckForUpdates" xml:space="preserve"><value>Impossible de rechercher les mises à jour :
+</value></data>
+  <data name="Main_DeleteAllFences" xml:space="preserve"><value>Supprimer tous les cadres</value></data>
+  <data name="Main_DeleteAllFencesAndPortalsNothing" xml:space="preserve"><value>Supprimer tous les cadres et portails ?
+
+Rien n’est supprimé de votre Bureau : vos icônes habituelles reviennent. Les portails sont retirés, mais leurs dossiers restent intacts.
+
+La disposition actuelle est d’abord enregistrée ; vous pourrez la récupérer dans Paramètres → Dispositions.</value></data>
+  <data name="Main_DeleteFence" xml:space="preserve"><value>Supprimer le cadre « {0} »</value></data>
+  <data name="Main_DeleteFenceLabel" xml:space="preserve"><value>Supprimer le cadre « {0} » ?
+
+Rien n’est supprimé de votre Bureau : ses éléments passent dans le cadre « {1} ».</value></data>
+  <data name="Main_DeleteSystemMonitor" xml:space="preserve"><value>Supprimer le moniteur système « {0} »</value></data>
+  <data name="Main_DeleteTheSystemMonitor" xml:space="preserve"><value>Supprimer le moniteur système « {0} » ?</value></data>
+  <data name="Main_Fence" xml:space="preserve"><value>Cadre</value></data>
+  <data name="Main_IsAlreadyUsedByAnotherApp" xml:space="preserve"><value>{0} est déjà utilisé par une autre application.</value></data>
+  <data name="Main_IsntAValidShortcut" xml:space="preserve"><value>« {0} » n’est pas un raccourci valide.</value></data>
+  <data name="Main_Layout" xml:space="preserve"><value>Disposition {0:m}</value></data>
+  <data name="Main_Move1ItemToANew" xml:space="preserve"><value>Déplacer 1 élément vers un nouveau cadre</value></data>
+  <data name="Main_MoveItemsToANewFence" xml:space="preserve"><value>Déplacer {0} éléments vers un nouveau cadre</value></data>
+  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>Éléments sortis du cadre {2} : {0}. Cadres de destination : {1}.</value></data>
+  <data name="Main_NameThisLayout" xml:space="preserve"><value>Nom de cette disposition :</value></data>
+  <data name="Main_NoDesktopItemsWereFoundTo" xml:space="preserve"><value>Aucun élément à ranger sur le Bureau.</value></data>
+  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>Rien dans le cadre {0} ne correspond à une règle.</value></data>
+  <data name="Main_Portal" xml:space="preserve"><value>Portail</value></data>
+  <data name="Main_RemovePortal" xml:space="preserve"><value>Retirer le portail « {0} »</value></data>
+  <data name="Main_RemovePortalLabel" xml:space="preserve"><value>Retirer le portail</value></data>
+  <data name="Main_RemoveThePortalThisOnlyRemoves" xml:space="preserve"><value>Retirer le portail « {0} » ?
+
+Seul le cadre est retiré. Votre dossier n’est pas supprimé :
+{1}</value></data>
+  <data name="Main_RestoreLayout" xml:space="preserve"><value>Restaurer la disposition</value></data>
+  <data name="Main_RestoreFences" xml:space="preserve"><value>Restaurer la disposition « {0} » ?
+
+Vos cadres actuels sont remplacés par ceux de cette disposition. Rien n’est supprimé de votre Bureau, et la disposition actuelle est d’abord enregistrée pour que vous puissiez y revenir.</value></data>
+  <data name="Main_RestoreFencesAndRules" xml:space="preserve"><value>Restaurer la disposition « {0} » ?
+
+Vos cadres actuels sont remplacés par ceux de cette disposition, et vos règles de rangement automatique par les siennes. Rien n’est supprimé de votre Bureau, et la disposition actuelle est d’abord enregistrée pour que vous puissiez y revenir.</value></data>
+  <data name="Main_SaveLayout" xml:space="preserve"><value>Enregistrer la disposition</value></data>
+  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Trier le cadre {0}</value></data>
+  <data name="Main_MonitorName" xml:space="preserve"><value>Système</value></data>
+  <data name="Main_System" xml:space="preserve"><value>Système ({0})</value></data>
+  <data name="Main_TheDamagedFileWasKeptAs" xml:space="preserve"><value>
+
+Le fichier endommagé a été conservé sous :
+{0}</value></data>
+  <data name="Main_TheFenceHoldsTheDesktopItem" xml:space="preserve"><value>Le cadre « {0} » contient les éléments du Bureau qui ne sont dans aucun autre cadre (actuellement : {1}). Il ne peut donc pas être retiré, mais il peut être masqué.
+
+Le masquer ? Il le reste après un redémarrage. Ses éléments restent sur votre Bureau : Ctrl+Alt+F les trouve toujours, et la fenêtre de Pickets (Accueil) fait revenir le cadre.</value></data>
+  <data name="Main_TheLayoutCouldntBeSaved" xml:space="preserve"><value>Impossible d’enregistrer la disposition :
+</value></data>
+  <data name="Main_TheUpdateCouldntBeStarted" xml:space="preserve"><value>Impossible de lancer la mise à jour :
+</value></data>
+  <data name="Main_YourPicketsSettingsFileCouldntBe" xml:space="preserve"><value>Le fichier de paramètres de Pickets est illisible et aucune sauvegarde n’est disponible. Pickets démarre donc avec une nouvelle disposition.</value></data>
+  <data name="Main_YourPicketsSettingsFileWasDamaged" xml:space="preserve"><value>Le fichier de paramètres de Pickets était endommagé. Vos cadres ont été restaurés à partir de la dernière sauvegarde.</value></data>
+  <data name="Main_YoureUpToDateVersion" xml:space="preserve"><value>Vous êtes à jour (version {0}).</value></data>
+  <data name="Monitor_1Core" xml:space="preserve"><value>1 cœur</value></data>
+  <data name="Monitor_1Minute" xml:space="preserve"><value>1 minute</value></data>
+  <data name="Monitor_1Second" xml:space="preserve"><value>1 seconde</value></data>
+  <data name="Monitor_AddRemoveRenameAndReorderThis" xml:space="preserve"><value>Ajoutez, retirez, renommez et réorganisez les vignettes de ce moniteur.</value></data>
+  <data name="Monitor_AddTile" xml:space="preserve"><value>Ajouter une vignette</value></data>
+  <data name="Monitor_Added" xml:space="preserve"><value>Vignette ajoutée : {0}</value></data>
+  <data name="Monitor_AlmostFull" xml:space="preserve"><value>, presque plein</value></data>
+  <data name="Monitor_AsksCloudflaresIcanhazipComForThe" xml:space="preserve"><value>Demande à icanhazip.com, de Cloudflare, l’adresse visible sur Internet (ce service voit aussi votre adresse)</value></data>
+  <data name="Monitor_Bar" xml:space="preserve"><value>Barre</value></data>
+  <data name="Monitor_Battery" xml:space="preserve"><value>Batterie</value></data>
+  <data name="Monitor_CPUCores" xml:space="preserve"><value>Cœurs du processeur</value></data>
+  <data name="Monitor_ChargeAndTimeLeft" xml:space="preserve"><value>Charge et autonomie restante</value></data>
+  <data name="Monitor_Charging" xml:space="preserve"><value>En charge</value></data>
+  <data name="Monitor_ChooseAMonitorThenAddRemove" xml:space="preserve"><value>Choisissez un moniteur, puis ajoutez, retirez, renommez et réorganisez ses vignettes.</value></data>
+  <data name="Monitor_Clock" xml:space="preserve"><value>Horloge</value></data>
+  <data name="Monitor_ConnectionNameAndIPAddress" xml:space="preserve"><value>Nom de la connexion et adresse IP</value></data>
+  <data name="Monitor_DH" xml:space="preserve"><value>{0} j {1} h</value></data>
+  <data name="Monitor_Disk" xml:space="preserve"><value>Disque {0}</value></data>
+  <data name="Monitor_DiskActivity" xml:space="preserve"><value>Activité des disques</value></data>
+  <data name="Monitor_DiskSpace" xml:space="preserve"><value>Espace disque</value></data>
+  <data name="Monitor_DoubleClickForMoreDetails" xml:space="preserve"><value>Double-cliquez pour plus de détails</value></data>
+  <data name="Monitor_DownloadAndUploadSpeed" xml:space="preserve"><value>Vitesse de réception et d’envoi</value></data>
+  <data name="Monitor_EditTiles" xml:space="preserve"><value>Modifier les vignettes…</value></data>
+  <data name="Monitor_Free" xml:space="preserve"><value>{0} libres</value></data>
+  <data name="Monitor_FreeOf" xml:space="preserve"><value>{0}, {1} libres sur {2}</value></data>
+  <data name="Monitor_FreeSpaceOnADrive" xml:space="preserve"><value>Espace libre d’un lecteur</value></data>
+  <data name="Monitor_Graph" xml:space="preserve"><value>Graphique</value></data>
+  <data name="Monitor_Graphics" xml:space="preserve"><value>Carte graphique</value></data>
+  <data name="Monitor_GraphicsProcessorUsage" xml:space="preserve"><value>Utilisation du processeur graphique</value></data>
+  <data name="Monitor_H" xml:space="preserve"><value>{0} h</value></data>
+  <data name="Monitor_HMin" xml:space="preserve"><value>{0} h {1} min</value></data>
+  <data name="Monitor_High" xml:space="preserve"><value>, utilisation élevée</value></data>
+  <data name="Monitor_Left" xml:space="preserve"><value>Reste {0}</value></data>
+  <data name="Monitor_LessThanAMinute" xml:space="preserve"><value>moins d’une minute</value></data>
+  <data name="Monitor_LocalAddress" xml:space="preserve"><value>{0}, {1}, adresse locale {2}</value></data>
+  <data name="Monitor_LogicalCores" xml:space="preserve"><value>{0} cœurs logiques</value></data>
+  <data name="Monitor_LookingUp" xml:space="preserve"><value>recherche…</value></data>
+  <data name="Monitor_Low" xml:space="preserve"><value>, faible</value></data>
+  <data name="Monitor_Memory" xml:space="preserve"><value>Mémoire</value></data>
+  <data name="Monitor_MemoryInUse" xml:space="preserve"><value>Mémoire utilisée</value></data>
+  <data name="Monitor_Min" xml:space="preserve"><value>{0} min</value></data>
+  <data name="Monitor_Minutes" xml:space="preserve"><value>{0} minutes</value></data>
+  <data name="Monitor_MoveDown" xml:space="preserve"><value>Descendre {0}</value></data>
+  <data name="Monitor_MoveEarlier" xml:space="preserve"><value>Placer avant</value></data>
+  <data name="Monitor_MoveLater" xml:space="preserve"><value>Placer après</value></data>
+  <data name="Monitor_MoveUp" xml:space="preserve"><value>Monter {0}</value></data>
+  <data name="Monitor_NameLeaveEmptyForTheUsual" xml:space="preserve"><value>Nom (vide = nom habituel) :</value></data>
+  <data name="Monitor_NearlyFull" xml:space="preserve"><value>, bientôt plein</value></data>
+  <data name="Monitor_NetworkInfo" xml:space="preserve"><value>Infos réseau</value></data>
+  <data name="Monitor_NoInternetConnection" xml:space="preserve"><value>Pas de connexion Internet</value></data>
+  <data name="Monitor_NoTiles" xml:space="preserve"><value>aucune vignette</value></data>
+  <data name="Monitor_NotAvailableOnThisPC" xml:space="preserve"><value>non disponible sur ce PC</value></data>
+  <data name="Monitor_NotOnThisPC" xml:space="preserve"><value> (pas sur ce PC)</value></data>
+  <data name="Monitor_Of" xml:space="preserve"><value>{0} sur {1}</value></data>
+  <data name="Monitor_OfUsed" xml:space="preserve"><value>{0:0} % utilisés sur {1}</value></data>
+  <data name="Monitor_Offline" xml:space="preserve"><value>{0}, hors connexion</value></data>
+  <data name="Monitor_OfflineLabel" xml:space="preserve"><value>Hors connexion</value></data>
+  <data name="Monitor_OnBattery" xml:space="preserve"><value>Sur batterie</value></data>
+  <data name="Monitor_OpenDetails" xml:space="preserve"><value>Ouvrir les détails</value></data>
+  <data name="Monitor_Percent" xml:space="preserve"><value>{0}, {1:0} pour cent, {2}</value></data>
+  <data name="Monitor_PercentAcrossCoresBusiestPercent" xml:space="preserve"><value>{0}, {1:0} pour cent sur {2} cœurs, le plus chargé à {3:0} pour cent</value></data>
+  <data name="Monitor_PercentLabel" xml:space="preserve"><value>{0}, {1:0} pour cent</value></data>
+  <data name="Monitor_PercentUsed" xml:space="preserve"><value>{0}, {1:0} pour cent utilisés, {2}</value></data>
+  <data name="Monitor_PluggedIn" xml:space="preserve"><value>Sur secteur</value></data>
+  <data name="Monitor_PressEnterToOpenMoreDetails" xml:space="preserve"><value>Appuyez sur Entrée pour plus de détails</value></data>
+  <data name="Monitor_ProcessorUsage" xml:space="preserve"><value>Utilisation du processeur</value></data>
+  <data name="Monitor_Public" xml:space="preserve"><value>IP publique : {0}</value></data>
+  <data name="Monitor_PublicAddress" xml:space="preserve"><value>, adresse publique {0}</value></data>
+  <data name="Monitor_PutTheUsualTilesBackOn" xml:space="preserve"><value>Remettre les vignettes habituelles sur « {0} » ?
+
+Les noms et choix de vignettes propres à ce moniteur seront perdus.</value></data>
+  <data name="Monitor_RW" xml:space="preserve"><value>L {0} · É {1}</value></data>
+  <data name="Monitor_ReadAndWriteSpeedOfYour" xml:space="preserve"><value>Vitesse de lecture et d’écriture de vos lecteurs</value></data>
+  <data name="Monitor_ReadingWriting" xml:space="preserve"><value>{0}, lecture {1}, écriture {2}</value></data>
+  <data name="Monitor_TransferRate" xml:space="preserve"><value>{0}, réception {1}, envoi {2}</value></data>
+  <data name="Monitor_Remove" xml:space="preserve"><value>Retirer {0}</value></data>
+  <data name="Monitor_RemoveTile" xml:space="preserve"><value>Retirer la vignette</value></data>
+  <data name="Monitor_Removed" xml:space="preserve"><value>Vignette retirée : {0}</value></data>
+  <data name="Monitor_Rename" xml:space="preserve"><value>Renommer {0}</value></data>
+  <data name="Monitor_RenameTile" xml:space="preserve"><value>Renommer la vignette…</value></data>
+  <data name="Monitor_RenameTileLabel" xml:space="preserve"><value>Renommer la vignette</value></data>
+  <data name="Monitor_ResetTiles" xml:space="preserve"><value>Réinitialiser les vignettes</value></data>
+  <data name="Monitor_Seconds" xml:space="preserve"><value>{0} secondes</value></data>
+  <data name="Monitor_ShowBar" xml:space="preserve"><value>Afficher la barre</value></data>
+  <data name="Monitor_ShowFor" xml:space="preserve"><value>Afficher pour {1} : {0}</value></data>
+  <data name="Monitor_ShowGraph" xml:space="preserve"><value>Afficher le graphique</value></data>
+  <data name="Monitor_ShowPublicIP" xml:space="preserve"><value>Afficher l’IP publique</value></data>
+  <data name="Monitor_ShowSpeedsInBits" xml:space="preserve"><value>Afficher les vitesses en bits</value></data>
+  <data name="Monitor_TimeAndDate" xml:space="preserve"><value>Heure et date</value></data>
+  <data name="Monitor_Unavailable" xml:space="preserve"><value>indisponible</value></data>
+  <data name="Monitor_Up" xml:space="preserve"><value>Allumé depuis {0}</value></data>
+  <data name="Monitor_UsageOfEachProcessorCore" xml:space="preserve"><value>Utilisation de chaque cœur du processeur</value></data>
+  <data name="Monitor_VeryHigh" xml:space="preserve"><value>, utilisation très élevée</value></data>
+  <data name="Monitor_VeryLow" xml:space="preserve"><value>, très faible</value></data>
+  <data name="Monitor_WindowTitle" xml:space="preserve"><value>Moniteur système {0}</value></data>
+  <data name="Monitor_YouDontHaveASystemMonitor" xml:space="preserve"><value>Vous n’avez pas encore de moniteur système. Ajoutez-en un avec « Nouveau moniteur système ».</value></data>
+  <data name="Portal_AnyTime" xml:space="preserve"><value>Toutes les dates</value></data>
+  <data name="Portal_ChangedWithin" xml:space="preserve"><value>Date de modification</value></data>
+  <data name="Portal_FileNames" xml:space="preserve"><value>Noms de fichiers</value></data>
+  <data name="Portal_FilterPortal" xml:space="preserve"><value>Filtrer le portail</value></data>
+  <data name="Portal_FilterThisPortal" xml:space="preserve"><value>Filtrer ce portail</value></data>
+  <data name="Portal_ForExamplePdfDocxOrScreenshot" xml:space="preserve"><value>Par exemple : .pdf .docx  ou  capture*  ou  facture. Les sous-dossiers sont masqués tant qu’un filtre de nom est défini.</value></data>
+  <data name="Portal_Last24Hours" xml:space="preserve"><value>24 dernières heures</value></data>
+  <data name="Portal_Last30Days" xml:space="preserve"><value>30 derniers jours</value></data>
+  <data name="Portal_Last7Days" xml:space="preserve"><value>7 derniers jours</value></data>
+  <data name="Portal_Last90Days" xml:space="preserve"><value>90 derniers jours</value></data>
+  <data name="Portal_LastDays" xml:space="preserve"><value>{0} derniers jours</value></data>
+  <data name="Portal_LastYear" xml:space="preserve"><value>12 derniers mois</value></data>
+  <data name="Portal_Save" xml:space="preserve"><value>Enregistrer</value></data>
+  <data name="Portal_ShowEverything" xml:space="preserve"><value>Tout afficher</value></data>
+  <data name="Portal_ShowOnlySomeOfTheFolders" xml:space="preserve"><value>N’affichez qu’une partie du dossier, par exemple les PDF ou seulement les nouveautés. Ne changez rien ci-dessous pour tout afficher.</value></data>
+  <data name="Portal_WindowTitle" xml:space="preserve"><value>Portail de dossier {0}</value></data>
+  <data name="Preview_CloseSpaceOrEsc" xml:space="preserve"><value>Fermer (Espace ou Échap)</value></data>
+  <data name="Preview_File" xml:space="preserve"><value>Fichier {0}</value></data>
+  <data name="Preview_FileLabel" xml:space="preserve"><value>Fichier</value></data>
+  <data name="Preview_FolderModified" xml:space="preserve"><value>Dossier · modifié : {0:g} · {1}</value></data>
+  <data name="Preview_Modified" xml:space="preserve"><value>{0} · {1} · modifié : {2:g} · {3}</value></data>
+  <data name="Preview_Next" xml:space="preserve"><value>Suivant (→)</value></data>
+  <data name="Preview_NoPreviewForThisKindOf" xml:space="preserve"><value>Pas d’aperçu pour ce type de fichier. Appuyez sur Entrée pour l’ouvrir.</value></data>
+  <data name="Preview_Open" xml:space="preserve"><value>Ouvrir</value></data>
+  <data name="Preview_OpenEnter" xml:space="preserve"><value>Ouvrir (Entrée)</value></data>
+  <data name="Preview_PlayPause" xml:space="preserve"><value>Lecture / pause</value></data>
+  <data name="Preview_PressEnterToOpenIt" xml:space="preserve"><value>Appuyez sur Entrée pour l’ouvrir.</value></data>
+  <data name="Preview_PreviewShowsTheFirst256KB" xml:space="preserve"><value>
+
+… (l’aperçu montre les 256 premiers Ko)</value></data>
+  <data name="Preview_Previous" xml:space="preserve"><value>Précédent (←)</value></data>
+  <data name="Preview_Title" xml:space="preserve"><value>Aperçu rapide</value></data>
+  <data name="Preview_WindowsItem" xml:space="preserve"><value>Élément Windows</value></data>
+  <data name="Profile_At" xml:space="preserve"><value>à {0}</value></data>
+  <data name="Profile_AtOnWeekdays" xml:space="preserve"><value>à {0} en semaine</value></data>
+  <data name="Profile_DeleteTheProfileAndItsFence" xml:space="preserve"><value>Supprimer le profil « {0} » et son ensemble de cadres ?
+
+Rien n’est supprimé de votre Bureau.</value></data>
+  <data name="Profile_GoesToTheNextOne" xml:space="preserve"><value> ({0} passe au suivant)</value></data>
+  <data name="Profile_IsntATimeUse24Hour" xml:space="preserve"><value>« {0} » n’est pas une heure. Utilisez le format 24 heures, par exemple 9:00 ou 17:30.</value></data>
+  <data name="Profile_KeepSeveralFenceArrangementsLikeWork" xml:space="preserve"><value>Gardez plusieurs ensembles de cadres, par exemple Travail et Maison, et passez de l’un à l’autre</value></data>
+  <data name="Profile_Main" xml:space="preserve"><value>Principal</value></data>
+  <data name="Profile_MakeAProfile" xml:space="preserve"><value>Créer un profil…</value></data>
+  <data name="Profile_Name" xml:space="preserve"><value>Nom :</value></data>
+  <data name="Profile_NameYourCurrentFences" xml:space="preserve"><value>Nommer vos cadres actuels</value></data>
+  <data name="Profile_NewProfile" xml:space="preserve"><value>Nouveau profil…</value></data>
+  <data name="Profile_NewProfileLabel" xml:space="preserve"><value>Nouveau profil</value></data>
+  <data name="Profile_Profile" xml:space="preserve"><value>Profil {0}</value></data>
+  <data name="Profile_Profiles" xml:space="preserve"><value>Profils</value></data>
+  <data name="Profile_Rename" xml:space="preserve"><value>Renommer « {0} »…</value></data>
+  <data name="Profile_RenameProfile" xml:space="preserve"><value>Renommer le profil</value></data>
+  <data name="Profile_StartsAsACopyOfYour" xml:space="preserve"><value>« {0} » est au départ une copie de vos cadres actuels. Arrangez-le comme vous voulez : chaque profil garde ses propres cadres.</value></data>
+  <data name="Profile_SwitchAutomatically" xml:space="preserve"><value>Changer automatiquement</value></data>
+  <data name="Profile_SwitchBetweenYourFenceArrangements" xml:space="preserve"><value>Passer d’un ensemble de cadres à l’autre</value></data>
+  <data name="Profile_SwitchToAutomatically" xml:space="preserve"><value>Passer automatiquement à « {0} »</value></data>
+  <data name="Profile_SwitchedToYourFences" xml:space="preserve"><value>Vos cadres « {0} » sont affichés.</value></data>
+  <data name="Profile_Switches" xml:space="preserve"><value>activé {0}</value></data>
+  <data name="Profile_TheresAlreadyAProfileCalled" xml:space="preserve"><value>Un profil nommé « {0} » existe déjà.</value></data>
+  <data name="Profile_TimeOfDayEG9" xml:space="preserve"><value>Heure, par exemple 9:00 ou 17:30 (vide = jamais).
+Pour exclure les week-ends, ajoutez le mot weekdays : 9:00 weekdays</value></data>
+  <data name="Profile_Work" xml:space="preserve"><value>Travail</value></data>
+  <data name="Rules_AddRule" xml:space="preserve"><value>＋  Ajouter une règle</value></data>
+  <data name="Rules_AnythingElse" xml:space="preserve"><value>Tout le reste</value></data>
+  <data name="Rules_AppsAndAppShortcuts" xml:space="preserve"><value>Applications et leurs raccourcis</value></data>
+  <data name="Rules_AutoOrganizeNewDesktopItemsUsing" xml:space="preserve"><value>Ranger automatiquement les nouveaux éléments du Bureau selon ces règles</value></data>
+  <data name="Rules_AutoOrganizeRules" xml:space="preserve"><value>Règles de rangement automatique</value></data>
+  <data name="Rules_ChooseAnExistingFence" xml:space="preserve"><value>Choisir un cadre existant</value></data>
+  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Jours, par exemple 30 (astuce : « Enregistrer et trier le cadre {0} » applique la règle à ce qui s’y trouve déjà)</value></data>
+  <data name="Rules_DeleteRule" xml:space="preserve"><value>Supprimer la règle</value></data>
+  <data name="Rules_FenceToPutMatchingItemsIn" xml:space="preserve"><value>Cadre où placer les éléments correspondants</value></data>
+  <data name="Rules_FileTypesEGPngJpg" xml:space="preserve"><value>Types de fichiers, par exemple .png .jpg .gif</value></data>
+  <data name="Rules_FilesOfType" xml:space="preserve"><value>Fichiers de type…</value></data>
+  <data name="Rules_Folders" xml:space="preserve"><value>Dossiers</value></data>
+  <data name="Rules_LargerThanMB" xml:space="preserve"><value>Plus grand que (Mo)…</value></data>
+  <data name="Rules_MoveDown" xml:space="preserve"><value>Descendre</value></data>
+  <data name="Rules_MoveUp" xml:space="preserve"><value>Monter</value></data>
+  <data name="Rules_NamesEGInvoiceScreenshotAnything" xml:space="preserve"><value>Noms, par exemple facture* capture* (* = n’importe quoi)</value></data>
+  <data name="Rules_NamesLike" xml:space="preserve"><value>Noms du type…</value></data>
+  <data name="Rules_NeedsANumberOfDaysLike" xml:space="preserve"><value>demande un nombre de jours, par exemple 30</value></data>
+  <data name="Rules_NeedsANumberOfDaysUp" xml:space="preserve"><value>demande un nombre de jours, {0} au maximum</value></data>
+  <data name="Rules_NeedsASizeInMBLike" xml:space="preserve"><value>demande une taille en Mo, par exemple 100</value></data>
+  <data name="Rules_NeedsASizeInMBUp" xml:space="preserve"><value>demande une taille en Mo, {0} au maximum</value></data>
+  <data name="Rules_NeedsAtLeastOneFileType" xml:space="preserve"><value>demande au moins un type de fichier, par exemple .png ou .pdf</value></data>
+  <data name="Rules_NeedsAtLeastOneNameLike" xml:space="preserve"><value>demande au moins un nom, par exemple facture* ou capture*</value></data>
+  <data name="Rules_NoFencesYetTypeAName" xml:space="preserve"><value>(aucun cadre pour l’instant : tapez un nom)</value></data>
+  <data name="Rules_NotChangedInDays" xml:space="preserve"><value>Non modifié depuis (jours)…</value></data>
+  <data name="Rules_ResetToDefaults" xml:space="preserve"><value>Rétablir les valeurs par défaut</value></data>
+  <data name="Rules_Rule" xml:space="preserve"><value>La règle {0} {1}.</value></data>
+  <data name="Rules_RuleNeedsAFenceToPut" xml:space="preserve"><value>La règle {0} demande un cadre où placer les éléments.</value></data>
+  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Enregistrer et trier le cadre {0}</value></data>
+  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Enregistrer, puis déplacer les éléments déjà présents dans le cadre {0} là où ces règles les envoient</value></data>
+  <data name="Rules_SizeInMBEG100" xml:space="preserve"><value>Taille en Mo, par exemple 100</value></data>
+  <data name="Rules_WhatThisRuleMatches" xml:space="preserve"><value>Ce que vise cette règle</value></data>
+  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>Quand un nouvel élément apparaît sur votre Bureau, ces règles décident dans quel cadre il va. Elles sont lues de haut en bas et la première qui convient l’emporte ; ce qu’aucune règle ne vise va dans le cadre {0}. Un cadre qui n’existe pas encore est créé.</value></data>
+  <data name="Search_ChooseEnterOpenEscClose" xml:space="preserve"><value>↑↓ choisir · Entrée ouvrir · Échap fermer</value></data>
+  <data name="Search_NoMatches" xml:space="preserve"><value>Aucun résultat</value></data>
+  <data name="Search_Title" xml:space="preserve"><value>Rechercher dans les cadres</value></data>
+  <data name="Settings_AddATile" xml:space="preserve"><value>Ajouter une vignette</value></data>
+  <data name="Settings_AddTile" xml:space="preserve"><value>Ajouter une vignette  ▾</value></data>
+  <data name="Settings_AsksGitHubForNewVersionsAt" xml:space="preserve"><value>Interroge GitHub sur les nouvelles versions au démarrage et une fois par jour.</value></data>
+  <data name="Settings_AutoOrganizeNewDesktopItems" xml:space="preserve"><value>Ranger automatiquement les nouveaux éléments du Bureau</value></data>
+  <data name="Settings_BringFencesInFrontOfWindows" xml:space="preserve"><value>Mettre les cadres devant les fenêtres</value></data>
+  <data name="Settings_CheckForUpdatesAutomatically" xml:space="preserve"><value>Rechercher les mises à jour automatiquement</value></data>
+  <data name="Settings_ChooseWhichFenceAppsFoldersAnd" xml:space="preserve"><value>Choisissez le cadre où vont les applications, les dossiers et chaque type de fichier.</value></data>
+  <data name="Settings_ClickTheBoxThenPressThe" xml:space="preserve"><value>Cliquez dans la zone, puis appuyez sur le nouveau raccourci.</value></data>
+  <data name="Settings_CurrentVersion" xml:space="preserve"><value>Version actuelle</value></data>
+  <data name="Settings_DeleteAllFences" xml:space="preserve"><value>Supprimer tous les cadres</value></data>
+  <data name="Settings_DeleteAllFencesEllipsis" xml:space="preserve"><value>Supprimer tous les cadres…</value></data>
+  <data name="Settings_DeleteThisLayout" xml:space="preserve"><value>Supprimer cette disposition</value></data>
+  <data name="Settings_DragTheWholeStack" xml:space="preserve"><value>Déplacer toute la pile</value></data>
+  <data name="Settings_DraggingATitleBarMovesEvery" xml:space="preserve"><value>Faire glisser une barre de titre déplace tous les cadres de sa pile ; maintenez Alt pour n’en déplacer qu’un. Fonctionne avec « Garder les cadres empilés ensemble ».</value></data>
+  <data name="Settings_EditRules" xml:space="preserve"><value>Modifier les règles…</value></data>
+  <data name="Settings_Export" xml:space="preserve"><value>Exporter…</value></data>
+  <data name="Settings_ExportYourFencesAndRulesTo" xml:space="preserve"><value>Exportez vos cadres et vos règles dans un fichier, puis importez-le sur l’autre PC. Les éléments du Bureau et de vos dossiers personnels y sont retrouvés aussi.</value></data>
+  <data name="Settings_Fences" xml:space="preserve"><value>Cadres</value></data>
+  <data name="Settings_FencesSnappedOneUnderAnotherForm" xml:space="preserve"><value>Des cadres alignés l’un sous l’autre forment une pile : quand l’un se replie, ceux du dessous remontent. Maintenez Alt en faisant glisser une barre de titre pour déplacer toute la pile.</value></data>
+  <data name="Settings_GoBackToTheUsualTiles" xml:space="preserve"><value>Revenir aux vignettes habituelles</value></data>
+  <data name="Settings_GraphLength" xml:space="preserve"><value>Durée des graphiques</value></data>
+  <data name="Settings_HideFileExtensions" xml:space="preserve"><value>Masquer les extensions de fichiers</value></data>
+  <data name="Settings_HoldAltWhileDraggingToMove" xml:space="preserve"><value>Maintenez Alt en faisant glisser pour déplacer librement.</value></data>
+  <data name="Settings_HowMuchRecentHistoryTheGraphs" xml:space="preserve"><value>Période récente affichée par les graphiques.</value></data>
+  <data name="Settings_HowOftenMonitorsTakeNewReadings" xml:space="preserve"><value>Fréquence des nouvelles mesures. Des mesures plus espacées consomment un peu moins.</value></data>
+  <data name="Settings_Import" xml:space="preserve"><value>Importer…</value></data>
+  <data name="Settings_KeepStackedFencesTogether" xml:space="preserve"><value>Garder les cadres empilés ensemble</value></data>
+  <data name="Settings_Layouts" xml:space="preserve"><value>Dispositions</value></data>
+  <data name="Settings_LineFencesUpOnA20" xml:space="preserve"><value>Aligner les cadres sur une grille de 20 pixels.</value></data>
+  <data name="Settings_MonitorToEdit" xml:space="preserve"><value>Moniteur à modifier</value></data>
+  <data name="Settings_MoveToAnotherPC" xml:space="preserve"><value>Passer à un autre PC</value></data>
+  <data name="Settings_NetworkAndDiskSpeedsInMbps" xml:space="preserve"><value>Vitesses du réseau et des disques en Mbps, comme les offres Internet, au lieu de MB/s.</value></data>
+  <data name="Settings_NetworkInfoTilesAlsoShowThe" xml:space="preserve"><value>Les vignettes Infos réseau montrent aussi l’adresse visible sur Internet. Pour la connaître, Pickets interroge icanhazip.com, de Cloudflare, qui voit aussi votre adresse : quand vous activez cette option, quand votre connexion change et au plus toutes les 15 minutes.</value></data>
+  <data name="Settings_NewFilesGoToAFence" xml:space="preserve"><value>Les nouveaux fichiers vont dans un cadre choisi par vos règles.</value></data>
+  <data name="Settings_NewSystemMonitor" xml:space="preserve"><value>Nouveau moniteur système</value></data>
+  <data name="Settings_NextDesktopProfile" xml:space="preserve"><value>Profil de Bureau suivant</value></data>
+  <data name="Settings_NoSavedLayoutsYetPicketsAlso" xml:space="preserve"><value>Aucune disposition enregistrée. Pickets en enregistre aussi une automatiquement avant les grands changements.</value></data>
+  <data name="Settings_OneOpenFencePerStack" xml:space="preserve"><value>Un seul cadre déplié par pile</value></data>
+  <data name="Settings_OpenFolder" xml:space="preserve"><value>Ouvrir le dossier</value></data>
+  <data name="Settings_OpenRolledUpFencesOnHover" xml:space="preserve"><value>Déplier les cadres au survol</value></data>
+  <data name="Settings_OpeningAFenceInAStack" xml:space="preserve"><value>Déplier un cadre d’une pile replie les autres. Fonctionne avec « Garder les cadres empilés ensemble ».</value></data>
+  <data name="Settings_Organizing" xml:space="preserve"><value>Rangement</value></data>
+  <data name="Settings_PreviewsInsteadOfGenericFileIcons" xml:space="preserve"><value>Des aperçus au lieu d’icônes de fichier génériques.</value></data>
+  <data name="Settings_ReadingsThisPCCantGiveAre" xml:space="preserve"><value>Les mesures que ce PC ne peut pas fournir sont grisées. Vous pouvez aussi faire un clic droit sur une vignette du moniteur.</value></data>
+  <data name="Settings_ReadingsTurnAmberThenRedWhen" xml:space="preserve"><value>Les mesures passent à l’orange, puis au rouge, quand le processeur, le GPU ou la mémoire sont très sollicités, qu’un lecteur est presque plein ou que la batterie est faible.</value></data>
+  <data name="Settings_Reset" xml:space="preserve"><value>Réinitialiser</value></data>
+  <data name="Settings_RestTheMouseOnARolled" xml:space="preserve"><value>Laissez la souris sur un cadre replié pour jeter un œil à l’intérieur.</value></data>
+  <data name="Settings_Rules" xml:space="preserve"><value>Règles</value></data>
+  <data name="Settings_SaveCurrentLayout" xml:space="preserve"><value>Enregistrer la disposition…</value></data>
+  <data name="Settings_ShowBudgetInsteadOfBudgetXlsx" xml:space="preserve"><value>Afficher « Budget » au lieu de « Budget.xlsx ».</value></data>
+  <data name="Settings_ShowPictureAndVideoThumbnails" xml:space="preserve"><value>Afficher les miniatures des images et des vidéos</value></data>
+  <data name="Settings_SnapToAGrid" xml:space="preserve"><value>Aligner sur une grille</value></data>
+  <data name="Settings_SnapToScreenEdgesAndOther" xml:space="preserve"><value>Aligner sur les bords de l’écran et les autres cadres</value></data>
+  <data name="Settings_StartOver" xml:space="preserve"><value>Repartir de zéro</value></data>
+  <data name="Settings_SwitchToYourNextSetOf" xml:space="preserve"><value>Passer à votre ensemble de cadres suivant (les profils sont sur la page Accueil).</value></data>
+  <data name="Settings_SystemMonitor" xml:space="preserve"><value>Moniteur système</value></data>
+  <data name="Settings_TheyWorkFromAnyAppEven" xml:space="preserve"><value>Ils fonctionnent depuis toutes les applications, même quand Pickets est dans la zone de notification.</value></data>
+  <data name="Settings_Tiles" xml:space="preserve"><value>Vignettes</value></data>
+  <data name="Settings_UpdateEvery" xml:space="preserve"><value>Intervalle de mesure</value></data>
+  <data name="Settings_Updates" xml:space="preserve"><value>Mises à jour</value></data>
+  <data name="Settings_UseCtrlAltShiftOrWin" xml:space="preserve"><value>Utilisez Ctrl, Alt, Shift ou Win avec une autre touche.</value></data>
+  <data name="Settings_UseGlobalShortcuts" xml:space="preserve"><value>Utiliser les raccourcis globaux</value></data>
+  <data name="Settings_UseYourFencesWithoutMinimizingAnything" xml:space="preserve"><value>Utilisez vos cadres sans réduire aucune fenêtre. Cliquez sur une autre fenêtre ou appuyez sur Échap pour les remettre à leur place.</value></data>
+  <data name="Settings_WarningColors" xml:space="preserve"><value>Couleurs d’alerte</value></data>
+  <data name="Settings_YourNormalDesktopIconsComeBack" xml:space="preserve"><value>Vos icônes habituelles reviennent sur le Bureau. La disposition actuelle est d’abord enregistrée.</value></data>
+  <data name="Shortcuts_AddedSystemShortcutS" xml:space="preserve"><value>Raccourcis système ajoutés : {0}.</value></data>
+  <data name="Shortcuts_CouldNotFindTheFolder" xml:space="preserve"><value>Dossier « {0} » introuvable.</value></data>
+  <data name="Shortcuts_TheSystemShortcutsCouldntBeAdded" xml:space="preserve"><value>Impossible d’ajouter les raccourcis système.
+
+</value></data>
+  <data name="Shortcuts_ThisFolderCantBeReachedSo" xml:space="preserve"><value>Ce dossier est inaccessible : aucun raccourci n’a été ajouté.</value></data>
+  <data name="Startup_AnotherCopyOfPicketsIsStuck" xml:space="preserve"><value>Une autre instance de Pickets est bloquée et ne répond pas. Si le Gestionnaire des tâches ne peut pas l’arrêter non plus, redémarrez Windows avant de relancer Pickets.</value></data>
+  <data name="Startup_PicketsCouldntBringYourDesktopIcons" xml:space="preserve"><value>Pickets n’a pas pu rétablir lui-même les icônes de votre Bureau.
+
+Faites un clic droit sur une zone vide du Bureau et choisissez Affichage → Afficher les icônes du Bureau.</value></data>
+  <data name="Startup_PicketsCouldntStartTheDetailsAre" xml:space="preserve"><value>Pickets n’a pas pu démarrer : {0}
+
+Les détails sont dans le journal des erreurs :
+{1}</value></data>
+  <data name="Startup_PicketsIsRunningWhileItRuns" xml:space="preserve"><value>Pickets est actif. Tant qu’il l’est, les éléments de votre Bureau s’affichent dans des cadres et non sous forme d’icônes sur le Bureau.
+
+Pour retrouver votre Bureau habituel, quittez Pickets depuis son icône de la zone de notification.</value></data>
+  <data name="Startup_UnexpectedErrorUIThreadDetailsWere" xml:space="preserve"><value>Erreur inattendue (thread d’interface). Les détails ont été consignés dans le journal.
+</value></data>
+  <data name="Startup_YourDesktopIconsAreBack" xml:space="preserve"><value>Les icônes de votre Bureau sont de retour.</value></data>
+  <data name="Tray_CheckForUpdates" xml:space="preserve"><value>Rechercher les mises à jour…</value></data>
+  <data name="Tray_DeleteAllFences" xml:space="preserve"><value>Supprimer tous les cadres…</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Quitter</value></data>
+  <data name="Tray_HideAllFences" xml:space="preserve"><value>Masquer tous les cadres</value></data>
+  <data name="Tray_NewFolderPortal" xml:space="preserve"><value>Nouveau portail de dossier…</value></data>
+  <data name="Tray_NewSystemMonitor" xml:space="preserve"><value>Nouveau moniteur système</value></data>
+  <data name="Tray_SearchFences" xml:space="preserve"><value>Rechercher dans les cadres…</value></data>
+  <data name="Tray_ShowAllFences" xml:space="preserve"><value>Afficher tous les cadres</value></data>
+  <data name="Tray_StillRunningDoubleClickTheTray" xml:space="preserve"><value>Toujours actif. Double-cliquez sur l’icône de la zone de notification pour restaurer la fenêtre.</value></data>
+  <data name="Tray_ToggleDesktopIcons" xml:space="preserve"><value>Afficher/masquer les icônes du Bureau</value></data>
+  <data name="Undo_NothingToUndo" xml:space="preserve"><value>Rien à annuler</value></data>
+  <data name="Undo_Undo" xml:space="preserve"><value>Annuler : {0}</value></data>
+  <data name="Undo_Undone" xml:space="preserve"><value>Annulé : {0}</value></data>
+  <data name="Updates_CheckNow" xml:space="preserve"><value>Rechercher</value></data>
+  <data name="Updates_DownloadingUpdate" xml:space="preserve"><value>Téléchargement de la mise à jour…</value></data>
+  <data name="Updates_InstallNow" xml:space="preserve"><value>Installer</value></data>
+  <data name="Updates_Install" xml:space="preserve"><value>L’installation ferme Pickets, le met à jour et le relance. Vos cadres sont conservés.</value></data>
+  <data name="Updates_InstallForEveryone" xml:space="preserve"><value>L’installation ferme Pickets, le met à jour (Windows demandera l’autorisation) et le relance. Vos cadres sont conservés.</value></data>
+  <data name="Updates_Later" xml:space="preserve"><value>Plus tard</value></data>
+  <data name="Updates_NoReleaseNotes" xml:space="preserve"><value>Aucune note de version.</value></data>
+  <data name="Updates_NothingArrivedFromTheServerFor" xml:space="preserve"><value>Le serveur n’a rien envoyé pendant 60 secondes.</value></data>
+  <data name="Updates_OpenDownloadPage" xml:space="preserve"><value>Ouvrir la page de téléchargement</value></data>
+  <data name="Updates_PicketsIsAvailable" xml:space="preserve"><value>Pickets {0} est disponible</value></data>
+  <data name="Updates_PicketsUpdate" xml:space="preserve"><value>Mise à jour de Pickets</value></data>
+  <data name="Updates_SkipThisVersion" xml:space="preserve"><value>Ignorer cette version</value></data>
+  <data name="Updates_TheDownloadedUpdateDidntMatchIts" xml:space="preserve"><value>La mise à jour téléchargée ne correspond pas à sa somme de contrôle publiée. Elle n’a donc pas été installée.</value></data>
+  <data name="Updates_TheUpdateCouldntBeDownloaded" xml:space="preserve"><value>Impossible de télécharger la mise à jour : </value></data>
+  <data name="Updates_Portable" xml:space="preserve"><value>Cette copie n’a pas été installée avec le programme d’installation : téléchargez la nouvelle version depuis la page de la version.</value></data>
+  <data name="Updates_NoInstaller" xml:space="preserve"><value>Cette version n’a pas de programme d’installation pour cette copie : téléchargez-la depuis sa page.</value></data>
+  <data name="Updates_ThisReleaseHasNoInstallerForThisPC" xml:space="preserve"><value>Cette version n’a pas de programme d’installation pour ce PC.</value></data>
+  <data name="Updates_WhatsNew" xml:space="preserve"><value>Nouveautés</value></data>
+  <data name="Updates_YouHave" xml:space="preserve"><value>Vous avez la version {0}. </value></data>
+  <data name="Welcome_DoubleClickAFencesTitle" xml:space="preserve"><value>Double-cliquez sur le titre d’un cadre</value></data>
+  <data name="Welcome_HideAllFences" xml:space="preserve"><value>Masquer tous les cadres</value></data>
+  <data name="Welcome_HidesOrShowsAllFences" xml:space="preserve"><value>masque ou affiche tous les cadres.</value></data>
+  <data name="Welcome_Manual" xml:space="preserve"><value>Je m’en occupe moi-même</value></data>
+  <data name="Welcome_NothingChangesUntilYouSaySo" xml:space="preserve"><value>Rien ne change sans votre accord.</value></data>
+  <data name="Welcome_OnTheHomePageHidesOr" xml:space="preserve"><value>(page Accueil) les masque ou les affiche.</value></data>
+  <data name="Welcome_OnTheHomePageSearchesEvery" xml:space="preserve"><value>(page Accueil) cherche dans tous les cadres. </value></data>
+  <data name="Welcome_Organize" xml:space="preserve"><value>Ranger mon Bureau</value></data>
+  <data name="Welcome_RightDragOnEmptyDesktop" xml:space="preserve"><value>Faites glisser avec le bouton droit sur une zone vide du Bureau</value></data>
+  <data name="Welcome_SearchesEveryFence" xml:space="preserve"><value>cherche dans tous les cadres. </value></data>
+  <data name="Welcome_Title" xml:space="preserve"><value>Bienvenue dans Pickets</value></data>
+  <data name="Welcome_ToDrawANewFenceThen" xml:space="preserve"><value>pour dessiner un cadre, puis déposez-y des éléments. Avec le bouton gauche, vous sélectionnez des éléments dans plusieurs cadres.</value></data>
+  <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>pour le replier ; survolez-le pour jeter un œil à l’intérieur. Clic droit sur le titre pour la couleur, le tri et plus encore.</value></data>
+  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Envie d’un coup de pouce ? Pickets peut trier votre Bureau dans les cadres Apps, Documents et System. Vous pourrez tout réorganiser ensuite.</value></data>
+  <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Votre Bureau, rangé dans des cadres.</value></data>
+  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Votre Bureau reste tel quel jusqu’à ce que vous placiez des éléments dans un cadre ou que vous laissiez Pickets les trier. Ensuite, les éléments de votre Bureau s’affichent dans des cadres (tout ce qui n’est pas dans un autre cadre apparaît dans le cadre {0}). Rien n’est déplacé ni copié, et vos icônes habituelles reviennent quand vous quittez Pickets.</value></data>
+</root>

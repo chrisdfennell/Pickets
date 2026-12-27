@@ -470,7 +470,7 @@
                             </MenuItem>
                             <MenuItem x:Name="BgDimMenu" Header="{controls:Tr Fence_Darken}">
                                 <MenuItem Header="{controls:Tr Fence_None}"   Tag="0.00" IsCheckable="True" Click="BackgroundDim_Click"/>
-                                <MenuItem Header="{controls:Tr Theme_Light}"  Tag="0.20" IsCheckable="True" Click="BackgroundDim_Click"/>
+                                <MenuItem Header="{controls:Tr Fence_DarkenLight}"  Tag="0.20" IsCheckable="True" Click="BackgroundDim_Click"/>
                                 <MenuItem Header="{controls:Tr Fence_Medium}" Tag="0.35" IsCheckable="True" Click="BackgroundDim_Click"/>
                                 <MenuItem Header="{controls:Tr Fence_Strong}" Tag="0.55" IsCheckable="True" Click="BackgroundDim_Click"/>
                             </MenuItem>

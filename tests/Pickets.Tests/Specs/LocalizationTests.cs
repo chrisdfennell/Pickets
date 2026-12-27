@@ -15,6 +15,28 @@ namespace Pickets.Tests.Specs
 {
     public class LocalizationTests
     {
+        private static readonly string[] Bundled = ["cs", "da", "de", "es", "es-419", "fi", "fr", "fr-CA", "hu", "id",
+            "it", "ja", "ko", "nb", "nl", "pl", "pt", "pt-BR", "ro", "ru", "sv", "tr", "uk", "vi", "zh-Hans", "zh-Hant"];
+
+        [Fact]
+        public void Translated_dates_follow_the_regional_settings()
+        {
+            var when = new DateTime(2026, 3, 9, 15, 5, 0);
+            foreach (var region in new[] { "de-DE", "en-US", "ja-JP" }.Select(CultureInfo.GetCultureInfo))
+                foreach (var language in Bundled.Where(c => c != "zh-Hans").Select(CultureInfo.GetCultureInfo))
+                    foreach (var (key, args) in new (string, object[])[]
+                    {
+                        ("Preview_Modified", ["PNG", "1 KB", when, "C:"]),
+                        ("Preview_FolderModified", [when, "C:"]),
+                        ("Layout_Details", [when, "2"]),
+                    })
+                        Assert.True(string.Format(region, Loc.Get(key, language), args).Contains(when.ToString("g", region)),
+                                    $"APP-133 {language} {key} in {region}");
+            // APP-133 English keeps its own format
+            Assert.Equal("Mar 9, 2026 3:05 PM · 2",
+                         string.Format(CultureInfo.InvariantCulture, Loc.Get("Layout_Details", CultureInfo.InvariantCulture), when, "2"));
+        }
+
         [Theory]
         [InlineData("Settings_Layouts", "Layouts", "布局", "APP-125")]
         [InlineData("Settings_Organizing", "Organizing", "整理", "APP-125")]
@@ -58,6 +80,15 @@ namespace Pickets.Tests.Specs
         [InlineData("zh-Hans", "zh-Hans")]
         [InlineData("en-US", "en-US")]
         [InlineData("", "en-US")]
+        [InlineData("zh-TW", "zh-Hant")]
+        [InlineData("nb-NO", "nb")]
+        [InlineData("fr-FR", "fr")]
+        [InlineData("fr-CA", "fr-CA")]
+        [InlineData("pt-PT", "pt")]
+        [InlineData("es", "es")]
+        [InlineData("es-ES", "es")]
+        [InlineData("es-MX", "es-419")] // APP-132
+        [InlineData("es-US", "es-419")] // APP-132
         public void Font_fallback_uses_the_available_catalog(string requested, string expected)
         {
             // APP-124 resolve the display language without changing regional formats
@@ -83,6 +114,8 @@ namespace Pickets.Tests.Specs
             var declared = Loc.Languages;
             // APP-120 the first translation ships with the app
             Assert.Contains("zh-Hans", declared);
+            // APP-130 every promised translation is there
+            Assert.Empty(Bundled.Except(declared));
             var files = Directory.GetFiles(folder, "Strings.*.resx").ToDictionary(f =>
                 Path.GetFileNameWithoutExtension(f)["Strings.".Length..]);
             // APP-120 adding a catalog makes it available without editing a list
@@ -94,12 +127,10 @@ namespace Pickets.Tests.Specs
                 var entries = Read(file);
                 Assert.True(entries.ContainsKey("Language_Name"), "APP-123 missing language name in " + file);
                 Assert.True(Loc.LanguageName(culture) == entries["Language_Name"], "APP-120 menu name for " + culture);
-                if (culture == "zh-Hans")
+                if (Bundled.Contains(culture))
                 {
-                    // APP-129 the full Chinese catalog covers dialogs as well as the main window
-                    Assert.Contains("Welcome_Title", entries.Keys);
-                    // APP-129 other languages can omit keys and fall back to English
-                    Assert.Equal(english.Keys.Order(), entries.Keys.Order());
+                    var missing = english.Keys.Except(entries.Keys).ToList();
+                    Assert.True(missing.Count == 0, $"APP-131 {culture} lacks {string.Join(", ", missing)}");
                 }
                 foreach (var (key, value) in entries)
                 {

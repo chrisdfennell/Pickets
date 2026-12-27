@@ -1,0 +1,747 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language_Name" xml:space="preserve"><value>Українська</value></data>
+  <data name="Language_System" xml:space="preserve"><value>Як у системі</value></data>
+  <data name="Language_Label" xml:space="preserve"><value>Мова</value></data>
+  <data name="Language_Restart" xml:space="preserve"><value>Щоб застосувати зміну, закрийте й знову відкрийте Pickets.</value></data>
+  <data name="Language_Choice" xml:space="preserve"><value>Мова, {0}</value></data>
+  <data name="Nav_Home" xml:space="preserve"><value>Головна</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Параметри</value></data>
+  <data name="Nav_About" xml:space="preserve"><value>Про програму</value></data>
+  <data name="Nav_Hide" xml:space="preserve"><value>Сховати в трей</value></data>
+  <data name="Nav_HideHint" xml:space="preserve"><value>Pickets і далі працюватиме в треї</value></data>
+  <data name="Settings_Saved" xml:space="preserve"><value>Зміни зберігаються автоматично.</value></data>
+  <data name="Settings_General" xml:space="preserve"><value>Загальні</value></data>
+  <data name="Theme_Label" xml:space="preserve"><value>Колірний режим</value></data>
+  <data name="Theme_Hint" xml:space="preserve"><value>Світлий або темний вигляд цього вікна, меню й рамок. «Системний» повторює налаштування Windows.</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Світлий</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Темний</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Системний</value></data>
+  <data name="Startup_Label" xml:space="preserve"><value>Запускати разом із Windows</value></data>
+  <data name="Startup_Hint" xml:space="preserve"><value>Відкривати Pickets під час входу в систему.</value></data>
+  <data name="Peek_Label" xml:space="preserve"><value>Ховати рамки подвійним клацанням робочого стола</value></data>
+  <data name="Peek_Hint" xml:space="preserve"><value>Двічі клацніть вільне місце на робочому столі, щоб сховати або показати всі рамки.</value></data>
+  <data name="Icons_Label" xml:space="preserve"><value>Показувати піктограми стола подвійним клацанням</value></data>
+  <data name="Icons_Hint" xml:space="preserve"><value>Також вмикає або вимикає звичайні піктограми Windows позаду рамок.</value></data>
+  <data name="Tray_Restore" xml:space="preserve"><value>Відкрити Pickets</value></data>
+  <data name="App_Version" xml:space="preserve"><value>Версія {0}</value></data>
+  <data name="About_AFreeOpenSourceAppThat" xml:space="preserve"><value>Безкоштовна програма з відкритим кодом, яка впорядковує робочий стіл Windows за допомогою рамок. Їх можна пересувати й розтягувати. Файли залишаються на своїх місцях: рамки лише визначають, де показувати кожен елемент.</value></data>
+  <data name="About_ChristopherFennellMITLicenseNotAffiliated" xml:space="preserve"><value>© Christopher Fennell · Ліцензія MIT · Не пов’язано з компанією Stardock і не схвалено нею. «Fences» — торговельна марка відповідного власника.</value></data>
+  <data name="About_CopyASummaryForABug" xml:space="preserve"><value>Копіює зведення для звіту про помилку: версія, Windows, екрани, параметри й останні помилки. Вашого імені та назв рамок у ньому немає.</value></data>
+  <data name="About_CopyDiagnostics" xml:space="preserve"><value>Копіювати діагностику</value></data>
+  <data name="About_PrivacyPolicy" xml:space="preserve"><value>Політика конфіденційності</value></data>
+  <data name="About_ReportAProblem" xml:space="preserve"><value>Повідомити про проблему</value></data>
+  <data name="About_SourceCodeOnGitHub" xml:space="preserve"><value>Вихідний код на GitHub</value></data>
+  <data name="About_Website" xml:space="preserve"><value>Вебсайт</value></data>
+  <data name="About_WelcomeTour" xml:space="preserve"><value>Знайомство</value></data>
+  <data name="Command_Close" xml:space="preserve"><value>Закрити</value></data>
+  <data name="Command_Delete" xml:space="preserve"><value>Видалити</value></data>
+  <data name="Command_DeleteFence" xml:space="preserve"><value>Видалення рамки</value></data>
+  <data name="Command_NewFence" xml:space="preserve"><value>Нова рамка</value></data>
+  <data name="Command_Rename" xml:space="preserve"><value>Перейменувати</value></data>
+  <data name="Command_Restore" xml:space="preserve"><value>Відновити</value></data>
+  <data name="Command_Search" xml:space="preserve"><value>Пошук у рамках…</value></data>
+  <data name="Command_Undo" xml:space="preserve"><value>Скасувати</value></data>
+  <data name="Count_Fences" xml:space="preserve"><value>Рамок: {0}</value></data>
+  <data name="Count_Files" xml:space="preserve"><value>файли ({0})</value></data>
+  <data name="Count_Items" xml:space="preserve"><value>Елементів: {0}</value></data>
+  <data name="Count_OneFence" xml:space="preserve"><value>1 рамка</value></data>
+  <data name="Count_OneItem" xml:space="preserve"><value>1 елемент</value></data>
+  <data name="Count_Selected" xml:space="preserve"><value>вибрані елементи ({0})</value></data>
+  <data name="Desktop_ControlPanel" xml:space="preserve"><value>Панель керування</value></data>
+  <data name="Desktop_CreateFenceHere" xml:space="preserve"><value>Створити рамку тут</value></data>
+  <data name="Desktop_CreateFolderPortalHere" xml:space="preserve"><value>Створити портал папки тут…</value></data>
+  <data name="Desktop_CreateSystemMonitorHere" xml:space="preserve"><value>Створити системний монітор тут</value></data>
+  <data name="Desktop_Label" xml:space="preserve"><value>Робочий стіл</value></data>
+  <data name="Desktop_Network" xml:space="preserve"><value>Мережа</value></data>
+  <data name="Desktop_RecycleBin" xml:space="preserve"><value>Кошик</value></data>
+  <data name="Desktop_ThisPC" xml:space="preserve"><value>Цей ПК</value></data>
+  <data name="Desktop_UsersFiles" xml:space="preserve"><value>Файли користувача</value></data>
+  <data name="Dialog_Cancel" xml:space="preserve"><value>Скасувати</value></data>
+  <data name="Dialog_No" xml:space="preserve"><value>Ні</value></data>
+  <data name="Dialog_OK" xml:space="preserve"><value>OK</value></data>
+  <data name="Dialog_Yes" xml:space="preserve"><value>Так</value></data>
+  <data name="Fence_ANameCantContainAnyOf" xml:space="preserve"><value>Ім’я не може містити такі символи:
+\ / : * ? " &lt; &gt; |</value></data>
+  <data name="Fence_AddRemoveRenameAndReorderTiles" xml:space="preserve"><value>Додати, прибрати, перейменувати чи переставити плитки в параметрах</value></data>
+  <data name="Fence_AddSystemShortcuts" xml:space="preserve"><value>Додати системні ярлики</value></data>
+  <data name="Fence_AddTab" xml:space="preserve"><value>Додати вкладку</value></data>
+  <data name="Fence_AddTabEllipsis" xml:space="preserve"><value>Додати вкладку…</value></data>
+  <data name="Fence_AddTabLabel" xml:space="preserve"><value>Нова вкладка</value></data>
+  <data name="Fence_AddedSystemItemsToThisFence" xml:space="preserve"><value>До цієї рамки додано системні елементи.</value></data>
+  <data name="Fence_Amber" xml:space="preserve"><value>Бурштиновий</value></data>
+  <data name="Fence_AndMore" xml:space="preserve"><value>
+…і ще {0}</value></data>
+  <data name="Fence_Back" xml:space="preserve"><value>Назад</value></data>
+  <data name="Fence_BackBackspace" xml:space="preserve"><value>Назад (Backspace)</value></data>
+  <data name="Fence_Background" xml:space="preserve"><value>Тло</value></data>
+  <data name="Fence_Blue" xml:space="preserve"><value>Синій</value></data>
+  <data name="Fence_ChangeFolder" xml:space="preserve"><value>Змінити папку…</value></data>
+  <data name="Fence_ChooseABackgroundPictureOrVideo" xml:space="preserve"><value>Виберіть зображення або відео для тла</value></data>
+  <data name="Fence_ChooseImageOrVideo" xml:space="preserve"><value>Вибрати зображення або відео…</value></data>
+  <data name="Fence_ChooseTheFolderThisPortalShows" xml:space="preserve"><value>Виберіть папку для цього порталу</value></data>
+  <data name="Fence_ClickToShowDropTilesHere" xml:space="preserve"><value>Клацніть, щоб показати · перетягніть сюди елементи, щоб перемістити їх на цю вкладку · клацніть правою кнопкою, щоб відкрити меню</value></data>
+  <data name="Fence_Close" xml:space="preserve"><value>Закрити рамку</value></data>
+  <data name="Fence_CloseAll" xml:space="preserve"><value>Закрити все</value></data>
+  <data name="Fence_CloseAllIn" xml:space="preserve"><value>Закрити все в «{0}»</value></data>
+  <data name="Fence_CloseApps" xml:space="preserve"><value>Закрити {0}?
+
+{1}
+
+Програми з незбереженими даними спершу запропонують їх зберегти.</value></data>
+  <data name="Fence_CloseFence" xml:space="preserve"><value>Закрити рамку</value></data>
+  <data name="Fence_CloseFenceReopenItFromThe" xml:space="preserve"><value>Закрити рамку (знову відкрити її можна у вікні Pickets)</value></data>
+  <data name="Fence_CloseTheRunningAppsThisFence" xml:space="preserve"><value>Закрити запущені програми, ярлики яких є в цій рамці чи на вкладці. Кожна запропонує зберегти вашу роботу</value></data>
+  <data name="Fence_Closed" xml:space="preserve"><value> (закрита)</value></data>
+  <data name="Fence_CollapseExpand" xml:space="preserve"><value>Згорнути або розгорнути</value></data>
+  <data name="Fence_Color" xml:space="preserve"><value>Колір</value></data>
+  <data name="Fence_CreateAShortcutOnTheDesktop" xml:space="preserve"><value>Створити ярлик на робочому столі</value></data>
+  <data name="Fence_Custom" xml:space="preserve"><value>Інший…</value></data>
+  <data name="Fence_Darken" xml:space="preserve"><value>Рівень затемнення</value></data>
+  <data name="Fence_DarkenLight" xml:space="preserve"><value>Слабкий</value></data>
+  <data name="Fence_DateModified" xml:space="preserve"><value>Дата змінення</value></data>
+  <data name="Fence_Default" xml:space="preserve"><value>За замовчуванням</value></data>
+  <data name="Fence_DeleteFence" xml:space="preserve"><value>Видалити рамку…</value></data>
+  <data name="Fence_DeleteRecycleBin" xml:space="preserve"><value>Видалити (до Кошика)</value></data>
+  <data name="Fence_DeleteTab" xml:space="preserve"><value>Видалення вкладки «{0}»</value></data>
+  <data name="Fence_DeleteTabItemsMoveToThe" xml:space="preserve"><value>Видалити вкладку (елементи перейдуть на першу)</value></data>
+  <data name="Fence_DeleteTabLabel" xml:space="preserve"><value>Видалення вкладки</value></data>
+  <data name="Fence_DeleteTheTabItsItemsMove" xml:space="preserve"><value>Видалити вкладку «{0}»?
+
+Її елементи перейдуть на вкладку «{1}». З робочого стола нічого не видаляється.</value></data>
+  <data name="Fence_DragItemsHere" xml:space="preserve"><value>Перетягніть елементи сюди</value></data>
+  <data name="Fence_EditManageFenceRenameSortDelete" xml:space="preserve"><value>Налаштувати рамку (ім’я, сортування, видалення…)</value></data>
+  <data name="Fence_EnterANewNameForThis" xml:space="preserve"><value>Введіть нове ім’я рамки:</value></data>
+  <data name="Fence_ExtraLarge" xml:space="preserve"><value>Дуже великий</value></data>
+  <data name="Fence_FillCropToCover" xml:space="preserve"><value>Заповнити (з обрізанням)</value></data>
+  <data name="Fence_Filter" xml:space="preserve"><value>Фільтр…</value></data>
+  <data name="Fence_Fit" xml:space="preserve"><value>Розміщення</value></data>
+  <data name="Fence_FitShowAll" xml:space="preserve"><value>За розміром (повністю)</value></data>
+  <data name="Fence_FitToContents" xml:space="preserve"><value>Припасувати до вмісту</value></data>
+  <data name="Fence_FoldersCantBeMovedOntoThe" xml:space="preserve"><value>Папки не можна перемістити на робочий стіл: створіть ярлик</value></data>
+  <data name="Fence_FrostedGlass" xml:space="preserve"><value>Матове скло</value></data>
+  <data name="Fence_Glass20" xml:space="preserve"><value>Скло (20%)</value></data>
+  <data name="Fence_Green" xml:space="preserve"><value>Зелений</value></data>
+  <data name="Fence_GrowAndShrinkWithTheItems" xml:space="preserve"><value>Висота змінюється разом із вмістом. Якщо задати її вручну, ця функція вимкнеться</value></data>
+  <data name="Fence_High60" xml:space="preserve"><value>Висока (60%)</value></data>
+  <data name="Fence_IconSize" xml:space="preserve"><value>Розмір піктограм</value></data>
+  <data name="Fence_Icons" xml:space="preserve"><value>Піктограми</value></data>
+  <data name="Fence_InvalidName" xml:space="preserve"><value>Неприпустиме ім’я</value></data>
+  <data name="Fence_Invisible0" xml:space="preserve"><value>Невидиме тло (0%)</value></data>
+  <data name="Fence_KeepFittedToContents" xml:space="preserve"><value>Завжди за вмістом</value></data>
+  <data name="Fence_Large" xml:space="preserve"><value>Великий</value></data>
+  <data name="Fence_List" xml:space="preserve"><value>Список</value></data>
+  <data name="Fence_LockPositionAndSize" xml:space="preserve"><value>Закріпити розташування й розмір</value></data>
+  <data name="Fence_LockedCantBeMovedOrResized" xml:space="preserve"><value>Закріплено: не можна перемістити чи змінити розмір</value></data>
+  <data name="Fence_Manual" xml:space="preserve"><value>Вручну</value></data>
+  <data name="Fence_Medium" xml:space="preserve"><value>Середній</value></data>
+  <data name="Fence_Medium75" xml:space="preserve"><value>Середня (75%)</value></data>
+  <data name="Fence_Menu" xml:space="preserve"><value>Меню рамки</value></data>
+  <data name="Fence_MoveOneTo" xml:space="preserve"><value>Переміщення 1 елемента до {0}</value></data>
+  <data name="Fence_MoveItemsTo" xml:space="preserve"><value>Переміщення елементів ({0}) до {1}</value></data>
+  <data name="Fence_MoveToFence" xml:space="preserve"><value>Перемістити до рамки…</value></data>
+  <data name="Fence_MoveToNewFence" xml:space="preserve"><value>Перемістити до нової рамки</value></data>
+  <data name="Fence_MoveToTheDesktop" xml:space="preserve"><value>Перемістити на робочий стіл: {0}</value></data>
+  <data name="Fence_MoveToTheRecycleBinThis" xml:space="preserve"><value>Перемістити {0} до Кошика?
+
+Файли й папки буде видалено з комп’ютера, а не лише з рамки.</value></data>
+  <data name="Fence_MuteVideoSound" xml:space="preserve"><value>Вимкнути звук відео</value></data>
+  <data name="Fence_Name" xml:space="preserve"><value>Ім’я</value></data>
+  <data name="Fence_NameForTheNewTab" xml:space="preserve"><value>Ім’я нової вкладки:</value></data>
+  <data name="Fence_NewFence" xml:space="preserve"><value>Нова рамка…</value></data>
+  <data name="Fence_NewName" xml:space="preserve"><value>Нове ім’я:</value></data>
+  <data name="Fence_NewNameForThisTab" xml:space="preserve"><value>Нове ім’я вкладки:</value></data>
+  <data name="Fence_None" xml:space="preserve"><value>Немає</value></data>
+  <data name="Fence_NoneOfTheAppsInThis" xml:space="preserve"><value>Жодну програму з цієї рамки не запущено.</value></data>
+  <data name="Fence_Normal" xml:space="preserve"><value>Звичайний</value></data>
+  <data name="Fence_NothingMatchesTheFilter" xml:space="preserve"><value>Фільтру не відповідає жоден елемент</value></data>
+  <data name="Fence_OneRowPerItemWithIts" xml:space="preserve"><value>Кожен елемент в окремому рядку з розміром і датою</value></data>
+  <data name="Fence_Opaque" xml:space="preserve"><value>Без прозорості</value></data>
+  <data name="Fence_OpenAll" xml:space="preserve"><value>Відкрити все</value></data>
+  <data name="Fence_OpenAllIn" xml:space="preserve"><value>Відкрити все в «{0}»</value></data>
+  <data name="Fence_OpenAllItems" xml:space="preserve"><value>Відкрити всі елементи ({0})?</value></data>
+  <data name="Fence_OpenEveryItemInThisFence" xml:space="preserve"><value>Відкрити одразу всі елементи цієї рамки чи вкладки</value></data>
+  <data name="Fence_OpenFileLocation" xml:space="preserve"><value>Відкрити розташування файлу</value></data>
+  <data name="Fence_OpenFolder" xml:space="preserve"><value>Відкрити папку</value></data>
+  <data name="Fence_Opened" xml:space="preserve"><value>Розгорнуто</value></data>
+  <data name="Fence_PickWhatToShowFenceMenu" xml:space="preserve"><value>Виберіть, що показувати: меню рамки → Додати плитку</value></data>
+  <data name="Fence_PicturesAndVideosJpgJpegPng" xml:space="preserve"><value>Зображення та відео|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.webp;*.tif;*.tiff;*.mp4;*.m4v;*.mov;*.wmv;*.avi;*.mkv;*.webm|Зображення|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.webp;*.tif;*.tiff|Відео|*.mp4;*.m4v;*.mov;*.wmv;*.avi;*.mkv;*.webm</value></data>
+  <data name="Fence_Pink" xml:space="preserve"><value>Рожевий</value></data>
+  <data name="Fence_Purple" xml:space="preserve"><value>Фіолетовий</value></data>
+  <data name="Fence_QuickLookSpace" xml:space="preserve"><value>Швидкий перегляд	Пробіл</value></data>
+  <data name="Fence_RearrangeItems" xml:space="preserve"><value>Зміна порядку елементів</value></data>
+  <data name="Fence_Red" xml:space="preserve"><value>Червоний</value></data>
+  <data name="Fence_RemoveBackground" xml:space="preserve"><value>Прибрати тло</value></data>
+  <data name="Fence_RemoveFromFence" xml:space="preserve"><value>Прибрати з рамки</value></data>
+  <data name="Fence_Rename" xml:space="preserve"><value>Перейменування рамки</value></data>
+  <data name="Fence_RenameEllipsis" xml:space="preserve"><value>Перейменувати…</value></data>
+  <data name="Fence_RenameTab" xml:space="preserve"><value>Перейменування вкладки</value></data>
+  <data name="Fence_RenameTabEllipsis" xml:space="preserve"><value>Перейменувати вкладку…</value></data>
+  <data name="Fence_RenameTabLabel" xml:space="preserve"><value>Перейменування вкладки</value></data>
+  <data name="Fence_ResizeTheFenceSoAllIts" xml:space="preserve"><value>Змінити розмір рамки, щоб усі елементи вмістилися без прокручування</value></data>
+  <data name="Fence_RollUpOrOpen" xml:space="preserve"><value>Згорнути або розгорнути</value></data>
+  <data name="Fence_RolledUp" xml:space="preserve"><value>Згорнуто, {0}</value></data>
+  <data name="Fence_ShowInThisPortal" xml:space="preserve"><value>Показати «{0}» у цьому порталі</value></data>
+  <data name="Fence_Showing" xml:space="preserve"><value>{0}
+Показано: {1}</value></data>
+  <data name="Fence_Size" xml:space="preserve"><value>Розмір</value></data>
+  <data name="Fence_Slight90" xml:space="preserve"><value>Слабка (90%)</value></data>
+  <data name="Fence_Small" xml:space="preserve"><value>Малий</value></data>
+  <data name="Fence_SortBy" xml:space="preserve"><value>Сортування</value></data>
+  <data name="Fence_Stretch" xml:space="preserve"><value>Розтягнути</value></data>
+  <data name="Fence_Strong" xml:space="preserve"><value>Сильний</value></data>
+  <data name="Fence_Tab" xml:space="preserve"><value>Вкладка {0}</value></data>
+  <data name="Fence_TabOf" xml:space="preserve"><value>Вкладка «{0}», {1} з {2}, </value></data>
+  <data name="Fence_Teal" xml:space="preserve"><value>Бірюзовий</value></data>
+  <data name="Fence_ThatFileCouldntBeUsedAs" xml:space="preserve"><value>Цей файл не вдалося використати як тло.</value></data>
+  <data name="Fence_ThatNameContainsInvalidCharactersFor" xml:space="preserve"><value>Ім’я містить символи, неприпустимі в імені папки. Виберіть інше.</value></data>
+  <data name="Fence_TheItemCouldntBeRenamed" xml:space="preserve"><value>Не вдалося перейменувати елемент:
+</value></data>
+  <data name="Fence_TheSelectedItem" xml:space="preserve"><value>вибраний елемент</value></data>
+  <data name="Fence_TheresAlreadyAnItemCalledThere" xml:space="preserve"><value>Там уже є елемент з іменем «{0}».</value></data>
+  <data name="Fence_TheseApps" xml:space="preserve"><value>ці програми ({0})</value></data>
+  <data name="Fence_DeleteFailed" xml:space="preserve"><value>Не вдалося видалити ці елементи (можливо, вони використовуються, потрібні права адміністратора або видалення скасовано):
+
+{0}</value></data>
+  <data name="Fence_ThisFence" xml:space="preserve"><value>Ця рамка › {0}</value></data>
+  <data name="Fence_ThisFolderCantBeReachedIt" xml:space="preserve"><value>Папка недоступна:
+{0}
+
+Вона з’явиться знову, щойно диск буде підключено або папка повернеться на місце.</value></data>
+  <data name="Fence_ThisFolderIsEmpty" xml:space="preserve"><value>Ця папка порожня</value></data>
+  <data name="Fence_TileSize" xml:space="preserve"><value>Розмір плиток</value></data>
+  <data name="Fence_TitleSize" xml:space="preserve"><value>Розмір заголовка</value></data>
+  <data name="Fence_ToOnlyTakeItemsOutOf" xml:space="preserve"><value>
+
+Щоб лише прибрати елементи з рамки, клацніть їх правою кнопкою та виберіть «Прибрати з рамки».</value></data>
+  <data name="Fence_Transparency" xml:space="preserve"><value>Прозорість</value></data>
+  <data name="Fence_Type" xml:space="preserve"><value>Тип</value></data>
+  <data name="Fence_Unavailable" xml:space="preserve"><value> (недоступний)</value></data>
+  <data name="Fence_VeryHigh40" xml:space="preserve"><value>Дуже висока (40%)</value></data>
+  <data name="Fence_View" xml:space="preserve"><value>Вигляд</value></data>
+  <data name="Fence_WindowTitle" xml:space="preserve"><value>Рамка «{0}»</value></data>
+  <data name="Home_AFenceOfWhatYouOpened" xml:space="preserve"><value>Рамка з тим, що ви нещодавно відкривали</value></data>
+  <data name="Home_ALiveViewOfAnyFolder" xml:space="preserve"><value>Вміст будь-якої папки просто на столі</value></data>
+  <data name="Home_AnEmptyFenceAtYourMouse" xml:space="preserve"><value>Порожня рамка біля вказівника миші</value></data>
+  <data name="Home_AutoImportDesktop" xml:space="preserve"><value>Розкласти робочий стіл</value></data>
+  <data name="Home_DeleteFence" xml:space="preserve"><value>Видалити рамку…</value></data>
+  <data name="Home_FindAnyItem" xml:space="preserve"><value>Знайти елемент</value></data>
+  <data name="Home_LiveCPUGPUMemoryNetworkAnd" xml:space="preserve"><value>CPU, GPU, пам’ять, мережа й інше в реальному часі</value></data>
+  <data name="Home_LocateOnScreen" xml:space="preserve"><value>Показати на екрані</value></data>
+  <data name="Home_NewFence" xml:space="preserve"><value>Нова рамка</value></data>
+  <data name="Home_NewFolderPortal" xml:space="preserve"><value>Новий портал папки</value></data>
+  <data name="Home_QuitPickets" xml:space="preserve"><value>Вийти з Pickets</value></data>
+  <data name="Home_RecentFiles" xml:space="preserve"><value>Нещодавні файли</value></data>
+  <data name="Home_RightDragOnEmptyDesktopTo" xml:space="preserve"><value>проведіть правою кнопкою миші по вільному місцю робочого стола, щоб намалювати рамку · двічі клацніть заголовок, щоб згорнути її · клацніть заголовок правою кнопкою, щоб вибрати колір, тло та інше.</value></data>
+  <data name="Home_ShowDesktopIcons" xml:space="preserve"><value>Піктограми стола</value></data>
+  <data name="Home_ShowOrHideWindowsOwnDesktop" xml:space="preserve"><value>Показати або сховати звичайні піктограми Windows позаду рамок</value></data>
+  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>По рамках Apps, Documents і System</value></data>
+  <data name="Home_Tips" xml:space="preserve"><value>Поради:</value></data>
+  <data name="Home_YourFences" xml:space="preserve"><value>Ваші рамки</value></data>
+  <data name="Hotkey_IsAlreadyUsedFor" xml:space="preserve"><value>Сполучення {0} вже зайняте: «{1}».</value></data>
+  <data name="Hub_ClosePickets" xml:space="preserve"><value>Закрити Pickets</value></data>
+  <data name="Hub_Closed" xml:space="preserve"><value> · закрито: {0}</value></data>
+  <data name="Hub_ClosedLabel" xml:space="preserve"><value>Закрита</value></data>
+  <data name="Hub_DeleteTheSavedLayout" xml:space="preserve"><value>Видалити збережений макет «{0}»?</value></data>
+  <data name="Hub_DesktopItems" xml:space="preserve"><value> · елементів робочого стола: {0}</value></data>
+  <data name="Hub_DiagnosticsCopiedPasteThemIntoYour" xml:space="preserve"><value>Діагностику скопійовано. Вставте її у звіт про помилку.
+
+Імена користувача й комп’ютера замінено, назв рамок і файлів у ній немає, але перед надсиланням усе ж перегляньте текст.</value></data>
+  <data name="Hub_ExportYourPicketsLayout" xml:space="preserve"><value>Експорт макета Pickets</value></data>
+  <data name="Hub_FindAnyItem" xml:space="preserve"><value>Знайти елемент ({0})</value></data>
+  <data name="Hub_FindAnyItemInAnyFence" xml:space="preserve"><value>Знайти будь-який елемент у будь-якій рамці</value></data>
+  <data name="Hub_FolderPortal" xml:space="preserve"><value>Портал папки · {0} · {1}</value></data>
+  <data name="Hub_Hidden" xml:space="preserve"><value>Схована</value></data>
+  <data name="Hub_ImportAPicketsLayout" xml:space="preserve"><value>Імпорт макета Pickets</value></data>
+  <data name="Hub_ImportLayout" xml:space="preserve"><value>Імпорт макета</value></data>
+  <data name="Hub_Maximize" xml:space="preserve"><value>Розгорнути</value></data>
+  <data name="Hub_MinimizePicketsToTheTrayOr" xml:space="preserve"><value>Згорнути Pickets у трей чи вийти?
+
+Рамки залишаються на робочому столі, лише поки Pickets працює.</value></data>
+  <data name="Hub_MinimizeToTray" xml:space="preserve"><value>Згорнути в трей</value></data>
+  <data name="Hub_PickADifferentShortcut" xml:space="preserve"><value> Виберіть інше сполучення клавіш.</value></data>
+  <data name="Hub_PicketsLayout" xml:space="preserve"><value>Макет Pickets {0:yyyy-MM-dd}</value></data>
+  <data name="Hub_PicketsLayoutJson" xml:space="preserve"><value>Макет Pickets|*.json</value></data>
+  <data name="Hub_PicketsLayoutJsonAllFiles" xml:space="preserve"><value>Макет Pickets|*.json|Усі файли|*.*</value></data>
+  <data name="Hub_PressAShortcut" xml:space="preserve"><value>Натисніть клавіші…</value></data>
+  <data name="Hub_RolledUp" xml:space="preserve"><value>Згорнута</value></data>
+  <data name="Hub_Sandbox" xml:space="preserve"><value> · пісочниця</value></data>
+  <data name="Hub_ShowAllFences" xml:space="preserve"><value>Показати всі рамки</value></data>
+  <data name="Hub_Shown" xml:space="preserve"><value>Показана</value></data>
+  <data name="Hub_SystemMonitor" xml:space="preserve"><value>Системний монітор · </value></data>
+  <data name="Hub_Tabs" xml:space="preserve"><value>{0} · вкладок: {1}</value></data>
+  <data name="Hub_ThatFileCouldntBeImported" xml:space="preserve"><value>Не вдалося імпортувати цей файл:
+</value></data>
+  <data name="Hub_TheDiagnosticsCouldntBeCopied" xml:space="preserve"><value>Не вдалося скопіювати діагностику:
+</value></data>
+  <data name="Hub_TheLayoutCouldntBeExported" xml:space="preserve"><value>Не вдалося експортувати макет:
+</value></data>
+  <data name="Hub_KeepNetworkPortals" xml:space="preserve"><value>У цьому макеті є портали, які показують папки з інших комп’ютерів:
+
+{0}
+
+Якщо їх відкрити, буде встановлено з’єднання із цими комп’ютерами. Залишайте портали, лише якщо комп’ютери вам знайомі.
+
+Залишити ці портали?</value></data>
+  <data name="Import_Summary" xml:space="preserve"><value>Робочий стіл розкладено.
+
+Apps: {0}
+Documents: {1}
+System: {2}</value></data>
+  <data name="Input_Input" xml:space="preserve"><value>Введення</value></data>
+  <data name="Item_1Byte" xml:space="preserve"><value>1 байт</value></data>
+  <data name="Item_Bytes" xml:space="preserve"><value>Байтів: {0:N0}</value></data>
+  <data name="Keyboard_ALetterOrNumber" xml:space="preserve"><value>Літера або цифра</value></data>
+  <data name="Keyboard_AltWhileDragging" xml:space="preserve"><value>Alt під час перетягування</value></data>
+  <data name="Keyboard_Anywhere" xml:space="preserve"><value>Будь-де</value></data>
+  <data name="Keyboard_ArrowKeysHomeEnd" xml:space="preserve"><value>Клавіші зі стрілками, Home, End</value></data>
+  <data name="Keyboard_BackspaceAltLeft" xml:space="preserve"><value>Backspace, Alt+стрілка вліво</value></data>
+  <data name="Keyboard_BiggerOrSmallerIcons" xml:space="preserve"><value>Збільшити або зменшити піктограми</value></data>
+  <data name="Keyboard_BringFencesInFrontOfYour" xml:space="preserve"><value>Показати рамки поверх вікон (Esc або клацання деінде поверне їх назад)</value></data>
+  <data name="Keyboard_ClearTheSelection" xml:space="preserve"><value>Скасувати виділення</value></data>
+  <data name="Keyboard_CloseThePreview" xml:space="preserve"><value>Закрити перегляд</value></data>
+  <data name="Keyboard_CtrlDoubleClick" xml:space="preserve"><value>Ctrl+подвійне клацання</value></data>
+  <data name="Keyboard_CtrlMouseWheel" xml:space="preserve"><value>Ctrl+коліщатко миші</value></data>
+  <data name="Keyboard_DoubleClickAMonitorTile" xml:space="preserve"><value>Подвійне клацання плитки монітора</value></data>
+  <data name="Keyboard_DoubleClickATitle" xml:space="preserve"><value>Подвійне клацання заголовка</value></data>
+  <data name="Keyboard_DragATitle" xml:space="preserve"><value>Перетягування заголовка</value></data>
+  <data name="Keyboard_DragOnTheDesktop" xml:space="preserve"><value>Перетягування на робочому столі</value></data>
+  <data name="Keyboard_EscSpace" xml:space="preserve"><value>Esc, Пробіл</value></data>
+  <data name="Keyboard_F6ShiftF6" xml:space="preserve"><value>F6, Shift+F6</value></data>
+  <data name="Keyboard_HideOrShowAllFences" xml:space="preserve"><value>Сховати або показати всі рамки</value></data>
+  <data name="Keyboard_InAFence" xml:space="preserve"><value>У рамці</value></data>
+  <data name="Keyboard_InASystemMonitor" xml:space="preserve"><value>У системному моніторі</value></data>
+  <data name="Keyboard_JumpToTheNextItemStarting" xml:space="preserve"><value>Перейти до наступного елемента на цю літеру чи цифру</value></data>
+  <data name="Keyboard_LeftRightUpDown" xml:space="preserve"><value>Клавіші зі стрілками</value></data>
+  <data name="Keyboard_MenuKey" xml:space="preserve"><value>Клавіша меню</value></data>
+  <data name="Keyboard_MoveBetweenItems" xml:space="preserve"><value>Перехід між елементами</value></data>
+  <data name="Keyboard_MoveBetweenTiles" xml:space="preserve"><value>Перехід між плитками</value></data>
+  <data name="Keyboard_MoveFreelyNoSnappingAndOut" xml:space="preserve"><value>Рухати вільно: без прив’язки й окремо від стосу</value></data>
+  <data name="Keyboard_MoveTheFenceAndTheFences" xml:space="preserve"><value>Перемістити рамку разом з її стосом</value></data>
+  <data name="Keyboard_MoveTheSelectedItemsToThe" xml:space="preserve"><value>Перемістити вибрані елементи до Кошика</value></data>
+  <data name="Keyboard_NextOrPreviousFence" xml:space="preserve"><value>Наступна або попередня рамка</value></data>
+  <data name="Keyboard_NextOrPreviousTab" xml:space="preserve"><value>Наступна або попередня вкладка</value></data>
+  <data name="Keyboard_OpenAFolderInAPortal" xml:space="preserve"><value>Відкрити папку з порталу у Файловому провіднику</value></data>
+  <data name="Keyboard_OpenDetailsForThatReading" xml:space="preserve"><value>Відкрити докладні відомості про показник</value></data>
+  <data name="Keyboard_OpenDetailsTaskManagerTheDrive" xml:space="preserve"><value>Відкрити докладні відомості: Диспетчер завдань, диск або параметри Windows</value></data>
+  <data name="Keyboard_OpenTheItem" xml:space="preserve"><value>Відкрити елемент</value></data>
+  <data name="Keyboard_OpenTheSelectedItems" xml:space="preserve"><value>Відкрити вибрані елементи</value></data>
+  <data name="Keyboard_PressF1InAFenceOr" xml:space="preserve"><value>Щоб побачити цей список, натисніть F1 у рамці або у вікні Pickets. Сполучення, які працюють будь-де, можна змінити в параметрах.</value></data>
+  <data name="Keyboard_PreviousOrNextItemInThe" xml:space="preserve"><value>Попередній або наступний елемент рамки</value></data>
+  <data name="Keyboard_QuickLookALargePreview" xml:space="preserve"><value>Швидкий перегляд у великому вікні</value></data>
+  <data name="Keyboard_RemoveTheTile" xml:space="preserve"><value>Прибрати плитку</value></data>
+  <data name="Keyboard_RenameGraphOnOrOffMove" xml:space="preserve"><value>Перейменувати, увімкнути чи вимкнути графік, перемістити, прибрати або додати плитки</value></data>
+  <data name="Keyboard_RenameTheSelectedItemOrThe" xml:space="preserve"><value>Перейменувати вибраний елемент (або рамку, якщо нічого не вибрано)</value></data>
+  <data name="Keyboard_RightClickAMonitorTile" xml:space="preserve"><value>Клацання плитки монітора правою кнопкою</value></data>
+  <data name="Keyboard_RollTheFenceUpOrOpen" xml:space="preserve"><value>Згорнути рамку або знову розгорнути</value></data>
+  <data name="Keyboard_SearchEveryFence" xml:space="preserve"><value>Пошук у всіх рамках</value></data>
+  <data name="Keyboard_SelectEverythingInTheFence" xml:space="preserve"><value>Виділити все в рамці</value></data>
+  <data name="Keyboard_SelectItemsAcrossFencesRightDrag" xml:space="preserve"><value>Виділити елементи в кількох рамках (правою кнопкою — намалювати нову рамку)</value></data>
+  <data name="Keyboard_SelectMoreItems" xml:space="preserve"><value>Виділити більше елементів</value></data>
+  <data name="Keyboard_ShiftArrowKeys" xml:space="preserve"><value>Shift+клавіші зі стрілками</value></data>
+  <data name="Keyboard_SwitchToTheNextDesktopProfile" xml:space="preserve"><value>Перейти до наступного профілю робочого стола</value></data>
+  <data name="Keyboard_TheTilesMenuRenameGraphOn" xml:space="preserve"><value>Меню плитки: ім’я, графік, переміщення, додавання плитки</value></data>
+  <data name="Keyboard_ThisList" xml:space="preserve"><value>Цей список</value></data>
+  <data name="Keyboard_Title" xml:space="preserve"><value>Сполучення клавіш</value></data>
+  <data name="Keyboard_TurnedOffInSettings" xml:space="preserve"><value> (вимкнено в параметрах)</value></data>
+  <data name="Keyboard_UndoTheLastMoveRemovalTab" xml:space="preserve"><value>Скасувати останню дію: переміщення, видалення рамки, зміну вкладок тощо</value></data>
+  <data name="Keyboard_UpOneFolderInAFolder" xml:space="preserve"><value>На папку вище в порталі папки</value></data>
+  <data name="Keyboard_WithTheMouse" xml:space="preserve"><value>Мишею</value></data>
+  <data name="Layout_Automatic" xml:space="preserve"><value>Збережено автоматично · </value></data>
+  <data name="Layout_Details" xml:space="preserve"><value>{0:g} · {1}</value></data>
+  <data name="Layout_ThisFileDoesntContainAPickets" xml:space="preserve"><value>У цьому файлі немає макета Pickets.</value></data>
+  <data name="Main_AutoImport" xml:space="preserve"><value>Розкладання робочого стола</value></data>
+  <data name="Main_AutoImportFailed" xml:space="preserve"><value>Не вдалося розкласти робочий стіл:
+</value></data>
+  <data name="Main_BeforeAutoImport" xml:space="preserve"><value>До розкладання робочого стола</value></data>
+  <data name="Main_BeforeDeletingAllFences" xml:space="preserve"><value>До видалення всіх рамок</value></data>
+  <data name="Main_BeforeRestoring" xml:space="preserve"><value>До відновлення «{0}»</value></data>
+  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>До розкладання рамки «{0}»</value></data>
+  <data name="Main_ChooseAFolderToMirrorAs" xml:space="preserve"><value>Виберіть папку для порталу</value></data>
+  <data name="Main_CouldntCheckForUpdates" xml:space="preserve"><value>Не вдалося перевірити наявність оновлень:
+</value></data>
+  <data name="Main_DeleteAllFences" xml:space="preserve"><value>Видалення всіх рамок</value></data>
+  <data name="Main_DeleteAllFencesAndPortalsNothing" xml:space="preserve"><value>Видалити всі рамки й портали?
+
+З робочого стола нічого не видаляється: повернуться звичайні піктограми. Портали зникнуть, але їхні папки залишаться недоторканими.
+
+Поточний макет спершу зберігається, тож його можна повернути: Параметри → Макети.</value></data>
+  <data name="Main_DeleteFence" xml:space="preserve"><value>Видалення рамки «{0}»</value></data>
+  <data name="Main_DeleteFenceLabel" xml:space="preserve"><value>Видалити рамку «{0}»?
+
+З робочого стола нічого не видаляється: її елементи перейдуть до рамки «{1}».</value></data>
+  <data name="Main_DeleteSystemMonitor" xml:space="preserve"><value>Видалення системного монітора «{0}»</value></data>
+  <data name="Main_DeleteTheSystemMonitor" xml:space="preserve"><value>Видалити системний монітор «{0}»?</value></data>
+  <data name="Main_Fence" xml:space="preserve"><value>Рамка</value></data>
+  <data name="Main_IsAlreadyUsedByAnotherApp" xml:space="preserve"><value>Сполучення {0} вже використовує інша програма.</value></data>
+  <data name="Main_IsntAValidShortcut" xml:space="preserve"><value>«{0}» — неприпустиме сполучення клавіш.</value></data>
+  <data name="Main_Layout" xml:space="preserve"><value>Макет {0:m}</value></data>
+  <data name="Main_Move1ItemToANew" xml:space="preserve"><value>Переміщення 1 елемента до нової рамки</value></data>
+  <data name="Main_MoveItemsToANewFence" xml:space="preserve"><value>Переміщення елементів ({0}) до нової рамки</value></data>
+  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>Переміщено елементів із рамки «{2}»: {0}. Рамок, до яких вони потрапили: {1}.</value></data>
+  <data name="Main_NameThisLayout" xml:space="preserve"><value>Ім’я макета:</value></data>
+  <data name="Main_NoDesktopItemsWereFoundTo" xml:space="preserve"><value>На робочому столі немає чого розкладати.</value></data>
+  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>У рамці «{0}» немає елементів, які відповідають правилам.</value></data>
+  <data name="Main_Portal" xml:space="preserve"><value>Портал</value></data>
+  <data name="Main_RemovePortal" xml:space="preserve"><value>Видалення порталу «{0}»</value></data>
+  <data name="Main_RemovePortalLabel" xml:space="preserve"><value>Видалення порталу</value></data>
+  <data name="Main_RemoveThePortalThisOnlyRemoves" xml:space="preserve"><value>Видалити портал «{0}»?
+
+Зникне лише рамка. Сама папка не видаляється:
+{1}</value></data>
+  <data name="Main_RestoreLayout" xml:space="preserve"><value>Відновлення макета</value></data>
+  <data name="Main_RestoreFences" xml:space="preserve"><value>Відновити макет «{0}»?
+
+Поточні рамки буде замінено рамками з цього макета. З робочого стола нічого не видаляється, а поточний макет спершу зберігається, щоб до нього можна було повернутися.</value></data>
+  <data name="Main_RestoreFencesAndRules" xml:space="preserve"><value>Відновити макет «{0}»?
+
+Поточні рамки й правила розкладання буде замінено рамками та правилами з цього макета. З робочого стола нічого не видаляється, а поточний макет спершу зберігається, щоб до нього можна було повернутися.</value></data>
+  <data name="Main_SaveLayout" xml:space="preserve"><value>Збереження макета</value></data>
+  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>Розкладання рамки «{0}»</value></data>
+  <data name="Main_MonitorName" xml:space="preserve"><value>Система</value></data>
+  <data name="Main_System" xml:space="preserve"><value>Система ({0})</value></data>
+  <data name="Main_TheDamagedFileWasKeptAs" xml:space="preserve"><value>
+
+Пошкоджений файл збережено як:
+{0}</value></data>
+  <data name="Main_TheFenceHoldsTheDesktopItem" xml:space="preserve"><value>У рамці «{0}» показано елементи робочого стола, яких немає в інших рамках ({1}), тому видалити її не можна, але можна сховати.
+
+Сховати її? Вона не з’явиться й після перезапуску. Елементи залишаться на робочому столі: їх і далі знаходить Ctrl+Alt+F, а повернути рамку можна у вікні Pickets на сторінці «Головна».</value></data>
+  <data name="Main_TheLayoutCouldntBeSaved" xml:space="preserve"><value>Не вдалося зберегти макет:
+</value></data>
+  <data name="Main_TheUpdateCouldntBeStarted" xml:space="preserve"><value>Не вдалося запустити оновлення:
+</value></data>
+  <data name="Main_YourPicketsSettingsFileCouldntBe" xml:space="preserve"><value>Не вдалося прочитати файл параметрів Pickets, а резервної копії немає, тому Pickets запускається з новим макетом.</value></data>
+  <data name="Main_YourPicketsSettingsFileWasDamaged" xml:space="preserve"><value>Файл параметрів Pickets було пошкоджено. Рамки відновлено з останньої резервної копії.</value></data>
+  <data name="Main_YoureUpToDateVersion" xml:space="preserve"><value>У вас найновіша версія ({0}).</value></data>
+  <data name="Monitor_1Core" xml:space="preserve"><value>1 ядро</value></data>
+  <data name="Monitor_1Minute" xml:space="preserve"><value>1 хв</value></data>
+  <data name="Monitor_1Second" xml:space="preserve"><value>1 с</value></data>
+  <data name="Monitor_AddRemoveRenameAndReorderThis" xml:space="preserve"><value>Додавайте, прибирайте, перейменовуйте та переставляйте плитки цього монітора.</value></data>
+  <data name="Monitor_AddTile" xml:space="preserve"><value>Додати плитку</value></data>
+  <data name="Monitor_Added" xml:space="preserve"><value>Додано: {0}</value></data>
+  <data name="Monitor_AlmostFull" xml:space="preserve"><value>, місце майже скінчилося</value></data>
+  <data name="Monitor_AsksCloudflaresIcanhazipComForThe" xml:space="preserve"><value>Запитує в сервісу Cloudflare icanhazip.com адресу, яку видно в інтернеті (сервіс теж бачить вашу адресу)</value></data>
+  <data name="Monitor_Bar" xml:space="preserve"><value>Індикатор</value></data>
+  <data name="Monitor_Battery" xml:space="preserve"><value>Акумулятор</value></data>
+  <data name="Monitor_CPUCores" xml:space="preserve"><value>Ядра CPU</value></data>
+  <data name="Monitor_ChargeAndTimeLeft" xml:space="preserve"><value>Заряд і час, що залишився</value></data>
+  <data name="Monitor_Charging" xml:space="preserve"><value>Заряджається</value></data>
+  <data name="Monitor_ChooseAMonitorThenAddRemove" xml:space="preserve"><value>Виберіть монітор, а потім додавайте, прибирайте, перейменовуйте та переставляйте його плитки.</value></data>
+  <data name="Monitor_Clock" xml:space="preserve"><value>Годинник</value></data>
+  <data name="Monitor_ConnectionNameAndIPAddress" xml:space="preserve"><value>Ім’я підключення та IP-адреса</value></data>
+  <data name="Monitor_DH" xml:space="preserve"><value>{0} д {1} год</value></data>
+  <data name="Monitor_Disk" xml:space="preserve"><value>Диск {0}</value></data>
+  <data name="Monitor_DiskActivity" xml:space="preserve"><value>Активність дисків</value></data>
+  <data name="Monitor_DiskSpace" xml:space="preserve"><value>Місце на диску</value></data>
+  <data name="Monitor_DoubleClickForMoreDetails" xml:space="preserve"><value>Двічі клацніть, щоб дізнатися більше</value></data>
+  <data name="Monitor_DownloadAndUploadSpeed" xml:space="preserve"><value>Швидкість отримання й надсилання</value></data>
+  <data name="Monitor_EditTiles" xml:space="preserve"><value>Змінити плитки…</value></data>
+  <data name="Monitor_Free" xml:space="preserve"><value>Вільно {0}</value></data>
+  <data name="Monitor_FreeOf" xml:space="preserve"><value>{0}, вільно {1} з {2}</value></data>
+  <data name="Monitor_FreeSpaceOnADrive" xml:space="preserve"><value>Вільне місце на диску</value></data>
+  <data name="Monitor_Graph" xml:space="preserve"><value>Графік</value></data>
+  <data name="Monitor_Graphics" xml:space="preserve"><value>Графіка</value></data>
+  <data name="Monitor_GraphicsProcessorUsage" xml:space="preserve"><value>Навантаження графічного процесора</value></data>
+  <data name="Monitor_H" xml:space="preserve"><value>{0} год</value></data>
+  <data name="Monitor_HMin" xml:space="preserve"><value>{0} год {1} хв</value></data>
+  <data name="Monitor_High" xml:space="preserve"><value>, високе навантаження</value></data>
+  <data name="Monitor_Left" xml:space="preserve"><value>Залишилося: {0}</value></data>
+  <data name="Monitor_LessThanAMinute" xml:space="preserve"><value>менше хвилини</value></data>
+  <data name="Monitor_LocalAddress" xml:space="preserve"><value>{0}, {1}, локальна адреса {2}</value></data>
+  <data name="Monitor_LogicalCores" xml:space="preserve"><value>Логічних ядер: {0}</value></data>
+  <data name="Monitor_LookingUp" xml:space="preserve"><value>визначається…</value></data>
+  <data name="Monitor_Low" xml:space="preserve"><value>, низький заряд</value></data>
+  <data name="Monitor_Memory" xml:space="preserve"><value>Пам’ять</value></data>
+  <data name="Monitor_MemoryInUse" xml:space="preserve"><value>Використання пам’яті</value></data>
+  <data name="Monitor_Min" xml:space="preserve"><value>{0} хв</value></data>
+  <data name="Monitor_Minutes" xml:space="preserve"><value>{0} хв</value></data>
+  <data name="Monitor_MoveDown" xml:space="preserve"><value>Перемістити вниз: {0}</value></data>
+  <data name="Monitor_MoveEarlier" xml:space="preserve"><value>Перемістити ближче до початку</value></data>
+  <data name="Monitor_MoveLater" xml:space="preserve"><value>Перемістити ближче до кінця</value></data>
+  <data name="Monitor_MoveUp" xml:space="preserve"><value>Перемістити вгору: {0}</value></data>
+  <data name="Monitor_NameLeaveEmptyForTheUsual" xml:space="preserve"><value>Ім’я (залиште порожнім, щоб повернути звичайне):</value></data>
+  <data name="Monitor_NearlyFull" xml:space="preserve"><value>, мало місця</value></data>
+  <data name="Monitor_NetworkInfo" xml:space="preserve"><value>Відомості про мережу</value></data>
+  <data name="Monitor_NoInternetConnection" xml:space="preserve"><value>Немає підключення до інтернету</value></data>
+  <data name="Monitor_NoTiles" xml:space="preserve"><value>немає плиток</value></data>
+  <data name="Monitor_NotAvailableOnThisPC" xml:space="preserve"><value>недоступно на цьому ПК</value></data>
+  <data name="Monitor_NotOnThisPC" xml:space="preserve"><value> (немає на цьому ПК)</value></data>
+  <data name="Monitor_Of" xml:space="preserve"><value>{0} з {1}</value></data>
+  <data name="Monitor_OfUsed" xml:space="preserve"><value>Зайнято {0:0}% з {1}</value></data>
+  <data name="Monitor_Offline" xml:space="preserve"><value>{0}, немає підключення</value></data>
+  <data name="Monitor_OfflineLabel" xml:space="preserve"><value>Немає мережі</value></data>
+  <data name="Monitor_OnBattery" xml:space="preserve"><value>Від акумулятора</value></data>
+  <data name="Monitor_OpenDetails" xml:space="preserve"><value>Докладні відомості</value></data>
+  <data name="Monitor_Percent" xml:space="preserve"><value>{0}, у відсотках: {1:0}, {2}</value></data>
+  <data name="Monitor_PercentAcrossCoresBusiestPercent" xml:space="preserve"><value>{0}, середнє навантаження ядер ({2}) у відсотках: {1:0}, найбільше: {3:0}</value></data>
+  <data name="Monitor_PercentLabel" xml:space="preserve"><value>{0}, у відсотках: {1:0}</value></data>
+  <data name="Monitor_PercentUsed" xml:space="preserve"><value>{0}, зайнято у відсотках: {1:0}, {2}</value></data>
+  <data name="Monitor_PluggedIn" xml:space="preserve"><value>Від мережі</value></data>
+  <data name="Monitor_PressEnterToOpenMoreDetails" xml:space="preserve"><value>Натисніть Enter, щоб відкрити докладні відомості</value></data>
+  <data name="Monitor_ProcessorUsage" xml:space="preserve"><value>Навантаження процесора</value></data>
+  <data name="Monitor_Public" xml:space="preserve"><value>Публічна: {0}</value></data>
+  <data name="Monitor_PublicAddress" xml:space="preserve"><value>, публічна адреса {0}</value></data>
+  <data name="Monitor_PutTheUsualTilesBackOn" xml:space="preserve"><value>Повернути звичайні плитки в «{0}»?
+
+Ваші імена плиток і налаштування цього монітора буде втрачено.</value></data>
+  <data name="Monitor_RW" xml:space="preserve"><value>Чит. {0} · Зап. {1}</value></data>
+  <data name="Monitor_ReadAndWriteSpeedOfYour" xml:space="preserve"><value>Швидкість читання й записування дисків</value></data>
+  <data name="Monitor_ReadingWriting" xml:space="preserve"><value>{0}, читання {1}, записування {2}</value></data>
+  <data name="Monitor_TransferRate" xml:space="preserve"><value>{0}, отримання {1}, надсилання {2}</value></data>
+  <data name="Monitor_Remove" xml:space="preserve"><value>Прибрати: {0}</value></data>
+  <data name="Monitor_RemoveTile" xml:space="preserve"><value>Прибрати плитку</value></data>
+  <data name="Monitor_Removed" xml:space="preserve"><value>Прибрано: {0}</value></data>
+  <data name="Monitor_Rename" xml:space="preserve"><value>Перейменувати: {0}</value></data>
+  <data name="Monitor_RenameTile" xml:space="preserve"><value>Перейменувати плитку…</value></data>
+  <data name="Monitor_RenameTileLabel" xml:space="preserve"><value>Перейменування плитки</value></data>
+  <data name="Monitor_ResetTiles" xml:space="preserve"><value>Скинути плитки</value></data>
+  <data name="Monitor_Seconds" xml:space="preserve"><value>{0} с</value></data>
+  <data name="Monitor_ShowBar" xml:space="preserve"><value>Показувати індикатор</value></data>
+  <data name="Monitor_ShowFor" xml:space="preserve"><value>Показувати {0}: {1}</value></data>
+  <data name="Monitor_ShowGraph" xml:space="preserve"><value>Показувати графік</value></data>
+  <data name="Monitor_ShowPublicIP" xml:space="preserve"><value>Показувати публічну IP-адресу</value></data>
+  <data name="Monitor_ShowSpeedsInBits" xml:space="preserve"><value>Показувати швидкість у бітах</value></data>
+  <data name="Monitor_TimeAndDate" xml:space="preserve"><value>Час і дата</value></data>
+  <data name="Monitor_Unavailable" xml:space="preserve"><value>недоступна</value></data>
+  <data name="Monitor_Up" xml:space="preserve"><value>Працює: {0}</value></data>
+  <data name="Monitor_UsageOfEachProcessorCore" xml:space="preserve"><value>Навантаження кожного ядра процесора</value></data>
+  <data name="Monitor_VeryHigh" xml:space="preserve"><value>, дуже високе навантаження</value></data>
+  <data name="Monitor_VeryLow" xml:space="preserve"><value>, дуже низький заряд</value></data>
+  <data name="Monitor_WindowTitle" xml:space="preserve"><value>Системний монітор «{0}»</value></data>
+  <data name="Monitor_YouDontHaveASystemMonitor" xml:space="preserve"><value>У вас ще немає системного монітора. Додайте його кнопкою «Новий системний монітор».</value></data>
+  <data name="Portal_AnyTime" xml:space="preserve"><value>За весь час</value></data>
+  <data name="Portal_ChangedWithin" xml:space="preserve"><value>Змінено</value></data>
+  <data name="Portal_FileNames" xml:space="preserve"><value>Імена файлів</value></data>
+  <data name="Portal_FilterPortal" xml:space="preserve"><value>Фільтр порталу</value></data>
+  <data name="Portal_FilterThisPortal" xml:space="preserve"><value>Фільтр цього порталу</value></data>
+  <data name="Portal_ForExamplePdfDocxOrScreenshot" xml:space="preserve"><value>Наприклад: .pdf .docx  або  screenshot*  або  рахунок. Поки задано фільтр за іменем, вкладені папки приховано.</value></data>
+  <data name="Portal_Last24Hours" xml:space="preserve"><value>За 24 години</value></data>
+  <data name="Portal_Last30Days" xml:space="preserve"><value>За 30 днів</value></data>
+  <data name="Portal_Last7Days" xml:space="preserve"><value>За 7 днів</value></data>
+  <data name="Portal_Last90Days" xml:space="preserve"><value>За 90 днів</value></data>
+  <data name="Portal_LastDays" xml:space="preserve"><value>За {0} дн.</value></data>
+  <data name="Portal_LastYear" xml:space="preserve"><value>За рік</value></data>
+  <data name="Portal_Save" xml:space="preserve"><value>Зберегти</value></data>
+  <data name="Portal_ShowEverything" xml:space="preserve"><value>Показати все</value></data>
+  <data name="Portal_ShowOnlySomeOfTheFolders" xml:space="preserve"><value>Показуйте лише частину вмісту папки, наприклад тільки PDF або тільки нове. Щоб бачити все, залиште обидва поля без змін.</value></data>
+  <data name="Portal_WindowTitle" xml:space="preserve"><value>Портал папки «{0}»</value></data>
+  <data name="Preview_CloseSpaceOrEsc" xml:space="preserve"><value>Закрити (Пробіл або Esc)</value></data>
+  <data name="Preview_File" xml:space="preserve"><value>Файл {0}</value></data>
+  <data name="Preview_FileLabel" xml:space="preserve"><value>Файл</value></data>
+  <data name="Preview_FolderModified" xml:space="preserve"><value>Папка · змінено {0:g} · {1}</value></data>
+  <data name="Preview_Modified" xml:space="preserve"><value>{0} · {1} · змінено {2:g} · {3}</value></data>
+  <data name="Preview_Next" xml:space="preserve"><value>Далі (→)</value></data>
+  <data name="Preview_NoPreviewForThisKindOf" xml:space="preserve"><value>Для файлів цього типу немає перегляду. Натисніть Enter, щоб відкрити файл.</value></data>
+  <data name="Preview_Open" xml:space="preserve"><value>Відкрити</value></data>
+  <data name="Preview_OpenEnter" xml:space="preserve"><value>Відкрити (Enter)</value></data>
+  <data name="Preview_PlayPause" xml:space="preserve"><value>Відтворити / пауза</value></data>
+  <data name="Preview_PressEnterToOpenIt" xml:space="preserve"><value>Натисніть Enter, щоб відкрити.</value></data>
+  <data name="Preview_PreviewShowsTheFirst256KB" xml:space="preserve"><value>
+
+… (показано перші 256 КБ)</value></data>
+  <data name="Preview_Previous" xml:space="preserve"><value>Назад (←)</value></data>
+  <data name="Preview_Title" xml:space="preserve"><value>Швидкий перегляд</value></data>
+  <data name="Preview_WindowsItem" xml:space="preserve"><value>Елемент Windows</value></data>
+  <data name="Profile_At" xml:space="preserve"><value>{0}</value></data>
+  <data name="Profile_AtOnWeekdays" xml:space="preserve"><value>{0} у будні</value></data>
+  <data name="Profile_DeleteTheProfileAndItsFence" xml:space="preserve"><value>Видалити профіль «{0}» і його набір рамок?
+
+З робочого стола нічого не видаляється.</value></data>
+  <data name="Profile_GoesToTheNextOne" xml:space="preserve"><value> ({0} — наступний профіль)</value></data>
+  <data name="Profile_IsntATimeUse24Hour" xml:space="preserve"><value>«{0}» — це не час. Введіть час у 24-годинному форматі, наприклад 9:00 або 17:30.</value></data>
+  <data name="Profile_KeepSeveralFenceArrangementsLikeWork" xml:space="preserve"><value>Майте кілька наборів рамок, наприклад «Робота» й «Дім», і перемикайтеся між ними</value></data>
+  <data name="Profile_Main" xml:space="preserve"><value>Основний</value></data>
+  <data name="Profile_MakeAProfile" xml:space="preserve"><value>Створити профіль…</value></data>
+  <data name="Profile_Name" xml:space="preserve"><value>Ім’я:</value></data>
+  <data name="Profile_NameYourCurrentFences" xml:space="preserve"><value>Назвіть поточний набір рамок</value></data>
+  <data name="Profile_NewProfile" xml:space="preserve"><value>Новий профіль…</value></data>
+  <data name="Profile_NewProfileLabel" xml:space="preserve"><value>Новий профіль</value></data>
+  <data name="Profile_Profile" xml:space="preserve"><value>Профіль {0}</value></data>
+  <data name="Profile_Profiles" xml:space="preserve"><value>Профілі</value></data>
+  <data name="Profile_Rename" xml:space="preserve"><value>Перейменувати «{0}»…</value></data>
+  <data name="Profile_RenameProfile" xml:space="preserve"><value>Перейменування профілю</value></data>
+  <data name="Profile_StartsAsACopyOfYour" xml:space="preserve"><value>Спочатку «{0}» — це копія поточного набору рамок. Розташуйте їх, як вам зручно: кожен профіль зберігає власні рамки.</value></data>
+  <data name="Profile_SwitchAutomatically" xml:space="preserve"><value>Вмикати автоматично</value></data>
+  <data name="Profile_SwitchBetweenYourFenceArrangements" xml:space="preserve"><value>Перемикання між наборами рамок</value></data>
+  <data name="Profile_SwitchToAutomatically" xml:space="preserve"><value>Автоматичне ввімкнення «{0}»</value></data>
+  <data name="Profile_SwitchedToYourFences" xml:space="preserve"><value>Увімкнено набір рамок «{0}».</value></data>
+  <data name="Profile_Switches" xml:space="preserve"><value>увімкнення: {0}</value></data>
+  <data name="Profile_TheresAlreadyAProfileCalled" xml:space="preserve"><value>Профіль «{0}» уже є.</value></data>
+  <data name="Profile_TimeOfDayEG9" xml:space="preserve"><value>Час доби, наприклад 9:00 або 17:30 (порожньо = ніколи).
+Лише в будні — допишіть слово weekdays: 9:00 weekdays</value></data>
+  <data name="Profile_Work" xml:space="preserve"><value>Робота</value></data>
+  <data name="Rules_AddRule" xml:space="preserve"><value>＋  Додати правило</value></data>
+  <data name="Rules_AnythingElse" xml:space="preserve"><value>Усе інше</value></data>
+  <data name="Rules_AppsAndAppShortcuts" xml:space="preserve"><value>Програми та ярлики</value></data>
+  <data name="Rules_AutoOrganizeNewDesktopItemsUsing" xml:space="preserve"><value>Розкладати нові елементи робочого стола за цими правилами</value></data>
+  <data name="Rules_AutoOrganizeRules" xml:space="preserve"><value>Правила розкладання</value></data>
+  <data name="Rules_ChooseAnExistingFence" xml:space="preserve"><value>Вибрати наявну рамку</value></data>
+  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Кількість днів, наприклад 30 (порада: щоб застосувати правило до наявних елементів, натисніть «Зберегти й розкласти рамку “{0}”»)</value></data>
+  <data name="Rules_DeleteRule" xml:space="preserve"><value>Видалити правило</value></data>
+  <data name="Rules_FenceToPutMatchingItemsIn" xml:space="preserve"><value>Рамка для відповідних елементів</value></data>
+  <data name="Rules_FileTypesEGPngJpg" xml:space="preserve"><value>Типи файлів, наприклад .png .jpg .gif</value></data>
+  <data name="Rules_FilesOfType" xml:space="preserve"><value>Файли типу…</value></data>
+  <data name="Rules_Folders" xml:space="preserve"><value>Папки</value></data>
+  <data name="Rules_LargerThanMB" xml:space="preserve"><value>Більші за (МБ)…</value></data>
+  <data name="Rules_MoveDown" xml:space="preserve"><value>Перемістити вниз</value></data>
+  <data name="Rules_MoveUp" xml:space="preserve"><value>Перемістити вгору</value></data>
+  <data name="Rules_NamesEGInvoiceScreenshotAnything" xml:space="preserve"><value>Імена, наприклад рахунок* screenshot* (* = будь-що)</value></data>
+  <data name="Rules_NamesLike" xml:space="preserve"><value>З іменем…</value></data>
+  <data name="Rules_NeedsANumberOfDaysLike" xml:space="preserve"><value>вкажіть кількість днів, наприклад 30</value></data>
+  <data name="Rules_NeedsANumberOfDaysUp" xml:space="preserve"><value>вкажіть кількість днів, не більшу за {0}</value></data>
+  <data name="Rules_NeedsASizeInMBLike" xml:space="preserve"><value>вкажіть розмір у МБ, наприклад 100</value></data>
+  <data name="Rules_NeedsASizeInMBUp" xml:space="preserve"><value>вкажіть розмір у МБ, не більший за {0}</value></data>
+  <data name="Rules_NeedsAtLeastOneFileType" xml:space="preserve"><value>вкажіть хоча б один тип файлів, наприклад .png або .pdf</value></data>
+  <data name="Rules_NeedsAtLeastOneNameLike" xml:space="preserve"><value>вкажіть хоча б одне ім’я, наприклад рахунок* або screenshot*</value></data>
+  <data name="Rules_NoFencesYetTypeAName" xml:space="preserve"><value>(рамок ще немає — введіть ім’я)</value></data>
+  <data name="Rules_NotChangedInDays" xml:space="preserve"><value>Не змінені (днів)…</value></data>
+  <data name="Rules_ResetToDefaults" xml:space="preserve"><value>Повернути стандартні</value></data>
+  <data name="Rules_Rule" xml:space="preserve"><value>Правило {0}: {1}.</value></data>
+  <data name="Rules_RuleNeedsAFenceToPut" xml:space="preserve"><value>Правило {0}: вкажіть рамку для елементів.</value></data>
+  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Зберегти й розкласти рамку «{0}»</value></data>
+  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Зберегти правила й розкласти за ними елементи, які вже є в рамці «{0}»</value></data>
+  <data name="Rules_SizeInMBEG100" xml:space="preserve"><value>Розмір у МБ, наприклад 100</value></data>
+  <data name="Rules_WhatThisRuleMatches" xml:space="preserve"><value>До чого застосовується правило</value></data>
+  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>Коли на робочому столі з’являється щось нове, ці правила визначають, до якої рамки воно потрапить. Їх перевіряють згори вниз, і спрацьовує перше відповідне; усе інше потрапляє до рамки «{0}». Якщо потрібної рамки ще немає, її буде створено.</value></data>
+  <data name="Search_ChooseEnterOpenEscClose" xml:space="preserve"><value>↑↓ вибрати · Enter відкрити · Esc закрити</value></data>
+  <data name="Search_NoMatches" xml:space="preserve"><value>Нічого не знайдено</value></data>
+  <data name="Search_Title" xml:space="preserve"><value>Пошук у рамках</value></data>
+  <data name="Settings_AddATile" xml:space="preserve"><value>Додати плитку</value></data>
+  <data name="Settings_AddTile" xml:space="preserve"><value>Додати плитку  ▾</value></data>
+  <data name="Settings_AsksGitHubForNewVersionsAt" xml:space="preserve"><value>Перевіряє нові версії на GitHub під час запуску та раз на день.</value></data>
+  <data name="Settings_AutoOrganizeNewDesktopItems" xml:space="preserve"><value>Розкладати нові елементи по рамках</value></data>
+  <data name="Settings_BringFencesInFrontOfWindows" xml:space="preserve"><value>Показати рамки поверх вікон</value></data>
+  <data name="Settings_CheckForUpdatesAutomatically" xml:space="preserve"><value>Перевіряти оновлення автоматично</value></data>
+  <data name="Settings_ChooseWhichFenceAppsFoldersAnd" xml:space="preserve"><value>Виберіть, до яких рамок потрапляють програми, папки й типи файлів.</value></data>
+  <data name="Settings_ClickTheBoxThenPressThe" xml:space="preserve"><value>Клацніть поле й натисніть нове сполучення клавіш.</value></data>
+  <data name="Settings_CurrentVersion" xml:space="preserve"><value>Поточна версія</value></data>
+  <data name="Settings_DeleteAllFences" xml:space="preserve"><value>Видалити всі рамки</value></data>
+  <data name="Settings_DeleteAllFencesEllipsis" xml:space="preserve"><value>Видалити всі рамки…</value></data>
+  <data name="Settings_DeleteThisLayout" xml:space="preserve"><value>Видалити цей макет</value></data>
+  <data name="Settings_DragTheWholeStack" xml:space="preserve"><value>Перетягувати весь стос</value></data>
+  <data name="Settings_DraggingATitleBarMovesEvery" xml:space="preserve"><value>Перетягування за заголовок рухає всі рамки стосу; утримуйте Alt, щоб зсунути лише одну. Потрібен параметр «Тримати стоси разом».</value></data>
+  <data name="Settings_EditRules" xml:space="preserve"><value>Змінити правила…</value></data>
+  <data name="Settings_Export" xml:space="preserve"><value>Експорт…</value></data>
+  <data name="Settings_ExportYourFencesAndRulesTo" xml:space="preserve"><value>Експортуйте рамки й правила у файл, а потім імпортуйте його на іншому ПК. Елементи на робочому столі та в папках користувача знайдуться й там.</value></data>
+  <data name="Settings_Fences" xml:space="preserve"><value>Рамки</value></data>
+  <data name="Settings_FencesSnappedOneUnderAnotherForm" xml:space="preserve"><value>Рамки, прив’язані одна під одною, утворюють стос: якщо згорнути одну, нижні піднімуться. Щоб перемістити весь стос, перетягуйте заголовок, утримуючи Alt.</value></data>
+  <data name="Settings_GoBackToTheUsualTiles" xml:space="preserve"><value>Повернути звичайні плитки</value></data>
+  <data name="Settings_GraphLength" xml:space="preserve"><value>Період графіків</value></data>
+  <data name="Settings_HideFileExtensions" xml:space="preserve"><value>Приховувати розширення файлів</value></data>
+  <data name="Settings_HoldAltWhileDraggingToMove" xml:space="preserve"><value>Утримуйте Alt під час перетягування, щоб рухати вільно.</value></data>
+  <data name="Settings_HowMuchRecentHistoryTheGraphs" xml:space="preserve"><value>За який час графіки показують дані.</value></data>
+  <data name="Settings_HowOftenMonitorsTakeNewReadings" xml:space="preserve"><value>Як часто монітори оновлюють показники. Що рідше, то менше споживання енергії.</value></data>
+  <data name="Settings_Import" xml:space="preserve"><value>Імпорт…</value></data>
+  <data name="Settings_KeepStackedFencesTogether" xml:space="preserve"><value>Тримати стоси разом</value></data>
+  <data name="Settings_Layouts" xml:space="preserve"><value>Макети</value></data>
+  <data name="Settings_LineFencesUpOnA20" xml:space="preserve"><value>Вирівнювати рамки за сіткою з кроком 20 пікселів.</value></data>
+  <data name="Settings_MonitorToEdit" xml:space="preserve"><value>Монітор для налаштування</value></data>
+  <data name="Settings_MoveToAnotherPC" xml:space="preserve"><value>Перенесення на інший ПК</value></data>
+  <data name="Settings_NetworkAndDiskSpeedsInMbps" xml:space="preserve"><value>Швидкість мережі та дисків у Mbps, як у тарифах на інтернет, а не в MB/s.</value></data>
+  <data name="Settings_NetworkInfoTilesAlsoShowThe" xml:space="preserve"><value>Плитки «Відомості про мережу» показують і адресу, яку видно в інтернеті. Щоб дізнатися її, Pickets звертається до сервісу Cloudflare icanhazip.com, який теж бачить вашу адресу: коли ви вмикаєте цей параметр, коли змінюється підключення й не частіше ніж раз на 15 хвилин.</value></data>
+  <data name="Settings_NewFilesGoToAFence" xml:space="preserve"><value>Нові файли потрапляють до рамки, яку визначають ваші правила.</value></data>
+  <data name="Settings_NewSystemMonitor" xml:space="preserve"><value>Новий системний монітор</value></data>
+  <data name="Settings_NextDesktopProfile" xml:space="preserve"><value>Наступний профіль робочого стола</value></data>
+  <data name="Settings_NoSavedLayoutsYetPicketsAlso" xml:space="preserve"><value>Збережених макетів ще немає. Перед великими змінами Pickets зберігає макет автоматично.</value></data>
+  <data name="Settings_OneOpenFencePerStack" xml:space="preserve"><value>Одна розгорнута рамка в стосі</value></data>
+  <data name="Settings_OpenFolder" xml:space="preserve"><value>Відкрити папку</value></data>
+  <data name="Settings_OpenRolledUpFencesOnHover" xml:space="preserve"><value>Розгортати згорнуті рамки під вказівником</value></data>
+  <data name="Settings_OpeningAFenceInAStack" xml:space="preserve"><value>Коли розгортається одна рамка стосу, решта згортається. Потрібен параметр «Тримати стоси разом».</value></data>
+  <data name="Settings_Organizing" xml:space="preserve"><value>Упорядкування</value></data>
+  <data name="Settings_PreviewsInsteadOfGenericFileIcons" xml:space="preserve"><value>Ескізи замість звичайних піктограм файлів.</value></data>
+  <data name="Settings_ReadingsThisPCCantGiveAre" xml:space="preserve"><value>Показники, недоступні на цьому ПК, затінено. Плитку можна також клацнути правою кнопкою просто на моніторі.</value></data>
+  <data name="Settings_ReadingsTurnAmberThenRedWhen" xml:space="preserve"><value>Показники жовтіють, а потім червоніють, коли CPU, GPU чи пам’ять дуже навантажені, диск майже заповнений або акумулятор розряджений.</value></data>
+  <data name="Settings_Reset" xml:space="preserve"><value>Скинути</value></data>
+  <data name="Settings_RestTheMouseOnARolled" xml:space="preserve"><value>Затримайте вказівник на згорнутій рамці, щоб зазирнути всередину.</value></data>
+  <data name="Settings_Rules" xml:space="preserve"><value>Правила</value></data>
+  <data name="Settings_SaveCurrentLayout" xml:space="preserve"><value>Зберегти поточний макет…</value></data>
+  <data name="Settings_ShowBudgetInsteadOfBudgetXlsx" xml:space="preserve"><value>Показувати «Бюджет» замість «Бюджет.xlsx».</value></data>
+  <data name="Settings_ShowPictureAndVideoThumbnails" xml:space="preserve"><value>Показувати ескізи зображень і відео</value></data>
+  <data name="Settings_SnapToAGrid" xml:space="preserve"><value>Прив’язувати до сітки</value></data>
+  <data name="Settings_SnapToScreenEdgesAndOther" xml:space="preserve"><value>Прив’язувати до країв екрана й інших рамок</value></data>
+  <data name="Settings_StartOver" xml:space="preserve"><value>Почати спочатку</value></data>
+  <data name="Settings_SwitchToYourNextSetOf" xml:space="preserve"><value>Перехід до наступного набору рамок (профілі — на сторінці «Головна»).</value></data>
+  <data name="Settings_SystemMonitor" xml:space="preserve"><value>Системний монітор</value></data>
+  <data name="Settings_TheyWorkFromAnyAppEven" xml:space="preserve"><value>Вони працюють у будь-якій програмі, навіть коли Pickets у треї.</value></data>
+  <data name="Settings_Tiles" xml:space="preserve"><value>Плитки</value></data>
+  <data name="Settings_UpdateEvery" xml:space="preserve"><value>Інтервал оновлення</value></data>
+  <data name="Settings_Updates" xml:space="preserve"><value>Оновлення</value></data>
+  <data name="Settings_UseCtrlAltShiftOrWin" xml:space="preserve"><value>Використовуйте Ctrl, Alt, Shift або Win разом з іншою клавішею.</value></data>
+  <data name="Settings_UseGlobalShortcuts" xml:space="preserve"><value>Глобальні сполучення клавіш</value></data>
+  <data name="Settings_UseYourFencesWithoutMinimizingAnything" xml:space="preserve"><value>Користуйтеся рамками, не згортаючи вікон. Клацніть інше вікно або натисніть Esc, щоб повернути їх назад.</value></data>
+  <data name="Settings_WarningColors" xml:space="preserve"><value>Кольори попереджень</value></data>
+  <data name="Settings_YourNormalDesktopIconsComeBack" xml:space="preserve"><value>Повернуться звичайні піктограми робочого стола. Поточний макет спершу зберігається.</value></data>
+  <data name="Shortcuts_AddedSystemShortcutS" xml:space="preserve"><value>Додано системних ярликів: {0}.</value></data>
+  <data name="Shortcuts_CouldNotFindTheFolder" xml:space="preserve"><value>Не вдалося знайти папку «{0}».</value></data>
+  <data name="Shortcuts_TheSystemShortcutsCouldntBeAdded" xml:space="preserve"><value>Не вдалося додати системні ярлики.
+
+</value></data>
+  <data name="Shortcuts_ThisFolderCantBeReachedSo" xml:space="preserve"><value>Папка недоступна, тому ярликів не додано.</value></data>
+  <data name="Startup_AnotherCopyOfPicketsIsStuck" xml:space="preserve"><value>Інша копія Pickets зависла й не відповідає. Якщо її не вдається завершити й у Диспетчері завдань, перезавантажте Windows, перш ніж знову запускати Pickets.</value></data>
+  <data name="Startup_PicketsCouldntBringYourDesktopIcons" xml:space="preserve"><value>Pickets не вдалося самостійно повернути піктограми робочого стола.
+
+Клацніть правою кнопкою вільне місце на робочому столі та виберіть Вигляд → Відображати піктограми робочого стола.</value></data>
+  <data name="Startup_PicketsCouldntStartTheDetailsAre" xml:space="preserve"><value>Не вдалося запустити Pickets: {0}
+
+Подробиці в журналі помилок:
+{1}</value></data>
+  <data name="Startup_PicketsIsRunningWhileItRuns" xml:space="preserve"><value>Pickets працює. Поки це так, елементи робочого стола показано в рамках, а не звичайними піктограмами.
+
+Щоб повернути звичайний робочий стіл, вийдіть із Pickets через піктограму в треї.</value></data>
+  <data name="Startup_UnexpectedErrorUIThreadDetailsWere" xml:space="preserve"><value>Неочікувана помилка (потік інтерфейсу). Подробиці записано в журнал.
+</value></data>
+  <data name="Startup_YourDesktopIconsAreBack" xml:space="preserve"><value>Піктограми робочого стола знову на місці.</value></data>
+  <data name="Tray_CheckForUpdates" xml:space="preserve"><value>Перевірити оновлення…</value></data>
+  <data name="Tray_DeleteAllFences" xml:space="preserve"><value>Видалити всі рамки…</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Вийти</value></data>
+  <data name="Tray_HideAllFences" xml:space="preserve"><value>Сховати всі рамки</value></data>
+  <data name="Tray_NewFolderPortal" xml:space="preserve"><value>Новий портал папки…</value></data>
+  <data name="Tray_NewSystemMonitor" xml:space="preserve"><value>Новий системний монітор</value></data>
+  <data name="Tray_SearchFences" xml:space="preserve"><value>Пошук у рамках…</value></data>
+  <data name="Tray_ShowAllFences" xml:space="preserve"><value>Показати всі рамки</value></data>
+  <data name="Tray_StillRunningDoubleClickTheTray" xml:space="preserve"><value>Програма ще працює. Щоб відкрити вікно, двічі клацніть піктограму в треї.</value></data>
+  <data name="Tray_ToggleDesktopIcons" xml:space="preserve"><value>Показати або сховати піктограми</value></data>
+  <data name="Undo_NothingToUndo" xml:space="preserve"><value>Немає чого скасовувати</value></data>
+  <data name="Undo_Undo" xml:space="preserve"><value>Скасувати: {0}</value></data>
+  <data name="Undo_Undone" xml:space="preserve"><value>Скасовано: {0}</value></data>
+  <data name="Updates_CheckNow" xml:space="preserve"><value>Перевірити зараз</value></data>
+  <data name="Updates_DownloadingUpdate" xml:space="preserve"><value>Завантаження оновлення…</value></data>
+  <data name="Updates_InstallNow" xml:space="preserve"><value>Інсталювати зараз</value></data>
+  <data name="Updates_Install" xml:space="preserve"><value>Під час інсталяції Pickets закриється, оновиться й запуститься знову. Рамки збережуться.</value></data>
+  <data name="Updates_InstallForEveryone" xml:space="preserve"><value>Під час інсталяції Pickets закриється, оновиться (Windows попросить дозволу) й запуститься знову. Рамки збережуться.</value></data>
+  <data name="Updates_Later" xml:space="preserve"><value>Пізніше</value></data>
+  <data name="Updates_NoReleaseNotes" xml:space="preserve"><value>Немає приміток до випуску.</value></data>
+  <data name="Updates_NothingArrivedFromTheServerFor" xml:space="preserve"><value>Сервер не надсилав даних 60 секунд.</value></data>
+  <data name="Updates_OpenDownloadPage" xml:space="preserve"><value>Відкрити сторінку завантаження</value></data>
+  <data name="Updates_PicketsIsAvailable" xml:space="preserve"><value>Доступна версія Pickets {0}</value></data>
+  <data name="Updates_PicketsUpdate" xml:space="preserve"><value>Оновлення Pickets</value></data>
+  <data name="Updates_SkipThisVersion" xml:space="preserve"><value>Пропустити цю версію</value></data>
+  <data name="Updates_TheDownloadedUpdateDidntMatchIts" xml:space="preserve"><value>Контрольна сума завантаженого оновлення не збіглася з опублікованою, тому його не інстальовано.</value></data>
+  <data name="Updates_TheUpdateCouldntBeDownloaded" xml:space="preserve"><value>Не вдалося завантажити оновлення: </value></data>
+  <data name="Updates_Portable" xml:space="preserve"><value>Цю копію встановлено не через інсталятор, тому завантажте нову версію зі сторінки випуску.</value></data>
+  <data name="Updates_NoInstaller" xml:space="preserve"><value>У цьому випуску немає інсталятора для вашої копії, тому завантажте нову версію зі сторінки випуску.</value></data>
+  <data name="Updates_ThisReleaseHasNoInstallerForThisPC" xml:space="preserve"><value>У цьому випуску немає інсталятора для вашого ПК.</value></data>
+  <data name="Updates_WhatsNew" xml:space="preserve"><value>Що нового</value></data>
+  <data name="Updates_YouHave" xml:space="preserve"><value>У вас версія {0}. </value></data>
+  <data name="Welcome_DoubleClickAFencesTitle" xml:space="preserve"><value>Двічі клацніть заголовок рамки,</value></data>
+  <data name="Welcome_HideAllFences" xml:space="preserve"><value>Сховати всі рамки</value></data>
+  <data name="Welcome_HidesOrShowsAllFences" xml:space="preserve"><value>— сховати або показати всі рамки.</value></data>
+  <data name="Welcome_Manual" xml:space="preserve"><value>Я все налаштую вручну</value></data>
+  <data name="Welcome_NothingChangesUntilYouSaySo" xml:space="preserve"><value>Без вашого рішення нічого не зміниться.</value></data>
+  <data name="Welcome_OnTheHomePageHidesOr" xml:space="preserve"><value>— там само: ховає або показує рамки.</value></data>
+  <data name="Welcome_OnTheHomePageSearchesEvery" xml:space="preserve"><value>— на сторінці «Головна»: шукає в усіх рамках. </value></data>
+  <data name="Welcome_Organize" xml:space="preserve"><value>Розкласти робочий стіл за мене</value></data>
+  <data name="Welcome_RightDragOnEmptyDesktop" xml:space="preserve"><value>Проведіть правою кнопкою миші по вільному місцю робочого стола,</value></data>
+  <data name="Welcome_SearchesEveryFence" xml:space="preserve"><value>— пошук у всіх рамках. </value></data>
+  <data name="Welcome_Title" xml:space="preserve"><value>Вітаємо в Pickets</value></data>
+  <data name="Welcome_ToDrawANewFenceThen" xml:space="preserve"><value>щоб намалювати рамку, а потім перетягніть до неї елементи. Лівою кнопкою можна виділяти елементи в кількох рамках.</value></data>
+  <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>щоб згорнути її; наведіть вказівник, щоб зазирнути всередину. Клацніть заголовок правою кнопкою, щоб вибрати колір, сортування та інше.</value></data>
+  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Хочете почати швидше? Pickets може розкласти робочий стіл по рамках Apps, Documents і System. Потім усе можна переставити.</value></data>
+  <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Ваш робочий стіл, розкладений по рамках.</value></data>
+  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Робочий стіл залишиться таким, як є, доки ви не покладете елементи в рамку або не доручите це Pickets. Відтоді елементи робочого стола показуються в рамках (усе, чого немає в інших рамках, — у рамці «{0}»). Нічого не переміщується й не копіюється, а після виходу повертаються звичайні піктограми.</value></data>
+</root>

@@ -3,7 +3,7 @@ The Pickets window is the one home for everything: Home (quick actions and every
 hides to the system tray, only one copy of Pickets runs at a time, and it can be light, dark or follow Windows. What
 a setting does once switched belongs to its own area (stacks are FENCE, thumbnails ITEM...); this area specs that
 the switch exists, its default and that it is saved in `config.json`.
-UI captions in this spec use US English. Bundled translations can change the captions (APP-120 to APP-129).
+UI captions in this spec use US English. Bundled translations can change the captions (APP-120 to APP-134).
 
 ## The window
 - **APP-001** The Pickets window is titled `Pickets` and its sidebar has three pages, `Home`, `Settings` and
@@ -204,6 +204,20 @@ UI captions in this spec use US English. Bundled translations can change the cap
   reader feedback use the selected language. File names and custom labels remain verbatim.
 - **APP-128** System monitor settings, metric names, readings, status and screen reader text use the selected
   language. Metric identifiers, drive letters, protocol names, shortcuts and file filters keep their meaning.
-- **APP-129** The Simplified Chinese catalog supplies every English key. Other translations may be partial
+- ~~**APP-129**~~ Retired, replaced by APP-131 (every bundled translation is complete, not only Simplified
+  Chinese).
+- **APP-130** Next to Simplified Chinese (`zh-Hans`), Pickets comes with Czech (`cs`), Danish (`da`), German
+  (`de`), Spanish (`es`), Latin American Spanish (`es-419`), Finnish (`fi`), French (`fr`), Canadian French
+  (`fr-CA`), Hungarian (`hu`), Indonesian (`id`), Italian (`it`), Japanese (`ja`), Korean (`ko`), Norwegian
+  Bokmål (`nb`), Dutch (`nl`), Polish (`pl`), Portuguese (`pt`), Brazilian Portuguese (`pt-BR`), Romanian
+  (`ro`), Russian (`ru`), Swedish (`sv`), Turkish (`tr`), Ukrainian (`uk`), Vietnamese (`vi`) and Traditional
+  Chinese (`zh-Hant`).
+- **APP-131** Each of these translations supplies every English key. A translation added later may be partial
   (APP-123). Windows shell text, external errors, release notes and user content can keep their original
   language.
+- **APP-132** For a Windows in the Spanish of any country but Spain and Equatorial Guinea, System default uses
+  Latin American Spanish.
+- **APP-133** Dates in the translated Quick Look and in the translated list of saved layouts have the order and
+  the clock of the Windows regional settings. In English and Simplified Chinese they keep their own format.
+- **APP-134** Japanese, Korean and Traditional Chinese descriptions in General use 14 device-independent units,
+  as Simplified Chinese does (APP-124).

@@ -1,0 +1,747 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language_Name" xml:space="preserve"><value>Magyar</value></data>
+  <data name="Language_System" xml:space="preserve"><value>Rendszer alapértelmezése</value></data>
+  <data name="Language_Label" xml:space="preserve"><value>Nyelv</value></data>
+  <data name="Language_Restart" xml:space="preserve"><value>A módosítás a Pickets bezárása és újbóli megnyitása után lép érvénybe.</value></data>
+  <data name="Language_Choice" xml:space="preserve"><value>Nyelv, {0}</value></data>
+  <data name="Nav_Home" xml:space="preserve"><value>Kezdőlap</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Beállítások</value></data>
+  <data name="Nav_About" xml:space="preserve"><value>Névjegy</value></data>
+  <data name="Nav_Hide" xml:space="preserve"><value>Ablak elrejtése</value></data>
+  <data name="Nav_HideHint" xml:space="preserve"><value>A Pickets tovább fut az értesítési területen</value></data>
+  <data name="Settings_Saved" xml:space="preserve"><value>A módosítások mentése automatikus.</value></data>
+  <data name="Settings_General" xml:space="preserve"><value>Általános</value></data>
+  <data name="Theme_Label" xml:space="preserve"><value>Téma</value></data>
+  <data name="Theme_Hint" xml:space="preserve"><value>Az ablak, a menük és a keretek világos vagy sötét megjelenése. A Rendszer lehetőség a Windows beállítását követi.</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Világos</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Sötét</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Rendszer</value></data>
+  <data name="Startup_Label" xml:space="preserve"><value>Indítás a Windowszal</value></data>
+  <data name="Startup_Hint" xml:space="preserve"><value>A Pickets megnyitása bejelentkezéskor.</value></data>
+  <data name="Peek_Label" xml:space="preserve"><value>Keretek elrejtése dupla kattintással az asztalon</value></data>
+  <data name="Peek_Hint" xml:space="preserve"><value>Kattintson duplán az asztal egy üres részére az összes keret elrejtéséhez vagy megjelenítéséhez.</value></data>
+  <data name="Icons_Label" xml:space="preserve"><value>Asztali ikonok megjelenítése dupla kattintással az asztalon</value></data>
+  <data name="Icons_Hint" xml:space="preserve"><value>A Windows saját asztali ikonjait is ki- és bekapcsolja a keretek mögött.</value></data>
+  <data name="Tray_Restore" xml:space="preserve"><value>A Pickets visszaállítása</value></data>
+  <data name="App_Version" xml:space="preserve"><value>Verzió: {0}</value></data>
+  <data name="About_AFreeOpenSourceAppThat" xml:space="preserve"><value>Ingyenes, nyílt forráskódú alkalmazás, amely mozgatható és átméretezhető keretekbe rendezi a Windows-asztalt. A fájlok a helyükön maradnak; a keretek csak azt határozzák meg, hol jelennek meg az egyes elemek.</value></data>
+  <data name="About_ChristopherFennellMITLicenseNotAffiliated" xml:space="preserve"><value>© Christopher Fennell · MIT-licenc · Nem áll kapcsolatban a Stardock céggel, és az nem is támogatja. A „Fences” a jogtulajdonos védjegye.</value></data>
+  <data name="About_CopyASummaryForABug" xml:space="preserve"><value>Összefoglaló másolása hibajelentéshez: verzió, Windows, képernyők, beállítások és legutóbbi hibák. Az Ön neve és a keretek neve nem szerepel benne.</value></data>
+  <data name="About_CopyDiagnostics" xml:space="preserve"><value>Diagnosztika másolása</value></data>
+  <data name="About_PrivacyPolicy" xml:space="preserve"><value>Adatvédelmi szabályzat</value></data>
+  <data name="About_ReportAProblem" xml:space="preserve"><value>Hiba jelentése</value></data>
+  <data name="About_SourceCodeOnGitHub" xml:space="preserve"><value>Forráskód a GitHubon</value></data>
+  <data name="About_Website" xml:space="preserve"><value>Webhely</value></data>
+  <data name="About_WelcomeTour" xml:space="preserve"><value>Bemutató</value></data>
+  <data name="Command_Close" xml:space="preserve"><value>Bezárás</value></data>
+  <data name="Command_Delete" xml:space="preserve"><value>Törlés</value></data>
+  <data name="Command_DeleteFence" xml:space="preserve"><value>Keret törlése</value></data>
+  <data name="Command_NewFence" xml:space="preserve"><value>Új keret</value></data>
+  <data name="Command_Rename" xml:space="preserve"><value>Átnevezés</value></data>
+  <data name="Command_Restore" xml:space="preserve"><value>Visszaállítás</value></data>
+  <data name="Command_Search" xml:space="preserve"><value>Keresés a keretekben…</value></data>
+  <data name="Command_Undo" xml:space="preserve"><value>Visszavonás</value></data>
+  <data name="Count_Fences" xml:space="preserve"><value>{0} keret</value></data>
+  <data name="Count_Files" xml:space="preserve"><value>{0} fájl</value></data>
+  <data name="Count_Items" xml:space="preserve"><value>{0} elem</value></data>
+  <data name="Count_OneFence" xml:space="preserve"><value>1 keret</value></data>
+  <data name="Count_OneItem" xml:space="preserve"><value>1 elem</value></data>
+  <data name="Count_Selected" xml:space="preserve"><value>{0} kijelölt elem</value></data>
+  <data name="Desktop_ControlPanel" xml:space="preserve"><value>Vezérlőpult</value></data>
+  <data name="Desktop_CreateFenceHere" xml:space="preserve"><value>Keret létrehozása itt</value></data>
+  <data name="Desktop_CreateFolderPortalHere" xml:space="preserve"><value>Mappaportál létrehozása itt…</value></data>
+  <data name="Desktop_CreateSystemMonitorHere" xml:space="preserve"><value>Rendszerfigyelő létrehozása itt</value></data>
+  <data name="Desktop_Label" xml:space="preserve"><value>Asztal</value></data>
+  <data name="Desktop_Network" xml:space="preserve"><value>Hálózat</value></data>
+  <data name="Desktop_RecycleBin" xml:space="preserve"><value>Lomtár</value></data>
+  <data name="Desktop_ThisPC" xml:space="preserve"><value>Ez a gép</value></data>
+  <data name="Desktop_UsersFiles" xml:space="preserve"><value>Felhasználó fájljai</value></data>
+  <data name="Dialog_Cancel" xml:space="preserve"><value>Mégse</value></data>
+  <data name="Dialog_No" xml:space="preserve"><value>Nem</value></data>
+  <data name="Dialog_OK" xml:space="preserve"><value>OK</value></data>
+  <data name="Dialog_Yes" xml:space="preserve"><value>Igen</value></data>
+  <data name="Fence_ANameCantContainAnyOf" xml:space="preserve"><value>A név nem tartalmazhatja a következő karaktereket:
+\ / : * ? " &lt; &gt; |</value></data>
+  <data name="Fence_AddRemoveRenameAndReorderTiles" xml:space="preserve"><value>Csempék hozzáadása, eltávolítása, átnevezése és átrendezése a Beállításokban</value></data>
+  <data name="Fence_AddSystemShortcuts" xml:space="preserve"><value>Rendszerparancsikonok hozzáadása</value></data>
+  <data name="Fence_AddTab" xml:space="preserve"><value>Lap hozzáadása</value></data>
+  <data name="Fence_AddTabEllipsis" xml:space="preserve"><value>Lap hozzáadása…</value></data>
+  <data name="Fence_AddTabLabel" xml:space="preserve"><value>Lap hozzáadása</value></data>
+  <data name="Fence_AddedSystemItemsToThisFence" xml:space="preserve"><value>A rendszerelemek bekerültek ebbe a keretbe.</value></data>
+  <data name="Fence_Amber" xml:space="preserve"><value>Borostyán</value></data>
+  <data name="Fence_AndMore" xml:space="preserve"><value>
+…és még {0}</value></data>
+  <data name="Fence_Back" xml:space="preserve"><value>Vissza</value></data>
+  <data name="Fence_BackBackspace" xml:space="preserve"><value>Vissza (Backspace)</value></data>
+  <data name="Fence_Background" xml:space="preserve"><value>Háttér</value></data>
+  <data name="Fence_Blue" xml:space="preserve"><value>Kék</value></data>
+  <data name="Fence_ChangeFolder" xml:space="preserve"><value>Mappa módosítása…</value></data>
+  <data name="Fence_ChooseABackgroundPictureOrVideo" xml:space="preserve"><value>Háttérkép vagy háttérvideó kiválasztása</value></data>
+  <data name="Fence_ChooseImageOrVideo" xml:space="preserve"><value>Kép vagy videó kiválasztása…</value></data>
+  <data name="Fence_ChooseTheFolderThisPortalShows" xml:space="preserve"><value>Válassza ki, melyik mappát mutassa a portál</value></data>
+  <data name="Fence_ClickToShowDropTilesHere" xml:space="preserve"><value>Kattintson a megjelenítéshez · húzza ide az elemeket, ha erre a lapra szeretné áthelyezni őket · jobb gombbal további lehetőségek</value></data>
+  <data name="Fence_Close" xml:space="preserve"><value>Keret bezárása</value></data>
+  <data name="Fence_CloseAll" xml:space="preserve"><value>Összes bezárása</value></data>
+  <data name="Fence_CloseAllIn" xml:space="preserve"><value>Összes bezárása ezen a lapon: „{0}”</value></data>
+  <data name="Fence_CloseApps" xml:space="preserve"><value>Bezárja a következőt: {0}?
+
+{1}
+
+A nem mentett munkát tartalmazó alkalmazások előbb felajánlják a mentést.</value></data>
+  <data name="Fence_CloseFence" xml:space="preserve"><value>Keret bezárása</value></data>
+  <data name="Fence_CloseFenceReopenItFromThe" xml:space="preserve"><value>Keret bezárása (a Pickets ablakából újra megnyitható)</value></data>
+  <data name="Fence_CloseTheRunningAppsThisFence" xml:space="preserve"><value>A keretből (vagy erről a lapról) indítható, éppen futó alkalmazások bezárása. Mindegyik rákérdez a munka mentésére</value></data>
+  <data name="Fence_Closed" xml:space="preserve"><value> (bezárva)</value></data>
+  <data name="Fence_CollapseExpand" xml:space="preserve"><value>Összecsukás / kibontás</value></data>
+  <data name="Fence_Color" xml:space="preserve"><value>Szín</value></data>
+  <data name="Fence_CreateAShortcutOnTheDesktop" xml:space="preserve"><value>Parancsikon létrehozása az asztalon</value></data>
+  <data name="Fence_Custom" xml:space="preserve"><value>Egyéni…</value></data>
+  <data name="Fence_Darken" xml:space="preserve"><value>Sötétítés</value></data>
+  <data name="Fence_DarkenLight" xml:space="preserve"><value>Enyhe</value></data>
+  <data name="Fence_DateModified" xml:space="preserve"><value>Módosítás dátuma</value></data>
+  <data name="Fence_Default" xml:space="preserve"><value>Alapértelmezett</value></data>
+  <data name="Fence_DeleteFence" xml:space="preserve"><value>Keret törlése…</value></data>
+  <data name="Fence_DeleteRecycleBin" xml:space="preserve"><value>Törlés (a Lomtárba)</value></data>
+  <data name="Fence_DeleteTab" xml:space="preserve"><value>Lap törlése: „{0}”</value></data>
+  <data name="Fence_DeleteTabItemsMoveToThe" xml:space="preserve"><value>Lap törlése (az elemek az első lapra kerülnek)</value></data>
+  <data name="Fence_DeleteTabLabel" xml:space="preserve"><value>Lap törlése</value></data>
+  <data name="Fence_DeleteTheTabItsItemsMove" xml:space="preserve"><value>Törli ezt a lapot: „{0}”?
+
+Az elemei erre a lapra kerülnek: „{1}”. Az asztalról semmi sem törlődik.</value></data>
+  <data name="Fence_DragItemsHere" xml:space="preserve"><value>Húzza ide az elemeket</value></data>
+  <data name="Fence_EditManageFenceRenameSortDelete" xml:space="preserve"><value>Keret szerkesztése és kezelése (átnevezés, rendezés, törlés…)</value></data>
+  <data name="Fence_EnterANewNameForThis" xml:space="preserve"><value>Adja meg a keret új nevét:</value></data>
+  <data name="Fence_ExtraLarge" xml:space="preserve"><value>Extra nagy</value></data>
+  <data name="Fence_FillCropToCover" xml:space="preserve"><value>Kitöltés (körbevágással)</value></data>
+  <data name="Fence_Filter" xml:space="preserve"><value>Szűrés…</value></data>
+  <data name="Fence_Fit" xml:space="preserve"><value>Illesztés</value></data>
+  <data name="Fence_FitShowAll" xml:space="preserve"><value>Igazítás (teljes kép)</value></data>
+  <data name="Fence_FitToContents" xml:space="preserve"><value>Igazítás a tartalomhoz</value></data>
+  <data name="Fence_FoldersCantBeMovedOntoThe" xml:space="preserve"><value>Mappát nem lehet az asztalra áthelyezni: válassza a parancsikon létrehozását</value></data>
+  <data name="Fence_FrostedGlass" xml:space="preserve"><value>Tejüveg</value></data>
+  <data name="Fence_Glass20" xml:space="preserve"><value>Üveg (20%)</value></data>
+  <data name="Fence_Green" xml:space="preserve"><value>Zöld</value></data>
+  <data name="Fence_GrowAndShrinkWithTheItems" xml:space="preserve"><value>A keret a benne lévő elemekkel együtt nő és zsugorodik. A magasság kézi beállítása kikapcsolja</value></data>
+  <data name="Fence_High60" xml:space="preserve"><value>Erős (60%)</value></data>
+  <data name="Fence_IconSize" xml:space="preserve"><value>Ikonméret</value></data>
+  <data name="Fence_Icons" xml:space="preserve"><value>Ikonok</value></data>
+  <data name="Fence_InvalidName" xml:space="preserve"><value>Érvénytelen név</value></data>
+  <data name="Fence_Invisible0" xml:space="preserve"><value>Láthatatlan (0%)</value></data>
+  <data name="Fence_KeepFittedToContents" xml:space="preserve"><value>Mindig igazodjon a tartalomhoz</value></data>
+  <data name="Fence_Large" xml:space="preserve"><value>Nagy</value></data>
+  <data name="Fence_List" xml:space="preserve"><value>Lista</value></data>
+  <data name="Fence_LockPositionAndSize" xml:space="preserve"><value>Hely és méret zárolása</value></data>
+  <data name="Fence_LockedCantBeMovedOrResized" xml:space="preserve"><value>Zárolva: nem mozgatható és nem méretezhető át</value></data>
+  <data name="Fence_Manual" xml:space="preserve"><value>Kézi</value></data>
+  <data name="Fence_Medium" xml:space="preserve"><value>Közepes</value></data>
+  <data name="Fence_Medium75" xml:space="preserve"><value>Közepes (75%)</value></data>
+  <data name="Fence_Menu" xml:space="preserve"><value>Keret menüje</value></data>
+  <data name="Fence_MoveOneTo" xml:space="preserve"><value>1 elem áthelyezése ide: {0}</value></data>
+  <data name="Fence_MoveItemsTo" xml:space="preserve"><value>{0} elem áthelyezése ide: {1}</value></data>
+  <data name="Fence_MoveToFence" xml:space="preserve"><value>Áthelyezés keretbe…</value></data>
+  <data name="Fence_MoveToNewFence" xml:space="preserve"><value>Áthelyezés új keretbe</value></data>
+  <data name="Fence_MoveToTheDesktop" xml:space="preserve"><value>{0} áthelyezése az asztalra</value></data>
+  <data name="Fence_MoveToTheRecycleBinThis" xml:space="preserve"><value>Áthelyezi a Lomtárba a következőt: {0}?
+
+Ezzel magukat a fájlokat vagy mappákat törli a számítógépről, nem csak a keretből.</value></data>
+  <data name="Fence_MuteVideoSound" xml:space="preserve"><value>Videó némítása</value></data>
+  <data name="Fence_Name" xml:space="preserve"><value>Név</value></data>
+  <data name="Fence_NameForTheNewTab" xml:space="preserve"><value>Az új lap neve:</value></data>
+  <data name="Fence_NewFence" xml:space="preserve"><value>Új keret…</value></data>
+  <data name="Fence_NewName" xml:space="preserve"><value>Új név:</value></data>
+  <data name="Fence_NewNameForThisTab" xml:space="preserve"><value>A lap új neve:</value></data>
+  <data name="Fence_None" xml:space="preserve"><value>Nincs</value></data>
+  <data name="Fence_NoneOfTheAppsInThis" xml:space="preserve"><value>A keretben lévő alkalmazások egyike sem fut.</value></data>
+  <data name="Fence_Normal" xml:space="preserve"><value>Normál</value></data>
+  <data name="Fence_NothingMatchesTheFilter" xml:space="preserve"><value>Nincs a szűrőnek megfelelő elem</value></data>
+  <data name="Fence_OneRowPerItemWithIts" xml:space="preserve"><value>Elemenként egy sor, mérettel és dátummal</value></data>
+  <data name="Fence_Opaque" xml:space="preserve"><value>Nincs</value></data>
+  <data name="Fence_OpenAll" xml:space="preserve"><value>Összes megnyitása</value></data>
+  <data name="Fence_OpenAllIn" xml:space="preserve"><value>Összes megnyitása ezen a lapon: „{0}”</value></data>
+  <data name="Fence_OpenAllItems" xml:space="preserve"><value>Megnyitja az összes elemet ({0})?</value></data>
+  <data name="Fence_OpenEveryItemInThisFence" xml:space="preserve"><value>A keret (vagy a lap) összes elemének megnyitása egyszerre</value></data>
+  <data name="Fence_OpenFileLocation" xml:space="preserve"><value>Fájl helyének megnyitása</value></data>
+  <data name="Fence_OpenFolder" xml:space="preserve"><value>Mappa megnyitása</value></data>
+  <data name="Fence_Opened" xml:space="preserve"><value>Kibontva</value></data>
+  <data name="Fence_PickWhatToShowFenceMenu" xml:space="preserve"><value>Válassza ki, mi jelenjen meg: a keret menüje → Csempe hozzáadása</value></data>
+  <data name="Fence_PicturesAndVideosJpgJpegPng" xml:space="preserve"><value>Képek és videók|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.webp;*.tif;*.tiff;*.mp4;*.m4v;*.mov;*.wmv;*.avi;*.mkv;*.webm|Képek|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.webp;*.tif;*.tiff|Videók|*.mp4;*.m4v;*.mov;*.wmv;*.avi;*.mkv;*.webm</value></data>
+  <data name="Fence_Pink" xml:space="preserve"><value>Rózsaszín</value></data>
+  <data name="Fence_Purple" xml:space="preserve"><value>Lila</value></data>
+  <data name="Fence_QuickLookSpace" xml:space="preserve"><value>Gyorsnézet	Szóköz</value></data>
+  <data name="Fence_RearrangeItems" xml:space="preserve"><value>Elemek átrendezése</value></data>
+  <data name="Fence_Red" xml:space="preserve"><value>Piros</value></data>
+  <data name="Fence_RemoveBackground" xml:space="preserve"><value>Háttér eltávolítása</value></data>
+  <data name="Fence_RemoveFromFence" xml:space="preserve"><value>Eltávolítás a keretből</value></data>
+  <data name="Fence_Rename" xml:space="preserve"><value>Keret átnevezése</value></data>
+  <data name="Fence_RenameEllipsis" xml:space="preserve"><value>Átnevezés…</value></data>
+  <data name="Fence_RenameTab" xml:space="preserve"><value>Lap átnevezése</value></data>
+  <data name="Fence_RenameTabEllipsis" xml:space="preserve"><value>Lap átnevezése…</value></data>
+  <data name="Fence_RenameTabLabel" xml:space="preserve"><value>Lap átnevezése</value></data>
+  <data name="Fence_ResizeTheFenceSoAllIts" xml:space="preserve"><value>A keret átméretezése úgy, hogy minden elem görgetés nélkül elférjen</value></data>
+  <data name="Fence_RollUpOrOpen" xml:space="preserve"><value>Összecsukás vagy kibontás</value></data>
+  <data name="Fence_RolledUp" xml:space="preserve"><value>Összecsukva, {0}</value></data>
+  <data name="Fence_ShowInThisPortal" xml:space="preserve"><value>„{0}” megjelenítése ebben a portálban</value></data>
+  <data name="Fence_Showing" xml:space="preserve"><value>{0}
+Szűrő: {1}</value></data>
+  <data name="Fence_Size" xml:space="preserve"><value>Méret</value></data>
+  <data name="Fence_Slight90" xml:space="preserve"><value>Enyhe (90%)</value></data>
+  <data name="Fence_Small" xml:space="preserve"><value>Kicsi</value></data>
+  <data name="Fence_SortBy" xml:space="preserve"><value>Rendezés</value></data>
+  <data name="Fence_Stretch" xml:space="preserve"><value>Nyújtás</value></data>
+  <data name="Fence_Strong" xml:space="preserve"><value>Erős</value></data>
+  <data name="Fence_Tab" xml:space="preserve"><value>{0}. lap</value></data>
+  <data name="Fence_TabOf" xml:space="preserve"><value>Lap: {0}, {1} / {2}, </value></data>
+  <data name="Fence_Teal" xml:space="preserve"><value>Kékeszöld</value></data>
+  <data name="Fence_ThatFileCouldntBeUsedAs" xml:space="preserve"><value>Ez a fájl nem használható háttérként.</value></data>
+  <data name="Fence_ThatNameContainsInvalidCharactersFor" xml:space="preserve"><value>A név olyan karaktert tartalmaz, amely mappanévben nem használható. Válasszon másik nevet.</value></data>
+  <data name="Fence_TheItemCouldntBeRenamed" xml:space="preserve"><value>Az elemet nem sikerült átnevezni:
+</value></data>
+  <data name="Fence_TheSelectedItem" xml:space="preserve"><value>a kijelölt elem</value></data>
+  <data name="Fence_TheresAlreadyAnItemCalledThere" xml:space="preserve"><value>Már van ott „{0}” nevű elem.</value></data>
+  <data name="Fence_TheseApps" xml:space="preserve"><value>{0} alkalmazás</value></data>
+  <data name="Fence_DeleteFailed" xml:space="preserve"><value>Ezeket az elemeket nem sikerült törölni (lehet, hogy használatban vannak, rendszergazdai jog kell hozzájuk, vagy a törlést megszakították):
+
+{0}</value></data>
+  <data name="Fence_ThisFence" xml:space="preserve"><value>Ez a keret › {0}</value></data>
+  <data name="Fence_ThisFolderCantBeReachedIt" xml:space="preserve"><value>Ez a mappa nem érhető el:
+{0}
+
+Amint a meghajtó csatlakozik (vagy a mappa visszakerül), magától újra megjelenik.</value></data>
+  <data name="Fence_ThisFolderIsEmpty" xml:space="preserve"><value>Ez a mappa üres</value></data>
+  <data name="Fence_TileSize" xml:space="preserve"><value>Csempeméret</value></data>
+  <data name="Fence_TitleSize" xml:space="preserve"><value>Címméret</value></data>
+  <data name="Fence_ToOnlyTakeItemsOutOf" xml:space="preserve"><value>
+
+Ha csak a keretből szeretné kivenni az elemeket, kattintson rájuk a jobb gombbal, és válassza az „Eltávolítás a keretből” parancsot.</value></data>
+  <data name="Fence_Transparency" xml:space="preserve"><value>Átlátszóság</value></data>
+  <data name="Fence_Type" xml:space="preserve"><value>Típus</value></data>
+  <data name="Fence_Unavailable" xml:space="preserve"><value> (nem érhető el)</value></data>
+  <data name="Fence_VeryHigh40" xml:space="preserve"><value>Nagyon erős (40%)</value></data>
+  <data name="Fence_View" xml:space="preserve"><value>Nézet</value></data>
+  <data name="Fence_WindowTitle" xml:space="preserve"><value>{0} keret</value></data>
+  <data name="Home_AFenceOfWhatYouOpened" xml:space="preserve"><value>Keret a nemrég megnyitott fájlokkal</value></data>
+  <data name="Home_ALiveViewOfAnyFolder" xml:space="preserve"><value>Bármely mappa élő nézete</value></data>
+  <data name="Home_AnEmptyFenceAtYourMouse" xml:space="preserve"><value>Üres keret az egérmutatónál</value></data>
+  <data name="Home_AutoImportDesktop" xml:space="preserve"><value>Asztal automatikus importálása</value></data>
+  <data name="Home_DeleteFence" xml:space="preserve"><value>Keret törlése…</value></data>
+  <data name="Home_FindAnyItem" xml:space="preserve"><value>Bármely elem megkeresése</value></data>
+  <data name="Home_LiveCPUGPUMemoryNetworkAnd" xml:space="preserve"><value>Élő CPU-, GPU-, memória-, hálózati és egyéb adatok</value></data>
+  <data name="Home_LocateOnScreen" xml:space="preserve"><value>Megmutatás a képernyőn</value></data>
+  <data name="Home_NewFence" xml:space="preserve"><value>Új keret</value></data>
+  <data name="Home_NewFolderPortal" xml:space="preserve"><value>Új mappaportál</value></data>
+  <data name="Home_QuitPickets" xml:space="preserve"><value>Kilépés a Picketsből</value></data>
+  <data name="Home_RecentFiles" xml:space="preserve"><value>Legutóbbi fájlok</value></data>
+  <data name="Home_RightDragOnEmptyDesktopTo" xml:space="preserve"><value>húzza az egeret jobb gombbal az üres asztalon egy keret rajzolásához · kattintson duplán a címre a keret összecsukásához · kattintson a címre jobb gombbal a színekért, a hátterekért és egyebekért.</value></data>
+  <data name="Home_ShowDesktopIcons" xml:space="preserve"><value>Asztali ikonok megjelenítése</value></data>
+  <data name="Home_ShowOrHideWindowsOwnDesktop" xml:space="preserve"><value>A Windows saját asztali ikonjainak megjelenítése vagy elrejtése a keretek mögött</value></data>
+  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Rendezés az Apps, Documents és System keretbe</value></data>
+  <data name="Home_Tips" xml:space="preserve"><value>Tippek:</value></data>
+  <data name="Home_YourFences" xml:space="preserve"><value>Saját keretek</value></data>
+  <data name="Hotkey_IsAlreadyUsedFor" xml:space="preserve"><value>Ez a billentyűparancs már foglalt: {0} („{1}”).</value></data>
+  <data name="Hub_ClosePickets" xml:space="preserve"><value>A Pickets bezárása</value></data>
+  <data name="Hub_Closed" xml:space="preserve"><value> · {0} bezárva</value></data>
+  <data name="Hub_ClosedLabel" xml:space="preserve"><value>Bezárva</value></data>
+  <data name="Hub_DeleteTheSavedLayout" xml:space="preserve"><value>Törli ezt a mentett elrendezést: „{0}”?</value></data>
+  <data name="Hub_DesktopItems" xml:space="preserve"><value> · {0} asztali elem</value></data>
+  <data name="Hub_DiagnosticsCopiedPasteThemIntoYour" xml:space="preserve"><value>A diagnosztika a vágólapra került. Illessze be a hibajelentésbe.
+
+A felhasználónevet és a gép nevét helyettesítettük, a keretek és fájlok neve pedig nem szerepel benne, de megosztás előtt azért fussa át.</value></data>
+  <data name="Hub_ExportYourPicketsLayout" xml:space="preserve"><value>Pickets-elrendezés exportálása</value></data>
+  <data name="Hub_FindAnyItem" xml:space="preserve"><value>Bármely elem megkeresése ({0})</value></data>
+  <data name="Hub_FindAnyItemInAnyFence" xml:space="preserve"><value>Bármely elem megkeresése bármelyik keretben</value></data>
+  <data name="Hub_FolderPortal" xml:space="preserve"><value>Mappaportál · {0} · {1}</value></data>
+  <data name="Hub_Hidden" xml:space="preserve"><value>Rejtett</value></data>
+  <data name="Hub_ImportAPicketsLayout" xml:space="preserve"><value>Pickets-elrendezés importálása</value></data>
+  <data name="Hub_ImportLayout" xml:space="preserve"><value>Elrendezés importálása</value></data>
+  <data name="Hub_Maximize" xml:space="preserve"><value>Teljes méret</value></data>
+  <data name="Hub_MinimizePicketsToTheTrayOr" xml:space="preserve"><value>Az értesítési területre kicsinyíti a Picketset, vagy kilép?
+
+A keretek csak addig maradnak az asztalon, amíg a Pickets fut.</value></data>
+  <data name="Hub_MinimizeToTray" xml:space="preserve"><value>Az értesítési területre</value></data>
+  <data name="Hub_PickADifferentShortcut" xml:space="preserve"><value> Válasszon másik billentyűparancsot.</value></data>
+  <data name="Hub_PicketsLayout" xml:space="preserve"><value>Pickets-elrendezés {0:yyyy-MM-dd}</value></data>
+  <data name="Hub_PicketsLayoutJson" xml:space="preserve"><value>Pickets-elrendezés|*.json</value></data>
+  <data name="Hub_PicketsLayoutJsonAllFiles" xml:space="preserve"><value>Pickets-elrendezés|*.json|Minden fájl|*.*</value></data>
+  <data name="Hub_PressAShortcut" xml:space="preserve"><value>Nyomja le a billentyűket…</value></data>
+  <data name="Hub_RolledUp" xml:space="preserve"><value>Összecsukva</value></data>
+  <data name="Hub_Sandbox" xml:space="preserve"><value> · sandbox</value></data>
+  <data name="Hub_ShowAllFences" xml:space="preserve"><value>Összes keret megjelenítése</value></data>
+  <data name="Hub_Shown" xml:space="preserve"><value>Látható</value></data>
+  <data name="Hub_SystemMonitor" xml:space="preserve"><value>Rendszerfigyelő · </value></data>
+  <data name="Hub_Tabs" xml:space="preserve"><value>{0} · {1} lap</value></data>
+  <data name="Hub_ThatFileCouldntBeImported" xml:space="preserve"><value>A fájlt nem sikerült importálni:
+</value></data>
+  <data name="Hub_TheDiagnosticsCouldntBeCopied" xml:space="preserve"><value>A diagnosztikát nem sikerült másolni:
+</value></data>
+  <data name="Hub_TheLayoutCouldntBeExported" xml:space="preserve"><value>Az elrendezést nem sikerült exportálni:
+</value></data>
+  <data name="Hub_KeepNetworkPortals" xml:space="preserve"><value>Ebben az elrendezésben más számítógépek mappáit mutató portálok vannak:
+
+{0}
+
+Megnyitásukkal a gép ezekhez a számítógépekhez kapcsolódik. Csak akkor tartsa meg őket, ha ismeri ezeket a gépeket.
+
+Megtartja ezeket a portálokat?</value></data>
+  <data name="Import_Summary" xml:space="preserve"><value>Az automatikus importálás kész.
+
+Apps: {0}
+Documents: {1}
+System: {2}</value></data>
+  <data name="Input_Input" xml:space="preserve"><value>Bevitel</value></data>
+  <data name="Item_1Byte" xml:space="preserve"><value>1 bájt</value></data>
+  <data name="Item_Bytes" xml:space="preserve"><value>{0:N0} bájt</value></data>
+  <data name="Keyboard_ALetterOrNumber" xml:space="preserve"><value>Betű vagy szám</value></data>
+  <data name="Keyboard_AltWhileDragging" xml:space="preserve"><value>Alt húzás közben</value></data>
+  <data name="Keyboard_Anywhere" xml:space="preserve"><value>Bárhol</value></data>
+  <data name="Keyboard_ArrowKeysHomeEnd" xml:space="preserve"><value>Nyílbillentyűk, Home, End</value></data>
+  <data name="Keyboard_BackspaceAltLeft" xml:space="preserve"><value>Backspace, Alt+Balra nyíl</value></data>
+  <data name="Keyboard_BiggerOrSmallerIcons" xml:space="preserve"><value>Nagyobb vagy kisebb ikonok</value></data>
+  <data name="Keyboard_BringFencesInFrontOfYour" xml:space="preserve"><value>Keretek az ablakok elé (Esc vagy máshová kattintás visszaküldi őket)</value></data>
+  <data name="Keyboard_ClearTheSelection" xml:space="preserve"><value>Kijelölés megszüntetése</value></data>
+  <data name="Keyboard_CloseThePreview" xml:space="preserve"><value>Előnézet bezárása</value></data>
+  <data name="Keyboard_CtrlDoubleClick" xml:space="preserve"><value>Ctrl+dupla kattintás</value></data>
+  <data name="Keyboard_CtrlMouseWheel" xml:space="preserve"><value>Ctrl+egérgörgő</value></data>
+  <data name="Keyboard_DoubleClickAMonitorTile" xml:space="preserve"><value>Dupla kattintás egy figyelő csempéjére</value></data>
+  <data name="Keyboard_DoubleClickATitle" xml:space="preserve"><value>Dupla kattintás egy címre</value></data>
+  <data name="Keyboard_DragATitle" xml:space="preserve"><value>Cím húzása</value></data>
+  <data name="Keyboard_DragOnTheDesktop" xml:space="preserve"><value>Húzás az asztalon</value></data>
+  <data name="Keyboard_EscSpace" xml:space="preserve"><value>Esc, Szóköz</value></data>
+  <data name="Keyboard_F6ShiftF6" xml:space="preserve"><value>F6, Shift+F6</value></data>
+  <data name="Keyboard_HideOrShowAllFences" xml:space="preserve"><value>Összes keret elrejtése vagy megjelenítése</value></data>
+  <data name="Keyboard_InAFence" xml:space="preserve"><value>Keretben</value></data>
+  <data name="Keyboard_InASystemMonitor" xml:space="preserve"><value>Rendszerfigyelőben</value></data>
+  <data name="Keyboard_JumpToTheNextItemStarting" xml:space="preserve"><value>Ugrás a következő, ezzel kezdődő elemre</value></data>
+  <data name="Keyboard_LeftRightUpDown" xml:space="preserve"><value>Balra, jobbra, fel és le nyíl</value></data>
+  <data name="Keyboard_MenuKey" xml:space="preserve"><value>Menü billentyű</value></data>
+  <data name="Keyboard_MoveBetweenItems" xml:space="preserve"><value>Mozgás az elemek között</value></data>
+  <data name="Keyboard_MoveBetweenTiles" xml:space="preserve"><value>Mozgás a csempék között</value></data>
+  <data name="Keyboard_MoveFreelyNoSnappingAndOut" xml:space="preserve"><value>Szabad mozgatás: igazítás nélkül, az oszlopból kivéve</value></data>
+  <data name="Keyboard_MoveTheFenceAndTheFences" xml:space="preserve"><value>A keret (és a vele egy oszlopban lévők) mozgatása</value></data>
+  <data name="Keyboard_MoveTheSelectedItemsToThe" xml:space="preserve"><value>A kijelölt elemek áthelyezése a Lomtárba</value></data>
+  <data name="Keyboard_NextOrPreviousFence" xml:space="preserve"><value>Következő vagy előző keret</value></data>
+  <data name="Keyboard_NextOrPreviousTab" xml:space="preserve"><value>Következő vagy előző lap</value></data>
+  <data name="Keyboard_OpenAFolderInAPortal" xml:space="preserve"><value>Portálban lévő mappa megnyitása a Fájlkezelőben</value></data>
+  <data name="Keyboard_OpenDetailsForThatReading" xml:space="preserve"><value>Az adott érték részleteinek megnyitása</value></data>
+  <data name="Keyboard_OpenDetailsTaskManagerTheDrive" xml:space="preserve"><value>Részletek megnyitása: Feladatkezelő, a meghajtó vagy a Windows beállításai</value></data>
+  <data name="Keyboard_OpenTheItem" xml:space="preserve"><value>Az elem megnyitása</value></data>
+  <data name="Keyboard_OpenTheSelectedItems" xml:space="preserve"><value>A kijelölt elemek megnyitása</value></data>
+  <data name="Keyboard_PressF1InAFenceOr" xml:space="preserve"><value>Ezt a listát az F1 billentyűvel nyithatja meg egy keretben vagy a Pickets ablakában. A bárhol működő billentyűparancsok a Beállításokban módosíthatók.</value></data>
+  <data name="Keyboard_PreviousOrNextItemInThe" xml:space="preserve"><value>A keret előző vagy következő eleme</value></data>
+  <data name="Keyboard_QuickLookALargePreview" xml:space="preserve"><value>Gyorsnézet: nagy előnézet</value></data>
+  <data name="Keyboard_RemoveTheTile" xml:space="preserve"><value>A csempe eltávolítása</value></data>
+  <data name="Keyboard_RenameGraphOnOrOffMove" xml:space="preserve"><value>Csempék átnevezése, áthelyezése, eltávolítása vagy hozzáadása, grafikon be- és kikapcsolása</value></data>
+  <data name="Keyboard_RenameTheSelectedItemOrThe" xml:space="preserve"><value>A kijelölt elem átnevezése (kijelölés nélkül a kereté)</value></data>
+  <data name="Keyboard_RightClickAMonitorTile" xml:space="preserve"><value>Jobb kattintás egy figyelő csempéjére</value></data>
+  <data name="Keyboard_RollTheFenceUpOrOpen" xml:space="preserve"><value>A keret összecsukása vagy újbóli kibontása</value></data>
+  <data name="Keyboard_SearchEveryFence" xml:space="preserve"><value>Keresés minden keretben</value></data>
+  <data name="Keyboard_SelectEverythingInTheFence" xml:space="preserve"><value>Minden kijelölése a keretben</value></data>
+  <data name="Keyboard_SelectItemsAcrossFencesRightDrag" xml:space="preserve"><value>Elemek kijelölése több keretben (jobb gombbal húzva új keretet rajzol)</value></data>
+  <data name="Keyboard_SelectMoreItems" xml:space="preserve"><value>További elemek kijelölése</value></data>
+  <data name="Keyboard_ShiftArrowKeys" xml:space="preserve"><value>Shift+nyílbillentyűk</value></data>
+  <data name="Keyboard_SwitchToTheNextDesktopProfile" xml:space="preserve"><value>Váltás a következő asztali profilra</value></data>
+  <data name="Keyboard_TheTilesMenuRenameGraphOn" xml:space="preserve"><value>A csempe menüje: átnevezés, grafikon be- vagy kikapcsolása, áthelyezés, csempe hozzáadása</value></data>
+  <data name="Keyboard_ThisList" xml:space="preserve"><value>Ez a lista</value></data>
+  <data name="Keyboard_Title" xml:space="preserve"><value>Billentyűparancsok</value></data>
+  <data name="Keyboard_TurnedOffInSettings" xml:space="preserve"><value> (a Beállításokban kikapcsolva)</value></data>
+  <data name="Keyboard_UndoTheLastMoveRemovalTab" xml:space="preserve"><value>Az utolsó áthelyezés, eltávolítás, lapmódosítás vagy kerettörlés visszavonása</value></data>
+  <data name="Keyboard_UpOneFolderInAFolder" xml:space="preserve"><value>Egy mappával feljebb a mappaportálban</value></data>
+  <data name="Keyboard_WithTheMouse" xml:space="preserve"><value>Egérrel</value></data>
+  <data name="Layout_Automatic" xml:space="preserve"><value>Automatikusan mentve · </value></data>
+  <data name="Layout_Details" xml:space="preserve"><value>{0:g} · {1}</value></data>
+  <data name="Layout_ThisFileDoesntContainAPickets" xml:space="preserve"><value>Ez a fájl nem tartalmaz Pickets-elrendezést.</value></data>
+  <data name="Main_AutoImport" xml:space="preserve"><value>Automatikus importálás</value></data>
+  <data name="Main_AutoImportFailed" xml:space="preserve"><value>Az automatikus importálás nem sikerült:
+</value></data>
+  <data name="Main_BeforeAutoImport" xml:space="preserve"><value>Automatikus importálás előtt</value></data>
+  <data name="Main_BeforeDeletingAllFences" xml:space="preserve"><value>Az összes keret törlése előtt</value></data>
+  <data name="Main_BeforeRestoring" xml:space="preserve"><value>„{0}” visszaállítása előtt</value></data>
+  <data name="Main_BeforeSortingTheDesktopFence" xml:space="preserve"><value>A(z) {0} keret rendezése előtt</value></data>
+  <data name="Main_ChooseAFolderToMirrorAs" xml:space="preserve"><value>Válassza ki a portálban megjelenítendő mappát</value></data>
+  <data name="Main_CouldntCheckForUpdates" xml:space="preserve"><value>Nem sikerült frissítést keresni:
+</value></data>
+  <data name="Main_DeleteAllFences" xml:space="preserve"><value>Összes keret törlése</value></data>
+  <data name="Main_DeleteAllFencesAndPortalsNothing" xml:space="preserve"><value>Törli az összes keretet és portált?
+
+Az asztalról semmi sem törlődik: visszatérnek a megszokott asztali ikonok. A portálok eltűnnek, de a mappáik megmaradnak.
+
+Előbb megtörténik a jelenlegi elrendezés mentése, így később visszaállíthatja itt: Beállítások → Elrendezések.</value></data>
+  <data name="Main_DeleteFence" xml:space="preserve"><value>Keret törlése: „{0}”</value></data>
+  <data name="Main_DeleteFenceLabel" xml:space="preserve"><value>Törli ezt a keretet: „{0}”?
+
+Az asztalról semmi sem törlődik – az elemek ebbe a keretbe kerülnek: „{1}”.</value></data>
+  <data name="Main_DeleteSystemMonitor" xml:space="preserve"><value>Rendszerfigyelő törlése: „{0}”</value></data>
+  <data name="Main_DeleteTheSystemMonitor" xml:space="preserve"><value>Törli ezt a rendszerfigyelőt: „{0}”?</value></data>
+  <data name="Main_Fence" xml:space="preserve"><value>Keret</value></data>
+  <data name="Main_IsAlreadyUsedByAnotherApp" xml:space="preserve"><value>Ezt a billentyűparancsot már egy másik alkalmazás használja: {0}.</value></data>
+  <data name="Main_IsntAValidShortcut" xml:space="preserve"><value>Érvénytelen billentyűparancs: „{0}”.</value></data>
+  <data name="Main_Layout" xml:space="preserve"><value>Elrendezés, {0:m}</value></data>
+  <data name="Main_Move1ItemToANew" xml:space="preserve"><value>1 elem áthelyezése új keretbe</value></data>
+  <data name="Main_MoveItemsToANewFence" xml:space="preserve"><value>{0} elem áthelyezése új keretbe</value></data>
+  <data name="Main_MovedItemSOutOfThe" xml:space="preserve"><value>{0} elem került át a(z) {2} keretből {1} másik keretbe.</value></data>
+  <data name="Main_NameThisLayout" xml:space="preserve"><value>Nevezze el az elrendezést:</value></data>
+  <data name="Main_NoDesktopItemsWereFoundTo" xml:space="preserve"><value>Nincs rendezhető elem az asztalon.</value></data>
+  <data name="Main_NothingInTheDesktopFenceMatched" xml:space="preserve"><value>A(z) {0} keret egyik elemére sem illik szabály.</value></data>
+  <data name="Main_Portal" xml:space="preserve"><value>Portál</value></data>
+  <data name="Main_RemovePortal" xml:space="preserve"><value>Portál eltávolítása: „{0}”</value></data>
+  <data name="Main_RemovePortalLabel" xml:space="preserve"><value>Portál eltávolítása</value></data>
+  <data name="Main_RemoveThePortalThisOnlyRemoves" xml:space="preserve"><value>Eltávolítja ezt a portált: „{0}”?
+
+Ezzel csak a keret tűnik el. A mappa nem törlődik:
+{1}</value></data>
+  <data name="Main_RestoreLayout" xml:space="preserve"><value>Elrendezés visszaállítása</value></data>
+  <data name="Main_RestoreFences" xml:space="preserve"><value>Visszaállítja ezt az elrendezést: „{0}”?
+
+A jelenlegi keretek helyére az elrendezés keretei kerülnek. Az asztalról semmi sem törlődik, és előbb megtörténik a jelenlegi elrendezés mentése, így vissza is térhet hozzá.</value></data>
+  <data name="Main_RestoreFencesAndRules" xml:space="preserve"><value>Visszaállítja ezt az elrendezést: „{0}”?
+
+A jelenlegi keretek és rendezési szabályok helyére az elrendezés keretei és szabályai kerülnek. Az asztalról semmi sem törlődik, és előbb megtörténik a jelenlegi elrendezés mentése, így vissza is térhet hozzá.</value></data>
+  <data name="Main_SaveLayout" xml:space="preserve"><value>Elrendezés mentése</value></data>
+  <data name="Main_SortTheDesktopFence" xml:space="preserve"><value>A(z) {0} keret rendezése</value></data>
+  <data name="Main_MonitorName" xml:space="preserve"><value>Rendszer</value></data>
+  <data name="Main_System" xml:space="preserve"><value>Rendszer ({0})</value></data>
+  <data name="Main_TheDamagedFileWasKeptAs" xml:space="preserve"><value>
+
+A sérült fájl ezen a néven maradt meg:
+{0}</value></data>
+  <data name="Main_TheFenceHoldsTheDesktopItem" xml:space="preserve"><value>Ez a keret nem távolítható el: „{0}”. {1} olyan asztali elem van benne, amely egyetlen másik keretben sincs. Elrejteni viszont lehet.
+
+Elrejti? Újraindítás után is rejtve marad. Az elemei az asztalon maradnak: a Ctrl+Alt+F továbbra is megtalálja őket, a keretet pedig a Pickets ablakában (Kezdőlap) hozhatja vissza.</value></data>
+  <data name="Main_TheLayoutCouldntBeSaved" xml:space="preserve"><value>Az elrendezést nem sikerült menteni:
+</value></data>
+  <data name="Main_TheUpdateCouldntBeStarted" xml:space="preserve"><value>A frissítést nem sikerült elindítani:
+</value></data>
+  <data name="Main_YourPicketsSettingsFileCouldntBe" xml:space="preserve"><value>A Pickets beállításfájlja nem olvasható, és biztonsági másolat sincs, ezért a Pickets új elrendezéssel indul.</value></data>
+  <data name="Main_YourPicketsSettingsFileWasDamaged" xml:space="preserve"><value>A Pickets beállításfájlja megsérült, ezért a keretek a legutóbbi biztonsági másolatból álltak vissza.</value></data>
+  <data name="Main_YoureUpToDateVersion" xml:space="preserve"><value>A legújabb verziót használja ({0}).</value></data>
+  <data name="Monitor_1Core" xml:space="preserve"><value>1 mag</value></data>
+  <data name="Monitor_1Minute" xml:space="preserve"><value>1 perc</value></data>
+  <data name="Monitor_1Second" xml:space="preserve"><value>1 másodperc</value></data>
+  <data name="Monitor_AddRemoveRenameAndReorderThis" xml:space="preserve"><value>A figyelő csempéinek hozzáadása, eltávolítása, átnevezése és átrendezése.</value></data>
+  <data name="Monitor_AddTile" xml:space="preserve"><value>Csempe hozzáadása</value></data>
+  <data name="Monitor_Added" xml:space="preserve"><value>Hozzáadva: {0}</value></data>
+  <data name="Monitor_AlmostFull" xml:space="preserve"><value>, nagyon kevés a szabad hely</value></data>
+  <data name="Monitor_AsksCloudflaresIcanhazipComForThe" xml:space="preserve"><value>A Cloudflare icanhazip.com szolgáltatásától kérdezi le az interneten látható címet (a szolgáltatás is látja az Ön címét)</value></data>
+  <data name="Monitor_Bar" xml:space="preserve"><value>Sáv</value></data>
+  <data name="Monitor_Battery" xml:space="preserve"><value>Akkumulátor</value></data>
+  <data name="Monitor_CPUCores" xml:space="preserve"><value>CPU-magok</value></data>
+  <data name="Monitor_ChargeAndTimeLeft" xml:space="preserve"><value>Töltöttség és hátralévő idő</value></data>
+  <data name="Monitor_Charging" xml:space="preserve"><value>Töltés</value></data>
+  <data name="Monitor_ChooseAMonitorThenAddRemove" xml:space="preserve"><value>Válasszon egy figyelőt, majd adjon hozzá, távolítson el, nevezzen át vagy rendezzen át csempéket.</value></data>
+  <data name="Monitor_Clock" xml:space="preserve"><value>Óra</value></data>
+  <data name="Monitor_ConnectionNameAndIPAddress" xml:space="preserve"><value>A kapcsolat neve és IP-címe</value></data>
+  <data name="Monitor_DH" xml:space="preserve"><value>{0} nap {1} óra</value></data>
+  <data name="Monitor_Disk" xml:space="preserve"><value>Lemez: {0}</value></data>
+  <data name="Monitor_DiskActivity" xml:space="preserve"><value>Lemezaktivitás</value></data>
+  <data name="Monitor_DiskSpace" xml:space="preserve"><value>Lemezterület</value></data>
+  <data name="Monitor_DoubleClickForMoreDetails" xml:space="preserve"><value>További részletek dupla kattintással</value></data>
+  <data name="Monitor_DownloadAndUploadSpeed" xml:space="preserve"><value>Letöltési és feltöltési sebesség</value></data>
+  <data name="Monitor_EditTiles" xml:space="preserve"><value>Csempék szerkesztése…</value></data>
+  <data name="Monitor_Free" xml:space="preserve"><value>{0} szabad</value></data>
+  <data name="Monitor_FreeOf" xml:space="preserve"><value>{0}, {1} szabad, összesen {2}</value></data>
+  <data name="Monitor_FreeSpaceOnADrive" xml:space="preserve"><value>Szabad hely egy meghajtón</value></data>
+  <data name="Monitor_Graph" xml:space="preserve"><value>Grafikon</value></data>
+  <data name="Monitor_Graphics" xml:space="preserve"><value>Grafika</value></data>
+  <data name="Monitor_GraphicsProcessorUsage" xml:space="preserve"><value>Grafikus processzor kihasználtsága</value></data>
+  <data name="Monitor_H" xml:space="preserve"><value>{0} óra</value></data>
+  <data name="Monitor_HMin" xml:space="preserve"><value>{0} óra {1} perc</value></data>
+  <data name="Monitor_High" xml:space="preserve"><value>, magas</value></data>
+  <data name="Monitor_Left" xml:space="preserve"><value>{0} van hátra</value></data>
+  <data name="Monitor_LessThanAMinute" xml:space="preserve"><value>kevesebb mint egy perc</value></data>
+  <data name="Monitor_LocalAddress" xml:space="preserve"><value>{0}, {1}, helyi cím: {2}</value></data>
+  <data name="Monitor_LogicalCores" xml:space="preserve"><value>{0} logikai mag</value></data>
+  <data name="Monitor_LookingUp" xml:space="preserve"><value>lekérdezés…</value></data>
+  <data name="Monitor_Low" xml:space="preserve"><value>, alacsony</value></data>
+  <data name="Monitor_Memory" xml:space="preserve"><value>Memória</value></data>
+  <data name="Monitor_MemoryInUse" xml:space="preserve"><value>Használt memória</value></data>
+  <data name="Monitor_Min" xml:space="preserve"><value>{0} perc</value></data>
+  <data name="Monitor_Minutes" xml:space="preserve"><value>{0} perc</value></data>
+  <data name="Monitor_MoveDown" xml:space="preserve"><value>Mozgatás lefelé: {0}</value></data>
+  <data name="Monitor_MoveEarlier" xml:space="preserve"><value>Mozgatás előrébb</value></data>
+  <data name="Monitor_MoveLater" xml:space="preserve"><value>Mozgatás hátrébb</value></data>
+  <data name="Monitor_MoveUp" xml:space="preserve"><value>Mozgatás felfelé: {0}</value></data>
+  <data name="Monitor_NameLeaveEmptyForTheUsual" xml:space="preserve"><value>Név (üresen hagyva az alapértelmezett):</value></data>
+  <data name="Monitor_NearlyFull" xml:space="preserve"><value>, kevés a szabad hely</value></data>
+  <data name="Monitor_NetworkInfo" xml:space="preserve"><value>Hálózati adatok</value></data>
+  <data name="Monitor_NoInternetConnection" xml:space="preserve"><value>Nincs internetkapcsolat</value></data>
+  <data name="Monitor_NoTiles" xml:space="preserve"><value>nincs csempe</value></data>
+  <data name="Monitor_NotAvailableOnThisPC" xml:space="preserve"><value>ezen a gépen nem érhető el</value></data>
+  <data name="Monitor_NotOnThisPC" xml:space="preserve"><value> (ezen a gépen nincs)</value></data>
+  <data name="Monitor_Of" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Monitor_OfUsed" xml:space="preserve"><value>{0:0}% foglalt, összesen {1}</value></data>
+  <data name="Monitor_Offline" xml:space="preserve"><value>{0}, offline</value></data>
+  <data name="Monitor_OfflineLabel" xml:space="preserve"><value>Offline</value></data>
+  <data name="Monitor_OnBattery" xml:space="preserve"><value>Akkumulátorról</value></data>
+  <data name="Monitor_OpenDetails" xml:space="preserve"><value>Részletek megnyitása</value></data>
+  <data name="Monitor_Percent" xml:space="preserve"><value>{0}, {1:0} százalék, {2}</value></data>
+  <data name="Monitor_PercentAcrossCoresBusiestPercent" xml:space="preserve"><value>{0}, {1:0} százalék, {2} mag átlaga, a legterheltebb {3:0} százalék</value></data>
+  <data name="Monitor_PercentLabel" xml:space="preserve"><value>{0}, {1:0} százalék</value></data>
+  <data name="Monitor_PercentUsed" xml:space="preserve"><value>{0}, {1:0} százalék használatban, {2}</value></data>
+  <data name="Monitor_PluggedIn" xml:space="preserve"><value>Hálózatról</value></data>
+  <data name="Monitor_PressEnterToOpenMoreDetails" xml:space="preserve"><value>További részletek az Enter billentyűvel</value></data>
+  <data name="Monitor_ProcessorUsage" xml:space="preserve"><value>Processzorkihasználtság</value></data>
+  <data name="Monitor_Public" xml:space="preserve"><value>Nyilvános: {0}</value></data>
+  <data name="Monitor_PublicAddress" xml:space="preserve"><value>, nyilvános cím: {0}</value></data>
+  <data name="Monitor_PutTheUsualTilesBackOn" xml:space="preserve"><value>Visszaállítja az alapértelmezett csempéket ezen a figyelőn: „{0}”?
+
+A figyelőhöz megadott csempenevei és beállításai elvesznek.</value></data>
+  <data name="Monitor_RW" xml:space="preserve"><value>R {0} · W {1}</value></data>
+  <data name="Monitor_ReadAndWriteSpeedOfYour" xml:space="preserve"><value>A meghajtók olvasási és írási sebessége</value></data>
+  <data name="Monitor_ReadingWriting" xml:space="preserve"><value>{0}, olvasás: {1}, írás: {2}</value></data>
+  <data name="Monitor_TransferRate" xml:space="preserve"><value>{0}, fogadás: {1}, küldés: {2}</value></data>
+  <data name="Monitor_Remove" xml:space="preserve"><value>Eltávolítás: {0}</value></data>
+  <data name="Monitor_RemoveTile" xml:space="preserve"><value>Csempe eltávolítása</value></data>
+  <data name="Monitor_Removed" xml:space="preserve"><value>Eltávolítva: {0}</value></data>
+  <data name="Monitor_Rename" xml:space="preserve"><value>Átnevezés: {0}</value></data>
+  <data name="Monitor_RenameTile" xml:space="preserve"><value>Csempe átnevezése…</value></data>
+  <data name="Monitor_RenameTileLabel" xml:space="preserve"><value>Csempe átnevezése</value></data>
+  <data name="Monitor_ResetTiles" xml:space="preserve"><value>Csempék alaphelyzetbe állítása</value></data>
+  <data name="Monitor_Seconds" xml:space="preserve"><value>{0} másodperc</value></data>
+  <data name="Monitor_ShowBar" xml:space="preserve"><value>Sáv megjelenítése</value></data>
+  <data name="Monitor_ShowFor" xml:space="preserve"><value>Megjelenítés: {0}, {1}</value></data>
+  <data name="Monitor_ShowGraph" xml:space="preserve"><value>Grafikon megjelenítése</value></data>
+  <data name="Monitor_ShowPublicIP" xml:space="preserve"><value>Nyilvános IP-cím megjelenítése</value></data>
+  <data name="Monitor_ShowSpeedsInBits" xml:space="preserve"><value>Sebesség megjelenítése bitben</value></data>
+  <data name="Monitor_TimeAndDate" xml:space="preserve"><value>Idő és dátum</value></data>
+  <data name="Monitor_Unavailable" xml:space="preserve"><value>nem érhető el</value></data>
+  <data name="Monitor_Up" xml:space="preserve"><value>Üzemidő: {0}</value></data>
+  <data name="Monitor_UsageOfEachProcessorCore" xml:space="preserve"><value>Az egyes processzormagok kihasználtsága</value></data>
+  <data name="Monitor_VeryHigh" xml:space="preserve"><value>, nagyon magas</value></data>
+  <data name="Monitor_VeryLow" xml:space="preserve"><value>, nagyon alacsony</value></data>
+  <data name="Monitor_WindowTitle" xml:space="preserve"><value>{0} rendszerfigyelő</value></data>
+  <data name="Monitor_YouDontHaveASystemMonitor" xml:space="preserve"><value>Még nincs rendszerfigyelője. Az Új rendszerfigyelő gombbal adhat hozzá egyet.</value></data>
+  <data name="Portal_AnyTime" xml:space="preserve"><value>Bármikor</value></data>
+  <data name="Portal_ChangedWithin" xml:space="preserve"><value>Módosítás ideje</value></data>
+  <data name="Portal_FileNames" xml:space="preserve"><value>Fájlnevek</value></data>
+  <data name="Portal_FilterPortal" xml:space="preserve"><value>Portál szűrése</value></data>
+  <data name="Portal_FilterThisPortal" xml:space="preserve"><value>A portál szűrése</value></data>
+  <data name="Portal_ForExamplePdfDocxOrScreenshot" xml:space="preserve"><value>Például: .pdf .docx  vagy  képernyőkép*  vagy  számla. Névszűrő használatakor az almappák nem látszanak.</value></data>
+  <data name="Portal_Last24Hours" xml:space="preserve"><value>Utolsó 24 óra</value></data>
+  <data name="Portal_Last30Days" xml:space="preserve"><value>Utolsó 30 nap</value></data>
+  <data name="Portal_Last7Days" xml:space="preserve"><value>Utolsó 7 nap</value></data>
+  <data name="Portal_Last90Days" xml:space="preserve"><value>Utolsó 90 nap</value></data>
+  <data name="Portal_LastDays" xml:space="preserve"><value>Utolsó {0} nap</value></data>
+  <data name="Portal_LastYear" xml:space="preserve"><value>Utolsó egy év</value></data>
+  <data name="Portal_Save" xml:space="preserve"><value>Mentés</value></data>
+  <data name="Portal_ShowEverything" xml:space="preserve"><value>Minden megjelenítése</value></data>
+  <data name="Portal_ShowOnlySomeOfTheFolders" xml:space="preserve"><value>A mappa tartalmának csak egy részét jeleníti meg, például csak a PDF-eket vagy csak az újdonságokat. Ha mindent látni szeretne, hagyja mindkettőt változatlanul.</value></data>
+  <data name="Portal_WindowTitle" xml:space="preserve"><value>{0} mappaportál</value></data>
+  <data name="Preview_CloseSpaceOrEsc" xml:space="preserve"><value>Bezárás (Szóköz vagy Esc)</value></data>
+  <data name="Preview_File" xml:space="preserve"><value>{0}-fájl</value></data>
+  <data name="Preview_FileLabel" xml:space="preserve"><value>Fájl</value></data>
+  <data name="Preview_FolderModified" xml:space="preserve"><value>Mappa · módosítva: {0:g} · {1}</value></data>
+  <data name="Preview_Modified" xml:space="preserve"><value>{0} · {1} · módosítva: {2:g} · {3}</value></data>
+  <data name="Preview_Next" xml:space="preserve"><value>Következő (→)</value></data>
+  <data name="Preview_NoPreviewForThisKindOf" xml:space="preserve"><value>Ehhez a fájltípushoz nincs előnézet. A megnyitáshoz nyomja le az Enter billentyűt.</value></data>
+  <data name="Preview_Open" xml:space="preserve"><value>Megnyitás</value></data>
+  <data name="Preview_OpenEnter" xml:space="preserve"><value>Megnyitás (Enter)</value></data>
+  <data name="Preview_PlayPause" xml:space="preserve"><value>Lejátszás / szünet</value></data>
+  <data name="Preview_PressEnterToOpenIt" xml:space="preserve"><value>A megnyitáshoz nyomja le az Enter billentyűt.</value></data>
+  <data name="Preview_PreviewShowsTheFirst256KB" xml:space="preserve"><value>
+
+… (az előnézet az első 256 KB-ot mutatja)</value></data>
+  <data name="Preview_Previous" xml:space="preserve"><value>Előző (←)</value></data>
+  <data name="Preview_Title" xml:space="preserve"><value>Gyorsnézet</value></data>
+  <data name="Preview_WindowsItem" xml:space="preserve"><value>Windows-elem</value></data>
+  <data name="Profile_At" xml:space="preserve"><value>{0}-kor</value></data>
+  <data name="Profile_AtOnWeekdays" xml:space="preserve"><value>hétköznap {0}-kor</value></data>
+  <data name="Profile_DeleteTheProfileAndItsFence" xml:space="preserve"><value>Törli ezt a profilt a keretek elrendezésével együtt: „{0}”?
+
+Az asztalról semmi sem törlődik.</value></data>
+  <data name="Profile_GoesToTheNextOne" xml:space="preserve"><value> (következő profil: {0})</value></data>
+  <data name="Profile_IsntATimeUse24Hour" xml:space="preserve"><value>Ez nem időpont: „{0}”. Használjon 24 órás formátumot, például 9:00 vagy 17:30.</value></data>
+  <data name="Profile_KeepSeveralFenceArrangementsLikeWork" xml:space="preserve"><value>Tartson fenn több keretelrendezést, például Munka és Otthon néven, és váltson közöttük</value></data>
+  <data name="Profile_Main" xml:space="preserve"><value>Fő</value></data>
+  <data name="Profile_MakeAProfile" xml:space="preserve"><value>Profil létrehozása…</value></data>
+  <data name="Profile_Name" xml:space="preserve"><value>Név:</value></data>
+  <data name="Profile_NameYourCurrentFences" xml:space="preserve"><value>A jelenlegi keretek elnevezése</value></data>
+  <data name="Profile_NewProfile" xml:space="preserve"><value>Új profil…</value></data>
+  <data name="Profile_NewProfileLabel" xml:space="preserve"><value>Új profil</value></data>
+  <data name="Profile_Profile" xml:space="preserve"><value>{0}. profil</value></data>
+  <data name="Profile_Profiles" xml:space="preserve"><value>Profilok</value></data>
+  <data name="Profile_Rename" xml:space="preserve"><value>„{0}” átnevezése…</value></data>
+  <data name="Profile_RenameProfile" xml:space="preserve"><value>Profil átnevezése</value></data>
+  <data name="Profile_StartsAsACopyOfYour" xml:space="preserve"><value>„{0}” kezdetben a jelenlegi keretek másolata. Rendezze át tetszés szerint; váltáskor minden profil megőrzi a saját kereteit.</value></data>
+  <data name="Profile_SwitchAutomatically" xml:space="preserve"><value>Automatikus váltás</value></data>
+  <data name="Profile_SwitchBetweenYourFenceArrangements" xml:space="preserve"><value>Váltás a keretelrendezések között</value></data>
+  <data name="Profile_SwitchToAutomatically" xml:space="preserve"><value>Automatikus váltás erre: „{0}”</value></data>
+  <data name="Profile_SwitchedToYourFences" xml:space="preserve"><value>Most ennek a profilnak a keretei láthatók: „{0}”.</value></data>
+  <data name="Profile_Switches" xml:space="preserve"><value>váltás {0}</value></data>
+  <data name="Profile_TheresAlreadyAProfileCalled" xml:space="preserve"><value>Már van „{0}” nevű profil.</value></data>
+  <data name="Profile_TimeOfDayEG9" xml:space="preserve"><value>Időpont, például 9:00 vagy 17:30 (üresen = soha).
+A hétvégék kihagyásához írja mögé: weekdays, például 9:00 weekdays</value></data>
+  <data name="Profile_Work" xml:space="preserve"><value>Munka</value></data>
+  <data name="Rules_AddRule" xml:space="preserve"><value>＋  Szabály hozzáadása</value></data>
+  <data name="Rules_AnythingElse" xml:space="preserve"><value>Minden más</value></data>
+  <data name="Rules_AppsAndAppShortcuts" xml:space="preserve"><value>Alkalmazások és parancsikonjaik</value></data>
+  <data name="Rules_AutoOrganizeNewDesktopItemsUsing" xml:space="preserve"><value>Új asztali elemek automatikus rendezése e szabályok szerint</value></data>
+  <data name="Rules_AutoOrganizeRules" xml:space="preserve"><value>Rendezési szabályok</value></data>
+  <data name="Rules_ChooseAnExistingFence" xml:space="preserve"><value>Meglévő keret kiválasztása</value></data>
+  <data name="Rules_DaysEG30TipUse" xml:space="preserve"><value>Napok, például 30 (tipp: a „Mentés és a(z) {0} keret rendezése” gombbal a már meglévő elemekre is alkalmazható)</value></data>
+  <data name="Rules_DeleteRule" xml:space="preserve"><value>Szabály törlése</value></data>
+  <data name="Rules_FenceToPutMatchingItemsIn" xml:space="preserve"><value>Ebbe a keretbe kerülnek az illeszkedő elemek</value></data>
+  <data name="Rules_FileTypesEGPngJpg" xml:space="preserve"><value>Fájltípusok, például .png .jpg .gif</value></data>
+  <data name="Rules_FilesOfType" xml:space="preserve"><value>Fájltípus…</value></data>
+  <data name="Rules_Folders" xml:space="preserve"><value>Mappák</value></data>
+  <data name="Rules_LargerThanMB" xml:space="preserve"><value>Nagyobb, mint (MB)…</value></data>
+  <data name="Rules_MoveDown" xml:space="preserve"><value>Mozgatás lefelé</value></data>
+  <data name="Rules_MoveUp" xml:space="preserve"><value>Mozgatás felfelé</value></data>
+  <data name="Rules_NamesEGInvoiceScreenshotAnything" xml:space="preserve"><value>Nevek, például számla* képernyőkép* (* = bármi)</value></data>
+  <data name="Rules_NamesLike" xml:space="preserve"><value>Név, például…</value></data>
+  <data name="Rules_NeedsANumberOfDaysLike" xml:space="preserve"><value>adja meg a napok számát, például 30</value></data>
+  <data name="Rules_NeedsANumberOfDaysUp" xml:space="preserve"><value>a napok száma legfeljebb {0} lehet</value></data>
+  <data name="Rules_NeedsASizeInMBLike" xml:space="preserve"><value>adja meg a méretet MB-ban, például 100</value></data>
+  <data name="Rules_NeedsASizeInMBUp" xml:space="preserve"><value>a méret legfeljebb {0} MB lehet</value></data>
+  <data name="Rules_NeedsAtLeastOneFileType" xml:space="preserve"><value>adjon meg legalább egy fájltípust, például .png vagy .pdf</value></data>
+  <data name="Rules_NeedsAtLeastOneNameLike" xml:space="preserve"><value>adjon meg legalább egy nevet, például számla* vagy képernyőkép*</value></data>
+  <data name="Rules_NoFencesYetTypeAName" xml:space="preserve"><value>(még nincs keret – írjon be egy nevet)</value></data>
+  <data name="Rules_NotChangedInDays" xml:space="preserve"><value>Nem módosult (nap)…</value></data>
+  <data name="Rules_ResetToDefaults" xml:space="preserve"><value>Alapértékek visszaállítása</value></data>
+  <data name="Rules_Rule" xml:space="preserve"><value>{0}. szabály: {1}.</value></data>
+  <data name="Rules_RuleNeedsAFenceToPut" xml:space="preserve"><value>{0}. szabály: adja meg, melyik keretbe kerüljenek az elemek.</value></data>
+  <data name="Rules_SaveSortDesktopFenceNow" xml:space="preserve"><value>Mentés és a(z) {0} keret rendezése</value></data>
+  <data name="Rules_SaveThenMoveItemsAlreadyIn" xml:space="preserve"><value>Mentés, majd a(z) {0} keretben lévő elemek áthelyezése oda, ahová e szabályok küldik őket</value></data>
+  <data name="Rules_SizeInMBEG100" xml:space="preserve"><value>Méret MB-ban, például 100</value></data>
+  <data name="Rules_WhatThisRuleMatches" xml:space="preserve"><value>Mire vonatkozik a szabály</value></data>
+  <data name="Rules_WhenSomethingNewAppearsOnYour" xml:space="preserve"><value>Ha valami új jelenik meg az asztalon, ezek a szabályok döntik el, melyik keretbe kerül. Az ellenőrzés felülről lefelé halad, és az első illeszkedő szabály érvényes; amire egyik sem illik, az a(z) {0} keretbe kerül. A még nem létező keret automatikusan létrejön.</value></data>
+  <data name="Search_ChooseEnterOpenEscClose" xml:space="preserve"><value>↑↓ választás · Enter megnyitás · Esc bezárás</value></data>
+  <data name="Search_NoMatches" xml:space="preserve"><value>Nincs találat</value></data>
+  <data name="Search_Title" xml:space="preserve"><value>Keresés a keretekben</value></data>
+  <data name="Settings_AddATile" xml:space="preserve"><value>Csempe hozzáadása</value></data>
+  <data name="Settings_AddTile" xml:space="preserve"><value>Csempe hozzáadása  ▾</value></data>
+  <data name="Settings_AsksGitHubForNewVersionsAt" xml:space="preserve"><value>Indításkor és naponta egyszer új verziót keres a GitHubon.</value></data>
+  <data name="Settings_AutoOrganizeNewDesktopItems" xml:space="preserve"><value>Új asztali elemek automatikus rendezése</value></data>
+  <data name="Settings_BringFencesInFrontOfWindows" xml:space="preserve"><value>Keretek az ablakok elé</value></data>
+  <data name="Settings_CheckForUpdatesAutomatically" xml:space="preserve"><value>Frissítések automatikus keresése</value></data>
+  <data name="Settings_ChooseWhichFenceAppsFoldersAnd" xml:space="preserve"><value>Válassza ki, melyik keretbe kerüljenek az alkalmazások, a mappák és az egyes fájltípusok.</value></data>
+  <data name="Settings_ClickTheBoxThenPressThe" xml:space="preserve"><value>Kattintson a mezőbe, majd nyomja le az új billentyűparancsot.</value></data>
+  <data name="Settings_CurrentVersion" xml:space="preserve"><value>Jelenlegi verzió</value></data>
+  <data name="Settings_DeleteAllFences" xml:space="preserve"><value>Összes keret törlése</value></data>
+  <data name="Settings_DeleteAllFencesEllipsis" xml:space="preserve"><value>Összes keret törlése…</value></data>
+  <data name="Settings_DeleteThisLayout" xml:space="preserve"><value>Elrendezés törlése</value></data>
+  <data name="Settings_DragTheWholeStack" xml:space="preserve"><value>Teljes oszlop húzása</value></data>
+  <data name="Settings_DraggingATitleBarMovesEvery" xml:space="preserve"><value>A címsor húzása az oszlop összes keretét mozgatja; ha csak azt az egyet szeretné, tartsa lenyomva az Alt billentyűt. Az Oszlopba illesztett keretek együtt tartása beállítással működik.</value></data>
+  <data name="Settings_EditRules" xml:space="preserve"><value>Szabályok szerkesztése…</value></data>
+  <data name="Settings_Export" xml:space="preserve"><value>Exportálás…</value></data>
+  <data name="Settings_ExportYourFencesAndRulesTo" xml:space="preserve"><value>Exportálja a kereteket és a szabályokat egy fájlba, majd importálja a másik gépen. Az asztalon és a felhasználói mappákban lévő elemek ott is meglesznek.</value></data>
+  <data name="Settings_Fences" xml:space="preserve"><value>Keretek</value></data>
+  <data name="Settings_FencesSnappedOneUnderAnotherForm" xml:space="preserve"><value>Az egymás alá illesztett keretek oszlopot alkotnak: ha az egyiket összecsukja, az alatta lévők feljebb csúsznak. A teljes oszlop mozgatásához tartsa lenyomva az Alt billentyűt a címsor húzása közben.</value></data>
+  <data name="Settings_GoBackToTheUsualTiles" xml:space="preserve"><value>Vissza az alapértelmezett csempékhez</value></data>
+  <data name="Settings_GraphLength" xml:space="preserve"><value>Grafikon hossza</value></data>
+  <data name="Settings_HideFileExtensions" xml:space="preserve"><value>Fájlkiterjesztések elrejtése</value></data>
+  <data name="Settings_HoldAltWhileDraggingToMove" xml:space="preserve"><value>Szabad mozgatáshoz tartsa lenyomva az Alt billentyűt húzás közben.</value></data>
+  <data name="Settings_HowMuchRecentHistoryTheGraphs" xml:space="preserve"><value>Mennyi időt mutassanak visszamenőleg a grafikonok.</value></data>
+  <data name="Settings_HowOftenMonitorsTakeNewReadings" xml:space="preserve"><value>Milyen gyakran mérjenek a figyelők. A ritkább mérés valamivel kevesebb energiát fogyaszt.</value></data>
+  <data name="Settings_Import" xml:space="preserve"><value>Importálás…</value></data>
+  <data name="Settings_KeepStackedFencesTogether" xml:space="preserve"><value>Oszlopba illesztett keretek együtt tartása</value></data>
+  <data name="Settings_Layouts" xml:space="preserve"><value>Elrendezések</value></data>
+  <data name="Settings_LineFencesUpOnA20" xml:space="preserve"><value>A kereteket 20 képpontos rácshoz igazítja.</value></data>
+  <data name="Settings_MonitorToEdit" xml:space="preserve"><value>Szerkesztett figyelő</value></data>
+  <data name="Settings_MoveToAnotherPC" xml:space="preserve"><value>Áthelyezés másik gépre</value></data>
+  <data name="Settings_NetworkAndDiskSpeedsInMbps" xml:space="preserve"><value>A hálózat és a lemezek sebessége Mbps-ban, mint az internetcsomagoknál, MB/s helyett.</value></data>
+  <data name="Settings_NetworkInfoTilesAlsoShowThe" xml:space="preserve"><value>A hálózati adatok csempéi az interneten látható címet is mutatják. Ehhez a Pickets a Cloudflare icanhazip.com szolgáltatását kérdezi le, amely szintén látja az Ön címét: a beállítás bekapcsolásakor, a kapcsolat változásakor és legfeljebb 15 percenként.</value></data>
+  <data name="Settings_NewFilesGoToAFence" xml:space="preserve"><value>Az új fájlok abba a keretbe kerülnek, amelyet a szabályok kijelölnek.</value></data>
+  <data name="Settings_NewSystemMonitor" xml:space="preserve"><value>Új rendszerfigyelő</value></data>
+  <data name="Settings_NextDesktopProfile" xml:space="preserve"><value>Következő asztali profil</value></data>
+  <data name="Settings_NoSavedLayoutsYetPicketsAlso" xml:space="preserve"><value>Még nincs mentett elrendezés. Nagyobb változtatások előtt a Pickets automatikusan is ment egyet.</value></data>
+  <data name="Settings_OneOpenFencePerStack" xml:space="preserve"><value>Oszloponként egy kibontott keret</value></data>
+  <data name="Settings_OpenFolder" xml:space="preserve"><value>Mappa megnyitása</value></data>
+  <data name="Settings_OpenRolledUpFencesOnHover" xml:space="preserve"><value>Összecsukott keretek kibontása rámutatáskor</value></data>
+  <data name="Settings_OpeningAFenceInAStack" xml:space="preserve"><value>Az oszlop egyik keretének kibontása összecsukja a többit. Az Oszlopba illesztett keretek együtt tartása beállítással működik.</value></data>
+  <data name="Settings_Organizing" xml:space="preserve"><value>Rendezés</value></data>
+  <data name="Settings_PreviewsInsteadOfGenericFileIcons" xml:space="preserve"><value>Előnézet az általános fájlikonok helyett.</value></data>
+  <data name="Settings_ReadingsThisPCCantGiveAre" xml:space="preserve"><value>A gépen nem elérhető értékek szürkén jelennek meg. A figyelő csempéire jobb gombbal is kattinthat.</value></data>
+  <data name="Settings_ReadingsTurnAmberThenRedWhen" xml:space="preserve"><value>Az értékek borostyánszínűre, majd pirosra váltanak, ha a CPU, a GPU vagy a memória leterhelt, egy meghajtó majdnem megtelt, vagy az akkumulátor merül.</value></data>
+  <data name="Settings_Reset" xml:space="preserve"><value>Alaphelyzet</value></data>
+  <data name="Settings_RestTheMouseOnARolled" xml:space="preserve"><value>Mutasson az egérrel egy összecsukott keretre, és belenézhet.</value></data>
+  <data name="Settings_Rules" xml:space="preserve"><value>Szabályok</value></data>
+  <data name="Settings_SaveCurrentLayout" xml:space="preserve"><value>Jelenlegi elrendezés mentése…</value></data>
+  <data name="Settings_ShowBudgetInsteadOfBudgetXlsx" xml:space="preserve"><value>„Költségvetés” jelenik meg „Költségvetés.xlsx” helyett.</value></data>
+  <data name="Settings_ShowPictureAndVideoThumbnails" xml:space="preserve"><value>Képek és videók miniatűrjeinek megjelenítése</value></data>
+  <data name="Settings_SnapToAGrid" xml:space="preserve"><value>Igazítás rácshoz</value></data>
+  <data name="Settings_SnapToScreenEdgesAndOther" xml:space="preserve"><value>Igazítás a képernyő széléhez és más keretekhez</value></data>
+  <data name="Settings_StartOver" xml:space="preserve"><value>Újrakezdés</value></data>
+  <data name="Settings_SwitchToYourNextSetOf" xml:space="preserve"><value>Váltás a következő keretkészletre (a profilok a Kezdőlapon vannak).</value></data>
+  <data name="Settings_SystemMonitor" xml:space="preserve"><value>Rendszerfigyelő</value></data>
+  <data name="Settings_TheyWorkFromAnyAppEven" xml:space="preserve"><value>Bármely alkalmazásból működnek, akkor is, ha a Pickets csak az értesítési területen fut.</value></data>
+  <data name="Settings_Tiles" xml:space="preserve"><value>Csempék</value></data>
+  <data name="Settings_UpdateEvery" xml:space="preserve"><value>Frissítés gyakorisága</value></data>
+  <data name="Settings_Updates" xml:space="preserve"><value>Frissítések</value></data>
+  <data name="Settings_UseCtrlAltShiftOrWin" xml:space="preserve"><value>Használja a Ctrl, Alt, Shift vagy Win billentyűt egy másikkal együtt.</value></data>
+  <data name="Settings_UseGlobalShortcuts" xml:space="preserve"><value>Globális billentyűparancsok használata</value></data>
+  <data name="Settings_UseYourFencesWithoutMinimizingAnything" xml:space="preserve"><value>Használja a kereteket az ablakok kis méretre állítása nélkül. Egy másik ablakra kattintva vagy az Esc billentyűvel küldheti vissza őket.</value></data>
+  <data name="Settings_WarningColors" xml:space="preserve"><value>Figyelmeztető színek</value></data>
+  <data name="Settings_YourNormalDesktopIconsComeBack" xml:space="preserve"><value>Visszatérnek a megszokott asztali ikonok. Előbb megtörténik a jelenlegi elrendezés mentése.</value></data>
+  <data name="Shortcuts_AddedSystemShortcutS" xml:space="preserve"><value>{0} rendszerparancsikon hozzáadva.</value></data>
+  <data name="Shortcuts_CouldNotFindTheFolder" xml:space="preserve"><value>Ez a mappa nem található: „{0}”.</value></data>
+  <data name="Shortcuts_TheSystemShortcutsCouldntBeAdded" xml:space="preserve"><value>Nem sikerült hozzáadni a rendszerparancsikonokat.
+
+</value></data>
+  <data name="Shortcuts_ThisFolderCantBeReachedSo" xml:space="preserve"><value>Ez a mappa nem érhető el, ezért nem került bele parancsikon.</value></data>
+  <data name="Startup_AnotherCopyOfPicketsIsStuck" xml:space="preserve"><value>A Pickets egy másik példánya lefagyott, és nem válaszol. Ha a Feladatkezelő sem tudja leállítani, indítsa újra a Windowst, mielőtt ismét elindítja a Picketset.</value></data>
+  <data name="Startup_PicketsCouldntBringYourDesktopIcons" xml:space="preserve"><value>A Pickets nem tudta magától visszahozni az asztali ikonokat.
+
+Kattintson a jobb gombbal az asztal egy üres részére, és válassza a Nézet → Asztali ikonok megjelenítése parancsot.</value></data>
+  <data name="Startup_PicketsCouldntStartTheDetailsAre" xml:space="preserve"><value>A Pickets nem tudott elindulni: {0}
+
+A részletek a hibanaplóban vannak:
+{1}</value></data>
+  <data name="Startup_PicketsIsRunningWhileItRuns" xml:space="preserve"><value>A Pickets fut. Közben az asztal elemei keretekben jelennek meg, nem asztali ikonként.
+
+Ha vissza szeretné kapni a megszokott asztalt, lépjen ki a Picketsből az értesítési területen lévő ikonjával.</value></data>
+  <data name="Startup_UnexpectedErrorUIThreadDetailsWere" xml:space="preserve"><value>Váratlan hiba (felhasználói felület). A részletek a naplóba kerültek.
+</value></data>
+  <data name="Startup_YourDesktopIconsAreBack" xml:space="preserve"><value>Az asztali ikonok újra láthatók.</value></data>
+  <data name="Tray_CheckForUpdates" xml:space="preserve"><value>Frissítések keresése…</value></data>
+  <data name="Tray_DeleteAllFences" xml:space="preserve"><value>Összes keret törlése…</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Kilépés</value></data>
+  <data name="Tray_HideAllFences" xml:space="preserve"><value>Összes keret elrejtése</value></data>
+  <data name="Tray_NewFolderPortal" xml:space="preserve"><value>Új mappaportál…</value></data>
+  <data name="Tray_NewSystemMonitor" xml:space="preserve"><value>Új rendszerfigyelő</value></data>
+  <data name="Tray_SearchFences" xml:space="preserve"><value>Keresés a keretekben…</value></data>
+  <data name="Tray_ShowAllFences" xml:space="preserve"><value>Összes keret megjelenítése</value></data>
+  <data name="Tray_StillRunningDoubleClickTheTray" xml:space="preserve"><value>Az alkalmazás tovább fut. Visszaállításához kattintson duplán az ikonjára az értesítési területen.</value></data>
+  <data name="Tray_ToggleDesktopIcons" xml:space="preserve"><value>Asztali ikonok be/ki</value></data>
+  <data name="Undo_NothingToUndo" xml:space="preserve"><value>Nincs mit visszavonni</value></data>
+  <data name="Undo_Undo" xml:space="preserve"><value>Visszavonás: {0}</value></data>
+  <data name="Undo_Undone" xml:space="preserve"><value>Visszavonva: {0}</value></data>
+  <data name="Updates_CheckNow" xml:space="preserve"><value>Keresés most</value></data>
+  <data name="Updates_DownloadingUpdate" xml:space="preserve"><value>Frissítés letöltése…</value></data>
+  <data name="Updates_InstallNow" xml:space="preserve"><value>Telepítés most</value></data>
+  <data name="Updates_Install" xml:space="preserve"><value>A telepítés bezárja, frissíti, majd újraindítja a Picketset. A keretei megmaradnak.</value></data>
+  <data name="Updates_InstallForEveryone" xml:space="preserve"><value>A telepítés bezárja, frissíti (a Windows engedélyt kér hozzá), majd újraindítja a Picketset. A keretei megmaradnak.</value></data>
+  <data name="Updates_Later" xml:space="preserve"><value>Később</value></data>
+  <data name="Updates_NoReleaseNotes" xml:space="preserve"><value>Nincsenek kibocsátási megjegyzések.</value></data>
+  <data name="Updates_NothingArrivedFromTheServerFor" xml:space="preserve"><value>A kiszolgálóról 60 másodpercig nem érkezett semmi.</value></data>
+  <data name="Updates_OpenDownloadPage" xml:space="preserve"><value>Letöltési oldal</value></data>
+  <data name="Updates_PicketsIsAvailable" xml:space="preserve"><value>Elérhető a Pickets {0}</value></data>
+  <data name="Updates_PicketsUpdate" xml:space="preserve"><value>Pickets-frissítés</value></data>
+  <data name="Updates_SkipThisVersion" xml:space="preserve"><value>Verzió kihagyása</value></data>
+  <data name="Updates_TheDownloadedUpdateDidntMatchIts" xml:space="preserve"><value>A letöltött frissítés nem egyezik a közzétett ellenőrző összeggel, ezért nem lett telepítve.</value></data>
+  <data name="Updates_TheUpdateCouldntBeDownloaded" xml:space="preserve"><value>A frissítést nem sikerült letölteni: </value></data>
+  <data name="Updates_Portable" xml:space="preserve"><value>Ez a példány nem a telepítővel került a gépre, ezért az új verziót a kiadás oldaláról töltse le.</value></data>
+  <data name="Updates_NoInstaller" xml:space="preserve"><value>Ehhez a kiadáshoz nincs a példányhoz való telepítő, ezért az új verziót a kiadás oldaláról töltse le.</value></data>
+  <data name="Updates_ThisReleaseHasNoInstallerForThisPC" xml:space="preserve"><value>Ennek a kiadásnak nincs ehhez a géphez való telepítője.</value></data>
+  <data name="Updates_WhatsNew" xml:space="preserve"><value>Újdonságok</value></data>
+  <data name="Updates_YouHave" xml:space="preserve"><value>Jelenlegi verzió: {0}. </value></data>
+  <data name="Welcome_DoubleClickAFencesTitle" xml:space="preserve"><value>Kattintson duplán egy keret címére</value></data>
+  <data name="Welcome_HideAllFences" xml:space="preserve"><value>Összes keret elrejtése</value></data>
+  <data name="Welcome_HidesOrShowsAllFences" xml:space="preserve"><value>elrejti vagy megjeleníti az összes keretet.</value></data>
+  <data name="Welcome_Manual" xml:space="preserve"><value>Magam állítom be</value></data>
+  <data name="Welcome_NothingChangesUntilYouSaySo" xml:space="preserve"><value>Semmi sem változik az Ön jóváhagyása nélkül.</value></data>
+  <data name="Welcome_OnTheHomePageHidesOr" xml:space="preserve"><value>a Kezdőlapon elrejti vagy megjeleníti őket.</value></data>
+  <data name="Welcome_OnTheHomePageSearchesEvery" xml:space="preserve"><value>a Kezdőlapon minden keretben keres. </value></data>
+  <data name="Welcome_Organize" xml:space="preserve"><value>Az asztalom rendezése</value></data>
+  <data name="Welcome_RightDragOnEmptyDesktop" xml:space="preserve"><value>Húzza az egeret jobb gombbal az üres asztalon</value></data>
+  <data name="Welcome_SearchesEveryFence" xml:space="preserve"><value>minden keretben keres. </value></data>
+  <data name="Welcome_Title" xml:space="preserve"><value>Üdvözli a Pickets</value></data>
+  <data name="Welcome_ToDrawANewFenceThen" xml:space="preserve"><value>új keret rajzolásához, majd húzzon bele elemeket. Bal gombbal húzva több keretben is kijelölhet elemeket.</value></data>
+  <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>az összecsukásához; ha rámutat, belenézhet. A címre jobb gombbal kattintva színt, rendezést és egyebeket állíthat be.</value></data>
+  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Gyorsan kezdene? A Pickets az Apps, Documents és System keretbe rendezheti az asztalt. Utána bármit átrendezhet.</value></data>
+  <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Az asztala, keretekbe rendezve.</value></data>
+  <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Az asztal változatlan marad, amíg elemeket nem tesz egy keretbe, vagy nem engedi, hogy a Pickets rendezze. Onnantól az asztal elemei keretekben jelennek meg (ami nincs másik keretben, az a(z) {0} keretben látható). A fájlok nem kerülnek máshová, és másolat sem készül róluk; kilépéskor pedig visszatérnek a megszokott asztali ikonok.</value></data>
+</root>
