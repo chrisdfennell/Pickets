@@ -48,6 +48,7 @@
 }
 
 * { box-sizing: border-box; }
+html, body { overflow-x: clip; } /* 100vw counts the scrollbar: its width must not scroll sideways */
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 24px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
