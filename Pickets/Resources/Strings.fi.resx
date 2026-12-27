@@ -129,6 +129,9 @@ Sen kohteet siirtyvät välilehteen ”{1}”. Työpöydältä ei poisteta mitä
   <data name="Fence_GrowAndShrinkWithTheItems" xml:space="preserve"><value>Kehys kasvaa ja pienenee sisältönsä mukaan. Poistuu käytöstä, jos valitset korkeuden itse</value></data>
   <data name="Fence_High60" xml:space="preserve"><value>Suuri (60 %)</value></data>
   <data name="Fence_IconSize" xml:space="preserve"><value>Kuvakkeiden koko</value></data>
+  <data name="Fence_Alignment" xml:space="preserve"><value>Tasaus</value></data>
+  <data name="Fence_AlignLeft" xml:space="preserve"><value>Vasen</value></data>
+  <data name="Fence_AlignCentered" xml:space="preserve"><value>Keskitetty</value></data>
   <data name="Fence_Icons" xml:space="preserve"><value>Kuvakkeet</value></data>
   <data name="Fence_InvalidName" xml:space="preserve"><value>Virheellinen nimi</value></data>
   <data name="Fence_Invisible0" xml:space="preserve"><value>Näkymätön (0 %)</value></data>

@@ -129,6 +129,9 @@ I suoi elementi passano alla scheda “{1}”. Dal desktop non viene eliminato n
   <data name="Fence_GrowAndShrinkWithTheItems" xml:space="preserve"><value>L’altezza segue gli elementi contenuti. Se la cambi a mano, l’opzione si disattiva</value></data>
   <data name="Fence_High60" xml:space="preserve"><value>Alta (60%)</value></data>
   <data name="Fence_IconSize" xml:space="preserve"><value>Dimensioni icone</value></data>
+  <data name="Fence_Alignment" xml:space="preserve"><value>Allineamento</value></data>
+  <data name="Fence_AlignLeft" xml:space="preserve"><value>A sinistra</value></data>
+  <data name="Fence_AlignCentered" xml:space="preserve"><value>Al centro</value></data>
   <data name="Fence_Icons" xml:space="preserve"><value>Icone</value></data>
   <data name="Fence_InvalidName" xml:space="preserve"><value>Nome non valido</value></data>
   <data name="Fence_Invisible0" xml:space="preserve"><value>Invisibile (0%)</value></data>

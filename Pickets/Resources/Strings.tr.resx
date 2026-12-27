@@ -129,6 +129,9 @@ Kaydedilmemiş çalışması olan uygulamalar önce kaydetmenizi ister.</value><
   <data name="Fence_GrowAndShrinkWithTheItems" xml:space="preserve"><value>İçindeki öğelerle birlikte büyür ve küçülür. Yüksekliği elle ayarlarsanız bu özellik kapanır</value></data>
   <data name="Fence_High60" xml:space="preserve"><value>Yüksek (%60)</value></data>
   <data name="Fence_IconSize" xml:space="preserve"><value>Simge boyutu</value></data>
+  <data name="Fence_Alignment" xml:space="preserve"><value>Hizalama</value></data>
+  <data name="Fence_AlignLeft" xml:space="preserve"><value>Sola</value></data>
+  <data name="Fence_AlignCentered" xml:space="preserve"><value>Ortaya</value></data>
   <data name="Fence_Icons" xml:space="preserve"><value>Simgeler</value></data>
   <data name="Fence_InvalidName" xml:space="preserve"><value>Geçersiz Ad</value></data>
   <data name="Fence_Invisible0" xml:space="preserve"><value>Görünmez (%0)</value></data>

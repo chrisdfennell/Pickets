@@ -150,7 +150,7 @@ namespace Pickets.Tests
                 new()
                 {
                     Name = "Apps", ItemPaths = { "a" }, AccentColor = "#3B82F6", Closed = true, Locked = true,
-                    Glass = true, Sort = FenceSort.Manual, IconSize = FenceIconSize.Large,
+                    Glass = true, Sort = FenceSort.Manual, IconSize = FenceIconSize.Large, Alignment = FenceAlignment.Centered,
                     BackgroundMedia = @"C:\Pictures\beach.jpg", BackgroundFit = FenceBackgroundFit.Fit, BackgroundDim = 0.2, BackgroundMuted = false,
                     Layouts = { ["0,0,1920,1080"] = new FenceRect { Left = 1, Top = 2, Width = 3, Height = 4 } }
                 }
@@ -162,6 +162,7 @@ namespace Pickets.Tests
             Assert.True(copy.Closed && copy.Locked && copy.Glass);
             Assert.Equal(FenceSort.Manual, copy.Sort);
             Assert.Equal(FenceIconSize.Large, copy.IconSize);
+            Assert.Equal(FenceAlignment.Centered, copy.Alignment);
             Assert.Equal(@"C:\Pictures\beach.jpg", copy.BackgroundMedia);
             Assert.Equal(FenceBackgroundFit.Fit, copy.BackgroundFit);
             Assert.Equal(0.2, copy.BackgroundDim);

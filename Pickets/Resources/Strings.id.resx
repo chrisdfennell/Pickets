@@ -129,6 +129,9 @@ Itemnya pindah ke tab “{1}”. Tidak ada yang dihapus dari desktop Anda.</valu
   <data name="Fence_GrowAndShrinkWithTheItems" xml:space="preserve"><value>Membesar dan mengecil mengikuti item di dalamnya. Jika Anda mengatur tingginya sendiri, opsi ini nonaktif</value></data>
   <data name="Fence_High60" xml:space="preserve"><value>Tinggi (60%)</value></data>
   <data name="Fence_IconSize" xml:space="preserve"><value>Ukuran ikon</value></data>
+  <data name="Fence_Alignment" xml:space="preserve"><value>Perataan</value></data>
+  <data name="Fence_AlignLeft" xml:space="preserve"><value>Kiri</value></data>
+  <data name="Fence_AlignCentered" xml:space="preserve"><value>Tengah</value></data>
   <data name="Fence_Icons" xml:space="preserve"><value>Ikon</value></data>
   <data name="Fence_InvalidName" xml:space="preserve"><value>Nama tidak valid</value></data>
   <data name="Fence_Invisible0" xml:space="preserve"><value>Tak terlihat (0%)</value></data>

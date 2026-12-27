@@ -100,8 +100,9 @@
 
         <!-- Icon view: tiles in rows, sized by the fence's icon size -->
         <ItemsPanelTemplate x:Key="TilePanel">
-            <WrapPanel ItemWidth="{Binding TileWidth, RelativeSource={RelativeSource AncestorType=Window}}"
-                       ItemHeight="{Binding TileHeight, RelativeSource={RelativeSource AncestorType=Window}}" />
+            <controls:TileWrapPanel ItemWidth="{Binding TileWidth, RelativeSource={RelativeSource AncestorType=Window}}"
+                                    ItemHeight="{Binding TileHeight, RelativeSource={RelativeSource AncestorType=Window}}"
+                                    Centered="{Binding CentersTiles, RelativeSource={RelativeSource AncestorType=Window}}"/>
         </ItemsPanelTemplate>
         <DataTemplate x:Key="TileTemplate">
             <!-- Highlight card; width tracks the tile size -->
@@ -225,7 +226,7 @@
         </Style>
 
         <ItemsPanelTemplate x:Key="MonitorTilePanel">
-            <WrapPanel/>
+            <controls:TileWrapPanel Centered="{Binding CentersTiles, RelativeSource={RelativeSource AncestorType=Window}}"/>
         </ItemsPanelTemplate>
         <DataTemplate x:Key="MonitorTileTemplate">
             <Border Style="{StaticResource MonitorCard}"
@@ -421,6 +422,10 @@
                             <MenuItem Header="{controls:Tr Fence_Small}"  Tag="Small"  IsCheckable="True" Click="IconSize_Click"/>
                             <MenuItem Header="{controls:Tr Fence_Medium}" Tag="Medium" IsCheckable="True" Click="IconSize_Click"/>
                             <MenuItem Header="{controls:Tr Fence_Large}"  Tag="Large"  IsCheckable="True" Click="IconSize_Click"/>
+                        </MenuItem>
+                        <MenuItem x:Name="AlignmentMenu" Header="{controls:Tr Fence_Alignment}">
+                            <MenuItem Header="{controls:Tr Fence_AlignLeft}"     Tag="Left"     IsCheckable="True" Click="Alignment_Click"/>
+                            <MenuItem Header="{controls:Tr Fence_AlignCentered}" Tag="Centered" IsCheckable="True" Click="Alignment_Click"/>
                         </MenuItem>
                         <Separator/>
                         <MenuItem x:Name="MiSystemShortcuts" Header="{controls:Tr Fence_AddSystemShortcuts}" Click="AddSystemShortcuts_Click"/>

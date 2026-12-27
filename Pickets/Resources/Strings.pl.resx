@@ -129,6 +129,9 @@ Jej elementy zostaną przeniesione na kartę „{1}”. Nic nie zniknie z pulpit
   <data name="Fence_GrowAndShrinkWithTheItems" xml:space="preserve"><value>Ramka rośnie i maleje wraz z liczbą elementów. Ręczna zmiana wysokości wyłącza tę opcję</value></data>
   <data name="Fence_High60" xml:space="preserve"><value>Duża (60%)</value></data>
   <data name="Fence_IconSize" xml:space="preserve"><value>Rozmiar ikon</value></data>
+  <data name="Fence_Alignment" xml:space="preserve"><value>Wyrównanie</value></data>
+  <data name="Fence_AlignLeft" xml:space="preserve"><value>Do lewej</value></data>
+  <data name="Fence_AlignCentered" xml:space="preserve"><value>Do środka</value></data>
   <data name="Fence_Icons" xml:space="preserve"><value>Ikony</value></data>
   <data name="Fence_InvalidName" xml:space="preserve"><value>Nieprawidłowa nazwa</value></data>
   <data name="Fence_Invisible0" xml:space="preserve"><value>Niewidoczne (0%)</value></data>

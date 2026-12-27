@@ -129,6 +129,9 @@
   <data name="Fence_GrowAndShrinkWithTheItems" xml:space="preserve"><value>Висота змінюється разом із вмістом. Якщо задати її вручну, ця функція вимкнеться</value></data>
   <data name="Fence_High60" xml:space="preserve"><value>Висока (60%)</value></data>
   <data name="Fence_IconSize" xml:space="preserve"><value>Розмір піктограм</value></data>
+  <data name="Fence_Alignment" xml:space="preserve"><value>Вирівнювання</value></data>
+  <data name="Fence_AlignLeft" xml:space="preserve"><value>За лівим краєм</value></data>
+  <data name="Fence_AlignCentered" xml:space="preserve"><value>По центру</value></data>
   <data name="Fence_Icons" xml:space="preserve"><value>Піктограми</value></data>
   <data name="Fence_InvalidName" xml:space="preserve"><value>Неприпустиме ім’я</value></data>
   <data name="Fence_Invisible0" xml:space="preserve"><value>Невидиме тло (0%)</value></data>

@@ -121,6 +121,9 @@
   <data name="Fence_GrowAndShrinkWithTheItems" xml:space="preserve"><value>Grow and shrink with the items inside. Choosing a height by hand turns this off</value></data>
   <data name="Fence_High60" xml:space="preserve"><value>High (60%)</value></data>
   <data name="Fence_IconSize" xml:space="preserve"><value>Icon size</value></data>
+  <data name="Fence_Alignment" xml:space="preserve"><value>Alignment</value></data>
+  <data name="Fence_AlignLeft" xml:space="preserve"><value>Left</value></data>
+  <data name="Fence_AlignCentered" xml:space="preserve"><value>Centered</value></data>
   <data name="Fence_Icons" xml:space="preserve"><value>Icons</value></data>
   <data name="Fence_InvalidName" xml:space="preserve"><value>Invalid Name</value></data>
   <data name="Fence_Invisible0" xml:space="preserve"><value>Invisible (0%)</value></data>

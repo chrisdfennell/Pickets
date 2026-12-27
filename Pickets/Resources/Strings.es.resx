@@ -129,6 +129,9 @@ Sus elementos pasan a la pestaña «{1}». No se elimina nada del escritorio.</v
   <data name="Fence_GrowAndShrinkWithTheItems" xml:space="preserve"><value>Crece y se reduce según los elementos que contiene. Se desactiva si eliges tú la altura</value></data>
   <data name="Fence_High60" xml:space="preserve"><value>Alta (60 %)</value></data>
   <data name="Fence_IconSize" xml:space="preserve"><value>Tamaño de los iconos</value></data>
+  <data name="Fence_Alignment" xml:space="preserve"><value>Alineación</value></data>
+  <data name="Fence_AlignLeft" xml:space="preserve"><value>Izquierda</value></data>
+  <data name="Fence_AlignCentered" xml:space="preserve"><value>Centrada</value></data>
   <data name="Fence_Icons" xml:space="preserve"><value>Iconos</value></data>
   <data name="Fence_InvalidName" xml:space="preserve"><value>Nombre no válido</value></data>
   <data name="Fence_Invisible0" xml:space="preserve"><value>Invisible (0 %)</value></data>

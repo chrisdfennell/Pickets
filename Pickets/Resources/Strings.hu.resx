@@ -129,6 +129,9 @@ Az elemei erre a lapra kerülnek: „{1}”. Az asztalról semmi sem törlődik.
   <data name="Fence_GrowAndShrinkWithTheItems" xml:space="preserve"><value>A keret a benne lévő elemekkel együtt nő és zsugorodik. A magasság kézi beállítása kikapcsolja</value></data>
   <data name="Fence_High60" xml:space="preserve"><value>Erős (60%)</value></data>
   <data name="Fence_IconSize" xml:space="preserve"><value>Ikonméret</value></data>
+  <data name="Fence_Alignment" xml:space="preserve"><value>Igazítás</value></data>
+  <data name="Fence_AlignLeft" xml:space="preserve"><value>Balra</value></data>
+  <data name="Fence_AlignCentered" xml:space="preserve"><value>Középre</value></data>
   <data name="Fence_Icons" xml:space="preserve"><value>Ikonok</value></data>
   <data name="Fence_InvalidName" xml:space="preserve"><value>Érvénytelen név</value></data>
   <data name="Fence_Invisible0" xml:space="preserve"><value>Láthatatlan (0%)</value></data>

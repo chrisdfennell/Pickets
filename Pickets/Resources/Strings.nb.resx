@@ -129,6 +129,9 @@ Elementene flyttes til fanen «{1}». Ingenting slettes fra skrivebordet.</value
   <data name="Fence_GrowAndShrinkWithTheItems" xml:space="preserve"><value>Rammen vokser og krymper med innholdet. Slås av hvis du velger høyden selv</value></data>
   <data name="Fence_High60" xml:space="preserve"><value>Høy (60 %)</value></data>
   <data name="Fence_IconSize" xml:space="preserve"><value>Ikonstørrelse</value></data>
+  <data name="Fence_Alignment" xml:space="preserve"><value>Justering</value></data>
+  <data name="Fence_AlignLeft" xml:space="preserve"><value>Venstre</value></data>
+  <data name="Fence_AlignCentered" xml:space="preserve"><value>Midtstilt</value></data>
   <data name="Fence_Icons" xml:space="preserve"><value>Ikoner</value></data>
   <data name="Fence_InvalidName" xml:space="preserve"><value>Ugyldig navn</value></data>
   <data name="Fence_Invisible0" xml:space="preserve"><value>Usynlig (0 %)</value></data>

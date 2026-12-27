@@ -129,6 +129,9 @@
   <data name="Fence_GrowAndShrinkWithTheItems" xml:space="preserve"><value>隨其中的項目放大和縮小。手動調整高度會關閉此功能</value></data>
   <data name="Fence_High60" xml:space="preserve"><value>高 (60%)</value></data>
   <data name="Fence_IconSize" xml:space="preserve"><value>圖示大小</value></data>
+  <data name="Fence_Alignment" xml:space="preserve"><value>對齊方式</value></data>
+  <data name="Fence_AlignLeft" xml:space="preserve"><value>靠左</value></data>
+  <data name="Fence_AlignCentered" xml:space="preserve"><value>置中</value></data>
   <data name="Fence_Icons" xml:space="preserve"><value>圖示</value></data>
   <data name="Fence_InvalidName" xml:space="preserve"><value>名稱無效</value></data>
   <data name="Fence_Invisible0" xml:space="preserve"><value>隱形 (0%)</value></data>

@@ -129,6 +129,9 @@ Os respetivos itens passam para o separador “{1}”. Nada é eliminado do seu 
   <data name="Fence_GrowAndShrinkWithTheItems" xml:space="preserve"><value>Aumenta e diminui com os itens que contém. Se escolher uma altura à mão, esta opção é desativada</value></data>
   <data name="Fence_High60" xml:space="preserve"><value>Elevada (60%)</value></data>
   <data name="Fence_IconSize" xml:space="preserve"><value>Tamanho dos ícones</value></data>
+  <data name="Fence_Alignment" xml:space="preserve"><value>Alinhamento</value></data>
+  <data name="Fence_AlignLeft" xml:space="preserve"><value>À esquerda</value></data>
+  <data name="Fence_AlignCentered" xml:space="preserve"><value>Ao centro</value></data>
   <data name="Fence_Icons" xml:space="preserve"><value>Ícones</value></data>
   <data name="Fence_InvalidName" xml:space="preserve"><value>Nome inválido</value></data>
   <data name="Fence_Invisible0" xml:space="preserve"><value>Invisível (0%)</value></data>

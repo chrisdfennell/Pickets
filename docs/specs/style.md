@@ -1,11 +1,12 @@
 # Fence style (STYLE)
 How each fence looks, set per fence from its menu: color, readable text, title size, transparency, frosted glass, a
-picture or video background, icon size and Icons or List view. The app-wide light, dark and high-contrast looks
+picture or video background, icon size, Icons or List view and the alignment of the tiles. The app-wide light, dark and high-contrast looks
 belong to APP and A11Y. "Saved" means Pickets writes the change to config.json (see CFG).
 
 ## Defaults
 - **STYLE-001** A new fence has no color (`AccentColor` empty), title size 12, transparency 0.92, no frosted glass,
-  no background picture or video, background fit Fill, darkening 0.35, video sound off, Medium icons and Icons view.
+  no background picture or video, background fit Fill, darkening 0.35, video sound off, Medium icons, Icons view and
+  Left alignment.
 
 ## Color
 - **STYLE-010** The Color menu offers Default (no color) and the presets Blue `#3B82F6`, Teal `#14B8A6`, Green
@@ -69,6 +70,18 @@ belong to APP and A11Y. "Saved" means Pickets writes the change to config.json (
   stopping at Small and Large, and saves the size; without Ctrl the wheel just scrolls.
 - **STYLE-062** View → Icons or List (saved as `View`, ticked in the menu): List shows one row per item instead of
   tiles (see ITEM for what a row shows).
+- **STYLE-063** Alignment → Left or Centered (saved per fence as `Alignment`, ticked in the menu) sets where the
+  tiles sit across the fence. Left is the default, also for a fence saved before the option existed: its tiles
+  start at the left edge.
+- **STYLE-064** Centered puts the block of tiles in the middle of the fence, with the same room on the left and on
+  the right (within one pixel), at every icon size, on every tab, in folder portals and for a system monitor's
+  tiles. It keeps its place in the middle while the fence is resized and when a scrollbar shows (in the room beside
+  it).
+- **STYLE-065** Centered moves tiles sideways only: every row holds as many tiles as with Left, at the same height.
+  With several rows, the tiles of a last row that isn't full line up under the columns above, so tiles keep their
+  columns and the arrow keys (ITEM-110) go straight up and down.
+- **STYLE-066** Alignment has no effect in List view, where rows span the fence, and is grayed out in the menu
+  there; the choice is kept for when the fence shows icons again.
 
 ## Look
 - **STYLE-070** A fence is a card with 10 px rounded corners, a thin edge and a soft drop shadow. [manual]

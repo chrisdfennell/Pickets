@@ -129,6 +129,9 @@ Objekten flyttas till fliken ”{1}”. Inget tas bort från skrivbordet.</value
   <data name="Fence_GrowAndShrinkWithTheItems" xml:space="preserve"><value>Rutan växer och krymper med innehållet. Stängs av om du själv väljer en höjd</value></data>
   <data name="Fence_High60" xml:space="preserve"><value>Hög (60 %)</value></data>
   <data name="Fence_IconSize" xml:space="preserve"><value>Ikonstorlek</value></data>
+  <data name="Fence_Alignment" xml:space="preserve"><value>Justering</value></data>
+  <data name="Fence_AlignLeft" xml:space="preserve"><value>Vänster</value></data>
+  <data name="Fence_AlignCentered" xml:space="preserve"><value>Centrerad</value></data>
   <data name="Fence_Icons" xml:space="preserve"><value>Ikoner</value></data>
   <data name="Fence_InvalidName" xml:space="preserve"><value>Ogiltigt namn</value></data>
   <data name="Fence_Invisible0" xml:space="preserve"><value>Osynlig (0 %)</value></data>

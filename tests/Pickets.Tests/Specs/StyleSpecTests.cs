@@ -29,6 +29,8 @@ namespace Pickets.Tests.Specs.Fences
             Assert.Equal(FenceIconSize.Medium, m.IconSize);
             // STYLE-001 Icons view
             Assert.Equal(FenceView.Icons, m.View);
+            // STYLE-001 Left alignment
+            Assert.Equal(FenceAlignment.Left, m.Alignment);
         }
 
         private static XElement Menu(string name) => ShippedXaml.Named(ShippedXaml.FenceWindow(), name);
@@ -114,6 +116,9 @@ namespace Pickets.Tests.Specs.Fences
             // STYLE-062 Icons or List
             Assert.Equal(new[] { ("Icons", "Icons"), ("List", "List") },
                          ShippedXaml.Items(Menu("ViewMenu")).Select(i => (i.Header, i.Tag!)));
+            // STYLE-063 Left or Centered
+            Assert.Equal(new[] { ("Left", "Left"), ("Centered", "Centered") },
+                         ShippedXaml.Items(Menu("AlignmentMenu")).Select(i => (i.Header, i.Tag!)));
         }
 
         [Theory]
