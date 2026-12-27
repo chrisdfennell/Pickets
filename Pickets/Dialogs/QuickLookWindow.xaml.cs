@@ -83,7 +83,7 @@ namespace Pickets
             }
             catch (Exception ex)
             {
-                (System.Windows.Application.Current as App)?.SafeLog(Loc.Get("Preview_Title"), ex);
+                (System.Windows.Application.Current as App)?.SafeLog("Quick Look", ex);
             }
             ShowInfo(item);
         }

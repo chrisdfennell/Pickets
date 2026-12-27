@@ -172,7 +172,7 @@
   <data name="Fence_RenameTabLabel" xml:space="preserve"><value>重命名标签页</value></data>
   <data name="Fence_ResizeTheFenceSoAllIts" xml:space="preserve"><value>调整分区大小，让所有磁贴无需滚动即可显示</value></data>
   <data name="Fence_RollUpOrOpen" xml:space="preserve"><value>折叠或展开</value></data>
-  <data name="Fence_RolledUp" xml:space="preserve"><value>已收起，{0}</value></data>
+  <data name="Fence_RolledUp" xml:space="preserve"><value>已折叠，{0}</value></data>
   <data name="Fence_ShowInThisPortal" xml:space="preserve"><value>在此文件夹窗口中显示“{0}”</value></data>
   <data name="Fence_Showing" xml:space="preserve"><value>{0}&#xA;筛选：{1}</value></data>
   <data name="Fence_Size" xml:space="preserve"><value>大小</value></data>
@@ -243,7 +243,7 @@
   <data name="Hub_PicketsLayoutJson" xml:space="preserve"><value>Pickets 布局|*.json</value></data>
   <data name="Hub_PicketsLayoutJsonAllFiles" xml:space="preserve"><value>Pickets 布局|*.json|所有文件|*.*</value></data>
   <data name="Hub_PressAShortcut" xml:space="preserve"><value>请按快捷键…</value></data>
-  <data name="Hub_RolledUp" xml:space="preserve"><value>已收起</value></data>
+  <data name="Hub_RolledUp" xml:space="preserve"><value>已折叠</value></data>
   <data name="Hub_Sandbox" xml:space="preserve"><value> · 沙盒</value></data>
   <data name="Hub_ShowAllFences" xml:space="preserve"><value>显示所有分区</value></data>
   <data name="Hub_Shown" xml:space="preserve"><value>已显示</value></data>
@@ -440,7 +440,7 @@
   <data name="Monitor_Seconds" xml:space="preserve"><value>{0} 秒</value></data>
   <data name="Monitor_ShowBar" xml:space="preserve"><value>显示条形图</value></data>
   <data name="Monitor_ShowFor" xml:space="preserve"><value>显示 {1} 的{0}</value></data>
-  <data name="Monitor_ShowGraph" xml:space="preserve"><value>显示曲线图</value></data>
+  <data name="Monitor_ShowGraph" xml:space="preserve"><value>显示折线图</value></data>
   <data name="Monitor_ShowPublicIP" xml:space="preserve"><value>显示公网 IP</value></data>
   <data name="Monitor_ShowSpeedsInBits" xml:space="preserve"><value>以位为单位显示速度</value></data>
   <data name="Monitor_TimeAndDate" xml:space="preserve"><value>时间和日期</value></data>
@@ -584,7 +584,7 @@
   <data name="Settings_OpenFolder" xml:space="preserve"><value>打开文件夹</value></data>
   <data name="Settings_OpenRolledUpFencesOnHover" xml:space="preserve"><value>悬停时展开已折叠的分区</value></data>
   <data name="Settings_OpeningAFenceInAStack" xml:space="preserve"><value>打开堆叠中的一个分区时会折叠其他分区。需启用“保持分区堆叠”。</value></data>
-  <data name="Settings_Organizing" xml:space="preserve"><value>正在整理</value></data>
+  <data name="Settings_Organizing" xml:space="preserve"><value>整理</value></data>
   <data name="Settings_PreviewsInsteadOfGenericFileIcons" xml:space="preserve"><value>使用预览代替通用文件图标。</value></data>
   <data name="Settings_ReadingsThisPCCantGiveAre" xml:space="preserve"><value>此电脑无法提供的读数会显示为灰色。也可右键单击监视器中的磁贴。</value></data>
   <data name="Settings_ReadingsTurnAmberThenRedWhen" xml:space="preserve"><value>CPU、GPU 或内存繁忙、磁盘即将用满或电量偏低时，读数会先变为琥珀色，再变为红色。</value></data>
