@@ -57,9 +57,9 @@ Taking over the desktop and the Desktop fence itself are DESK; the welcome dialo
   deletes it; the numbers follow the new order.
 - **ORG-027** "Reset to defaults" puts the default rules (ORG-010) into the dialog; nothing is saved until Save.
 - **ORG-028** Cancel closes the dialog and changes neither the rules nor the auto-organize setting.
-- **ORG-029** The rules dialog shows the Desktop label (DESK-042, DESK-043) in the fence menu, existing
-  targets and sort instructions. Picking it saves the original fence name. Typing a target saves that text,
-  trimmed, even when it matches the translation.
+- **ORG-029** The rules dialog shows the Desktop label (DESK-042, DESK-043) in sort instructions and uses the
+  display names of Desktop and Auto-Import fences (ORG-069) in the fence menu and existing targets. Picking a
+  fence saves its original name. Typing a target saves that text, trimmed, even when it matches a translation.
 
 ## Saving the rules
 - **ORG-030** Save checks the rules top to bottom and stops at the first problem with a warning titled
@@ -117,6 +117,13 @@ Taking over the desktop and the Desktop fence itself are DESK; the welcome dialo
 - **ORG-066** When the import fails, it says "Auto-import failed:" and the reason. [manual]
 - **ORG-067** "Organize my desktop for me" in the welcome runs the same import: every desktop item ends up in
   Apps, Documents or System and no Desktop fence is made.
+- **ORG-068** Only a fence newly created by Auto-Import stores `AutoImportId` equal to its saved English name
+  (`Apps`, `Documents` or `System`). Reusing or reopening an existing fence never adds an ID. Rule-created and
+  older fences stay unmarked. Layouts and profiles keep the ID.
+- **ORG-069** An ordinary fence with a matching Auto-Import ID shows the translated name in its title, Home,
+  search, move menus and screen-reader names. Another fence with that name in the current layout (ignoring case,
+  including closed fences, portals and monitors) makes it show its English name until the conflict ends. Unknown
+  or mismatched IDs have no effect. Saved names and icon ownership do not change.
 
 ## Recent files
 - **ORG-070** "Recent files" on the Home page adds a folder portal (PORTAL-001) of Windows' Recent folder named

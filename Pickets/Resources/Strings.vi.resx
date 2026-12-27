@@ -239,7 +239,7 @@ Nếu chỉ muốn lấy các mục ra khỏi khung, hãy bấm chuột phải r
   <data name="Home_RightDragOnEmptyDesktopTo" xml:space="preserve"><value>kéo bằng chuột phải trên màn hình nền trống để vẽ khung · bấm đúp vào tiêu đề để thu gọn · bấm chuột phải vào tiêu đề để chọn màu, nền và nhiều tùy chọn khác.</value></data>
   <data name="Home_ShowDesktopIcons" xml:space="preserve"><value>Hiện biểu tượng màn hình nền</value></data>
   <data name="Home_ShowOrHideWindowsOwnDesktop" xml:space="preserve"><value>Ẩn hoặc hiện các biểu tượng màn hình nền của Windows phía sau khung</value></data>
-  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Phân loại vào Apps, Documents và System</value></data>
+  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Phân loại vào Ứng dụng, Tài liệu và Hệ thống</value></data>
   <data name="Home_Tips" xml:space="preserve"><value>Mẹo:</value></data>
   <data name="Home_YourFences" xml:space="preserve"><value>Khung của bạn</value></data>
   <data name="Hotkey_IsAlreadyUsedFor" xml:space="preserve"><value>{0} đã được dùng cho “{1}”.</value></data>
@@ -287,11 +287,14 @@ Các khung chỉ ở trên màn hình nền khi Pickets đang chạy.</value></d
 Mở chúng sẽ kết nối đến các máy tính đó. Chỉ giữ lại nếu bạn biết rõ chúng.
 
 Giữ lại các khung thư mục này?</value></data>
+  <data name="Import_Apps" xml:space="preserve"><value>Ứng dụng</value></data>
+  <data name="Import_Documents" xml:space="preserve"><value>Tài liệu</value></data>
+  <data name="Import_System" xml:space="preserve"><value>Hệ thống</value></data>
   <data name="Import_Summary" xml:space="preserve"><value>Đã tự động nhập xong.
 
-Apps: {0}
-Documents: {1}
-System: {2}</value></data>
+Ứng dụng: {0}
+Tài liệu: {1}
+Hệ thống: {2}</value></data>
   <data name="Input_Input" xml:space="preserve"><value>Nhập thông tin</value></data>
   <data name="Item_1Byte" xml:space="preserve"><value>1 byte</value></data>
   <data name="Item_Bytes" xml:space="preserve"><value>{0:N0} byte</value></data>
@@ -741,7 +744,7 @@ Chi tiết nằm trong nhật ký lỗi:
   <data name="Welcome_Title" xml:space="preserve"><value>Chào mừng bạn đến với Pickets</value></data>
   <data name="Welcome_ToDrawANewFenceThen" xml:space="preserve"><value>để vẽ khung mới, rồi kéo các mục vào đó. Kéo bằng chuột trái để chọn các mục ở nhiều khung.</value></data>
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>để thu gọn; di chuột qua để xem nhanh bên trong. Bấm chuột phải vào tiêu đề để chọn màu, cách sắp xếp và nhiều tùy chọn khác.</value></data>
-  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Muốn bắt đầu nhanh? Pickets có thể sắp xếp màn hình nền của bạn thành các khung Apps, Documents và System. Sau đó bạn có thể sắp xếp lại mọi thứ.</value></data>
+  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Muốn bắt đầu nhanh? Pickets có thể sắp xếp màn hình nền của bạn thành các khung Ứng dụng, Tài liệu và Hệ thống. Sau đó bạn có thể sắp xếp lại mọi thứ.</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Màn hình nền của bạn, gọn gàng trong từng khung.</value></data>
   <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Màn hình nền vẫn giữ nguyên cho đến khi bạn đặt các mục vào khung hoặc để Pickets sắp xếp. Từ lúc đó, các mục trên màn hình nền sẽ hiện trong khung (mục nào không thuộc khung khác sẽ hiện trong khung {0}). Không có gì bị di chuyển hay sao chép, và các biểu tượng màn hình nền bình thường sẽ hiện lại khi bạn thoát.</value></data>
 </root>

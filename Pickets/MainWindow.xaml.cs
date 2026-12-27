@@ -640,21 +640,20 @@ namespace Pickets
         private string DesktopLabel =>
             DesktopTakeover.DesktopLabel(_fences.Select(f => f.Name), Loc.Get("Desktop_Label"));
 
-        private void RefreshDesktopLabel(string? addedOrRemoved = null)
+        private void RefreshFenceLabels()
         {
-            // Only a matching name can change the label. Always check both sides of a rename.
-            if (addedOrRemoved == null || string.Equals(addedOrRemoved, Loc.Get("Desktop_Label"), StringComparison.OrdinalIgnoreCase))
-                FindRealFence(CatchAllFenceName)?.SetDesktopLabel(DesktopLabel);
+            foreach (var w in RealFences)
+                if (w.IsCatchAllFence || w.Model.AutoImportId != null) w.RefreshLabel(_fences);
         }
 
         private void HookFenceWindow(FenceWindow win, FenceModel model)
         {
-            if (win.IsCatchAllFence) win.SetDesktopLabel(DesktopLabel);
-            else RefreshDesktopLabel(model.Name);
+            win.RefreshLabel(_fences);
+            RefreshFenceLabels();
 
             win.FenceRenamed += (_, __) =>
             {
-                RefreshDesktopLabel();
+                RefreshFenceLabels();
                 SaveConfig();
             };
             win.Changed += (_, __) => SaveConfig();
@@ -664,7 +663,7 @@ namespace Pickets
             win.Closed += (_, __) =>
             {
                 _openWindows.Remove(win);
-                RefreshDesktopLabel(model.Name);
+                RefreshFenceLabels();
             };
 
             // Delete fence → remove from config (+ optional folder delete)
@@ -902,7 +901,7 @@ namespace Pickets
             RealFences.FirstOrDefault(w => string.Equals(w.FenceName, name, StringComparison.OrdinalIgnoreCase));
 
         // Returns the open window for a named real fence, creating it if needed.
-        private FenceWindow EnsureRealFence(string name, double left = 80, double top = 80)
+        private FenceWindow EnsureRealFence(string name, double left = 80, double top = 80, bool autoImport = false)
         {
             var existing = FindRealFence(name);
             if (existing != null) return existing;
@@ -923,6 +922,7 @@ namespace Pickets
             var model = new FenceModel
             {
                 Name = name,
+                AutoImportId = autoImport ? name : null,
                 Left = left,
                 Top = top,
                 Width = 420,
@@ -1305,7 +1305,7 @@ namespace Pickets
                     foreach (var kv in groups)
                     {
                         var (l, t) = pos.TryGetValue(kv.Key, out var p) ? p : (80, 80);
-                        var target = EnsureRealFence(kv.Key, l, t);
+                        var target = EnsureRealFence(kv.Key, l, t, autoImport: true);
                         if (target.IsClosedByUser) target.Reopen(); // the user asked to see these
                         AssignItemsToFence(target, kv.Value);
                     }
@@ -1416,7 +1416,8 @@ namespace Pickets
         // ========== Rules editor ==========
         private void EditRules_Click(object? sender, RoutedEventArgs? e)
         {
-            var dlg = new RulesDialog(_config.Rules, _config.Options.AutoOrganize, RealFences.Select(w => w.FenceName), DesktopLabel);
+            var dlg = new RulesDialog(_config.Rules, _config.Options.AutoOrganize, RealFences.Select(w => w.FenceName),
+                                      DesktopLabel, name => FindRealFence(name)?.TranslatedLabel);
             if (IsVisible) dlg.Owner = this;
             else dlg.WindowStartupLocation = WindowStartupLocation.CenterScreen;
             if (dlg.ShowDialog() != true) return;

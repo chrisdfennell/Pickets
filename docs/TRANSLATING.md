@@ -7,13 +7,18 @@ keep English (US) until you choose a language.
 The bundled translations cover the main window, tray, fences, dialogs, system monitors and
 screen-reader labels. If a text reads wrong in your language, please open an issue or correct it in
 `Pickets/Resources/Strings.<culture>.resx`. Windows shell menus, release notes and messages from other software may use other languages.
-Switching languages leaves saved names, paths and rule targets alone. Apps, Documents and System
-keep their names.
+Switching languages leaves saved names, paths and rule targets alone.
 
 Translate the built-in Desktop fence with `Desktop_Label`. Pickets shows 桌面 in Chinese and Bureau in French.
 If a fence in the current layout already has that name, even a closed one, the built-in fence
 keeps the label Desktop. The same label fills the placeholders in the sort button and prompts.
 Choosing this fence from the rules menu saves `Desktop`. Typing 桌面 saves that name as typed.
+
+Use `Import_Apps`, `Import_Documents` and `Import_System` for fences created by Auto-Import. Use the same
+terms in Home, Welcome and the import summary. Only a newly created group gets an `AutoImportId`.
+If its translation is taken, the group shows its English name. Choosing it from the rules menu
+still saves the English name. Renaming it removes the ID. Auto-Import reuses older fences without
+marking them, even if their names match exactly.
 
 ## Add a language
 

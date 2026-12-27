@@ -239,7 +239,7 @@ Para apenas tirar itens de uma caixa, clique com o botão direito e escolha “R
   <data name="Home_RightDragOnEmptyDesktopTo" xml:space="preserve"><value>arraste com o botão direito em um espaço vazio da área de trabalho para desenhar uma caixa · clique duas vezes em um título para recolhê-la · clique com o botão direito em um título para ver cores, planos de fundo e mais.</value></data>
   <data name="Home_ShowDesktopIcons" xml:space="preserve"><value>Mostrar ícones da área de trabalho</value></data>
   <data name="Home_ShowOrHideWindowsOwnDesktop" xml:space="preserve"><value>Mostrar ou ocultar os ícones da área de trabalho do próprio Windows, atrás das caixas</value></data>
-  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Separar em Apps, Documents e System</value></data>
+  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Separar em Aplicativos, Documentos e Sistema</value></data>
   <data name="Home_Tips" xml:space="preserve"><value>Dicas:</value></data>
   <data name="Home_YourFences" xml:space="preserve"><value>Suas caixas</value></data>
   <data name="Hotkey_IsAlreadyUsedFor" xml:space="preserve"><value>{0} já é usado para “{1}”.</value></data>
@@ -287,11 +287,14 @@ Suas caixas só ficam na área de trabalho enquanto o Pickets está em execuçã
 Ao abri-los, você se conecta a esses computadores. Mantenha-os somente se os conhecer.
 
 Manter estes portais?</value></data>
+  <data name="Import_Apps" xml:space="preserve"><value>Aplicativos</value></data>
+  <data name="Import_Documents" xml:space="preserve"><value>Documentos</value></data>
+  <data name="Import_System" xml:space="preserve"><value>Sistema</value></data>
   <data name="Import_Summary" xml:space="preserve"><value>Importação automática concluída.
 
-Apps: {0}
-Documents: {1}
-System: {2}</value></data>
+Aplicativos: {0}
+Documentos: {1}
+Sistema: {2}</value></data>
   <data name="Input_Input" xml:space="preserve"><value>Entrada</value></data>
   <data name="Item_1Byte" xml:space="preserve"><value>1 byte</value></data>
   <data name="Item_Bytes" xml:space="preserve"><value>{0:N0} bytes</value></data>
@@ -741,7 +744,7 @@ Para ter de volta a área de trabalho normal, saia do Pickets pelo ícone na ban
   <data name="Welcome_Title" xml:space="preserve"><value>Boas-vindas ao Pickets</value></data>
   <data name="Welcome_ToDrawANewFenceThen" xml:space="preserve"><value>para desenhar uma nova caixa e depois arraste itens para ela. Arrastar com o botão esquerdo seleciona itens de várias caixas.</value></data>
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>para recolhê-la; passe o mouse sobre ela para espiar o que há dentro. Clique com o botão direito no título para ver cores, classificação e mais.</value></data>
-  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Quer uma ajuda para começar? O Pickets pode separar sua área de trabalho nas caixas Apps, Documents e System. Depois você pode reorganizar tudo.</value></data>
+  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Quer uma ajuda para começar? O Pickets pode separar sua área de trabalho nas caixas Aplicativos, Documentos e Sistema. Depois você pode reorganizar tudo.</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Sua área de trabalho, organizada em caixas.</value></data>
   <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Sua área de trabalho fica como está até você colocar itens em uma caixa ou deixar o Pickets organizá-la. A partir daí, os itens aparecem dentro de caixas (o que não estiver em outra caixa aparece na caixa {0}). Nada é movido nem copiado, e os ícones normais voltam quando você sai do Pickets.</value></data>
 </root>

@@ -1022,7 +1022,7 @@ namespace Pickets.UiTests.Specs
                 var done = Retry(() => AllWindows(app.Id, "Pickets").FirstOrDefault(w => TryFind(w, ControlType.Button, FirstRun.Text("Dialog_OK")) != null), timeoutMs: 20000);
                 Assert.True(RawNames(done).Any(n => n.Name.StartsWith(FirstRun.ImportDone)), "APP-082 Organize runs Auto-import");
                 Invoke(done, FirstRun.Text("Dialog_OK"));
-                Assert.True(Eventually(() => FindWindow(app.Id, FirstRun.Fence("Apps")) != null), "APP-082 and the desktop is sorted");
+                Assert.True(Eventually(() => FindWindow(app.Id, FirstRun.Fence(FirstRun.Text("Import_Apps"))) != null), "APP-082 and the desktop is sorted");
                 Quit(app);
             }
             finally { Kill(app); Ui.DeleteTempFolders(); }

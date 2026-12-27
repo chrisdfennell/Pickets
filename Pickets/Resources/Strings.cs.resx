@@ -239,7 +239,7 @@ Pokud chcete položky jen vyjmout z rámečku, klikněte na ně pravým tlačít
   <data name="Home_RightDragOnEmptyDesktopTo" xml:space="preserve"><value>tažením pravým tlačítkem po prázdné ploše nakreslíte rámeček · poklikáním na název ho sbalíte · kliknutím pravým tlačítkem na název nastavíte barvy, pozadí a další.</value></data>
   <data name="Home_ShowDesktopIcons" xml:space="preserve"><value>Zobrazit ikony plochy</value></data>
   <data name="Home_ShowOrHideWindowsOwnDesktop" xml:space="preserve"><value>Zobrazit nebo skrýt vlastní ikony plochy Windows za rámečky</value></data>
-  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Roztřídit do rámečků Apps, Documents a System</value></data>
+  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Roztřídit do rámečků Aplikace, Dokumenty a Systém</value></data>
   <data name="Home_Tips" xml:space="preserve"><value>Tipy:</value></data>
   <data name="Home_YourFences" xml:space="preserve"><value>Vaše rámečky</value></data>
   <data name="Hotkey_IsAlreadyUsedFor" xml:space="preserve"><value>Zkratka {0} se už používá pro „{1}“.</value></data>
@@ -287,11 +287,14 @@ Rámečky zůstanou na ploše, jen dokud Pickets běží.</value></data>
 Jejich otevřením se k těmto počítačům připojíte. Ponechte je, jen pokud ty počítače znáte.
 
 Ponechat tyto portály?</value></data>
+  <data name="Import_Apps" xml:space="preserve"><value>Aplikace</value></data>
+  <data name="Import_Documents" xml:space="preserve"><value>Dokumenty</value></data>
+  <data name="Import_System" xml:space="preserve"><value>Systém</value></data>
   <data name="Import_Summary" xml:space="preserve"><value>Automatický import je hotový.
 
-Apps: {0}
-Documents: {1}
-System: {2}</value></data>
+Aplikace: {0}
+Dokumenty: {1}
+Systém: {2}</value></data>
   <data name="Input_Input" xml:space="preserve"><value>Zadání</value></data>
   <data name="Item_1Byte" xml:space="preserve"><value>1 bajt</value></data>
   <data name="Item_Bytes" xml:space="preserve"><value>{0:N0} B</value></data>
@@ -741,7 +744,7 @@ Pokud chcete zpět normální plochu, ukončete Pickets pomocí ikony v oznamova
   <data name="Welcome_Title" xml:space="preserve"><value>Vítá vás Pickets</value></data>
   <data name="Welcome_ToDrawANewFenceThen" xml:space="preserve"><value>nakreslíte nový rámeček a pak do něj přetáhněte položky. Tažením levým tlačítkem vyberete položky ve více rámečcích.</value></data>
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>ho sbalíte; najetím myší nahlédnete dovnitř. Kliknutím pravým tlačítkem na název nastavíte barvu, řazení a další.</value></data>
-  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Chcete začít rychleji? Pickets může plochu roztřídit do rámečků Apps, Documents a System. Potom si můžete všechno přeskládat.</value></data>
+  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Chcete začít rychleji? Pickets může plochu roztřídit do rámečků Aplikace, Dokumenty a Systém. Potom si můžete všechno přeskládat.</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Vaše plocha, roztříděná do rámečků.</value></data>
   <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Plocha zůstane, jak je, dokud nedáte položky do rámečku nebo je nenecháte Pickets roztřídit. Od té chvíle se položky plochy zobrazují v rámečcích (co není v jiném rámečku, najdete v rámečku {0}). Nic se nepřesouvá ani nekopíruje a po ukončení se vrátí běžné ikony plochy.</value></data>
 </root>

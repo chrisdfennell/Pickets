@@ -239,7 +239,7 @@ Per togliere gli elementi solo dal riquadro, fai invece clic con il pulsante des
   <data name="Home_RightDragOnEmptyDesktopTo" xml:space="preserve"><value>trascina con il pulsante destro su un punto vuoto del desktop per disegnare un riquadro · fai doppio clic su un titolo per comprimere il riquadro · fai clic destro su un titolo per colori, sfondi e altro.</value></data>
   <data name="Home_ShowDesktopIcons" xml:space="preserve"><value>Mostra icone del desktop</value></data>
   <data name="Home_ShowOrHideWindowsOwnDesktop" xml:space="preserve"><value>Mostra o nascondi le icone del desktop di Windows dietro i riquadri</value></data>
-  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Ordina in Apps, Documents e System</value></data>
+  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Ordina in App, Documenti e Sistema</value></data>
   <data name="Home_Tips" xml:space="preserve"><value>Suggerimenti:</value></data>
   <data name="Home_YourFences" xml:space="preserve"><value>I tuoi riquadri</value></data>
   <data name="Hotkey_IsAlreadyUsedFor" xml:space="preserve"><value>{0} è già in uso per “{1}”.</value></data>
@@ -287,6 +287,9 @@ I riquadri restano sul desktop solo finché Pickets è in esecuzione.</value></d
 Aprendoli ci si connette a quei computer. Mantienili solo se li conosci.
 
 Mantenere questi portali?</value></data>
+  <data name="Import_Apps" xml:space="preserve"><value>App</value></data>
+  <data name="Import_Documents" xml:space="preserve"><value>Documenti</value></data>
+  <data name="Import_System" xml:space="preserve"><value>Sistema</value></data>
   <data name="Import_Summary" xml:space="preserve"><value>Importazione automatica completata.
 
 App: {0}
@@ -741,7 +744,7 @@ Per riavere il desktop normale, esci da Pickets dalla sua icona nell’area di n
   <data name="Welcome_Title" xml:space="preserve"><value>Ti diamo il benvenuto in Pickets</value></data>
   <data name="Welcome_ToDrawANewFenceThen" xml:space="preserve"><value>per disegnare un riquadro, poi trascinaci dentro gli elementi. Con il pulsante sinistro selezioni elementi in più riquadri.</value></data>
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>per comprimerlo; passaci sopra con il mouse per sbirciare all’interno. Fai clic destro sul titolo per colore, ordinamento e altro.</value></data>
-  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Vuoi partire avvantaggiato? Pickets può ordinare il desktop nei riquadri Apps, Documents e System. Potrai risistemare tutto in seguito.</value></data>
+  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Vuoi partire avvantaggiato? Pickets può ordinare il desktop nei riquadri App, Documenti e Sistema. Potrai risistemare tutto in seguito.</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Il tuo desktop, ordinato in riquadri.</value></data>
   <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Il desktop resta com’è finché non metti elementi in un riquadro o lasci che sia Pickets a ordinarlo. Da quel momento gli elementi del desktop vengono mostrati nei riquadri (ciò che non è in un altro riquadro compare nel riquadro {0}). Nulla viene spostato o copiato, e quando esci da Pickets tornano le normali icone.</value></data>
 </root>

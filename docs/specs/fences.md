@@ -26,6 +26,8 @@ Pickets writes it to config.json (see CFG); pixel sizes are at 100 % scaling and
   Name`), and the fence keeps its old name.
 - **FENCE-013** Rename starts with the displayed Desktop label (DESK-042). Accepting it unchanged leaves the
   saved name alone. An explicit different name still follows FENCE-010 through FENCE-012.
+- **FENCE-014** Rename offers the displayed Auto-Import name (ORG-069). Accepting it unchanged keeps the saved
+  name and ID. A successful rename drops the ID, even if the user later restores the original spelling.
 
 ## The fence menu
 - **FENCE-020** Right-clicking a fence's title bar, or clicking its ✎ button, opens the fence menu. Among its entries:

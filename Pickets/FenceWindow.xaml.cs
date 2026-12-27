@@ -103,6 +103,7 @@ namespace Pickets
         {
             InitializeComponent();
             _model = model;
+            TranslatedLabel = PreferredLabel;
             AllFences.Add(this);
             Closed += (_, __) => AllFences.Remove(this);
 
@@ -528,13 +529,17 @@ namespace Pickets
         internal bool IsCatchAllFence => IsRealIcon &&
             string.Equals(FenceName, MainWindow.CatchAllFenceName, StringComparison.OrdinalIgnoreCase);
 
-        private string _desktopLabel = Loc.Get("Desktop_Label");
-        internal string DisplayName => IsCatchAllFence ? _desktopLabel : FenceName;
+        internal string? TranslatedLabel { get; private set; }
+        private string? PreferredLabel => IsCatchAllFence ? Loc.Get("Desktop_Label") : DesktopRules.ImportLabel(_model);
+        internal string DisplayName => TranslatedLabel ?? FenceName;
 
-        internal void SetDesktopLabel(string label)
+        internal void RefreshLabel(IEnumerable<FenceModel> layout)
         {
-            if (_desktopLabel == label) return;
-            _desktopLabel = label;
+            var label = PreferredLabel;
+            if (label != null && layout.Any(f => f != _model && string.Equals(f.Name, label, StringComparison.OrdinalIgnoreCase)))
+                label = IsCatchAllFence ? MainWindow.CatchAllFenceName : null;
+            if (TranslatedLabel == label) return;
+            TranslatedLabel = label;
             UpdateTitle();
             UpdateAccessibleName();
         }
@@ -3034,6 +3039,8 @@ namespace Pickets
                 // Renaming only changes the fence's display label. Portals never touch the
                 // mirrored folder, and real-icon fences have no backing folder at all.
                 _model.Name = newName;
+                _model.AutoImportId = null;
+                TranslatedLabel = PreferredLabel;
                 UpdateTitle();
                 UpdateAccessibleName();
                 FenceRenamed?.Invoke(this, EventArgs.Empty);

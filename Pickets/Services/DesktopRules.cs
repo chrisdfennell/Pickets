@@ -25,6 +25,19 @@ namespace Pickets.Services
         internal static string AutoImportFence(string path, bool isSpecial) =>
             isSpecial ? "System" : !Directory.Exists(path) && IsExecutableItem(path) ? "Apps" : "Documents";
 
+        // ORG-069: an ID from an imported layout must match the original group and kind.
+        internal static string? ImportLabel(FenceModel fence)
+        {
+            if (!fence.HoldsDesktopItems || fence.AutoImportId != fence.Name) return null;
+            return fence.AutoImportId switch
+            {
+                "Apps" => Loc.Get("Import_Apps"),
+                "Documents" => Loc.Get("Import_Documents"),
+                "System" => Loc.Get("Import_System"),
+                _ => null
+            };
+        }
+
         /// <summary>True if the item is (or points at) a runnable application.</summary>
         public static bool IsExecutableItem(string path)
         {

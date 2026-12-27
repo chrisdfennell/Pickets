@@ -239,7 +239,7 @@ Pour simplement sortir des éléments d’un cadre, faites plutôt un clic droit
   <data name="Home_RightDragOnEmptyDesktopTo" xml:space="preserve"><value>faites glisser avec le bouton droit sur une zone vide du Bureau pour dessiner un cadre · double-cliquez sur un titre pour replier le cadre · clic droit sur un titre pour les couleurs, les arrière-plans et plus encore.</value></data>
   <data name="Home_ShowDesktopIcons" xml:space="preserve"><value>Afficher les icônes du Bureau</value></data>
   <data name="Home_ShowOrHideWindowsOwnDesktop" xml:space="preserve"><value>Afficher ou masquer les icônes du Bureau de Windows derrière les cadres</value></data>
-  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Trier dans Apps, Documents et System</value></data>
+  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Trier dans Applications, Documents et Système</value></data>
   <data name="Home_Tips" xml:space="preserve"><value>Astuces :</value></data>
   <data name="Home_YourFences" xml:space="preserve"><value>Vos cadres</value></data>
   <data name="Hotkey_IsAlreadyUsedFor" xml:space="preserve"><value>{0} sert déjà pour « {1} ».</value></data>
@@ -287,6 +287,9 @@ Vos cadres ne restent sur le Bureau que tant que Pickets est actif.</value></dat
 Les ouvrir établit une connexion à ces ordinateurs. Ne les conservez que si vous les connaissez.
 
 Conserver ces portails?</value></data>
+  <data name="Import_Apps" xml:space="preserve"><value>Applications</value></data>
+  <data name="Import_Documents" xml:space="preserve"><value>Documents</value></data>
+  <data name="Import_System" xml:space="preserve"><value>Système</value></data>
   <data name="Import_Summary" xml:space="preserve"><value>Importation automatique terminée.
 
 Applications : {0}
@@ -741,7 +744,7 @@ Pour retrouver votre Bureau habituel, quittez Pickets depuis son icône de la zo
   <data name="Welcome_Title" xml:space="preserve"><value>Bienvenue dans Pickets</value></data>
   <data name="Welcome_ToDrawANewFenceThen" xml:space="preserve"><value>pour dessiner un cadre, puis déposez-y des éléments. Avec le bouton gauche, vous sélectionnez des éléments dans plusieurs cadres.</value></data>
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>pour le replier; survolez-le pour jeter un coup d’œil à l’intérieur. Clic droit sur le titre pour la couleur, le tri et plus encore.</value></data>
-  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Besoin d’un coup de pouce? Pickets peut trier votre Bureau dans les cadres Apps, Documents et System. Vous pourrez tout réorganiser ensuite.</value></data>
+  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Besoin d’un coup de pouce? Pickets peut trier votre Bureau dans les cadres Applications, Documents et Système. Vous pourrez tout réorganiser ensuite.</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Votre Bureau, rangé dans des cadres.</value></data>
   <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Votre Bureau reste tel quel jusqu’à ce que vous placiez des éléments dans un cadre ou que vous laissiez Pickets les trier. Ensuite, les éléments de votre Bureau s’affichent dans des cadres (tout ce qui n’est pas dans un autre cadre apparaît dans le cadre {0}). Rien n’est déplacé ni copié, et vos icônes habituelles reviennent quand vous quittez Pickets.</value></data>
 </root>

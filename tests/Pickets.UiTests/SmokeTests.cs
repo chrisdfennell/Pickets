@@ -179,10 +179,12 @@ namespace Pickets.UiTests
                     new PropertyCondition(AutomationElement.NameProperty, FirstRun.Text("Dialog_OK")))) != null));
                 Click(done, FirstRun.Text("Dialog_OK"));
 
+                var apps = FirstRun.Text("Import_Apps");
+                var documents = FirstRun.Text("Import_Documents");
                 // ORG-067 the program goes to Apps
-                Assert.Equal(new[] { "Setup.exe" }, TileNames(WaitForWindow(app.Id, FirstRun.Fence("Apps")), "Apps"));
+                Assert.Equal(new[] { "Setup.exe" }, TileNames(WaitForWindow(app.Id, FirstRun.Fence(apps)), apps));
                 // ORG-067 the rest to Documents
-                Assert.Equal(new[] { "Notes.txt" }, TileNames(WaitForWindow(app.Id, FirstRun.Fence("Documents")), "Documents"));
+                Assert.Equal(new[] { "Notes.txt" }, TileNames(WaitForWindow(app.Id, FirstRun.Fence(documents)), documents));
                 // ORG-067 and no Desktop fence is made
                 Assert.Null(FindWindow(app.Id, FirstRun.Fence(FirstRun.Text("Desktop_Label"))));
             }

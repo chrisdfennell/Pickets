@@ -239,7 +239,7 @@ Aby tylko wyjąć elementy z ramki, kliknij je prawym przyciskiem myszy i wybier
   <data name="Home_RightDragOnEmptyDesktopTo" xml:space="preserve"><value>przeciągnij prawym przyciskiem po pustym pulpicie, aby narysować ramkę · kliknij dwukrotnie tytuł, aby ją zwinąć · kliknij tytuł prawym przyciskiem, aby zmienić kolor, tło i inne opcje.</value></data>
   <data name="Home_ShowDesktopIcons" xml:space="preserve"><value>Pokaż ikony pulpitu</value></data>
   <data name="Home_ShowOrHideWindowsOwnDesktop" xml:space="preserve"><value>Pokaż lub ukryj własne ikony pulpitu systemu Windows za ramkami</value></data>
-  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Podziel na ramki Apps, Documents i System</value></data>
+  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>Podziel na ramki Aplikacje, Dokumenty i System</value></data>
   <data name="Home_Tips" xml:space="preserve"><value>Wskazówki:</value></data>
   <data name="Home_YourFences" xml:space="preserve"><value>Twoje ramki</value></data>
   <data name="Hotkey_IsAlreadyUsedFor" xml:space="preserve"><value>Skrót {0} jest już używany: „{1}”.</value></data>
@@ -287,10 +287,13 @@ Ramki są na pulpicie tylko wtedy, gdy Pickets działa.</value></data>
 Ich otwarcie powoduje połączenie z tymi komputerami. Zachowaj je tylko wtedy, gdy znasz te komputery.
 
 Zachować te portale?</value></data>
+  <data name="Import_Apps" xml:space="preserve"><value>Aplikacje</value></data>
+  <data name="Import_Documents" xml:space="preserve"><value>Dokumenty</value></data>
+  <data name="Import_System" xml:space="preserve"><value>System</value></data>
   <data name="Import_Summary" xml:space="preserve"><value>Autoimport zakończony.
 
-Apps: {0}
-Documents: {1}
+Aplikacje: {0}
+Dokumenty: {1}
 System: {2}</value></data>
   <data name="Input_Input" xml:space="preserve"><value>Wprowadzanie</value></data>
   <data name="Item_1Byte" xml:space="preserve"><value>1 bajt</value></data>
@@ -741,7 +744,7 @@ Aby wrócić do zwykłego pulpitu, zakończ Pickets za pomocą ikony w zasobniku
   <data name="Welcome_Title" xml:space="preserve"><value>Witamy w Pickets</value></data>
   <data name="Welcome_ToDrawANewFenceThen" xml:space="preserve"><value>aby narysować nową ramkę, a potem przeciągnij do niej elementy. Lewym przyciskiem zaznaczasz elementy w wielu ramkach.</value></data>
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>aby ją zwinąć; wskaż ją, aby zajrzeć do środka. Kliknij tytuł prawym przyciskiem, aby zmienić kolor, sortowanie i inne opcje.</value></data>
-  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Chcesz zacząć szybciej? Pickets może podzielić pulpit na ramki Apps, Documents i System. Potem możesz wszystko zmienić.</value></data>
+  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>Chcesz zacząć szybciej? Pickets może podzielić pulpit na ramki Aplikacje, Dokumenty i System. Potem możesz wszystko zmienić.</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>Twój pulpit uporządkowany w ramkach.</value></data>
   <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>Pulpit pozostaje taki, jaki jest, dopóki nie umieścisz elementów w ramce lub nie pozwolisz, aby Pickets je uporządkował. Od tej chwili elementy pulpitu są widoczne w ramkach (to, czego nie ma w innej ramce, trafia do ramki {0}). Nic nie jest przenoszone ani kopiowane, a po zakończeniu programu wracają zwykłe ikony pulpitu.</value></data>
 </root>

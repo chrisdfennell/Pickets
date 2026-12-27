@@ -239,7 +239,7 @@
   <data name="Home_RightDragOnEmptyDesktopTo" xml:space="preserve"><value>以滑鼠右鍵在桌面空白處拖曳可繪製圍欄 · 按兩下標題可收合圍欄 · 以滑鼠右鍵按一下標題可設定色彩、背景等。</value></data>
   <data name="Home_ShowDesktopIcons" xml:space="preserve"><value>顯示桌面圖示</value></data>
   <data name="Home_ShowOrHideWindowsOwnDesktop" xml:space="preserve"><value>顯示或隱藏圍欄後方的 Windows 桌面圖示</value></data>
-  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>分類到 Apps、Documents 和 System</value></data>
+  <data name="Home_SortIntoAppsDocumentsAndSystem" xml:space="preserve"><value>分類到應用程式、文件和系統</value></data>
   <data name="Home_Tips" xml:space="preserve"><value>提示：</value></data>
   <data name="Home_YourFences" xml:space="preserve"><value>您的圍欄</value></data>
   <data name="Hotkey_IsAlreadyUsedFor" xml:space="preserve"><value>{0} 已用於「{1}」。</value></data>
@@ -287,11 +287,14 @@
 開啟這些圍欄會連線到那些電腦。請只在您認得它們時才保留。
 
 要保留這些資料夾圍欄嗎？</value></data>
+  <data name="Import_Apps" xml:space="preserve"><value>應用程式</value></data>
+  <data name="Import_Documents" xml:space="preserve"><value>文件</value></data>
+  <data name="Import_System" xml:space="preserve"><value>系統</value></data>
   <data name="Import_Summary" xml:space="preserve"><value>自動匯入完成。
 
-Apps：{0}
-Documents：{1}
-System：{2}</value></data>
+應用程式：{0}
+文件：{1}
+系統：{2}</value></data>
   <data name="Input_Input" xml:space="preserve"><value>輸入</value></data>
   <data name="Item_1Byte" xml:space="preserve"><value>1 位元組</value></data>
   <data name="Item_Bytes" xml:space="preserve"><value>{0:N0} 位元組</value></data>
@@ -741,7 +744,7 @@ System：{2}</value></data>
   <data name="Welcome_Title" xml:space="preserve"><value>歡迎使用 Pickets</value></data>
   <data name="Welcome_ToDrawANewFenceThen" xml:space="preserve"><value>可繪製新圍欄，然後將項目拖曳進去。以左鍵拖曳可跨圍欄選取項目。</value></data>
   <data name="Welcome_ToRollItUpHoverOver" xml:space="preserve"><value>可將其收合；將滑鼠停留在上方可查看內容。以滑鼠右鍵按一下標題，可設定色彩、排序等。</value></data>
-  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>想要快速上手嗎？Pickets 可將您的桌面整理成 Apps、Documents 和 System 圍欄。之後您可以隨意重新排列。</value></data>
+  <data name="Welcome_WantAHeadStartPicketsCan" xml:space="preserve"><value>想要快速上手嗎？Pickets 可將您的桌面整理成「應用程式」、「文件」和「系統」三個圍欄。之後您可以隨意重新排列。</value></data>
   <data name="Welcome_YourDesktopSortedIntoFences" xml:space="preserve"><value>您的桌面，以圍欄整理得井然有序。</value></data>
   <data name="Welcome_YourDesktopStaysAsItIs" xml:space="preserve"><value>在您將項目放入圍欄或讓 Pickets 整理之前，桌面會維持原狀。之後，您的桌面項目會顯示在圍欄中 (不在其他圍欄中的項目會顯示在 {0} 圍欄)。不會移動或複製任何項目，結束 Pickets 後，一般的桌面圖示就會恢復。</value></data>
 </root>

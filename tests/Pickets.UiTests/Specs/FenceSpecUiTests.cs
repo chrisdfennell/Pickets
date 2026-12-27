@@ -352,6 +352,55 @@ namespace Pickets.UiTests.Specs.Fences
             });
         }
 
+        [Theory]
+        [InlineData("Apps", "应用")]
+        [InlineData("Documents", "文档")]
+        [InlineData("System", "系统")]
+        public void Auto_import_labels_follow_conflicts_and_stop_after_rename(string name, string label)
+        {
+            Ui.Run(() =>
+            {
+                var previous = Loc.LanguageTag;
+                try
+                {
+                    Loc.Initialize("zh-Hans");
+                    var model = new FenceModel { Name = name, AutoImportId = name };
+                    model.ItemPaths = SpecUi.Files(1);
+                    var layout = new List<FenceModel> { model };
+                    var shell = AppSpecUi.Shell(layout, Path.Combine(Ui.TempFolder(), "config.json"));
+                    var win = AppSpecUi.Open(shell, model);
+                    using (var prompt = new Answers(Answers.Type(label)))
+                    {
+                        win.PromptRename();
+                        // FENCE-014 accepting the displayed label keeps the name and ID
+                        Assert.Equal(label, prompt.Seen.Single().Text);
+                    }
+                    Assert.Equal(name, model.Name);
+                    Assert.Equal(label + " 分区", win.Title);
+                    Assert.Equal(name, model.AutoImportId);
+                    Assert.Equal(label, AutomationProperties.GetName(win.Items));
+                    Assert.Equal(label, win.SearchableItems().Single().Where);
+
+                    var other = Fence(label, 410, 100, 300, 200);
+                    other.IsMonitor = other.Closed = true;
+                    layout.Add(other);
+                    var hidden = AppSpecUi.Open(shell, other);
+                    Assert.Equal(name, win.TitleText.Text);
+                    layout.Remove(other);
+                    hidden.Close();
+                    // ORG-069 the translated label comes back when the conflict goes away
+                    Assert.Equal(label, win.TitleText.Text);
+
+                    using (new Answers(Answers.Type("Mine"))) win.PromptRename();
+                    Assert.Equal("Mine", win.TitleText.Text);
+                    using (new Answers(Answers.Type(name))) win.PromptRename();
+                    Assert.Equal(name, win.TitleText.Text);
+                    Assert.Null(model.AutoImportId);
+                }
+                finally { Loc.Initialize(previous); }
+            });
+        }
+
         [Fact]
         public void Desktop_label_tracks_other_fences_without_renaming_the_builtin_fence()
         {

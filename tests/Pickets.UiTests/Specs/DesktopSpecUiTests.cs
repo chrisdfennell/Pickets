@@ -41,7 +41,7 @@ namespace Pickets.UiTests.Specs
             {
                 Click(Retry(() => FindWindow(app.Id, FirstRun.Text("Welcome_Title")), timeoutMs: 30000), FirstRun.Text("Welcome_Organize"));
                 Click(Retry(() => FindWindow(app.Id, "Pickets", HasButton(FirstRun.Text("Dialog_OK")))), FirstRun.Text("Dialog_OK"));
-                WaitForWindow(app.Id, FirstRun.Fence("Apps"));
+                WaitForWindow(app.Id, FirstRun.Fence(FirstRun.Text("Import_Apps")));
                 Thread.Sleep(1000);
                 Assert.True(FindWindow(app.Id, FirstRun.Fence(FirstRun.Text("Desktop_Label"))) == null, "DESK-041 other fences hold everything: no Desktop fence");
 
