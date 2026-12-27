@@ -68,7 +68,7 @@ correctly". Don't end a requirement's text with something in square brackets oth
 | FenceTabs | `tabs.md` TAB |
 | FenceWindow (tiles), FenceItem, FenceTiles, AppCloser, ItemDetails, RecycleBin, Shell*, IconHelper, SystemShortcuts, SerialWorker | `items.md` ITEM |
 | SearchWindow, QuickLookWindow, FencesInFront | `find.md` FIND |
-| Desktop*, ShowDesktopWatcher, ScreenOverlay, FenceRepair, App (icon restore, command line) | `desktop.md` DESK |
+| Desktop*, ShowDesktopWatcher, FenceLayer, ScreenOverlay, FenceRepair, App (icon restore, command line) | `desktop.md` DESK |
 | DesktopRules, DesktopOrganizer, RulesDialog | `organize.md` ORG |
 | PortalFilter, PortalFilterDialog, FenceWindow (portal parts) | `portals.md` PORTAL |
 | SystemMonitor, Pdh, MonitorLayout, MonitorTile, MonitorTiles, Sparkline, *.Monitor.cs | `monitor.md` MON |
