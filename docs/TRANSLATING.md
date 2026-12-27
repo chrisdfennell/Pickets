@@ -53,7 +53,7 @@ and names supplied by the user out of the catalog.
 
 ## The website
 
-The [website](https://chrisdfennell.github.io/Pickets/) has a page in every bundled language.
+The [website](https://pickets.win/) has a page in every bundled language.
 [site/index.html](../site/index.html) is the English page and the template; the other languages' texts are in
 `site-text/<culture>.json`. The translated pages are written when the site is published and aren't in the repository.
 

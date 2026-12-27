@@ -19,9 +19,9 @@ UI captions in this spec use US English. Bundled translations can change the cap
 - **APP-006** About shows the app's icon and name, the version, a one-line description, the copyright and trademark
   line, and the buttons `Website`, `Source code on GitHub`, `Report a problem`, `Privacy policy`, `Welcome tour`
   (APP-083), `Keyboard shortcuts` (KEY-031) and `Copy diagnostics` (DIAG).
-- **APP-007** The link buttons open their page in the default browser: `https://chrisdfennell.github.io/Pickets/`,
+- **APP-007** The link buttons open their page in the default browser: `https://pickets.win/`,
   `https://github.com/chrisdfennell/Pickets`, `https://github.com/chrisdfennell/Pickets/issues` and
-  `https://chrisdfennell.github.io/Pickets/privacy.html`.
+  `https://pickets.win/privacy.html`.
 
 ## Reopening where it was
 - **APP-010** When the window closes (quitting), its position and size (as before maximizing, in device-independent

@@ -71,7 +71,7 @@ Releasing by hand is described in `docs/RELEASING.md`.
   the cached copy.
 
 ## Website
-- **REL-060** The website in `site/` is published to GitHub Pages (`https://chrisdfennell.github.io/Pickets/`) by
+- **REL-060** The website in `site/` is published to GitHub Pages (`https://pickets.win/`) by
   `.github/workflows/pages.yml`, on every push to `master` that changes `site/`, `Pickets/Docs/` (the screenshots and
   videos it copies in), `Pickets/Assets/open-fence.png`, `site-text/` or `tools/build-site.ps1` (REL-070),
   `tools/download-stats.ps1` (REL-064) or the workflow, and when started by hand.
