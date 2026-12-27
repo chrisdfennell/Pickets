@@ -13,6 +13,7 @@ TWIN = False      # True: copies of a board share their grain (object color inst
 
 
 RUN_GLOW = 0      # dusk only: keeps the runaway file its own red-orange in blue light
+RUN_BLUE = 0
 
 
 # ---------- small helpers ----------
@@ -201,7 +202,7 @@ def printed(name, rough=.62, coat=0.0, sheen=.0):
     g = G("print_" + name); im = bpy.data.images.load(os.path.join(TEX, name + ".png"), check_existing=True)
     t = g.n("TexImage", {"image": im, "interpolation": "Cubic", "extension": "EXTEND"}, Vector=g.n("UVMap").outputs[0]).outputs[0]
     v = g.n("TexCoord").outputs["Object"]; run = RUN_GLOW if name == "runaway" else 0
-    b = g.n("BsdfPrincipled", Emission_Color=g.mix(1.0, t, (1, .95, .3), "MULTIPLY"), Emission_Strength=float(run), Base_Color=t, Roughness=rough, Coat_Weight=coat, Coat_Roughness=.12, Normal=g.bump(g.noise(v, 14, 3), .004, .35))
+    b = g.n("BsdfPrincipled", Emission_Color=g.mix(1.0, g.mix(1.0, t, (1, 1.7, .3), "MULTIPLY"), (0, 0, RUN_BLUE), "ADD"), Emission_Strength=float(run), Base_Color=t, Roughness=rough, Coat_Weight=coat, Coat_Roughness=.12, Normal=g.bump(g.noise(v, 14, 3), .004, .35))
     return g.end(b.outputs[0])
 
 
@@ -523,9 +524,9 @@ def pen(x, y, w, d, rz=0, gate_at=None, ajar=0, sign_at=None, sign_w=.95, r=R, l
 
 
 @mat
-def pane(on):
+def pane(on, power=9.):
     """Milk glass; at dusk it glows from the bulb behind it."""
-    g = G("pane"); b = g.n("BsdfPrincipled", Base_Color=(.86, .80, .64), Roughness=.25, Coat_Weight=.6, Emission_Color=(1, .52, .17), Emission_Strength=9. if on else .22)
+    g = G("pane"); b = g.n("BsdfPrincipled", Base_Color=(.86, .80, .64), Roughness=.25, Coat_Weight=.6, Emission_Color=(1, .52, .17), Emission_Strength=power if on else .22)
     return g.end(b.outputs[0])
 
 
@@ -725,7 +726,7 @@ def hose(r=R):
     x, y_, z = pts[0]; lead = [(x - .10 * k * .9, y_ - .055 * k - .012 * k * k, .030) for k in range(6, 0, -1)]
     x, y_, z = pts[-1]; dx, dy = pts[-1][0] - pts[-2][0], pts[-1][1] - pts[-2][1]; l = math.hypot(dx, dy); dx, dy = dx / l, dy / l
     tail = [(x + dx * .07 * k + .012 * k * k, y_ + dy * .07 * k - .010 * k * k, max(.034, z - .016 * k)) for k in range(1, 6)]
-    P = lead + pts + tail; tube(P, rad, plain((.50, .335, .065), .42, 0.0, .15, .15), e)
+    P = lead + pts + tail; tube(P, rad, plain((.46, .27, .025), .42, 0.0, .15, .15), e)
     for off, c in ((.0, (.12, .20, .13)),):                                            # the darker stripe along the top
         tube([(a, b, c2 + rad * .72) for a, b, c2 in P], rad * .42, plain(c, .45, 0.0, .1, .1), e)
     brass = plain((.62, .43, .17), .30, .95, .2)
@@ -738,35 +739,37 @@ def hose(r=R):
 
 @mat
 def glove_cloth():
+    """Golden cowhide with a stiff dark blue canvas gauntlet."""
     g = G("glove"); v = g.n("TexCoord").outputs["Object"]; y = g.n("SeparateXYZ", Vector=v).outputs[1]
     n1 = g.noise(v, 30, 5, .65); n2 = g.noise(v, 420, 3)
-    hide = g.mix(g.ramp(n1, .30, .72), (.47, .315, .165), (.33, .205, .10)); weave = g.n("TexWave", {"wave_type": "BANDS", "bands_direction": "X"}, Vector=v, Scale=62.).outputs[1]
-    knit = g.mix(weave, (.52, .49, .42), (.72, .69, .61)); band = g.math("MULTIPLY", g.ramp(y, -.1275, -.1265), g.ramp(y, -.1095, -.1105)); knit = g.mix(band, knit, (.07, .13, .21))
-    cuff = g.ramp(y, -.0815, -.0835); c = g.mix(cuff, hide, knit); seam = g.math("MULTIPLY", g.ramp(y, -.0835, -.0825), g.ramp(y, -.0775, -.0785)); c = g.mix(seam, c, (.20, .12, .06))
-    h = g.math("ADD", g.math("MULTIPLY", n1, .5), g.math("ADD", g.math("MULTIPLY", n2, .10), g.math("MULTIPLY", g.math("MULTIPLY", weave, cuff), .35)))
-    return g.end(g.n("BsdfPrincipled", Base_Color=c, Roughness=.86, Normal=g.bump(h, .004, .8)).outputs[0])
+    hide = g.mix(g.ramp(n1, .32, .72), (.56, .315, .030), (.36, .185, .020)); hide = g.mix(g.math("MULTIPLY", g.ramp(g.noise(v, 14, 4), .52, .68), .55), hide, (.16, .10, .035))
+    weave = g.n("TexWave", {"wave_type": "BANDS", "bands_direction": "DIAGONAL"}, Vector=v, Scale=150.).outputs[1]
+    canvas = g.mix(weave, (.035, .070, .125), (.060, .110, .185)); cuff = g.ramp(y, -.0815, -.0830); c = g.mix(cuff, hide, canvas)
+    for y0, col in ((-.0825, (.50, .47, .38)), (-.1560, (.50, .47, .38)), (.030, (.20, .105, .015))):       # bound edges and the seam over the knuckles
+        c = g.mix(g.math("MULTIPLY", g.ramp(y, y0 - .0022, y0 - .0014), g.ramp(y, y0 + .0022, y0 + .0014)), c, col)
+    h = g.math("ADD", g.math("MULTIPLY", n1, .5), g.math("ADD", g.math("MULTIPLY", n2, .10), g.math("MULTIPLY", g.math("MULTIPLY", weave, cuff), .10)))
+    return g.end(g.n("BsdfPrincipled", Base_Color=c, Roughness=.74, Normal=g.bump(h, .003, .8)).outputs[0])
 
 
 def glove(M, side=1, seed=1):
-    """Leather work glove, lying slack. Built from soft balls that are melted into one skin."""
+    """Leather work glove, lying slack: broad, blunt fingers and a wide gauntlet. Built from soft balls that are melted into one skin."""
     r = np.random.default_rng(seed); bm = bmesh.new()
-    def ball(x, y, z, a, b, c, rot=0.0):
-        bmesh.ops.create_uvsphere(bm, u_segments=18, v_segments=12, radius=1, matrix=Matrix.Translation((x * side, y, z)) @ Matrix.Rotation(rot * side, 4, 'Z') @ Matrix.Diagonal((a, b, c, 1)))
+    def ball(x, y, z, a, b, c):
+        bmesh.ops.create_uvsphere(bm, u_segments=20, v_segments=12, radius=1, matrix=Matrix.Translation((x * side, y, z)) @ Matrix.Diagonal((a, b, c, 1)))
     for i in range(9):
-        t = i / 8; ball(0, -.045 + t * .085, .019, .046 + .006 * t, .030, .017 + .003 * math.sin(t * 3))
-    for i in range(7):
-        ball(0, -.150 + i * .013, .017, .043 + .004 * (i < 2), .012, .0165)
-    for x, y0, L, a, w in ((-.040, .045, .076, .14, .0125), (-.0145, .056, .090, .03, .0135), (.013, .054, .086, -.05, .0135), (.038, .044, .068, -.17, .0125), (.043, -.030, .076, -.80, .0145)):
-        cu = r.uniform(-.10, .22); z = .017
+        t = i / 8; ball(0, -.055 + t * .098, .018, .055 + .005 * t, .026, .017 + .002 * math.sin(t * 3))
+    for i in range(12):
+        t = i / 11; ball(0, -.168 + t * .092, .017 + .003 * (1 - t), .072 - .014 * t, .010, .016 + .006 * (1 - t))
+    for x, y0, L, a, w in ((-.0455, .040, .064, .10, .0160), (-.0155, .050, .076, .02, .0170), (.0155, .048, .072, -.03, .0170), (.0455, .038, .056, -.10, .0160), (.046, -.036, .072, -.62, .0185)):
+        cu = r.uniform(-.05, .16)
         for i in range(14):
-            t = i / 13; an = a + cu * t * (.6 if y0 > 0 else -.6); d = L * t
-            ball(x - math.sin(an) * d, y0 + math.cos(an) * d, z + .007 * math.sin(t * 2.6) * r.uniform(.8, 1.2), w * (1.0 - .10 * t) * (1 + .05 * math.sin(i * 2.2)), w, w * .93, 0)
+            t = i / 13; an = a + cu * t * (.6 if y0 > 0 else -1.2); d = L * t
+            ball(x - math.sin(an) * d, y0 + math.cos(an) * d, .018 + .010 * math.sin(t * 2.4) * r.uniform(.9, 1.1), w * (1 - .07 * t), w * .9, w * .80)
     me = bpy.data.meshes.new("glove"); bm.to_mesh(me); bm.free(); o = obj("glove", me, glove_cloth(), M)
-    m = o.modifiers.new("r", "REMESH"); m.mode = "VOXEL"; m.voxel_size = .0022; m.use_smooth_shade = True
-    s = o.modifiers.new("s", "SMOOTH"); s.factor = .5; s.iterations = 7
-    tx = bpy.data.textures.new("crease", "CLOUDS"); tx.noise_scale = .022; tx.noise_depth = 3
-    d = o.modifiers.new("d", "DISPLACE"); d.texture = tx; d.strength = .0085; d.mid_level = .5; d.texture_coords = "LOCAL"
-    s = o.modifiers.new("s2", "SMOOTH"); s.factor = .5; s.iterations = 2
+    m = o.modifiers.new("r", "REMESH"); m.mode = "VOXEL"; m.voxel_size = .0020; m.use_smooth_shade = True
+    s = o.modifiers.new("s", "SMOOTH"); s.factor = .5; s.iterations = 5
+    tx = bpy.data.textures.new("crease", "CLOUDS"); tx.noise_scale = .030; tx.noise_depth = 2
+    d = o.modifiers.new("d", "DISPLACE"); d.texture = tx; d.strength = .007; d.mid_level = .5; d.texture_coords = "LOCAL"
     return o
 
 

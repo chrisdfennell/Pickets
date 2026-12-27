@@ -227,7 +227,7 @@ def main(out):
     p = lambda n: os.path.join(out, n + ".png")
     letter(p("letter"), (245, 243, 236), (118, 120, 124), (66, 70, 78), 1)
     letter(p("letter2"), (240, 236, 222), (104, 110, 124), (54, 84, 112), 2)
-    letter(p("runaway"), (224, 50, 2), (255, 206, 160), (255, 240, 222), 4)
+    letter(p("runaway"), (206, 44, 0), (250, 196, 146), (255, 240, 222), 4)
     report(p("report"), 5); ledger(p("ledger"), 6); blueprint(p("blueprint"), 7)
     photo(p("lake"), "lake", 11); photo(p("beach"), "beach", 12); photo(p("hills"), "hills", 14); photo(p("night"), "night", 13)
     for k, w, h in (("flower", 800, 800), ("tree", 700, 960), ("balloon", 700, 950), ("boat", 1000, 690), ("city", 1040, 670)):

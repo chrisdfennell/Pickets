@@ -64,6 +64,15 @@ def track(im, kind):
     out.putalpha(Image.fromarray((a * 255).astype(np.uint8))); return out
 
 
+def shadow(im, r=1.2):
+    """Loose pieces: the shadow a little lighter, and its faint outer haze gone before the edge of the picture."""
+    px = np.array(im); w, h = im.size; X, Y = np.meshgrid(np.arange(w), np.arange(h)); d = np.minimum(np.minimum(X, w - 1 - X), np.minimum(Y, h - 1 - Y)); a = px[..., 3].astype(float)
+    dark = np.clip(1 - (px[..., :3].max(2).astype(float) - 6) / 10, 0, 1); k = .88 * soft(d / (min(w, h) * .13)) * np.clip((a - 3) / 12, 0, 1)
+    low = lambda v: np.asarray(Image.fromarray(v.clip(0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(r))).astype(float)
+    a = np.where(dark > .5, low(a * dark) * 255 / np.maximum(low(dark * 255), 12), a)          # smooth shadows: a noisy one costs more bytes than the fence
+    px[..., 3] = (np.round(a * (1 - dark + dark * k) / 3) * 3).clip(0, 255).astype(np.uint8); px[dark > .5, :3] = 0; return Image.fromarray(px)
+
+
 def src(n):
     p = os.path.join(work, n + ".png")
     return Image.open(p) if os.path.exists(p) and (not only or any(n.startswith(o) for o in only)) else None
@@ -91,12 +100,13 @@ for t in ("day", "dusk"):
         save(im.resize((2560, 1440), 1), "wallpaper-" + t, 900)
     if im := src("fence-run-" + t):
         save(im, "fence-run-" + t, 190)
-    for n, lim in (("pen-long", 420), ("pen-long-front", 190), ("fence-corner", 170), ("gate-open", 150), ("loose-paper", 45), ("loose-folder", 45), ("hose", 90), ("gloves", 60), ("clothesline", 260)):
+    for n, lim in (("pen-music", 200), ("pen-parcels", 200), ("pen-notes", 200), ("pen-photos", 200), ("pen-long", 420), ("pen-long-front", 190), ("fence-corner", 170), ("gate-open", 150), ("loose-paper", 45), ("loose-folder", 45), ("hose", 90), ("gloves", 60), ("clothesline", 260)):
         if im := src(f"{n}-{t}"):
+            im = shadow(im, 1.2 if t == "day" else 5)
             a = np.asarray(im.getchannel("A")); e = max(a[0].max(), a[-1].max(), a[:, 0].max(), a[:, -1].max())
             print("   edge alpha", e, "MUST BE 0" if e > 9 else ""); save(im, f"{n}-{t}", lim)
 for i in range(1, 5):
-    if im := src(f"runaway-{i}-day"):
-        a = im.getchannel("A").point(lambda v: 255 if v > 20 else 0).getbbox(); assert a[0] > 2 and a[1] > 2 and a[2] < im.width - 2 and a[3] < im.height - 2, f"runaway-{i} is cut off"
-        im = im.crop((max(0, a[0] - 8), max(0, a[1] - 8), a[2] + 8, a[3] + 8))
-        save(im.resize((640, round(im.height * 640 / im.width)), 1), f"runaway-{i}", 130, 90)
+    for t in ("day", "dusk"):
+        if im := src(f"runaway-{i}-{t}"):
+            im = shadow(im, 1.2 if t == "day" else 5); a = np.asarray(im.getchannel("A")); e = max(a[0].max(), a[-1].max(), a[:, 0].max(), a[:, -1].max()); assert e < 10, f"runaway-{i} is cut off"
+            save(im, f"runaway-{i}" + ("" if t == "day" else "-dusk"), 170, 90)
