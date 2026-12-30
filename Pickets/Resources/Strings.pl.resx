@@ -22,7 +22,9 @@
   <data name="Theme_Dark" xml:space="preserve"><value>Ciemny</value></data>
   <data name="Theme_System" xml:space="preserve"><value>Systemowy</value></data>
   <data name="Startup_Label" xml:space="preserve"><value>Uruchamiaj z systemem Windows</value></data>
-  <data name="Startup_Hint" xml:space="preserve"><value>Otwieraj Pickets po zalogowaniu.</value></data>
+  <data name="Startup_Hint" xml:space="preserve"><value>Uruchamiaj Pickets po zalogowaniu.</value></data>
+  <data name="StartupSilent_Label" xml:space="preserve"><value>Uruchamiaj w tle</value></data>
+  <data name="StartupSilent_Hint" xml:space="preserve"><value>Pokazuj ramki i ikonę w zasobniku systemowym bez otwierania okna Pickets.</value></data>
   <data name="Peek_Label" xml:space="preserve"><value>Ukrywaj ramki dwukrotnym kliknięciem pulpitu</value></data>
   <data name="Peek_Hint" xml:space="preserve"><value>Kliknij dwukrotnie puste miejsce na pulpicie, aby ukryć lub pokazać wszystkie ramki.</value></data>
   <data name="Icons_Label" xml:space="preserve"><value>Pokazuj ikony pulpitu dwukrotnym kliknięciem</value></data>

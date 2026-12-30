@@ -22,7 +22,9 @@
   <data name="Theme_Dark" xml:space="preserve"><value>Scuro</value></data>
   <data name="Theme_System" xml:space="preserve"><value>Sistema</value></data>
   <data name="Startup_Label" xml:space="preserve"><value>Avvia con Windows</value></data>
-  <data name="Startup_Hint" xml:space="preserve"><value>Apri Pickets quando accedi.</value></data>
+  <data name="Startup_Hint" xml:space="preserve"><value>Avvia Pickets quando accedi.</value></data>
+  <data name="StartupSilent_Label" xml:space="preserve"><value>Avvia in background</value></data>
+  <data name="StartupSilent_Hint" xml:space="preserve"><value>Mostra i riquadri e l’icona nell’area di notifica senza aprire la finestra di Pickets.</value></data>
   <data name="Peek_Label" xml:space="preserve"><value>Doppio clic sul desktop per nascondere i riquadri</value></data>
   <data name="Peek_Hint" xml:space="preserve"><value>Fai doppio clic su un punto vuoto del desktop per nascondere o mostrare tutti i riquadri.</value></data>
   <data name="Icons_Label" xml:space="preserve"><value>Doppio clic sul desktop per mostrare le icone</value></data>

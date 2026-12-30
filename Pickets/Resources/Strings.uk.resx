@@ -22,7 +22,9 @@
   <data name="Theme_Dark" xml:space="preserve"><value>Темний</value></data>
   <data name="Theme_System" xml:space="preserve"><value>Системний</value></data>
   <data name="Startup_Label" xml:space="preserve"><value>Запускати разом із Windows</value></data>
-  <data name="Startup_Hint" xml:space="preserve"><value>Відкривати Pickets під час входу в систему.</value></data>
+  <data name="Startup_Hint" xml:space="preserve"><value>Запускати Pickets під час входу в систему.</value></data>
+  <data name="StartupSilent_Label" xml:space="preserve"><value>Запускати у фоновому режимі</value></data>
+  <data name="StartupSilent_Hint" xml:space="preserve"><value>Показувати рамки та піктограму в області сповіщень, не відкриваючи вікно Pickets.</value></data>
   <data name="Peek_Label" xml:space="preserve"><value>Ховати рамки подвійним клацанням робочого стола</value></data>
   <data name="Peek_Hint" xml:space="preserve"><value>Двічі клацніть вільне місце на робочому столі, щоб сховати або показати всі рамки.</value></data>
   <data name="Icons_Label" xml:space="preserve"><value>Показувати піктограми стола подвійним клацанням</value></data>

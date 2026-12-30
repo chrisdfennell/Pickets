@@ -22,7 +22,9 @@
   <data name="Theme_Dark" xml:space="preserve"><value>Темный</value></data>
   <data name="Theme_System" xml:space="preserve"><value>Системный</value></data>
   <data name="Startup_Label" xml:space="preserve"><value>Запускать вместе с Windows</value></data>
-  <data name="Startup_Hint" xml:space="preserve"><value>Открывать Pickets при входе в систему.</value></data>
+  <data name="Startup_Hint" xml:space="preserve"><value>Запускать Pickets при входе в систему.</value></data>
+  <data name="StartupSilent_Label" xml:space="preserve"><value>Запускать в фоновом режиме</value></data>
+  <data name="StartupSilent_Hint" xml:space="preserve"><value>Показывать рамки и значок в трее, не открывая окно Pickets.</value></data>
   <data name="Peek_Label" xml:space="preserve"><value>Скрывать рамки двойным щелчком по рабочему столу</value></data>
   <data name="Peek_Hint" xml:space="preserve"><value>Дважды щелкните пустое место рабочего стола, чтобы скрыть или показать все рамки.</value></data>
   <data name="Icons_Label" xml:space="preserve"><value>Показывать значки рабочего стола двойным щелчком</value></data>

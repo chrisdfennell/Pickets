@@ -22,7 +22,9 @@
   <data name="Theme_Dark" xml:space="preserve"><value>Sombre</value></data>
   <data name="Theme_System" xml:space="preserve"><value>Système</value></data>
   <data name="Startup_Label" xml:space="preserve"><value>Démarrer avec Windows</value></data>
-  <data name="Startup_Hint" xml:space="preserve"><value>Ouvrir Pickets à l’ouverture de votre session.</value></data>
+  <data name="Startup_Hint" xml:space="preserve"><value>Lancer Pickets à l’ouverture de votre session.</value></data>
+  <data name="StartupSilent_Label" xml:space="preserve"><value>Démarrer en arrière-plan</value></data>
+  <data name="StartupSilent_Hint" xml:space="preserve"><value>Afficher les cadres et l’icône de la zone de notification sans ouvrir la fenêtre de Pickets.</value></data>
   <data name="Peek_Label" xml:space="preserve"><value>Double-cliquer sur le Bureau pour masquer les cadres</value></data>
   <data name="Peek_Hint" xml:space="preserve"><value>Double-cliquez sur une zone vide du Bureau pour masquer ou afficher tous les cadres.</value></data>
   <data name="Icons_Label" xml:space="preserve"><value>Double-cliquer sur le Bureau pour afficher ses icônes</value></data>

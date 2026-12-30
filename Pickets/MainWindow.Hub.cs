@@ -117,6 +117,7 @@ namespace Pickets
 
         private void RememberWindowPlacement()
         {
+            if (!IsLoaded) return; // Quit from the tray before the first Show: keep the saved placement.
             var o = _config.Options;
             var r = RestoreBounds.IsEmpty ? new Rect(Left, Top, Width, Height) : RestoreBounds;
             o.MainLeft = r.Left; o.MainTop = r.Top; o.MainWidth = r.Width; o.MainHeight = r.Height;

@@ -22,6 +22,7 @@ namespace Pickets
     {
         // ---------- Paths & state ----------
         private readonly string _configPath = Path.Combine(Sandbox.DataDir, "config.json");
+        private readonly bool _firstRun;
 
         private AppConfig _config = new();                // holds Fences + Options
         private List<FenceModel> _fences => _config.Fences;
@@ -36,9 +37,9 @@ namespace Pickets
         {
             // Resolve the language before XAML looks up its first string.
             Directory.CreateDirectory(Path.GetDirectoryName(_configPath)!);
-            bool firstRun = !File.Exists(_configPath) && !File.Exists(BackupConfigPath);
+            _firstRun = !File.Exists(_configPath) && !File.Exists(BackupConfigPath);
             LoadConfig();
-            if (firstRun) _config.Options.Language = Loc.SystemDefault;
+            if (_firstRun) _config.Options.Language = Loc.SystemDefault;
             var culture = Loc.Initialize(_config.Options.Language);
             Language = System.Windows.Markup.XmlLanguage.GetLanguage(culture.IetfLanguageTag);
             InitializeComponent();
@@ -134,8 +135,15 @@ namespace Pickets
             InitHub();
 
             // Brand-new install: explain the basics once fences are on screen.
-            if (firstRun)
+            if (_firstRun)
                 Dispatcher.BeginInvoke(ShowWelcome, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+        }
+
+        internal void ShowOnStartup(bool windowsStartup)
+        {
+            // Fences and the tray are already active. Skip Show to avoid flashing the window at sign-in.
+            if (!StartupHelper.ShouldStartSilently(windowsStartup, _firstRun, _config.Options))
+                Show();
         }
 
         // ========== Welcome tour ==========

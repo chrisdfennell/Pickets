@@ -22,7 +22,9 @@
   <data name="Theme_Dark" xml:space="preserve"><value>Donker</value></data>
   <data name="Theme_System" xml:space="preserve"><value>Systeem</value></data>
   <data name="Startup_Label" xml:space="preserve"><value>Starten met Windows</value></data>
-  <data name="Startup_Hint" xml:space="preserve"><value>Pickets openen wanneer je je aanmeldt.</value></data>
+  <data name="Startup_Hint" xml:space="preserve"><value>Pickets starten wanneer je je aanmeldt.</value></data>
+  <data name="StartupSilent_Label" xml:space="preserve"><value>Op de achtergrond starten</value></data>
+  <data name="StartupSilent_Hint" xml:space="preserve"><value>Toon de vakken en het pictogram in het systeemvak zonder het Pickets-venster te openen.</value></data>
   <data name="Peek_Label" xml:space="preserve"><value>Dubbelklikken op het bureaublad om vakken te verbergen</value></data>
   <data name="Peek_Hint" xml:space="preserve"><value>Dubbelklik op een leeg deel van het bureaublad om alle vakken te verbergen of weer te geven.</value></data>
   <data name="Icons_Label" xml:space="preserve"><value>Dubbelklikken op het bureaublad om pictogrammen weer te geven</value></data>

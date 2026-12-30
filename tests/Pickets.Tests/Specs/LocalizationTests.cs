@@ -38,6 +38,7 @@ namespace Pickets.Tests.Specs
         }
 
         [Theory]
+        [InlineData("StartupSilent_Label", "Start silently", "自启动时静默启动", "APP-125")]
         [InlineData("Settings_Layouts", "Layouts", "布局", "APP-125")]
         [InlineData("Settings_Organizing", "Organizing", "整理", "APP-125")]
         [InlineData("Hub_RolledUp", "Rolled up", "已折叠", "APP-125")]

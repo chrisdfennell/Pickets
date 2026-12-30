@@ -22,7 +22,9 @@
   <data name="Theme_Dark" xml:space="preserve"><value>深色</value></data>
   <data name="Theme_System" xml:space="preserve"><value>系統</value></data>
   <data name="Startup_Label" xml:space="preserve"><value>隨 Windows 啟動</value></data>
-  <data name="Startup_Hint" xml:space="preserve"><value>在您登入時開啟 Pickets。</value></data>
+  <data name="Startup_Hint" xml:space="preserve"><value>登入 Windows 時自動啟動 Pickets。</value></data>
+  <data name="StartupSilent_Label" xml:space="preserve"><value>自動啟動時不開啟主視窗</value></data>
+  <data name="StartupSilent_Hint" xml:space="preserve"><value>顯示桌面圍欄和系統匣圖示，不開啟 Pickets 主視窗。</value></data>
   <data name="Peek_Label" xml:space="preserve"><value>按兩下桌面以隱藏圍欄</value></data>
   <data name="Peek_Hint" xml:space="preserve"><value>在桌面空白處按兩下，即可隱藏或顯示所有圍欄。</value></data>
   <data name="Icons_Label" xml:space="preserve"><value>按兩下桌面以顯示桌面圖示</value></data>

@@ -6,6 +6,7 @@ namespace Pickets
     public class AppOptions
     {
         public bool RunAtStartup { get; set; } = false;
+        public bool StartSilently { get; set; } = true;
         public bool DoubleClickDesktopToToggleIcons { get; set; } = true;
 
         // Pickets has taken over the desktop (hid the real icons, Desktop fence): only once desktop
