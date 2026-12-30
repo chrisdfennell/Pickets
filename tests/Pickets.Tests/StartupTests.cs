@@ -34,10 +34,12 @@ namespace Pickets.Tests
         }
 
         [Fact]
-        public void Older_settings_default_to_a_silent_sign_in()
+        public void Older_startup_settings_do_not_opt_into_a_silent_sign_in()
         {
             var options = JsonSerializer.Deserialize<AppOptions>("""{"RunAtStartup":true}""")!;
-            Assert.True(options.StartSilently, "APP-036 Start silently defaults to on for existing settings");
+            Assert.False(StartupHelper.ShouldStartSilently(true, false, options),
+                         "APP-036 existing startup users keep seeing the window until they opt in");
+            Assert.Null(options.StartSilently);
             options.StartSilently = false;
             options.RunAtStartup = false;
             var saved = JsonSerializer.SerializeToElement(options);

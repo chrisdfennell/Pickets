@@ -77,8 +77,9 @@ UI captions in this spec use US English. Bundled translations can change the cap
   Layouts (LAYOUT). Updates: `Check for updates automatically` (`CheckForUpdates`, on) and `Check now` (UPD).
   Start over (APP-060).
 - **APP-035** Turning `Double-click the desktop to hide fences` off while the fences are hidden shows them again.
-- **APP-036** General shows `Start silently` (`StartSilently`, on by default) indented under `Start with Windows`
-  only while the latter is on. Turning the parent off preserves the saved choice.
+- **APP-036** General shows `Start silently` (`StartSilently`) under `Start with Windows` only while the latter
+  is on. It defaults to on for new users and anyone enabling startup later. Existing startup users without a
+  saved choice keep it off. Turning the parent off preserves the saved choice.
 
 ## Hiding to the tray and closing
 - **APP-040** Minimizing the window (its minimize button, `Hide to tray`, or Windows) hides it and its taskbar
@@ -94,6 +95,8 @@ UI captions in this spec use US English. Bundled translations can change the cap
 - **APP-045** With both switches on, signing in starts the fences and tray icon without showing the Pickets window,
   its taskbar button or the minimize hint. A first run, a manual launch or signing in with `Start silently` off
   opens the window as usual.
+- **APP-046** After a silent sign-in, renaming a fence works before the main window has ever opened, even with
+  global shortcuts off. Input dialogs center on the screen when the main window is hidden.
 
 ## The tray icon
 - **APP-050** While Pickets runs it has a tray icon with the tooltip `Pickets` and the app's icon at Windows'

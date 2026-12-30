@@ -7,6 +7,8 @@
 Use one startup command for both sign-in modes. Read the preference from the usual settings after the main
 window has initialized fences, the tray and shortcuts. Skip the initial Show for silent starts. Keep manual
 activation, the welcome tour and icon recovery working. Skip saving placement for a window that never opened.
+Resolve a missing `StartSilently` choice after checking the Windows startup entry and before binding Settings.
+Keep existing startup users opted out. Only set the main window as an input dialog's owner when it is visible.
 
 ## Technical context
 
@@ -25,6 +27,7 @@ Use the accessible SettingSwitch and sandbox process tests. No new packages or p
 
 - Pickets/Models/AppConfig.cs and Pickets/MainWindow.xaml for the saved preference and switch.
 - Pickets/Services/StartupHelper.cs, Pickets/App.xaml.cs and Pickets/MainWindow*.cs for startup and restore.
+- Pickets/Dialogs/InputDialog.xaml.cs for prompts before the main window opens.
 - docs/specs/app.md, docs/specs/config.md, README.md and tests in both test projects.
 
 ## Complexity tracking

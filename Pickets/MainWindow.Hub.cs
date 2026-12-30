@@ -47,6 +47,7 @@ namespace Pickets
         {
             // The switch shows the real state (the registry), even if config disagrees.
             _config.Options.RunAtStartup = _config.Options.RunAtStartup || StartupHelper.IsRunAtStartupEnabled();
+            _config.Options.StartSilently ??= _firstRun || !_config.Options.RunAtStartup;
             _startupSwitchShown = _config.Options.RunAtStartup;
             SettingsPage.DataContext = _config.Options;
 

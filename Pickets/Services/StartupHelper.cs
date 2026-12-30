@@ -16,7 +16,7 @@ namespace Pickets
             Array.Exists(args, arg => arg.Equals(StartupArgument, StringComparison.OrdinalIgnoreCase));
 
         internal static bool ShouldStartSilently(bool windowsStartup, bool firstRun, AppOptions options) =>
-            windowsStartup && !firstRun && options.RunAtStartup && options.StartSilently;
+            windowsStartup && !firstRun && options.RunAtStartup && options.StartSilently == true;
 
         public static void SetRunAtStartup(bool enable)
         {
