@@ -127,7 +127,7 @@ namespace Pickets.Services
         }
 
         /// <summary>Ends the hiding and shows the icons, also when Explorer's setting was turned off
-        /// meanwhile. True once they show.</summary>
+        /// meanwhile. True once they show (or will, right after a hide Explorer hasn't got to yet).</summary>
         public bool PutBack()
         {
             lock (_gate) _hide = false;

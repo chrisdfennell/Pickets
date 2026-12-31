@@ -206,6 +206,7 @@ namespace Pickets.Tests.Specs
             bool? note = null;
             keeper.Start(null, hidden => note = hidden);
             await keeper.TakeOver(firstTime: true);
+            Assert.True(explorer.Hides);
             await keeper.GiveDesktopBack();
             Assert.True(explorer.Shows, "DESK-006 the icons Pickets hid are shown again");
             Assert.True(note == false, "DESK-014 the note is false after Delete all fences");
