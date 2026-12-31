@@ -83,7 +83,12 @@ namespace Pickets.Services
                 if (!WriteProcessMemory(hProc, remote, bytes, (uint)bytes.Length, out _)) return null;
 
                 if (SendMessageTimeout(lv, LVM_HITTEST, IntPtr.Zero, remote, SMTO_ABORTIFHUNG, 100, out _) == IntPtr.Zero)
+                {
+                    // Explorer may still handle the message later and write its answer there: freeing
+                    // it now would make it write into freed memory and crash. 24 bytes stay with it.
+                    remote = IntPtr.Zero;
                     return null;
+                }
 
                 if (!ReadProcessMemory(hProc, remote, bytes, (uint)bytes.Length, out _)) return null;
                 return BitConverter.ToInt32(bytes, 12); // iItem follows pt (8 bytes) and flags (4)
@@ -148,9 +153,6 @@ namespace Pickets.Services
             public IntPtr piColFmt;
             public int iGroup;
         }
-
-        [DllImport("user32.dll", SetLastError = true)]
-        private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
 
         [DllImport("user32.dll", SetLastError = true, CharSet = CharSet.Auto)]
         private static extern IntPtr SendMessageTimeout(IntPtr hWnd, int Msg, IntPtr wParam, IntPtr lParam,

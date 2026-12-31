@@ -105,12 +105,12 @@ namespace Pickets
                             // Hit-test where the click actually happened, not wherever the
                             // cursor is by the time the dispatcher gets to it.
                             var pt = ms.pt;
-                            disp.BeginInvoke(new Action(() =>
+                            disp.BeginInvoke(new Action(() => DesktopHelper.AskExplorer(
+                                () => DesktopHelper.IsEmptyDesktopAt(pt.X, pt.Y), empty =>
                             {
                                 try
                                 {
-                                    if (DesktopHelper.IsEmptyDesktopAt(pt.X, pt.Y))
-                                        _onDoubleClick?.Invoke();
+                                    if (empty) _onDoubleClick?.Invoke();
                                 }
                                 catch { /* ignore */ }
 
@@ -123,7 +123,7 @@ namespace Pickets
                                     _guardBusy = false;
                                 };
                                 _guardTimer.Start();
-                            }));
+                            })));
                         }
                     }
                 }

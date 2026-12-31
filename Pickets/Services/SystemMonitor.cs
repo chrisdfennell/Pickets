@@ -136,9 +136,12 @@ namespace Pickets.Services
 
         // Nothing is read while a fullscreen game or app is in front, so monitors cost a game
         // nothing; graphs leave a gap for that time.
-        private static void Tick()
+        private static async void Tick()
         {
-            if (FullscreenAppInFront()) { Skipped?.Invoke(); return; }
+            // The answer comes from Explorer, so it's asked off the UI thread (DESK-018); none counts as no.
+            var (done, fullscreen) = await DesktopHelper.Explorer.TryRun(FullscreenAppInFront);
+            if (_timer?.IsEnabled != true) return; // stopped meanwhile
+            if (done && fullscreen) { Skipped?.Invoke(); return; }
             SampleNow();
         }
 

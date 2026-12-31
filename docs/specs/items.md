@@ -209,6 +209,13 @@ folder portal (PORTAL) or a system monitor (MON); the lasso across fences on the
   target's icon, else the shortcut's own.
 - **ITEM-134** Shortcuts that point at each other still get an icon, and getting it ends.
 - **ITEM-135** Thumbnails keep their transparency and are shown the right way up. [manual]
+- **ITEM-136** All fences together load icons, thumbnails and details on at most three background threads. A fence that
+  asks again drops what was left of its earlier list, the fences take turns, and clicks and keys come before arriving
+  icons.
+- **ITEM-137** An item whose icon takes longer than about 10 seconds is given up until Pickets restarts, and written to
+  the error log; the other icons still load. After three such items no new threads are started for icons.
+- **ITEM-138** Items that leave a fence together (moved to another fence, or their files deleted) take it one redraw
+  and one save, however many there are.
 
 ## Shortcuts and system items
 - **ITEM-140** Add System Shortcuts in an ordinary fence adds This PC, Control Panel, Network and Recycle Bin as
@@ -228,3 +235,5 @@ folder portal (PORTAL) or a system monitor (MON); the lasso across fences on the
 - **ITEM-151** When an item takes longer than the worker's timeout (waiting included), the caller gets "not done"
   at the timeout, the worker stays stalled for good, later work gets "not done" at once and never runs, and the
   stall is reported once.
+- **ITEM-152** A worker that recovers (the one for Explorer, DESK-018) works again as soon as the stuck item comes back;
+  work whose caller had given up by then never runs.

@@ -51,8 +51,8 @@ namespace Pickets
 
             // Safety net: restore desktop icons on ANY CLR shutdown path (clean exit,
             // unhandled crash, Environment.Exit) — not just MainWindow.OnClosed. It's
-            // registry-gated and idempotent, so double-calling is harmless. (A hard
-            // TerminateProcess/kill can't run managed code; nothing can cover that.)
+            // idempotent, so double-calling is harmless. (A hard TerminateProcess/kill can't run
+            // managed code: then Explorer shows them again at the next sign-in, see DesktopIcons.)
             AppDomain.CurrentDomain.ProcessExit += (_, __) =>
             {
                 try { DesktopHelper.RestoreDesktopIconsOnExit(); } catch { /* ignore */ }
@@ -65,11 +65,12 @@ namespace Pickets
             };
         }
 
-        /// <summary>"Pickets.exe --restore-icons": just bring the desktop icons back and quit, for
-        /// when Pickets crashed (or won't start) and left them hidden. Also in the Start menu.</summary>
-        private static bool RestoreIconsOnly => Environment.GetCommandLineArgs().Skip(1).Any(a =>
-            a.Equals("--restore-icons", StringComparison.OrdinalIgnoreCase) ||
-            a.Equals("/restore-icons", StringComparison.OrdinalIgnoreCase));
+        /// <summary>"Pickets.exe --restore-icons" (or --show-icons): just bring the desktop icons back and
+        /// quit, for when Pickets crashed (or won't start) and left them hidden. Also in the Start menu.</summary>
+        private static bool RestoreIconsOnly => Environment.GetCommandLineArgs().Skip(1).Any(IsRestoreIcons);
+
+        internal static bool IsRestoreIcons(string argument) => argument.ToLowerInvariant() is
+            "--restore-icons" or "/restore-icons" or "--show-icons" or "/show-icons";
 
         private void RestoreIconsAndQuit()
         {
@@ -184,7 +185,7 @@ namespace Pickets
                 SafeLog,
                 message => System.Windows.MessageBox.Show(message, "Pickets", System.Windows.MessageBoxButton.OK,
                                                           System.Windows.MessageBoxImage.Error),
-                DesktopHelper.RestoreDesktopIconsOnExit,
+                () => DesktopHelper.RestoreDesktopIconsOnExit(),
                 Shutdown,
                 _logPath);
             if (main == null) return; // APP-112
