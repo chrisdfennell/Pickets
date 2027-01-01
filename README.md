@@ -1,11 +1,12 @@
-[![.NET 8.0](https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/download/dotnet/8.0)
-![WPF](https://img.shields.io/badge/WPF-Desktop-0A84FF?logo=windows&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows&logoColor=white)
-![Arch](https://img.shields.io/badge/Arch-x64%20%7C%20ARM64-555)
-[![License: MIT](https://img.shields.io/badge/License-MIT-34D058)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/chrisdfennell/Pickets?include_prereleases&label=release)](https://github.com/chrisdfennell/Pickets/releases)
-[![GitHub stars](https://img.shields.io/github/stars/chrisdfennell/Pickets?style=social)](https://github.com/chrisdfennell/Pickets/stargazers)
-[![Issues](https://img.shields.io/github/issues/chrisdfennell/Pickets)](https://github.com/chrisdfennell/Pickets/issues)
+[![Downloads](https://chrisdfennell.github.io/img/badges/pickets.svg)](https://github.com/chrisdfennell/Pickets/releases)
+[![.NET 8](https://chrisdfennell.github.io/img/badges/pickets-net.svg)](https://dotnet.microsoft.com/download/dotnet/8.0)
+![WPF](https://chrisdfennell.github.io/img/badges/pickets-wpf.svg)
+![Windows 10 and 11](https://chrisdfennell.github.io/img/badges/pickets-windows.svg)
+![x64 and ARM64](https://chrisdfennell.github.io/img/badges/pickets-arch.svg)
+[![MIT license](https://chrisdfennell.github.io/img/badges/pickets-license.svg)](LICENSE)
+[![Newest release](https://chrisdfennell.github.io/img/badges/pickets-release.svg)](https://github.com/chrisdfennell/Pickets/releases)
+[![GitHub stars](https://chrisdfennell.github.io/img/badges/pickets-stars-small.svg)](https://github.com/chrisdfennell/Pickets/stargazers)
+[![Open issues](https://chrisdfennell.github.io/img/badges/pickets-issues.svg)](https://github.com/chrisdfennell/Pickets/issues)
 
 # Pickets
 
