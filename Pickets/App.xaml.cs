@@ -121,7 +121,7 @@ namespace Pickets
             catch { return true; /* can't tell: leave it be */ }
         }
 
-        /// <summary>Builds and shows the main window. When that fails, Pickets must not run on without
+        /// <summary>Builds the main window and shows it when requested. When that fails, Pickets must not run on without
         /// a window (holding the single-copy lock, so every later start would quit silently): it logs
         /// the error, gives the desktop icons back, says so and quits with exit code 1 (APP-112).</summary>
         internal static T? OpenMainWindow<T>(Func<T> create, Action<string, Exception> log, Action<string> tell,
@@ -150,6 +150,7 @@ namespace Pickets
                 return;
             }
 
+            bool windowsStartup = StartupHelper.IsWindowsStartup(e.Args);
             if (!_isPrimaryInstance)
             {
                 // A stuck copy would never show its window: say so, and bring back the desktop
@@ -163,10 +164,10 @@ namespace Pickets
                     return;
                 }
 
-                // Ask the running instance to show its window, then quit quietly.
+                // Only a manual launch asks the running copy to come out of the tray.
                 try
                 {
-                    if (EventWaitHandle.TryOpenExisting(ShowEventName, out var existing))
+                    if (!windowsStartup && EventWaitHandle.TryOpenExisting(ShowEventName, out var existing))
                         using (existing) existing.Set();
                 }
                 catch { /* best effort */ }
@@ -174,11 +175,13 @@ namespace Pickets
                 return;
             }
 
+            // Keep a manual launch that arrives while the fences are still loading.
+            _showEvent = new EventWaitHandle(false, EventResetMode.AutoReset, ShowEventName);
             var main = OpenMainWindow(() =>
                 {
                     var window = new MainWindow();
                     MainWindow = window;
-                    window.Show();
+                    window.ShowOnStartup(windowsStartup);
                     return window;
                 },
                 SafeLog,
@@ -190,7 +193,6 @@ namespace Pickets
             if (main == null) return; // APP-112
 
             // Later launches signal this event; bring the controller back from the tray.
-            _showEvent = new EventWaitHandle(false, EventResetMode.AutoReset, ShowEventName);
             ThreadPool.RegisterWaitForSingleObject(_showEvent, (_, __) =>
                 Dispatcher.BeginInvoke(() => main.RestoreFromTray()), null, Timeout.Infinite, executeOnlyOnce: false);
 

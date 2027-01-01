@@ -91,6 +91,7 @@ After that, Pickets checks GitHub for new versions and installs them when you sa
 ### Stays out of your way
 
 - **One home for everything.** The Pickets window lists every fence with its state (shown, rolled up, closed) and buttons to open, close, locate or delete it, plus quick actions, a **Settings** page with simple switches, and About. It hides to the system tray and reopens where you left it.
+- **Start with Windows.** Turn it on in **Settings → General** to show your fences and tray icon when you sign in. **Start silently** keeps the main window hidden. It's on by default when you first enable startup. If you used **Start with Windows** before upgrading, the window still opens at sign-in until you turn on **Start silently**. You can always open the window from the Start menu or by double-clicking the tray icon.
 - **Still there on Show desktop.** Press **Win+D** (or click the far corner of the taskbar) and your fences stay on the desktop instead of disappearing with your windows.
 - **Global shortcuts.** **Ctrl+Alt+H** hides or shows all fences from anywhere; all four shortcuts (hide or show, search, fences in front, next profile) can be changed in Settings.
 - **Multi-monitor aware.** Each fence remembers where you put it for every monitor setup (docked, undocked, projector) and is never left off-screen.

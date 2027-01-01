@@ -22,7 +22,9 @@
   <data name="Theme_Dark" xml:space="preserve"><value>Mörkt</value></data>
   <data name="Theme_System" xml:space="preserve"><value>System</value></data>
   <data name="Startup_Label" xml:space="preserve"><value>Starta med Windows</value></data>
-  <data name="Startup_Hint" xml:space="preserve"><value>Öppna Pickets när du loggar in.</value></data>
+  <data name="Startup_Hint" xml:space="preserve"><value>Starta Pickets när du loggar in.</value></data>
+  <data name="StartupSilent_Label" xml:space="preserve"><value>Starta i bakgrunden</value></data>
+  <data name="StartupSilent_Hint" xml:space="preserve"><value>Visa rutorna och ikonen i systemfältet utan att öppna Pickets-fönstret.</value></data>
   <data name="Peek_Label" xml:space="preserve"><value>Dölj rutor med dubbelklick på skrivbordet</value></data>
   <data name="Peek_Hint" xml:space="preserve"><value>Dubbelklicka på en tom yta på skrivbordet för att dölja eller visa alla rutor.</value></data>
   <data name="Icons_Label" xml:space="preserve"><value>Visa skrivbordsikoner med dubbelklick på skrivbordet</value></data>

@@ -156,9 +156,10 @@ namespace Pickets.UiTests.Specs
             }
         }
 
-        public static Process Start(string sandbox)
+        public static Process Start(string sandbox, params string[] args)
         {
             var start = new ProcessStartInfo(PicketsExe()) { UseShellExecute = false };
+            foreach (var arg in args) start.ArgumentList.Add(arg);
             start.Environment["PICKETS_SANDBOX"] = sandbox;
             return Process.Start(start)!;
         }
@@ -438,6 +439,8 @@ namespace Pickets.UiTests.Specs
             Ui.Run(() =>
             {
                 var input = new InputDialog("Rename Tab", "New name for this tab:", "Docs");
+                Assert.True(input.Owner == null && input.WindowStartupLocation == WindowStartupLocation.CenterScreen,
+                            "APP-046 without a visible main window the dialog centers on the screen");
                 input.Show();
                 Ui.Pump(300);
                 Assert.True(System.Windows.Input.FocusManager.GetFocusedElement(input) == input.InputBox, "APP-095 the text box has focus");
@@ -521,6 +524,70 @@ namespace Pickets.UiTests.Specs
                 Assert.True(ReadConfig(data).GetProperty("Fences")[0].GetProperty("Name").GetString() == "Work", "APP-110 quitting saved the settings");
                 // APP-100 the theme is saved as its word
                 Assert.Equal("System", ReadConfig(data).GetProperty("Options").GetProperty("Theme").GetString());
+            }
+            finally { Kill(app); Ui.DeleteTempFolders(); }
+        }
+
+        [Fact]
+        public void A_silent_sign_in_shows_fences_until_a_manual_launch_opens_the_window()
+        {
+            var (sandbox, _, data) = NewSandbox();
+            WriteConfig(data, new
+            {
+                Fences = new[] { new { Name = "Work" } },
+                Options = new { RunAtStartup = true, StartSilently = true, MainMaximized = true }
+            });
+            using var app = Start(sandbox, "--startup");
+            try
+            {
+                var work = WaitForWindow(app.Id, "Work fence");
+                Assert.True(Visible(work), "APP-045 a silent sign-in still shows the fences");
+                Assert.False(FindWindow(app.Id, "Pickets") is { } main && Visible(main),
+                             "APP-045 the main window stays hidden");
+                using (var duplicate = Start(sandbox, "--startup"))
+                    Assert.True(duplicate.WaitForExit(20000) && duplicate.ExitCode == 0, "APP-073 a second sign-in quits");
+                Assert.False(FindWindow(app.Id, "Pickets") is { } shown && Visible(shown),
+                             "APP-073 another sign-in leaves the running window hidden");
+
+                using (var manual = Start(sandbox))
+                    Assert.True(manual.WaitForExit(20000) && manual.ExitCode == 0, "APP-071 a manual launch hands off");
+                var restored = WaitForWindow(app.Id, "Pickets");
+                var state = (WindowPattern)restored.GetCurrentPattern(WindowPattern.Pattern);
+                Assert.True(Eventually(() => Visible(restored) && state.Current.WindowVisualState == WindowVisualState.Maximized),
+                            "APP-071 a manual launch restores the same process and saved window state");
+                Quit(app);
+                Assert.False(ReadConfig(data).GetProperty("Options").GetProperty("TrayHintShown").GetBoolean(),
+                             "APP-045 a silent start doesn't use up the minimize hint");
+            }
+            finally { Kill(app); Ui.DeleteTempFolders(); }
+        }
+
+        [Fact]
+        public void A_fence_can_be_renamed_before_the_main_window_opens_after_silent_sign_in()
+        {
+            var (sandbox, _, data) = NewSandbox();
+            WriteConfig(data, new
+            {
+                Fences = new[] { new { Name = "Work" } },
+                Options = new { RunAtStartup = true, StartSilently = true, GlobalHotkeys = false }
+            });
+            using var app = Start(sandbox, "--startup");
+            try
+            {
+                var work = WaitForWindow(app.Id, "Work fence");
+                Assert.True(Visible(work), "APP-046 the fence is available after silent sign-in");
+                Assert.False(FindWindow(app.Id, "Pickets") is { } main && Visible(main),
+                             "APP-046 the main window has not been shown");
+
+                CfgUiKit.ChooseFromMenu(() => Find(work, ControlType.Button, "Fence menu"), app.Id, "Rename…");
+                Assert.Equal("Work", CfgUiKit.Answer(app.Id, "Rename Fence", "Projects"));
+
+                Assert.True(Eventually(() => FindWindow(app.Id, "Projects fence") is { } renamed && Visible(renamed)),
+                            "APP-046 the fence rename dialog accepts a new name before the main window is shown");
+                Assert.False(FindWindow(app.Id, "Pickets") is { } after && Visible(after),
+                             "APP-046 renaming leaves the main window hidden");
+                Assert.True(ConfigBecomes(data, c => c.GetProperty("Fences")[0].GetProperty("Name").GetString() == "Projects"),
+                            "APP-046 the renamed fence is saved");
             }
             finally { Kill(app); Ui.DeleteTempFolders(); }
         }
@@ -741,6 +808,64 @@ namespace Pickets.UiTests.Specs
                 Assert.True(Eventually(() => TryFind(main, ControlType.Button, "Hide all fences") != null), "APP-025 the button says what it will do");
 
                 Quit(app);
+            }
+            finally { Kill(app); Ui.DeleteTempFolders(); }
+        }
+
+        [Fact]
+        public void Existing_startup_users_keep_the_window_at_sign_in_until_they_opt_in()
+        {
+            var (sandbox, _, data) = NewSandbox();
+            WriteConfig(data, new { Options = new { RunAtStartup = true, MainPage = "Settings" } });
+            using var app = Start(sandbox, "--startup");
+            try
+            {
+                var main = WaitForWindow(app.Id, "Pickets");
+                Assert.True(Visible(main), "APP-036 upgrading keeps the window visible at sign-in");
+                var silent = Find(main, ControlType.CheckBox, "Start silently");
+                var toggle = (TogglePattern)silent.GetCurrentPattern(TogglePattern.Pattern);
+                Assert.True(toggle.Current.ToggleState == ToggleState.Off, "APP-036 silent startup is opt-in on upgrade");
+                Quit(app);
+                Assert.False(ReadConfig(data).GetProperty("Options").GetProperty("StartSilently").GetBoolean(),
+                             "APP-036 the upgrade choice is saved");
+            }
+            finally { Kill(app); Ui.DeleteTempFolders(); }
+        }
+
+        [Fact]
+        public void Start_silently_follows_Start_with_Windows_and_remembers_the_choice()
+        {
+            var (sandbox, _, data) = NewSandbox();
+            WriteConfig(data, new { Options = new { MainPage = "Settings" } });
+            using var app = Start(sandbox);
+            try
+            {
+                var main = WaitForWindow(app.Id, "Pickets");
+                var parent = Find(main, ControlType.CheckBox, "Start with Windows");
+                bool ChildVisible() => TryFind(main, ControlType.CheckBox, "Start silently") is { } child && !child.Current.IsOffscreen;
+                TogglePattern Toggle(AutomationElement box) => (TogglePattern)box.GetCurrentPattern(TogglePattern.Pattern);
+                Assert.True(Eventually(() => !parent.Current.IsOffscreen && !ChildVisible()), "APP-036 initially hidden");
+                Toggle(parent).Toggle();
+                Assert.True(Eventually(ChildVisible), "APP-036 enabling startup reveals the second switch");
+                var silent = Toggle(Find(main, ControlType.CheckBox, "Start silently"));
+                Assert.True(silent.Current.ToggleState == ToggleState.On, "APP-036 on by default");
+                silent.Toggle();
+                Assert.True(ConfigBecomes(data, c => !c.GetProperty("Options").GetProperty("StartSilently").GetBoolean()),
+                            "APP-036 the choice is saved immediately");
+                Toggle(parent).Toggle();
+                Assert.True(Eventually(() => !ChildVisible()), "APP-036 turning off startup hides the second switch");
+                Toggle(parent).Toggle();
+                Assert.True(Eventually(ChildVisible) && Toggle(Find(main, ControlType.CheckBox, "Start silently")).Current.ToggleState == ToggleState.Off,
+                            "APP-036 the second switch remembers the choice");
+                Quit(app);
+
+                using var signIn = Start(sandbox, "--startup");
+                try
+                {
+                    Assert.True(Visible(WaitForWindow(signIn.Id, "Pickets")), "APP-045 with Start silently off the window opens");
+                    Quit(signIn);
+                }
+                finally { Kill(signIn); }
             }
             finally { Kill(app); Ui.DeleteTempFolders(); }
         }

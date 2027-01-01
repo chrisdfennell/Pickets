@@ -22,7 +22,9 @@
   <data name="Theme_Dark" xml:space="preserve"><value>Mørk</value></data>
   <data name="Theme_System" xml:space="preserve"><value>System</value></data>
   <data name="Startup_Label" xml:space="preserve"><value>Start med Windows</value></data>
-  <data name="Startup_Hint" xml:space="preserve"><value>Åbn Pickets, når du logger på.</value></data>
+  <data name="Startup_Hint" xml:space="preserve"><value>Start Pickets, når du logger på.</value></data>
+  <data name="StartupSilent_Label" xml:space="preserve"><value>Start i baggrunden</value></data>
+  <data name="StartupSilent_Hint" xml:space="preserve"><value>Vis boksene og ikonet i systembakken uden at åbne Pickets-vinduet.</value></data>
   <data name="Peek_Label" xml:space="preserve"><value>Dobbeltklik på skrivebordet for at skjule bokse</value></data>
   <data name="Peek_Hint" xml:space="preserve"><value>Dobbeltklik på et tomt sted på skrivebordet for at skjule eller vise alle bokse.</value></data>
   <data name="Icons_Label" xml:space="preserve"><value>Dobbeltklik på skrivebordet for at vise skrivebordsikoner</value></data>

@@ -22,7 +22,9 @@
   <data name="Theme_Dark" xml:space="preserve"><value>Tmavý</value></data>
   <data name="Theme_System" xml:space="preserve"><value>Podle systému</value></data>
   <data name="Startup_Label" xml:space="preserve"><value>Spouštět s Windows</value></data>
-  <data name="Startup_Hint" xml:space="preserve"><value>Otevřít Pickets po přihlášení.</value></data>
+  <data name="Startup_Hint" xml:space="preserve"><value>Spustit Pickets po přihlášení.</value></data>
+  <data name="StartupSilent_Label" xml:space="preserve"><value>Spustit na pozadí</value></data>
+  <data name="StartupSilent_Hint" xml:space="preserve"><value>Zobrazit rámečky a ikonu v oznamovací oblasti bez otevření okna Pickets.</value></data>
   <data name="Peek_Label" xml:space="preserve"><value>Skrývat rámečky poklikáním na plochu</value></data>
   <data name="Peek_Hint" xml:space="preserve"><value>Poklikáním na prázdné místo na ploše skryjete nebo zobrazíte všechny rámečky.</value></data>
   <data name="Icons_Label" xml:space="preserve"><value>Zobrazovat ikony plochy poklikáním na plochu</value></data>

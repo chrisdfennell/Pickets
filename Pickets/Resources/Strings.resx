@@ -22,7 +22,9 @@
   <data name="Theme_Dark" xml:space="preserve"><value>Dark</value></data>
   <data name="Theme_System" xml:space="preserve"><value>System</value></data>
   <data name="Startup_Label" xml:space="preserve"><value>Start with Windows</value></data>
-  <data name="Startup_Hint" xml:space="preserve"><value>Open Pickets when you sign in.</value></data>
+  <data name="Startup_Hint" xml:space="preserve"><value>Run Pickets when you sign in.</value></data>
+  <data name="StartupSilent_Label" xml:space="preserve"><value>Start silently</value></data>
+  <data name="StartupSilent_Hint" xml:space="preserve"><value>Show your fences and the tray icon without opening the Pickets window.</value></data>
   <data name="Peek_Label" xml:space="preserve"><value>Double-click the desktop to hide fences</value></data>
   <data name="Peek_Hint" xml:space="preserve"><value>Double-click empty desktop to hide or show all fences.</value></data>
   <data name="Icons_Label" xml:space="preserve"><value>Double-click the desktop to show desktop icons</value></data>

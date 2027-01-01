@@ -22,7 +22,9 @@
   <data name="Theme_Dark" xml:space="preserve"><value>ダーク</value></data>
   <data name="Theme_System" xml:space="preserve"><value>システム</value></data>
   <data name="Startup_Label" xml:space="preserve"><value>Windows の起動時に開始する</value></data>
-  <data name="Startup_Hint" xml:space="preserve"><value>サインインすると Pickets が開きます。</value></data>
+  <data name="Startup_Hint" xml:space="preserve"><value>サインイン時に Pickets を起動します。</value></data>
+  <data name="StartupSilent_Label" xml:space="preserve"><value>バックグラウンドで起動</value></data>
+  <data name="StartupSilent_Hint" xml:space="preserve"><value>Pickets のウィンドウを開かずに、フェンスとトレイ アイコンを表示します。</value></data>
   <data name="Peek_Label" xml:space="preserve"><value>デスクトップのダブルクリックでフェンスを隠す</value></data>
   <data name="Peek_Hint" xml:space="preserve"><value>デスクトップの何もない場所をダブルクリックすると、すべてのフェンスの表示/非表示が切り替わります。</value></data>
   <data name="Icons_Label" xml:space="preserve"><value>デスクトップのダブルクリックでデスクトップ アイコンを表示する</value></data>

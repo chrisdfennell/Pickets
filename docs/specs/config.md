@@ -67,9 +67,8 @@ over from OpenFences, the sandbox for trying a build next to the installed Picke
 - **CFG-035** A sandbox never writes or reads the start-with-Windows entry: it never starts with Windows. [manual]
 
 ## Start with Windows
-- **CFG-040** Settings → "Start with Windows" (`RunAtStartup`) on writes the value `Pickets` under
-  `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` with the quoted path of the running Pickets.exe; off deletes
-  it. [manual]
+- **CFG-040** Turning on "Start with Windows" (`RunAtStartup`) writes the startup command (CFG-043) to `Pickets`
+  under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`. Turning it off deletes the entry. [manual]
 - **CFG-041** At start, the startup entry is written again with the running Pickets.exe's path only when it belongs
   to this copy: when it is missing while the setting is on, when it already points at this Pickets.exe, or when the
   file it points at no longer exists (a moved or updated copy). An entry that points at another Pickets.exe that
@@ -77,3 +76,5 @@ over from OpenFences, the sandbox for trying a build next to the installed Picke
   exists.
 - **CFG-042** Only turning "Start with Windows" itself on or off writes or deletes the startup entry; changing any
   other setting leaves it as it is, also when it points at another copy (CFG-041).
+- **CFG-043** The startup command is the quoted path of the running executable followed by `--startup`. The refresh
+  rules (CFG-041) compare the path alone, including for older entries without the argument.

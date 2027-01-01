@@ -14,8 +14,11 @@ namespace Pickets
             PromptText.Text = prompt;
             InputBox.Text = defaultValue ?? "";
 
-            // Center over a parent window (see note below)
-            Owner = System.Windows.Application.Current?.MainWindow;
+            // A silent sign-in can leave the main window without a native handle.
+            if (System.Windows.Application.Current?.MainWindow is { IsVisible: true } main)
+                Owner = main;
+            else
+                WindowStartupLocation = WindowStartupLocation.CenterScreen;
 
             Loaded += (_, __) => { InputBox.Focus(); InputBox.SelectAll(); };
         }

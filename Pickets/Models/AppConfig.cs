@@ -6,6 +6,8 @@ namespace Pickets
     public class AppOptions
     {
         public bool RunAtStartup { get; set; } = false;
+        // Older configs have no preference. InitHub resolves it after checking the startup entry.
+        public bool? StartSilently { get; set; }
         public bool DoubleClickDesktopToToggleIcons { get; set; } = true;
 
         // Pickets has taken over the desktop (hid the real icons, Desktop fence): only once desktop
