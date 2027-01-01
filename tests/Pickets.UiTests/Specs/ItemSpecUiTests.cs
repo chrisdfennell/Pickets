@@ -424,6 +424,19 @@ namespace Pickets.UiTests.ItemFindSpecs
             });
         }
 
+        // The same picture as the file's icon, and not its thumbnail.
+        private static bool ShowsIcon(FenceItem item)
+        {
+            static byte[] Pixels(System.Windows.Media.ImageSource? image)
+            {
+                var src = new System.Windows.Media.Imaging.FormatConvertedBitmap((System.Windows.Media.Imaging.BitmapSource)image!, System.Windows.Media.PixelFormats.Bgra32, null, 0);
+                var bytes = new byte[src.PixelWidth * src.PixelHeight * 4];
+                src.CopyPixels(bytes, src.PixelWidth * 4, 0);
+                return bytes;
+            }
+            return Pixels(item.Icon).SequenceEqual(Pixels(Pickets.Services.IconHelper.GetImageSourceForPath(item.Path)));
+        }
+
         [Fact]
         public void Pictures_show_thumbnails_only_while_thumbnails_are_on()
         {
@@ -435,17 +448,17 @@ namespace Pickets.UiTests.ItemFindSpecs
                 var f = Spec.Open(Spec.Model("Pics"));
                 f.AddItems(new[] { png });
                 Assert.True(Ui.WaitUntil(() => f.ItemsSource[0].Icon != null), "the picture got an image");
-                Assert.True(f.ItemsSource[0].Icon is not InteropBitmap, "ITEM-130 with thumbnails on a picture shows its thumbnail, not its icon");
+                Assert.True(!ShowsIcon(f.ItemsSource[0]), "ITEM-130 with thumbnails on a picture shows its thumbnail, not its icon");
                 var clip = Path.Combine(dir, "broken.mp4");
                 System.IO.File.WriteAllText(clip, "not really a video");
                 f.AddItems(new[] { clip });
                 var video = Spec.Item(f, "broken.mp4");
-                Assert.True(Ui.WaitUntil(() => video.Icon != null) && video.Icon is InteropBitmap, "ITEM-131 a video without a thumbnail falls back to its icon");
+                Assert.True(Ui.WaitUntil(() => video.Icon != null) && ShowsIcon(video), "ITEM-131 a video without a thumbnail falls back to its icon");
 
                 FenceWindow.Options = new AppOptions { ShowThumbnails = false };
                 f.RefreshItems();
                 Assert.True(Ui.WaitUntil(() => f.ItemsSource[0].Icon != null), "the picture got an image");
-                Assert.True(f.ItemsSource[0].Icon is InteropBitmap, "ITEM-130 with thumbnails off a picture shows its icon");
+                Assert.True(ShowsIcon(f.ItemsSource[0]), "ITEM-130 with thumbnails off a picture shows its icon");
             });
         }
 
