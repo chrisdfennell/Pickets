@@ -226,6 +226,8 @@ folder portal (PORTAL) or a system monitor (MON); the lasso across fences on the
   into Pickets, for files, folders, shortcuts and web links alike.
 
 ## Shortcuts and system items
+- **ITEM-144** Items whose icons load at the same moment each get their own: while Windows is still fetching one, Pickets asks again
+  for up to 5 seconds rather than show a blank page or nothing.
 - **ITEM-140** Add System Shortcuts in an ordinary fence adds This PC, Control Panel, Network and Recycle Bin as
   tiles, the way a drop does (ITEM-042), and says so.
 - **ITEM-141** In a folder portal, Add System Shortcuts creates "This PC.lnk", "Control Panel.lnk", "Network.lnk",

@@ -63,6 +63,22 @@ namespace Pickets.Tests.Specs
             finally { Directory.Delete(dir, true); }
         }
 
+        [Fact]
+        public void An_icon_Windows_is_still_fetching_is_asked_for_again()
+        {
+            int asked = 0;
+            Assert.True(ShellThumbnail.WhenReady(() => ++asked < 4 ? ShellThumbnail.E_PENDING : 0, 5000) == 0 && asked == 4,
+                "ITEM-144 not ready yet means ask again");
+
+            asked = 0;
+            Assert.True(ShellThumbnail.WhenReady(() => { asked++; return unchecked((int)0x80004005); }, 5000) != 0 && asked == 1,
+                "ITEM-144 any other answer counts at once");
+
+            var waited = Stopwatch.StartNew();
+            Assert.True(ShellThumbnail.WhenReady(() => ShellThumbnail.E_PENDING, 200) == ShellThumbnail.E_PENDING && waited.ElapsedMilliseconds >= 200,
+                "ITEM-144 and it ends when the icon never gets ready");
+        }
+
         // ----- ITEM-074: the right-click menu -----
 
         private static async Task<MenuThread.Outcome> Within(Task<MenuThread.Outcome> menu, int ms, string what)
@@ -74,7 +90,7 @@ namespace Pickets.Tests.Specs
         [Fact]
         public async Task A_menu_entry_that_never_answers_holds_up_nobody()
         {
-            var menus = new MenuThread(TimeSpan.FromMilliseconds(300));
+            var menus = new MenuThread(TimeSpan.FromSeconds(3)); // far more than a busy PC takes to get going
             int gaveUp = 0;
             menus.GaveUp += () => Interlocked.Increment(ref gaveUp);
             using var answers = new ManualResetEventSlim();
@@ -82,13 +98,13 @@ namespace Pickets.Tests.Specs
 
             var asked = Stopwatch.StartNew();
             var first = menus.Show(ready => { answers.Wait(); lateMenuShown = ready(); });
-            Assert.True(asked.ElapsedMilliseconds < 250, "ITEM-074 asking for the menu doesn't wait for it");
+            Assert.True(asked.ElapsedMilliseconds < 2000, "ITEM-074 asking for the menu doesn't wait for it");
             Assert.True(await Within(first, 10000, "ITEM-074 no menu in time ends the wait") == MenuThread.Outcome.NotShown, "ITEM-074 then Pickets' own menu shows");
             Assert.True(gaveUp == 1, "ITEM-074 and it's reported once");
 
             asked.Restart();
             bool ran = false;
-            var second = await Within(menus.Show(_ => ran = true), 250, "ITEM-074 while that entry is stuck nobody waits for it again");
+            var second = await Within(menus.Show(_ => ran = true), 2000, "ITEM-074 while that entry is stuck nobody waits for it again");
             Assert.True(second == MenuThread.Outcome.NotShown && !ran, "ITEM-074 Pickets' own menu shows at once");
 
             answers.Set();

@@ -88,7 +88,7 @@ once for every item: over a hundred threads for 115 items. It made Pickets slow,
 - **FR-005**: One command gets the icons back for good (→ DESK-020, DESK-026, DESK-027).
 - **FR-006**: Icons load on few threads, once, and one that is stuck holds up nothing (→ ITEM-136, ITEM-137, ITEM-138).
 - **FR-007**: Other programs' plug-ins never run on the UI thread, and overlay plug-ins not at all (→ ITEM-074, ITEM-109,
-  ITEM-139, FIND-027).
+  ITEM-139, ITEM-144, FIND-027).
 
 ## Living Spec Changes *(mandatory)*
 
@@ -113,6 +113,7 @@ once for every item: over a hundred threads for 115 items. It made Pickets slow,
 | ITEM-074 | docs/specs/items.md | new | Windows' menu (ITEM-070) is built, shown and carried out on a thread and window of its own, so a menu entry of another program that never answers doesn't hold up the fences. Without a menu after 5 seconds Pickets' own (ITEM-071) shows instead, the late one never does, and until that entry is back Pickets' own menu shows at once. A newer right-click replaces an older one. When the menu closes, the fence has the keyboard again. |
 | ITEM-109 | docs/specs/items.md | new | Opening an item never holds up the fences, also when its target is on a network drive that is away. [manual] |
 | ITEM-139 | docs/specs/items.md | new | Getting an icon never loads other programs' icon-overlay plug-ins (the marks cloud drives put on files) into Pickets, for files, folders, shortcuts and web links alike. |
+| ITEM-144 | docs/specs/items.md | new | Items whose icons load at the same moment each get their own: while Windows is still fetching one, Pickets asks again for up to 5 seconds rather than show a blank page or nothing. |
 | FIND-027 | docs/specs/find.md | changed | Anything else, and missing files, show the biggest thumbnail or icon Windows has with "No preview for this kind of file. Press Enter to open it."; special items say "Press Enter to open it." Until it has arrived the tile's icon shows; it loads like the tiles' icons (ITEM-136). |
 
 ## Success Criteria *(mandatory)*

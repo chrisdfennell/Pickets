@@ -122,8 +122,12 @@ namespace Pickets.Services
             var ext = Path.GetExtension(path);
             if (ext.Equals(".lnk", StringComparison.OrdinalIgnoreCase) || ext.Equals(".url", StringComparison.OrdinalIgnoreCase)) ext = "";
             SHFILEINFO sfi = new();
-            SHGetFileInfo("file" + ext, FILE_ATTRIBUTE_NORMAL, ref sfi, (uint)Marshal.SizeOf<SHFILEINFO>(), SHGFI.ICON | SHGFI.USEFILEATTRIBUTES);
-            if (sfi.hIcon == IntPtr.Zero) return null;
+            // Gives nothing when several threads ask for the first time at once, so that counts as "not ready yet".
+            if (ShellThumbnail.WhenReady(() =>
+                {
+                    SHGetFileInfo("file" + ext, FILE_ATTRIBUTE_NORMAL, ref sfi, (uint)Marshal.SizeOf<SHFILEINFO>(), SHGFI.ICON | SHGFI.USEFILEATTRIBUTES);
+                    return sfi.hIcon == IntPtr.Zero ? ShellThumbnail.E_PENDING : 0;
+                }, 1000) != 0) return null;
             try
             {
                 var src = Imaging.CreateBitmapSourceFromHIcon(sfi.hIcon, System.Windows.Int32Rect.Empty, BitmapSizeOptions.FromEmptyOptions());
