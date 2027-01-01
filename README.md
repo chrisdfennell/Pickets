@@ -140,7 +140,7 @@ After that, Pickets checks GitHub for new versions and installs them when you sa
 - **Start over:** **Settings → Start over → Delete all fences…** gives you your normal desktop back (the current layout is saved first).
 - **Bring back the window:** double-click the tray icon, or start Pickets again.
 - **See every shortcut:** press **F1** in a fence or in the Pickets window.
-- **Desktop icons missing after a crash:** Start menu → **Pickets - Restore desktop icons**, or run `Pickets.exe --restore-icons`. Exiting Pickets normally brings back the icons it hid.
+- **Desktop icons missing?** Quit or end Pickets, then use Start menu → **Pickets - Restore desktop icons**, or press **Win+R** and run `Pickets.exe --show-icons` with the full path of your Pickets.exe (`--restore-icons` does the same). Without Pickets: right-click empty desktop → **View → Show desktop icons**; if it's already ticked, click it twice. Your files are still in your Desktop folder either way. Exiting Pickets normally brings back the icons it hid, and from the version after 1.19.1 on they also come back by themselves the next time you sign in.
 - **Report a problem:** **About → Copy diagnostics** copies your version, Windows, monitors, settings and recent errors (with your user and PC names replaced) to paste into an [issue](https://github.com/chrisdfennell/Pickets/issues).
 
 ---

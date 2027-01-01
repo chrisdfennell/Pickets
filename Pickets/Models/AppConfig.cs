@@ -14,6 +14,10 @@ namespace Pickets
         // items are first put in a fence. Null in configs from before this existed (Services/DesktopTakeover).
         public bool? DesktopTakenOver { get; set; }
 
+        // Pickets hides Windows' own desktop icons: saved before it does, false once they're back (or were
+        // off in Explorer anyway). Still true at a start means it was killed. Null in configs from up to 1.19.1.
+        public bool? DesktopIconsHidden { get; set; }
+
         // Continuously route newly added desktop items into fences using Rules.
         public bool AutoOrganize { get; set; } = false;
 

@@ -44,7 +44,8 @@ shortcuts themselves, registering them and changing them, are KEY; this file is 
   with "… (preview shows the first 256 KB)" when the file is longer; one with a zero byte in that part counts as
   binary and gets the details view.
 - **FIND-027** Anything else, and missing files, show the biggest thumbnail or icon Windows has with "No preview
-  for this kind of file. Press Enter to open it."; special items say "Press Enter to open it."
+  for this kind of file. Press Enter to open it."; special items say "Press Enter to open it." Until it has arrived
+  the tile's icon shows; it loads like the tiles' icons (ITEM-136).
 - **FIND-028** Left or Up and Right or Down (and the ← → buttons) step to the previous and next item of the fence,
   stopping at the first and last; the buttons are disabled at the ends.
 - **FIND-029** Enter or Open closes Quick Look and opens the item (ITEM-101); Space, Esc or ✕ closes it. Stepping

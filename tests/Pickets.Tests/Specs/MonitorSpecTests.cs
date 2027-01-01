@@ -757,6 +757,40 @@ namespace Pickets.Tests.Specs
         }
 
         [Fact]
+        public void While_Explorer_is_asked_about_a_fullscreen_app_a_reading_counts_as_running()
+        {
+            var viewer = new object();
+            var got = new List<SystemSnapshot>();
+            void OnSampled(SystemSnapshot s) { lock (got) got.Add(s); }
+            using var answer = new ManualResetEventSlim();
+            SpinUntil(() => !SystemMonitor._busy);
+            var asked = DesktopHelper.Explorer.TryRun(() => answer.Wait(4000)); // Explorer takes its time
+            try
+            {
+                SystemMonitor.Sampled += OnSampled;
+                SystemMonitor.SetViewing(viewer, new[] { "cpu" });
+                Assert.True(SystemMonitor._busy, "DESK-018 the reading waits for Explorer's answer, so no other one starts");
+                SystemMonitor.SetViewing(viewer, new[] { "cpu", "memory" });
+                Thread.Sleep(200);
+                lock (got) Assert.Empty(got); // DESK-018 nor past it
+
+                answer.Set();
+                Assert.True(SpinUntil(() => { lock (got) return got.Count > 0; }), "DESK-018 it goes on with the answer");
+                Assert.True(SpinUntil(() => !SystemMonitor._busy));
+                // MON-156 the kind added meanwhile is in that one reading: no second one right behind it
+                lock (got) Assert.True(Assert.Single(got).MemoryTotal > 0);
+            }
+            finally
+            {
+                answer.Set();
+                asked.Wait();
+                SystemMonitor.Sampled -= OnSampled;
+                SystemMonitor.SetViewing(viewer, null);
+                SpinUntil(() => !SystemMonitor._busy);
+            }
+        }
+
+        [Fact]
         public void A_reading_changes_only_the_tiles_of_the_kinds_it_read()
         {
             var o = new AppOptions();

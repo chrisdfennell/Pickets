@@ -9,18 +9,8 @@ namespace Pickets
 {
     internal static class DesktopHelper
     {
-        // ---- Messages / commands ----
-        private const int WM_COMMAND = 0x0111;
-        private const int CMD_TOGGLE_DESKTOP = 0x7402;     // "Show desktop icons" verb
-
         // SMTO flags
-        private const uint SMTO_NORMAL = 0x0000;
-        private const uint SMTO_BLOCK = 0x0001;
         private const uint SMTO_ABORTIFHUNG = 0x0002;
-
-        // ShowWindow
-        private const int SW_HIDE = 0;
-        private const int SW_SHOW = 5;
 
         // SetWindowPos
         private static readonly IntPtr HWND_BOTTOM = new IntPtr(1);
@@ -39,102 +29,87 @@ namespace Pickets
 
         // ---------- Public API ----------
 
+        /// <summary>
+        /// The one thread everything that asks Explorer something runs on (DESK-018). Explorer can take
+        /// its time or never answer, and a call into it can then hang where nothing can end it: that must
+        /// never be the UI thread, which every fence and the mouse hooks live on.
+        /// </summary>
+        internal static readonly Services.SerialWorker Explorer = CreateExplorerWorker();
+
+        private static readonly Services.DesktopIconKeeper Icons = new(
+            new Services.DesktopIcons(FindIconWindows, Services.DesktopIcons.ExplorerKey), Explorer, Log);
+
+        private static Services.SerialWorker CreateExplorerWorker()
+        {
+            var worker = new Services.SerialWorker("Pickets asks Explorer", TimeSpan.FromSeconds(5), recovers: true);
+            worker.HasStalled += () => Log("Explorer", new TimeoutException("Explorer didn't answer within 5 seconds."));
+            return worker;
+        }
+
+        private static void Log(string tag, Exception ex) => (System.Windows.Application.Current as App)?.SafeLog(tag, ex);
+
+        /// <summary>Asks Explorer on its own thread and hands the answer back on the calling one; false
+        /// when there is none in time.</summary>
+        internal static async void AskExplorer(Func<bool> ask, Action<bool> then)
+        {
+            bool yes = false;
+            try { yes = await Explorer.TryRun(ask) is { Done: true, Value: true }; }
+            catch { /* can't tell */ }
+            then(yes);
+        }
+
         /// <summary>Call once on startup (we re-ensure as needed).</summary>
         public static void InitializeDesktopHandles()
         {
+            try { Explorer.TryRun(PrepareDesktopWindows).Wait(1500); }
+            catch { /* found later, as needed */ }
+        }
+
+        private static bool PrepareDesktopWindows()
+        {
             // Ask Progman to create WorkerWs (for builds that use WorkerW).
-            _progman = FindWindow("Progman", "Program Manager");
-            if (_progman != IntPtr.Zero)
-                SendMessageTimeout(_progman, 0x052C, IntPtr.Zero, IntPtr.Zero, SMTO_ABORTIFHUNG, 1000, out _);
-
+            var progman = FindWindow("Progman", "Program Manager");
+            if (progman != IntPtr.Zero)
+                SendMessageTimeout(progman, 0x052C, IntPtr.Zero, IntPtr.Zero, SMTO_ABORTIFHUNG, 1000, out _);
             RefreshHandles();
+            return true;
         }
 
-        /// <summary>
-        /// Robust toggle: reads current visibility, asks shell to toggle if needed (non-blocking), then verifies/forces state.
-        /// </summary>
-        public static void ToggleDesktopIconsRobust()
+        private static (IntPtr View, IntPtr List) FindIconWindows()
         {
-            SetDesktopIconsVisible(!AreIconsVisible());
-        }
-
-        /// <summary>
-        /// Ensures icons are visible/hidden. Uses PostMessage to avoid blocking Explorer; verifies after a short delay.
-        /// </summary>
-        public static void SetDesktopIconsVisible(bool show)
-        {
-            if (Pickets.Services.Sandbox.IsActive) return; // the real desktop isn't the sandbox's
             EnsureHandles();
-            bool before = AreIconsVisible();
-
-            // 1) Asynchronously ask shell to toggle if needed (non-blocking)
-            if (before != show && _defView != IntPtr.Zero)
-            {
-                // PostMessage avoids Explorer stalls/lag vs SendMessage
-                PostMessage(_defView, WM_COMMAND, new IntPtr(CMD_TOGGLE_DESKTOP), IntPtr.Zero);
-            }
-
-            // 2) After a short delay, verify and force the desired state only if still wrong
-            var dispatcher = System.Windows.Application.Current?.Dispatcher;
-            if (dispatcher is null) return;
-
-            var timer = new System.Windows.Threading.DispatcherTimer
-            {
-                Interval = TimeSpan.FromMilliseconds(120) // time for the shell to process the command
-            };
-            timer.Tick += (s, e) =>
-            {
-                try
-                {
-                    timer.Stop();
-                    EnsureHandles();
-                    bool now = AreIconsVisible();
-
-                    if (now != show && _listView != IntPtr.Zero)
-                    {
-                        // Force final state as a fallback (rare)
-                        ShowWindow(_listView, show ? SW_SHOW : SW_HIDE);
-                    }
-                }
-                catch { /* ignore */ }
-            };
-            timer.Start();
+            return (_defView, _listView);
         }
 
+        // ---------- Windows' own desktop icons (Services/DesktopIconKeeper) ----------
+        // A sandbox leaves the real desktop alone.
 
-        /// <summary>
-        /// Synchronously restore desktop icons on app exit. Unlike SetDesktopIconsVisible,
-        /// this does NOT rely on a DispatcherTimer (which never fires once we call
-        /// Application.Shutdown). It is registry-gated so it only acts when icons are
-        /// genuinely hidden, making it safe to call from multiple exit paths.
-        /// </summary>
-        public static void RestoreDesktopIconsOnExit()
+        /// <summary>The note in config.json that says whether Pickets hid the icons (DESK-014).</summary>
+        public static void StartIcons(bool? hiddenByPickets, Action<bool> saveNote) => Icons.Start(hiddenByPickets, saveNote);
+
+        public static void HideDesktopIcons(bool firstTime)
         {
-            if (RestoreIconsOnExit) ShowDesktopIconsNow();
+            if (!Services.Sandbox.IsActive) _ = Icons.TakeOver(firstTime);
         }
 
-        /// <summary>Whether quitting brings the desktop icons back: only while Pickets has taken
-        /// over the desktop (MainWindow keeps this in step). Someone who keeps Windows' desktop
-        /// icons off, and whose fences hold no desktop items, keeps them off.</summary>
+        public static void ToggleDesktopIcons()
+        {
+            if (!Services.Sandbox.IsActive) _ = Icons.Toggle();
+        }
+
+        public static void GiveDesktopIconsBack()
+        {
+            if (!Services.Sandbox.IsActive) _ = Icons.GiveDesktopBack();
+        }
+
+        /// <summary>Shows the icons Pickets hid, before the process ends. Safe to call from every exit
+        /// path, also twice. True once nothing Pickets hid is left hidden.</summary>
+        public static bool RestoreDesktopIconsOnExit() =>
+            Services.Sandbox.IsActive || Icons.PutBackOnExit(RestoreIconsOnExit);
+
+        /// <summary>Whether Pickets has taken over the desktop (MainWindow keeps this in step): for
+        /// settings from before the note, that is what says the hidden icons were Pickets' doing.</summary>
         public static bool RestoreIconsOnExit { get; set; }
-
-        private static void ShowDesktopIconsNow()
-        {
-            if (Pickets.Services.Sandbox.IsActive) return;
-            try
-            {
-                if (!DesktopIconsHiddenPerRegistry()) return; // already shown — nothing to do
-
-                EnsureHandles();
-                if (_defView == IntPtr.Zero) RefreshHandles();
-                if (_defView == IntPtr.Zero) return;
-
-                // Synchronous toggle so Explorer processes it before the process dies.
-                SendMessageTimeout(_defView, WM_COMMAND, new IntPtr(CMD_TOGGLE_DESKTOP),
-                                   IntPtr.Zero, SMTO_ABORTIFHUNG, 1000, out _);
-            }
-            catch { /* ignore */ }
-        }
 
         /// <summary>
         /// Recovery ("Pickets.exe --restore-icons"): make the desktop icons visible again, e.g. after
@@ -142,26 +117,14 @@ namespace Pickets
         /// </summary>
         public static bool ForceShowDesktopIcons()
         {
-            if (Pickets.Services.Sandbox.IsActive) return false; // the real desktop isn't the sandbox's
+            if (Services.Sandbox.IsActive) return false; // the real desktop isn't the sandbox's
             try
             {
-                InitializeDesktopHandles();
-                ShowDesktopIconsNow(); // the shell's own "Show desktop icons" toggle
-                RefreshHandles();
-                if (_listView != IntPtr.Zero && !IsWindowVisible(_listView))
-                    ShowWindow(_listView, SW_SHOW);
-                return !DesktopIconsHiddenPerRegistry() && AreIconsVisible();
-            }
-            catch { return false; }
-        }
-
-        private static bool DesktopIconsHiddenPerRegistry()
-        {
-            try
-            {
-                using var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(
-                    @"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced");
-                return key?.GetValue("HideIcons") is int i && i == 1;
+                var icons = new Services.DesktopIcons(FindIconWindows, Services.DesktopIcons.ExplorerKey);
+                var asked = Explorer.TryRun(() => PrepareDesktopWindows() && icons.GiveBack());
+                if (asked.Wait(TimeSpan.FromSeconds(6)) && asked.Result.Done) return asked.Result.Value;
+                icons.ShowWithoutWaiting();
+                return false;
             }
             catch { return false; }
         }
@@ -184,16 +147,6 @@ namespace Pickets
         }
 
         /// <summary>
-        /// The desktop's SHELLDLL_DefView HWND (the parent that owns the icon list view and
-        /// handles the desktop's WM_COMMAND verbs, e.g. the auto-arrange toggle).
-        /// </summary>
-        public static IntPtr GetDefView()
-        {
-            EnsureHandles();
-            return _defView;
-        }
-
-        /// <summary>
         /// Conservative, cheap check used from the hook: verifies the window under the cursor is explorer’s desktop.
         /// </summary>
         public static bool IsLikelyDesktopUnderCursor()
@@ -205,7 +158,8 @@ namespace Pickets
         /// <summary>
         /// True only when (x, y) is over EMPTY desktop: the desktop window itself, and not
         /// on one of its icons. Used by the double-click toggle so double-clicking an icon
-        /// (to open it) or anything in another window doesn't show/hide the desktop.
+        /// (to open it) or anything in another window doesn't show/hide the desktop. May ask
+        /// Explorer: only through AskExplorer.
         /// </summary>
         public static bool IsEmptyDesktopAt(int x, int y)
         {
@@ -256,9 +210,8 @@ namespace Pickets
 
         private static void RefreshHandles()
         {
-            _defView = IntPtr.Zero;
-            _workerW = IntPtr.Zero;
-            _listView = IntPtr.Zero;
+            // Into locals first: another thread may be using the old ones.
+            IntPtr defView = IntPtr.Zero, workerW = IntPtr.Zero;
 
             // First, try WorkerW → DefView
             EnumWindows((hwnd, l) =>
@@ -268,8 +221,8 @@ namespace Pickets
                     var def = FindChildByClass(hwnd, "SHELLDLL_DefView");
                     if (def != IntPtr.Zero)
                     {
-                        _workerW = hwnd;
-                        _defView = def;
+                        workerW = hwnd;
+                        defView = def;
                         return false; // stop
                     }
                 }
@@ -277,25 +230,26 @@ namespace Pickets
             }, IntPtr.Zero);
 
             // Some builds host DefView directly under Progman
-            if (_defView == IntPtr.Zero)
+            if (defView == IntPtr.Zero)
             {
-                _progman = (_progman == IntPtr.Zero || !IsWindow(_progman))
-                    ? FindWindow("Progman", "Program Manager")
-                    : _progman;
+                var progman = _progman;
+                if (progman == IntPtr.Zero || !IsWindow(progman)) _progman = progman = FindWindow("Progman", "Program Manager");
 
-                if (_progman != IntPtr.Zero)
+                if (progman != IntPtr.Zero)
                 {
-                    var def = FindChildByClass(_progman, "SHELLDLL_DefView");
+                    var def = FindChildByClass(progman, "SHELLDLL_DefView");
                     if (def != IntPtr.Zero)
                     {
-                        _defView = def;
-                        _workerW = _progman;
+                        defView = def;
+                        workerW = progman;
                     }
                 }
             }
 
-            if (_defView != IntPtr.Zero)
-                _listView = FindWindowEx(_defView, IntPtr.Zero, "SysListView32", null);
+            var listView = defView == IntPtr.Zero ? IntPtr.Zero : FindWindowEx(defView, IntPtr.Zero, "SysListView32", null);
+            _workerW = workerW;
+            _defView = defView;
+            _listView = listView;
         }
 
         private static bool BelongsToCurrentProcess(IntPtr hwnd)
@@ -498,20 +452,11 @@ namespace Pickets
         [DllImport("user32.dll", SetLastError = true)]
         private static extern IntPtr FindWindowEx(IntPtr hwndParent, IntPtr hwndChildAfter, string lpszClass, string? lpszWindow);
 
-        [DllImport("user32.dll", SetLastError = true)]
-        private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
-
-        [DllImport("user32.dll", SetLastError = true)]
-        private static extern bool PostMessage(IntPtr hWnd, int Msg, IntPtr wParam, IntPtr lParam);
-
         // Timeout (IntPtr lParam overload)
         [DllImport("user32.dll", SetLastError = true, CharSet = CharSet.Auto)]
         private static extern IntPtr SendMessageTimeout(
             IntPtr hWnd, uint Msg, IntPtr wParam, IntPtr lParam,
             uint fuFlags, uint uTimeout, out IntPtr lpdwResult);
-
-        [DllImport("user32.dll")]
-        private static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
 
         [DllImport("user32.dll")]
         private static extern bool IsWindowVisible(IntPtr hWnd);

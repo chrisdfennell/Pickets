@@ -130,7 +130,13 @@ namespace Pickets
         // Anything else: the biggest icon/thumbnail Windows has, plus details.
         private void ShowInfo(FenceItem item)
         {
-            InfoImage.Source = Pickets.Services.ShellThumbnail.GetLarge(item.Path, 256) ?? item.Icon;
+            InfoImage.Source = item.Icon; // until the big one is there
+            Pickets.Services.IconLoader.Shared.Load(this, new[] { item }, i =>
+            {
+                var large = Pickets.Services.ShellThumbnail.GetLarge(i.Path, 256);
+                if (large != null)
+                    Dispatcher.BeginInvoke(() => { if (_items.Count > _index && ReferenceEquals(_items[_index], i)) InfoImage.Source = large; });
+            });
             InfoText.Text = item.Path.StartsWith("shell:", StringComparison.OrdinalIgnoreCase)
                 ? Loc.Get("Preview_PressEnterToOpenIt")
                 : Loc.Get("Preview_NoPreviewForThisKindOf");

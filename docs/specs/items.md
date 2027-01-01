@@ -113,6 +113,10 @@ folder portal (PORTAL) or a system monitor (MON); the lasso across fences on the
 - **ITEM-072** In Pickets' own menu, Move to fence… and Move to new fence show only in ordinary fences, and Remove
   from fence only where ITEM-060 allows.
 - **ITEM-073** Open file location opens the item's folder in Explorer and does nothing for special items. [manual]
+- **ITEM-074** Windows' menu (ITEM-070) is built, shown and carried out on a thread and window of its own, so a menu
+  entry of another program that never answers doesn't hold up the fences. Without a menu after 5 seconds Pickets' own
+  (ITEM-071) shows instead, the late one never does, and until that entry is back Pickets' own menu shows at once. A
+  newer right-click replaces an older one. When the menu closes, the fence has the keyboard again.
 
 ## Rename
 - **ITEM-080** F2 with exactly one tile selected renames that item's real file or folder (with none or several
@@ -168,6 +172,8 @@ folder portal (PORTAL) or a system monitor (MON); the lasso across fences on the
   may not inspect are skipped. [manual]
 - **ITEM-108** Open all's question reads "Open all N items?" and Cancel opens nothing; Close all with nothing
   running says "None of the apps in this fence are running." [manual]
+- **ITEM-109** Opening an item never holds up the fences, also when its target is on a network drive that is
+  away. [manual]
 
 ## Keyboard in a fence
 - **ITEM-110** Right and Left move to the next and previous tile, Down and Up by one row (the number of tiles
@@ -209,8 +215,19 @@ folder portal (PORTAL) or a system monitor (MON); the lasso across fences on the
   target's icon, else the shortcut's own.
 - **ITEM-134** Shortcuts that point at each other still get an icon, and getting it ends.
 - **ITEM-135** Thumbnails keep their transparency and are shown the right way up. [manual]
+- **ITEM-136** All fences together load icons, thumbnails and details on at most three background threads. A fence that
+  asks again drops what was left of its earlier list, the fences take turns, and clicks and keys come before arriving
+  icons.
+- **ITEM-137** An item whose icon takes longer than about 10 seconds is given up until Pickets restarts, and written to
+  the error log; the other icons still load. After three such items no new threads are started for icons.
+- **ITEM-138** Items that leave a fence together (moved to another fence, or their files deleted) take it one redraw
+  and one save, however many there are.
+- **ITEM-139** Getting an icon never loads other programs' icon-overlay plug-ins (the marks cloud drives put on files)
+  into Pickets, for files, folders, shortcuts and web links alike.
 
 ## Shortcuts and system items
+- **ITEM-144** Items whose icons load at the same moment each get their own: while Windows is still fetching one, Pickets asks again
+  for up to 5 seconds rather than show a blank page or nothing.
 - **ITEM-140** Add System Shortcuts in an ordinary fence adds This PC, Control Panel, Network and Recycle Bin as
   tiles, the way a drop does (ITEM-042), and says so.
 - **ITEM-141** In a folder portal, Add System Shortcuts creates "This PC.lnk", "Control Panel.lnk", "Network.lnk",
@@ -228,3 +245,5 @@ folder portal (PORTAL) or a system monitor (MON); the lasso across fences on the
 - **ITEM-151** When an item takes longer than the worker's timeout (waiting included), the caller gets "not done"
   at the timeout, the worker stays stalled for good, later work gets "not done" at once and never runs, and the
   stall is reported once.
+- **ITEM-152** A worker that recovers (the one for Explorer, DESK-018) works again as soon as the stuck item comes back;
+  work whose caller had given up by then never runs.

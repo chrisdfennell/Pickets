@@ -39,21 +39,18 @@ namespace Pickets.Services
                         return ForPath(target!, hops + 1);
 
                     // fall back to associated icon for the .lnk file itself
-                    return GetFileAssocIcon(pathOrShell, large: true) ??
-                           GetFileAssocIcon(pathOrShell, large: false);
+                    return FileIcon(pathOrShell);
                 }
 
                 // Shell CLSID patterns (e.g., "::{GUID}" or "...::{GUID}...")
                 var clsid = TryExtractClsid(pathOrShell);
                 if (!string.IsNullOrEmpty(clsid))
                 {
-                    return GetShellObjectIconFromClsid(clsid!, large: true) ??
-                           GetShellObjectIconFromClsid(clsid!, large: false);
+                    return ShellThumbnail.GetIcon("shell:::" + clsid, IconPx);
                 }
 
                 // Normal files/folders: associated icon
-                return GetFileAssocIcon(pathOrShell, large: true) ??
-                       GetFileAssocIcon(pathOrShell, large: false);
+                return FileIcon(pathOrShell);
             }
             catch { return null; }
         }
@@ -111,54 +108,33 @@ namespace Pickets.Services
             return guid;
         }
 
-        // --- Associated icons / Shell PIDL icons ---
-        private static ImageSource? GetFileAssocIcon(string path, bool large)
+        // --- Associated icons ---
+        // Not SHGetFileInfo for a file that is there: for a shortcut or web link it makes Windows load every
+        // other program's overlay plug-in into Pickets, and one of those waiting for its service holds
+        // up the fences too (issue #48).
+        private static ImageSource? FileIcon(string path) => ShellThumbnail.GetIcon(path, IconPx) ?? TypeIcon(path);
+
+        private static int IconPx => GetSystemMetrics(SM_CXICON);
+
+        // The icon of a file that isn't there (e.g. a broken link's target), by its extension alone.
+        private static ImageSource? TypeIcon(string path)
         {
-            IntPtr hIcon = IntPtr.Zero;
+            var ext = Path.GetExtension(path);
+            if (ext.Equals(".lnk", StringComparison.OrdinalIgnoreCase) || ext.Equals(".url", StringComparison.OrdinalIgnoreCase)) ext = "";
+            SHFILEINFO sfi = new();
+            // Gives nothing when several threads ask for the first time at once, so that counts as "not ready yet".
+            if (ShellThumbnail.WhenReady(() =>
+                {
+                    SHGetFileInfo("file" + ext, FILE_ATTRIBUTE_NORMAL, ref sfi, (uint)Marshal.SizeOf<SHFILEINFO>(), SHGFI.ICON | SHGFI.USEFILEATTRIBUTES);
+                    return sfi.hIcon == IntPtr.Zero ? ShellThumbnail.E_PENDING : 0;
+                }, 1000) != 0) return null;
             try
             {
-                SHFILEINFO sfi = new();
-                var flags = SHGFI.ICON | (large ? SHGFI.LARGEICON : SHGFI.SMALLICON);
-                // If file may not exist (e.g., broken link target), use attributes hint
-                var attr = File.Exists(path) || Directory.Exists(path) ? 0 : FILE_ATTRIBUTE_NORMAL;
-                IntPtr res = SHGetFileInfo(path, attr, ref sfi, (uint)Marshal.SizeOf<SHFILEINFO>(), flags | (attr != 0 ? SHGFI.USEFILEATTRIBUTES : 0));
-                if (res == IntPtr.Zero || sfi.hIcon == IntPtr.Zero) return null;
-                hIcon = sfi.hIcon;
-                var src = Imaging.CreateBitmapSourceFromHIcon(hIcon, System.Windows.Int32Rect.Empty, BitmapSizeOptions.FromEmptyOptions());
+                var src = Imaging.CreateBitmapSourceFromHIcon(sfi.hIcon, System.Windows.Int32Rect.Empty, BitmapSizeOptions.FromEmptyOptions());
                 src.Freeze();
                 return src;
             }
-            finally
-            {
-                if (hIcon != IntPtr.Zero) DestroyIcon(hIcon);
-            }
-        }
-
-        private static ImageSource? GetShellObjectIconFromClsid(string clsid, bool large)
-        {
-            IntPtr pidl = IntPtr.Zero;
-            IntPtr hIcon = IntPtr.Zero;
-            try
-            {
-                uint pdwAttributes = 0;
-                var hr = SHParseDisplayName("shell:::" + clsid, IntPtr.Zero, out pidl, 0, ref pdwAttributes);
-                if (hr != 0 || pidl == IntPtr.Zero) return null;
-
-                SHFILEINFO sfi = new();
-                var flags = SHGFI.ICON | SHGFI.PIDL | (large ? SHGFI.LARGEICON : SHGFI.SMALLICON);
-                IntPtr res = SHGetFileInfo(pidl, 0, ref sfi, (uint)Marshal.SizeOf<SHFILEINFO>(), flags);
-                if (res == IntPtr.Zero || sfi.hIcon == IntPtr.Zero) return null;
-                hIcon = sfi.hIcon;
-
-                var src = Imaging.CreateBitmapSourceFromHIcon(hIcon, System.Windows.Int32Rect.Empty, BitmapSizeOptions.FromEmptyOptions());
-                src.Freeze();
-                return src;
-            }
-            finally
-            {
-                if (hIcon != IntPtr.Zero) DestroyIcon(hIcon);
-                if (pidl != IntPtr.Zero) ILFree(pidl);
-            }
+            finally { DestroyIcon(sfi.hIcon); }
         }
 
         private static ImageSource? ExtractIconFromFile(string iconPath, int index, bool large)
@@ -228,20 +204,15 @@ namespace Pickets.Services
         [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
         private static extern IntPtr SHGetFileInfo(string pszPath, int dwFileAttributes, ref SHFILEINFO psfi, uint cbFileInfo, SHGFI uFlags);
 
-        [DllImport("shell32.dll")]
-        private static extern IntPtr SHGetFileInfo(IntPtr pidl, int dwFileAttributes, ref SHFILEINFO psfi, uint cbFileInfo, SHGFI uFlags);
-
-        [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
-        private static extern int SHParseDisplayName(string pszName, IntPtr pbc, out IntPtr ppidl, uint sfgaoIn, ref uint psfgaoOut);
-
         [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
         private static extern int ExtractIconEx(string lpszFile, int nIconIndex, out IntPtr phiconLarge, out IntPtr phiconSmall, uint nIcons);
 
         [DllImport("user32.dll", SetLastError = true)]
         private static extern bool DestroyIcon(IntPtr hIcon);
 
-        [DllImport("shell32.dll")]
-        private static extern void ILFree(IntPtr pidl);
+        private const int SM_CXICON = 11;
+        [DllImport("user32.dll")]
+        private static extern int GetSystemMetrics(int index);
 
         // COM for IShellLink (minimal)
         [ComImport, Guid("00021401-0000-0000-C000-000000000046")]

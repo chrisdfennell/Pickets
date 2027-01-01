@@ -18,23 +18,42 @@ and keeps fences in the desktop layer, sharp on every monitor.
   Windows' own desktop icons (DESK-010). Items in a folder portal or system monitor never start it.
 - **DESK-005** Until the takeover, a file that appears on the desktop goes into no fence.
 - **DESK-006** Settings → Start over → "Delete all fences…" (after OK) gives the desktop back: every fence and
-  portal goes, `DesktopTakenOver` is saved false and Windows' own desktop icons are shown again; nothing is taken
-  over until items are put in a fence again.
+  portal goes, `DesktopTakenOver` is saved false and the icons Pickets hid are shown again; nothing is taken over
+  until items are put in a fence again.
 
 ## Windows' own desktop icons
-- **DESK-010** While Pickets has taken over, Windows' own desktop icons are hidden (Explorer's View → Show desktop
-  icons turned off), at start and at the takeover, and everything shows in fences instead. [manual]
-- **DESK-011** Quitting Pickets brings Windows' own desktop icons back, but only while Pickets has taken over the
-  desktop, and only when Explorer's `HideIcons` setting says they're hidden: someone who keeps Windows' desktop icons
-  off and whose fences hold no desktop items keeps them off. [manual]
-- **DESK-012** The icons also come back when Pickets ends through an unhandled error or `Environment.Exit` (a
-  killed process can't, which is what `--restore-icons` is for). A copy that only hands over to the running one, or
-  that runs `--restore-icons`, never restores them on its own exit. [manual]
+- **DESK-010** While Pickets has taken over, Windows' own desktop icons are hidden, at start and at the takeover, and
+  everything shows in fences instead. Pickets hides only the window the icons are in and never turns Explorer's own
+  View → Show desktop icons (`HideIcons`) off, so Explorer shows the icons again by itself at the next sign-in or when
+  it restarts, whatever became of Pickets: closed, killed, crashed, the power gone, its folder deleted.
+- **DESK-011** Quitting Pickets shows the icons it hid again, also when Explorer's `HideIcons` was turned on while
+  Pickets hid them. Icons that were already off in Explorer before Pickets hid any (DESK-015) stay off.
+- **DESK-012** The icons also come back when Pickets ends through an unhandled error or `Environment.Exit`. After
+  Pickets is killed they come back with the next quit of Pickets, with `--restore-icons`, or at the latest at the next
+  sign-in (DESK-010). A copy that only hands over to the running one, or that runs `--restore-icons`, never restores
+  them on its own exit. [manual]
 - **DESK-013** The Home page's "Show desktop icons" button and the tray menu's "Toggle Desktop Icons" show or hide
   Windows' own desktop icons behind the fences. [manual]
+- **DESK-014** config.json notes who hid the icons in `Options.DesktopIconsHidden`: true is saved before Pickets hides
+  them, false once quitting (or Delete all fences) has shown them again; false too when they were already off in
+  Explorer.
+- **DESK-015** Icons that are off in Explorer (`HideIcons` = 1) when Pickets starts or takes over are left alone, and
+  so is the setting, when the note is false or Pickets takes over only now. When the note is true, or there is none and
+  the desktop was already taken over (a version up to 1.19.1 was killed), Explorer first gets its icons back
+  (DESK-027); then Pickets hides them its own way.
+- **DESK-016** When Explorer makes a new icon window (it restarted, or Pickets started first at sign-in), Pickets hides
+  that one too, within 2 seconds, and again if Explorer shows it within its first 10 seconds. Icons brought back later
+  in the same window (with Explorer's own menu) stay.
+- **DESK-017** When Pickets' windows haven't responded for 30 seconds, the icons are shown, so a frozen Pickets never
+  keeps the desktop empty; they are hidden again once it responds. Time the PC slept doesn't count.
+- **DESK-018** Everything Pickets asks Explorer (hiding and showing icons, whether a press is on an icon, whether a
+  fullscreen app is in front) runs on one background thread. The fences never wait for the answer: without one after 5
+  seconds it counts as not done, nothing more is asked until Explorer is back, and then it works again. Starting waits
+  at most 1.5 seconds for it and quitting at most 3.
 
 ## Restoring the icons after a crash
-- **DESK-020** `Pickets.exe --restore-icons` (or `/restore-icons`, in any upper or lower case) only tries to bring
+- **DESK-020** `Pickets.exe --restore-icons` (or `/restore-icons`, or `--show-icons` or `/show-icons`, in any upper or
+  lower case) only tries to bring
   the desktop icons back, says how it went in a box titled "Pickets" and quits: no fences, no welcome, no
   config.json written. When it couldn't, it says "Pickets couldn't bring your desktop icons back by itself." and
   "Right-click an empty spot on the desktop and choose View → Show desktop icons." as a warning.
@@ -51,6 +70,11 @@ and keeps fences in the desktop layer, sharp on every monitor.
   back and add the result (DESK-020), as a warning, and quit without starting fences.
 - **DESK-025** The installer's Start menu has a "Pickets - Restore desktop icons" shortcut that starts the installed
   Pickets.exe with `--restore-icons` (see updates.md for the installers).
+- **DESK-026** `--restore-icons` works without config.json and whatever is in it, and a second run changes nothing.
+- **DESK-027** To give Explorer its icons back, Pickets sends Explorer's own "Show desktop icons" command, only while
+  the icons are really hidden and at most twice (when only their window was hidden, the first turns Explorer's setting
+  off and the second on), and doesn't send it to an Explorer that isn't answering. At the end the icons show and
+  `HideIcons` isn't 1; anything else counts as not brought back.
 
 ## Which items are on the desktop
 - **DESK-030** The desktop's items are the files and folders directly in the user's Desktop folder and the Public

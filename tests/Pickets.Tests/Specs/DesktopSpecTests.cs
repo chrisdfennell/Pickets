@@ -331,9 +331,11 @@ namespace Pickets.Tests.Specs
             var (iconsVisible, underCursor, emptyAt, post, handBack) = (DesktopRightDragFenceSelector.IconsVisible,
                 DesktopRightDragFenceSelector.DesktopUnderCursor, DesktopRightDragFenceSelector.EmptyDesktopAt,
                 DesktopRightDragFenceSelector.Post, DesktopRightDragFenceSelector.HandBack);
+            var askExplorer = DesktopRightDragFenceSelector.AskExplorer;
             var data = System.Runtime.InteropServices.Marshal.AllocHGlobal(64);
             try
             {
+                DesktopRightDragFenceSelector.AskExplorer = (ask, then) => then(ask()); // answers at once
                 System.Runtime.InteropServices.Marshal.Copy(new byte[64], 0, data, 64); // at (0, 0), not one of Pickets' own clicks
                 const int WM_MOUSEMOVE = 0x200, WM_RBUTTONDOWN = 0x204, WM_RBUTTONUP = 0x205;
                 bool visible = true, onEmpty = false;
@@ -361,6 +363,19 @@ namespace Pickets.Tests.Specs
                 Assert.Equal(new IntPtr(1), t.MouseHookProc(0, new IntPtr(WM_RBUTTONDOWN), data));
                 posted.ForEach(a => a());
                 Assert.True(handBacks == 1 && t._rightDownOnDesktop, "DESK-077 on empty desktop the box works as with the icons hidden");
+
+                // Explorer answers only after the button was released: the release has dealt with it.
+                posted.Clear(); onEmpty = false;
+                var waiting = new List<Action>();
+                DesktopRightDragFenceSelector.AskExplorer = (ask, then) => waiting.Add(() => then(ask()));
+                var v = new DesktopRightDragFenceSelector(_ => { }, _ => { }, _ => { });
+                v.MouseHookProc(0, new IntPtr(WM_RBUTTONDOWN), data);
+                posted.ForEach(a => a());
+                Assert.True(waiting.Count == 1 && v._rightDownOnDesktop, "DESK-018 the press goes on while Explorer is asked");
+                v._rightDownOnDesktop = false; // released
+                waiting.ForEach(a => a());
+                Assert.True(handBacks == 1, "DESK-077 a late answer never presses the button again");
+                DesktopRightDragFenceSelector.AskExplorer = (ask, then) => then(ask());
 
                 // Icons hidden: taken, nothing to check (DESK-070).
                 posted.Clear(); visible = false;
@@ -391,6 +406,7 @@ namespace Pickets.Tests.Specs
                 DesktopRightDragFenceSelector.EmptyDesktopAt = emptyAt;
                 DesktopRightDragFenceSelector.Post = post;
                 DesktopRightDragFenceSelector.HandBack = handBack;
+                DesktopRightDragFenceSelector.AskExplorer = askExplorer;
             }
         }
 

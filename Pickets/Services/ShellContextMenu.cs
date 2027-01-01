@@ -4,14 +4,15 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Windows.Interop;
 
 namespace Pickets.Services
 {
     /// <summary>
     /// Shows Windows' own right-click menu (Open with, Send to, Properties, menu entries other
-    /// apps add…) for files, with a few Pickets items added at the top. The owner window
-    /// must forward menu messages to <see cref="HandleMenuMessage"/> while it's open so
-    /// submenus such as "Open with" and "Send to" fill in.
+    /// apps add…) for files, with a few Pickets items added at the top. Other programs' plug-ins
+    /// fill it in and run its entries, so all of that happens on a <see cref="MenuThread"/> and in a
+    /// window of its own, never in the fences.
     /// </summary>
     internal static class ShellContextMenu
     {
@@ -37,15 +38,51 @@ namespace Pickets.Services
         }
 
         private const uint FirstShellId = 1, LastShellId = 0x7FFF, FirstExtraId = 0x8000;
-        private static IContextMenu2? _active2;
+        private static IContextMenu2? _active2; // menu thread only, like the window
         private static IContextMenu3? _active3;
+        private static HwndSource? _window;
+        private static IntPtr _windowHandle; // any thread
 
-        /// <summary>Returns false if the menu couldn't be built (caller shows its own menu).
-        /// <paramref name="onRename"/> runs when the user picks Rename, since there's no
-        /// Explorer view here to do an in-place rename.</summary>
-        public static bool Show(IntPtr owner, IReadOnlyList<string> paths, IReadOnlyList<Extra> extras, Action onRename)
+        private static readonly MenuThread Thread = CreateThread();
+
+        private static MenuThread CreateThread()
+        {
+            // OLE: Cut and Copy put the files on the clipboard from here.
+            var thread = new MenuThread(TimeSpan.FromSeconds(5), () => OleInitialize(IntPtr.Zero));
+            thread.GaveUp += () => (System.Windows.Application.Current as App)?.SafeLog("Shell context menu",
+                new TimeoutException("Windows' menu wasn't ready within 5 seconds. Another program's menu entry may be waiting for that program."));
+            return thread;
+        }
+
+        /// <summary>Called on the UI thread, which it never holds up. Returns false if the menu couldn't be
+        /// built or not in time (caller shows its own menu). <paramref name="onRename"/> runs when the user
+        /// picks Rename, since there's no Explorer view here to do an in-place rename; it and the extras run
+        /// on the UI thread. <paramref name="fence"/> gets the keyboard back when the menu closes.</summary>
+        public static async System.Threading.Tasks.Task<bool> Show(IntPtr fence, IReadOnlyList<string> paths, IReadOnlyList<Extra> extras, Action onRename)
         {
             if (paths.Count == 0) return false;
+            if (_windowHandle != IntPtr.Zero) PostMessage(_windowHandle, WM_CANCELMODE, IntPtr.Zero, IntPtr.Zero); // close the last one
+            GetCursorPos(out var pt);
+            bool shift = (GetKeyState(VK_SHIFT) & 0x8000) != 0;
+            var ui = System.Windows.Threading.Dispatcher.CurrentDispatcher;
+            void OnUi(Action action) => ui.BeginInvoke(action);
+            return await Thread.Show(ready => ShowHere(fence, paths, extras, () => OnUi(onRename), OnUi, pt, shift, ready)) != MenuThread.Outcome.NotShown;
+        }
+
+        // On the menu thread.
+        private static void ShowHere(IntPtr fence, IReadOnlyList<string> paths, IReadOnlyList<Extra> extras, Action onRename,
+                                     Action<Action> onUi, POINT pt, bool shift, Func<bool> ready)
+        {
+            if (_window == null)
+            {
+                _window = new HwndSource(new HwndSourceParameters("Pickets menu", 0, 0)
+                { WindowStyle = WS_POPUP, ExtendedWindowStyle = WS_EX_TOOLWINDOW });
+                _window.AddHook(HandleMenuMessage);
+                _windowHandle = _window.Handle;
+            }
+            IntPtr owner = _window.Handle;
+            // What a menu entry opens (Properties) shows up near its owner.
+            SetWindowPos(owner, IntPtr.Zero, pt.X, pt.Y, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
 
             // GetUIObjectOf needs items from a single folder; use the ones next to the first.
             var parentDir = Path.GetDirectoryName(paths[0]);
@@ -59,17 +96,17 @@ namespace Pickets.Services
             {
                 foreach (var p in items)
                 {
-                    if (SHParseDisplayName(p, IntPtr.Zero, out var pidl, 0, out _) != 0 || pidl == IntPtr.Zero) return false;
+                    if (SHParseDisplayName(p, IntPtr.Zero, out var pidl, 0, out _) != 0 || pidl == IntPtr.Zero) return;
                     pidls.Add(pidl);
                 }
 
                 var iidFolder = typeof(IShellFolder).GUID;
-                if (SHBindToParent(pidls[0], ref iidFolder, out var folderObj, out _) != 0) return false;
+                if (SHBindToParent(pidls[0], ref iidFolder, out var folderObj, out _) != 0) return;
                 parent = (IShellFolder)folderObj;
 
                 var children = pidls.Select(ILFindLastID).ToArray();
                 var iidMenu = typeof(IContextMenu).GUID;
-                if (parent.GetUIObjectOf(owner, (uint)children.Length, children, ref iidMenu, IntPtr.Zero, out menuPtr) != 0) return false;
+                if (parent.GetUIObjectOf(owner, (uint)children.Length, children, ref iidMenu, IntPtr.Zero, out menuPtr) != 0) return;
                 cm = (IContextMenu)Marshal.GetObjectForIUnknown(menuPtr);
 
                 hmenu = CreatePopupMenu();
@@ -79,32 +116,33 @@ namespace Pickets.Services
                 if (extras.Count > 0) InsertMenu(hmenu, pos++, MF_BYPOSITION | MF_SEPARATOR, UIntPtr.Zero, null);
 
                 uint flags = CMF_NORMAL | CMF_CANRENAME;
-                if ((GetKeyState(VK_SHIFT) & 0x8000) != 0) flags |= CMF_EXTENDEDVERBS;
+                if (shift) flags |= CMF_EXTENDEDVERBS;
                 cm.QueryContextMenu(hmenu, pos, FirstShellId, LastShellId, flags);
 
                 _active2 = cm as IContextMenu2;
                 _active3 = cm as IContextMenu3;
 
-                GetCursorPos(out var pt);
-                SetForegroundWindow(owner);
+                if (!ready()) return;
+                SetForegroundWindow(owner); // or a click elsewhere wouldn't close the menu
                 MatchMenuTheme();
                 uint cmd = TrackPopupMenuEx(hmenu, TPM_RETURNCMD | TPM_RIGHTBUTTON, pt.X, pt.Y, owner, IntPtr.Zero);
                 _active2 = null;
                 _active3 = null;
-                if (cmd == 0) return true; // dismissed
+                if (GetForegroundWindow() == owner) SetForegroundWindow(fence);
+                if (cmd == 0) return; // dismissed
 
                 if (cmd >= FirstExtraId)
                 {
                     int i = (int)(cmd - FirstExtraId);
-                    if (i < extras.Count) extras[i].OnClick();
-                    return true;
+                    if (i < extras.Count) onUi(extras[i].OnClick);
+                    return;
                 }
 
                 uint offset = cmd - FirstShellId;
                 if (string.Equals(Verb(cm, offset), "rename", StringComparison.OrdinalIgnoreCase))
                 {
                     onRename();
-                    return true;
+                    return;
                 }
 
                 var info = new CMINVOKECOMMANDINFOEX
@@ -118,12 +156,6 @@ namespace Pickets.Services
                     ptInvoke = pt
                 };
                 cm.InvokeCommand(ref info);
-                return true;
-            }
-            catch (Exception ex)
-            {
-                (System.Windows.Application.Current as App)?.SafeLog("Shell context menu", ex);
-                return false;
             }
             finally
             {
@@ -137,19 +169,18 @@ namespace Pickets.Services
             }
         }
 
-        /// <summary>Forward owner-window messages while the menu is open (fills "Send to",
-        /// "Open with" and other owner-drawn submenus). Returns true if handled.</summary>
-        public static bool HandleMenuMessage(int msg, IntPtr wParam, IntPtr lParam, out IntPtr result)
+        // Fills "Send to", "Open with" and other owner-drawn submenus while the menu is open.
+        private static IntPtr HandleMenuMessage(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
         {
-            result = IntPtr.Zero;
-            if (msg != WM_INITMENUPOPUP && msg != WM_DRAWITEM && msg != WM_MEASUREITEM && msg != WM_MENUCHAR) return false;
+            IntPtr result = IntPtr.Zero;
+            if (msg != WM_INITMENUPOPUP && msg != WM_DRAWITEM && msg != WM_MEASUREITEM && msg != WM_MENUCHAR) return result;
             try
             {
-                if (_active3 != null) return _active3.HandleMenuMsg2((uint)msg, wParam, lParam, out result) == 0;
-                if (_active2 != null) return _active2.HandleMenuMsg((uint)msg, wParam, lParam) == 0;
+                if (_active3 != null) handled = _active3.HandleMenuMsg2((uint)msg, wParam, lParam, out result) == 0;
+                else if (_active2 != null) handled = _active2.HandleMenuMsg((uint)msg, wParam, lParam) == 0;
             }
             catch { /* ignore */ }
-            return false;
+            return result;
         }
 
         private static string? Verb(IContextMenu cm, uint offset)
@@ -169,7 +200,8 @@ namespace Pickets.Services
         private const uint GCS_VERBW = 0x4;
         private const int CMIC_MASK_UNICODE = 0x4000, CMIC_MASK_PTINVOKE = 0x20000000, SW_SHOWNORMAL = 1;
         private const int WM_INITMENUPOPUP = 0x0117, WM_DRAWITEM = 0x002B, WM_MEASUREITEM = 0x002C, WM_MENUCHAR = 0x0120;
-        private const int VK_SHIFT = 0x10;
+        private const int VK_SHIFT = 0x10, WM_CANCELMODE = 0x001F, WS_POPUP = unchecked((int)0x80000000), WS_EX_TOOLWINDOW = 0x80;
+        private const uint SWP_NOSIZE = 0x1, SWP_NOZORDER = 0x4, SWP_NOACTIVATE = 0x10;
 
         [StructLayout(LayoutKind.Sequential)]
         private struct POINT { public int X, Y; }
@@ -253,6 +285,10 @@ namespace Pickets.Services
         private static extern uint TrackPopupMenuEx(IntPtr hmenu, uint flags, int x, int y, IntPtr hwnd, IntPtr lptpm);
         [DllImport("user32.dll")] private static extern bool GetCursorPos(out POINT pt);
         [DllImport("user32.dll")] private static extern bool SetForegroundWindow(IntPtr hWnd);
+        [DllImport("user32.dll")] private static extern IntPtr GetForegroundWindow();
         [DllImport("user32.dll")] private static extern short GetKeyState(int vKey);
+        [DllImport("user32.dll")] private static extern bool PostMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
+        [DllImport("user32.dll")] private static extern bool SetWindowPos(IntPtr hWnd, IntPtr after, int x, int y, int cx, int cy, uint flags);
+        [DllImport("ole32.dll")] private static extern int OleInitialize(IntPtr reserved);
     }
 }

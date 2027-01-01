@@ -58,6 +58,7 @@ namespace Pickets.Services
         // The icon check (asks Explorer, so never in the hook), how it's queued on the UI thread, and the
         // replayed press that gives a press on an icon back to Explorer (DESK-077).
         internal static Func<int, int, bool> EmptyDesktopAt = DesktopHelper.IsEmptyDesktopAt;
+        internal static Action<Func<bool>, Action<bool>> AskExplorer = DesktopHelper.AskExplorer; // never on the UI thread (DESK-018)
         internal static Action<Action> Post = a => System.Windows.Application.Current?.Dispatcher.BeginInvoke(a);
         internal static Action HandBack = ReplayRightDown;
 
@@ -76,8 +77,9 @@ namespace Pickets.Services
             return bigEnough;
         }
 
-        // The current press still waits for its icon check (Windows' icons showing).
+        // The current press still waits for its icon check (Windows' icons showing), and which press it is.
         private bool _iconCheckPending;
+        private int _press;
 
         /// <summary>
         /// Runs on the UI thread just after a press taken while Windows' icons show: on an icon (or when Explorer
@@ -86,12 +88,19 @@ namespace Pickets.Services
         internal void ResolvePress()
         {
             if (!_iconCheckPending || !_rightDownOnDesktop) return;
-            _iconCheckPending = false;
-            if (EmptyDesktopAt(_ptStartPx.X, _ptStartPx.Y)) return; // empty desktop: Pickets' box
-            _rightDownOnDesktop = false;
-            _dragging = false;
-            if (_overlay is not null) { try { _overlay.Close(); } catch { } _overlay = null; }
-            HandBack();
+            int press = _press;
+            var start = _ptStartPx;
+            AskExplorer(() => EmptyDesktopAt(start.X, start.Y), empty =>
+            {
+                // Released (or another press) before the answer: the release sorts it out itself.
+                if (press != _press || !_iconCheckPending || !_rightDownOnDesktop) return;
+                _iconCheckPending = false;
+                if (empty) return; // empty desktop: Pickets' box
+                _rightDownOnDesktop = false;
+                _dragging = false;
+                if (_overlay is not null) { try { _overlay.Close(); } catch { } _overlay = null; }
+                HandBack();
+            });
         }
 
         // Tag for right-clicks we synthesize ourselves, so the hook lets them through.
@@ -157,6 +166,7 @@ namespace Pickets.Services
                             _dragging = false;
                             _ptStartPx = data.pt;
                             _ptLastPx = data.pt;
+                            _press++;
                             _iconCheckPending = IconsVisible();
                             if (_iconCheckPending) Post(ResolvePress);
                             return (IntPtr)1;
@@ -193,8 +203,16 @@ namespace Pickets.Services
                                 var rectDip = ScreenToDipRect(RectFromPointsPx(_ptStartPx, data.pt));
                                 bool valid = rectDip.Width >= 16 && rectDip.Height >= 16;
                                 var (start, end) = (_ptStartPx, data.pt);
-                                FinishSelectionAndAsk(rectDip, () => ShowsMenu(valid, checkStart,
-                                    () => EmptyDesktopAt(start.X, start.Y), () => HandBackDrag(start, end)));
+                                void Finish(bool startedOnEmpty)
+                                {
+                                    if (ShowsMenu(valid, checkStart, () => startedOnEmpty, () => HandBackDrag(start, end)))
+                                        OpenMenu(rectDip);
+                                }
+                                FinishSelection(() =>
+                                {
+                                    if (checkStart) AskExplorer(() => EmptyDesktopAt(start.X, start.Y), Finish);
+                                    else Finish(true);
+                                });
                             }
                             else
                             {
@@ -280,7 +298,7 @@ namespace Pickets.Services
         }
 
         // ---------- Selection complete / menu ----------
-        private void FinishSelectionAndAsk(Rect rectDip, Func<bool> showMenu)
+        private void FinishSelection(Action then)
         {
             System.Windows.Application.Current!.Dispatcher.BeginInvoke(
                 new Action(() =>
@@ -294,66 +312,69 @@ namespace Pickets.Services
                         _overlay = null;
                     }
 
-                    if (!showMenu()) return; // on the UI thread: may ask Explorer (DESK-077)
-
-                    // A tiny, activated owner window so the menu reliably receives the click —
-                    // Explorer (not us) was the foreground app during the drag, and a bare
-                    // ContextMenu popup with no active owner won't capture the mouse.
-                    var owner = new Window
-                    {
-                        WindowStyle = WindowStyle.None,
-                        ResizeMode = ResizeMode.NoResize,
-                        AllowsTransparency = true,
-                        Background = System.Windows.Media.Brushes.Transparent,
-                        ShowInTaskbar = false,
-                        Width = 1,
-                        Height = 1,
-                        Left = rectDip.Right,
-                        Top = rectDip.Bottom,
-                        Topmost = true
-                    };
-                    owner.Show();
-                    owner.Activate();
-
-                    var cm = new System.Windows.Controls.ContextMenu
-                    {
-                        Placement = System.Windows.Controls.Primitives.PlacementMode.MousePoint,
-                        StaysOpen = false,
-                        PlacementTarget = owner
-                    };
-                    if (System.Windows.Application.Current?.TryFindResource("DarkContextMenuStyle") is Style dark)
-                        cm.Style = dark;
-
-                    // Run the choice only after the menu and its owner window are gone: a dialog
-                    // opened from the click (the portal's folder picker) would otherwise belong to
-                    // the owner window and close with it.
-                    Action<Rect>? chosen = null;
-                    var miCreate = new System.Windows.Controls.MenuItem { Header = Loc.Get("Desktop_CreateFenceHere") };
-                    miCreate.Click += (_, __) => chosen = _onConfirm;
-
-                    var miPortal = new System.Windows.Controls.MenuItem { Header = Loc.Get("Desktop_CreateFolderPortalHere") };
-                    miPortal.Click += (_, __) => chosen = _onPortal;
-
-                    var miMonitor = new System.Windows.Controls.MenuItem { Header = Loc.Get("Desktop_CreateSystemMonitorHere") };
-                    miMonitor.Click += (_, __) => chosen = _onMonitor;
-
-                    var miCancel = new System.Windows.Controls.MenuItem { Header = Loc.Get("Dialog_Cancel") };
-
-                    cm.Items.Add(miCreate);
-                    cm.Items.Add(miPortal);
-                    cm.Items.Add(miMonitor);
-                    cm.Items.Add(new System.Windows.Controls.Separator());
-                    cm.Items.Add(miCancel);
-
-                    cm.Closed += (_, __) =>
-                    {
-                        try { owner.Close(); } catch { }
-                        if (chosen is { } action)
-                            System.Windows.Application.Current!.Dispatcher.BeginInvoke(() => action(rectDip));
-                    };
-                    cm.IsOpen = true;
+                    then();
                 }),
                 System.Windows.Threading.DispatcherPriority.Background);
+        }
+
+        private void OpenMenu(Rect rectDip)
+        {
+            // A tiny, activated owner window so the menu reliably receives the click —
+            // Explorer (not us) was the foreground app during the drag, and a bare
+            // ContextMenu popup with no active owner won't capture the mouse.
+            var owner = new Window
+            {
+                WindowStyle = WindowStyle.None,
+                ResizeMode = ResizeMode.NoResize,
+                AllowsTransparency = true,
+                Background = System.Windows.Media.Brushes.Transparent,
+                ShowInTaskbar = false,
+                Width = 1,
+                Height = 1,
+                Left = rectDip.Right,
+                Top = rectDip.Bottom,
+                Topmost = true
+            };
+            owner.Show();
+            owner.Activate();
+
+            var cm = new System.Windows.Controls.ContextMenu
+            {
+                Placement = System.Windows.Controls.Primitives.PlacementMode.MousePoint,
+                StaysOpen = false,
+                PlacementTarget = owner
+            };
+            if (System.Windows.Application.Current?.TryFindResource("DarkContextMenuStyle") is Style dark)
+                cm.Style = dark;
+
+            // Run the choice only after the menu and its owner window are gone: a dialog
+            // opened from the click (the portal's folder picker) would otherwise belong to
+            // the owner window and close with it.
+            Action<Rect>? chosen = null;
+            var miCreate = new System.Windows.Controls.MenuItem { Header = Loc.Get("Desktop_CreateFenceHere") };
+            miCreate.Click += (_, __) => chosen = _onConfirm;
+
+            var miPortal = new System.Windows.Controls.MenuItem { Header = Loc.Get("Desktop_CreateFolderPortalHere") };
+            miPortal.Click += (_, __) => chosen = _onPortal;
+
+            var miMonitor = new System.Windows.Controls.MenuItem { Header = Loc.Get("Desktop_CreateSystemMonitorHere") };
+            miMonitor.Click += (_, __) => chosen = _onMonitor;
+
+            var miCancel = new System.Windows.Controls.MenuItem { Header = Loc.Get("Dialog_Cancel") };
+
+            cm.Items.Add(miCreate);
+            cm.Items.Add(miPortal);
+            cm.Items.Add(miMonitor);
+            cm.Items.Add(new System.Windows.Controls.Separator());
+            cm.Items.Add(miCancel);
+
+            cm.Closed += (_, __) =>
+            {
+                try { owner.Close(); } catch { }
+                if (chosen is { } action)
+                    System.Windows.Application.Current!.Dispatcher.BeginInvoke(() => action(rectDip));
+            };
+            cm.IsOpen = true;
         }
 
         // ---------- Helpers ----------

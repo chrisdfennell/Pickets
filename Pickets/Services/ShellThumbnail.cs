@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Runtime.InteropServices;
+using System.Threading;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -30,7 +31,14 @@ namespace Pickets.Services
         /// (used by Quick Look for files it can't preview).</summary>
         public static ImageSource? GetLarge(string path, int sizePx) => GetImage(path, sizePx, thumbnailOnly: false);
 
-        private static ImageSource? GetImage(string path, int sizePx, bool thumbnailOnly)
+        /// <summary>The item's icon. Unlike SHGetFileInfo this never loads other programs' overlay
+        /// plug-ins (the little marks cloud drives add) into Pickets: see issue #48.</summary>
+        public static ImageSource? GetIcon(string path, int sizePx) => GetImage(path, sizePx, SIIGBF_ICONONLY);
+
+        private static ImageSource? GetImage(string path, int sizePx, bool thumbnailOnly) =>
+            GetImage(path, sizePx, SIIGBF_BIGGERSIZEOK | (thumbnailOnly ? SIIGBF_THUMBNAILONLY : 0));
+
+        private static ImageSource? GetImage(string path, int sizePx, int kind)
         {
             IntPtr hbmp = IntPtr.Zero;
             try
@@ -41,8 +49,7 @@ namespace Pickets.Services
                 try
                 {
                     var size = new SIZE { cx = sizePx, cy = sizePx };
-                    int flags = SIIGBF_BIGGERSIZEOK | (thumbnailOnly ? SIIGBF_THUMBNAILONLY : 0);
-                    if (factory.GetImage(size, flags, out hbmp) != 0 || hbmp == IntPtr.Zero)
+                    if (WhenReady(() => factory.GetImage(size, kind, out hbmp), PatienceMs) != 0 || hbmp == IntPtr.Zero)
                         return null;
                 }
                 finally { Marshal.ReleaseComObject(factory); }
@@ -51,6 +58,18 @@ namespace Pickets.Services
             }
             catch { return null; }
             finally { if (hbmp != IntPtr.Zero) DeleteObject(hbmp); }
+        }
+
+        // Right after the start several icon threads ask at once, and Windows answers "not ready yet"
+        // while another thread is fetching the same kind of icon.
+        internal const int E_PENDING = unchecked((int)0x8000000A), PatienceMs = 5000;
+
+        internal static int WhenReady(Func<int> ask, int patienceMs)
+        {
+            var end = Environment.TickCount64 + patienceMs;
+            int answer;
+            while ((answer = ask()) == E_PENDING && Environment.TickCount64 < end) Thread.Sleep(20);
+            return answer;
         }
 
         // Copies the 32-bit DIB section (premultiplied BGRA) so transparency survives, which
@@ -78,7 +97,7 @@ namespace Pickets.Services
             return bmp;
         }
 
-        private const int SIIGBF_BIGGERSIZEOK = 0x1, SIIGBF_THUMBNAILONLY = 0x8;
+        private const int SIIGBF_BIGGERSIZEOK = 0x1, SIIGBF_ICONONLY = 0x4, SIIGBF_THUMBNAILONLY = 0x8;
 
         [StructLayout(LayoutKind.Sequential)]
         private struct SIZE { public int cx, cy; }

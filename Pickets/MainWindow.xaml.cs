@@ -93,11 +93,17 @@ namespace Pickets
             // Once Pickets has taken over (Services/DesktopTakeover): sweep any desktop items not
             // yet owned into the catch-all "Desktop" fence, then hide the real desktop icons —
             // everything is rendered inside fences. Until then the desktop is left alone.
+            DesktopHelper.StartIcons(_config.Options.DesktopIconsHidden, hidden =>
+            {
+                _config.Options.DesktopIconsHidden = hidden;
+                SaveConfig();
+            });
             if (TakenOver)
             {
                 BuildCatchAll();
-                DesktopHelper.SetDesktopIconsVisible(false);
+                DesktopHelper.HideDesktopIcons(firstTime: false);
             }
+            else if (_config.Options.DesktopIconsHidden == true) DesktopHelper.GiveDesktopIconsBack(); // killed before it could
             StartDesktopWatcher();
 
             // Tray + minimize-to-tray behavior
@@ -868,7 +874,7 @@ namespace Pickets
             TakenOver = true;
             BuildCatchAll();
             SaveConfig(); // BuildCatchAll only saves when it placed something
-            DesktopHelper.SetDesktopIconsVisible(false);
+            DesktopHelper.HideDesktopIcons(firstTime: true);
             ApplyDoubleClickSetting(); // the icon toggle only works once taken over
         }
 
@@ -897,9 +903,8 @@ namespace Pickets
         // them from any other fence that held them, and persist.
         private void AssignItemsToFence(FenceWindow target, IReadOnlyList<string> paths)
         {
-            foreach (var path in paths)
-                foreach (var w in RealFences)
-                    if (w != target) w.RemoveItemPath(path);
+            foreach (var w in RealFences)
+                if (w != target) w.RemoveItemPaths(paths);
 
             target.AddItems(paths);
             SaveConfig();
@@ -981,7 +986,7 @@ namespace Pickets
             var gone = RealFences.SelectMany(w => w.OwnedItemPaths)
                 .Where(p => !p.StartsWith("shell:", StringComparison.OrdinalIgnoreCase) && !File.Exists(p) && !Directory.Exists(p))
                 .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
-            foreach (var p in gone) OnDesktopFileRemoved(p);
+            OnDesktopFilesRemoved(gone);
             if (TakenOver) BuildCatchAll();
         }
 
@@ -1038,6 +1043,7 @@ namespace Pickets
         private void SettlePendingRenames()
         {
             bool changed = false;
+            var gone = new List<string>();
             foreach (var (oldPath, newPath) in _pendingRenames.ToList())
             {
                 switch (SettleRename(oldPath, newPath))
@@ -1047,10 +1053,11 @@ namespace Pickets
                         foreach (var w in RealFences)
                             if (w.ReplaceItemPath(oldPath, newPath)) { changed = true; break; }
                         break;
-                    default: OnDesktopFileRemoved(oldPath); break;
+                    default: gone.Add(oldPath); break;
                 }
             }
             _pendingRenames.Clear();
+            OnDesktopFilesRemoved(gone);
             if (changed) SaveConfig();
         }
 
@@ -1089,20 +1096,21 @@ namespace Pickets
                 {
                     _removalTimer.Stop();
                     SettlePendingRenames();
-                    foreach (var p in _pendingRemovals.ToList())
-                        if (!File.Exists(p) && !Directory.Exists(p)) OnDesktopFileRemoved(p);
+                    var gone = _pendingRemovals.Where(p => !File.Exists(p) && !Directory.Exists(p)).ToList();
                     _pendingRemovals.Clear();
+                    OnDesktopFilesRemoved(gone);
                 };
             }
             _removalTimer.Stop();
             _removalTimer.Start();
         }
 
-        private void OnDesktopFileRemoved(string path)
+        private void OnDesktopFilesRemoved(IReadOnlyCollection<string> paths)
         {
+            if (paths.Count == 0) return;
             bool changed = false;
             foreach (var w in RealFences)
-                if (w.RemoveItemPath(path)) changed = true;
+                if (w.RemoveItemPaths(paths)) changed = true;
             if (changed) SaveConfig();
         }
 
@@ -1262,7 +1270,7 @@ namespace Pickets
 
         private void ToggleDesktopIcons_Click(object? sender, RoutedEventArgs? e)
         {
-            DesktopHelper.ToggleDesktopIconsRobust();
+            DesktopHelper.ToggleDesktopIcons();
         }
 
         // The tray's Show All does what Home's Show all fences does: fences closed with ✕ stay
@@ -1351,7 +1359,7 @@ namespace Pickets
                 _peeked = false;
 
                 TakenOver = false;
-                DesktopHelper.SetDesktopIconsVisible(true);
+                DesktopHelper.GiveDesktopIconsBack();
                 SaveConfig();
                 ApplyDoubleClickSetting();
             });
@@ -1493,7 +1501,7 @@ namespace Pickets
         {
             if (_config.Options.DoubleClickPeekFences) TogglePeek();
             if (DesktopTakeover.DoubleClickTogglesIcons(_config.Options.DoubleClickDesktopToToggleIcons, TakenOver))
-                DesktopHelper.ToggleDesktopIconsRobust();
+                DesktopHelper.ToggleDesktopIcons();
         }
 
         // Shared by the double-click peek, Ctrl+Alt+H and the Show/Hide All menu items, so
@@ -1523,7 +1531,12 @@ namespace Pickets
 
             // QoL: always restore the real desktop icons on exit so users aren’t “stuck hidden”.
             // Synchronous (no DispatcherTimer) because we Shutdown() moments later.
-            try { DesktopHelper.RestoreDesktopIconsOnExit(); } catch { }
+            try
+            {
+                if (DesktopHelper.RestoreDesktopIconsOnExit() && _config.Options.DesktopIconsHidden == true)
+                    _config.Options.DesktopIconsHidden = false; // saved below
+            }
+            catch { }
 
             if (_configLoaded) SaveConfig(); // never a fresh config over the user's (APP-112)
 

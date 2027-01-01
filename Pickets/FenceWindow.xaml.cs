@@ -672,14 +672,17 @@ namespace Pickets
         }
 
         /// <summary>Remove a desktop item (by path) from this fence and re-render.</summary>
-        public bool RemoveItemPath(string path)
+        public bool RemoveItemPath(string path) => RemoveItemPaths(new[] { path });
+
+        /// <summary>Remove desktop items from this fence, with one save and one redraw for all of them.</summary>
+        public bool RemoveItemPaths(IEnumerable<string> paths)
         {
-            int removed = _model.ItemPaths.RemoveAll(
-                p => string.Equals(p, path, StringComparison.OrdinalIgnoreCase));
-            foreach (var tab in _model.Tabs)
-                tab.ItemPaths.RemoveAll(p => string.Equals(p, path, StringComparison.OrdinalIgnoreCase));
-            if (removed > 0) { Changed?.Invoke(this, EventArgs.Empty); ReloadRealItems(); return true; }
-            return false;
+            var gone = new HashSet<string>(paths, StringComparer.OrdinalIgnoreCase);
+            if (_model.ItemPaths.RemoveAll(gone.Contains) == 0) return false;
+            foreach (var tab in _model.Tabs) tab.ItemPaths.RemoveAll(gone.Contains);
+            Changed?.Invoke(this, EventArgs.Empty);
+            ReloadRealItems();
+            return true;
         }
 
         /// <summary>Rebuild this real fence's tiles from the desktop items it owns.</summary>
@@ -778,13 +781,6 @@ namespace Pickets
 
         private IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
         {
-            // While Windows' item menu is open, let it fill submenus (Send to, Open with…).
-            if (Pickets.Services.ShellContextMenu.HandleMenuMessage(msg, wParam, lParam, out var menuResult))
-            {
-                handled = true;
-                return menuResult;
-            }
-
             switch (msg)
             {
                 // Alt+F4 (or Close from the window menu) would destroy the window while the fence
@@ -1332,36 +1328,25 @@ namespace Pickets
             LoadIconsAsync();
         }
 
-        /// <summary>Resolve tile icons off the UI thread so big fences don't freeze. This MUST run
-        /// on an STA thread: IconHelper uses apartment-threaded shell COM (IShellLink), which is
-        /// unreliable on MTA thread-pool threads and silently drops icons. IconHelper freezes the
-        /// ImageSources, so they're safe to hand back to the UI thread.</summary>
+        /// <summary>Resolve tile icons off the UI thread (Services/IconLoader), so big fences don't freeze.
+        /// IconHelper freezes the ImageSources, so they're safe to hand back to the UI thread; that waits
+        /// behind clicks and keys, so hundreds of arriving icons never hold those up.</summary>
         private void LoadIconsAsync()
         {
-            var snapshot = ItemsSource.ToList();
             bool thumbnails = Options?.ShowThumbnails ?? true;
             int thumbPx = (int)Math.Round(IconPx * VisualTreeHelper.GetDpi(this).DpiScaleX * 2); // room for crisp scaling
-            var loader = new System.Threading.Thread(() =>
+            Pickets.Services.IconLoader.Shared.Load(this, ItemsSource, item =>
             {
-                foreach (var item in snapshot)
-                {
-                    var details = Pickets.Services.ItemDetails.For(item.Path);
-                    Dispatcher.BeginInvoke(() => item.Details = details);
+                var details = Pickets.Services.ItemDetails.For(item.Path);
+                Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Background, () => item.Details = details);
 
-                    var icon = (thumbnails && Pickets.Services.ShellThumbnail.HasPreview(item.Path)
-                                   ? Pickets.Services.ShellThumbnail.Get(item.Path, thumbPx)
-                                   : null)
-                               ?? Pickets.Services.IconHelper.GetImageSourceForPath(item.Path);
-                    if (icon == null) continue;
-                    Dispatcher.BeginInvoke(() => item.Icon = icon);
-                }
-            })
-            {
-                IsBackground = true,
-                Name = "FenceIconLoader"
-            };
-            loader.SetApartmentState(System.Threading.ApartmentState.STA);
-            loader.Start();
+                var icon = (thumbnails && Pickets.Services.ShellThumbnail.HasPreview(item.Path)
+                               ? Pickets.Services.ShellThumbnail.Get(item.Path, thumbPx)
+                               : null)
+                           ?? Pickets.Services.IconHelper.GetImageSourceForPath(item.Path);
+                if (icon != null)
+                    Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Background, () => item.Icon = icon);
+            });
         }
 
         private List<string> SortEntries(List<string> entries)
@@ -1506,8 +1491,9 @@ namespace Pickets
         }
 
         // Launch a desktop item: a real file/folder via ShellExecute, or a special item via its
-        // shell:::{CLSID} moniker (opened through Explorer).
-        internal static void LaunchPath(string path)
+        // shell:::{CLSID} moniker (opened through Explorer). On a thread of its own: a shortcut to a
+        // network drive that's away keeps Windows busy for a long time.
+        internal static void LaunchPath(string path) => System.Threading.Tasks.Task.Run(() =>
         {
             try
             {
@@ -1517,7 +1503,7 @@ namespace Pickets
                     Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
             }
             catch { /* ignore */ }
-        }
+        });
 
         private void Item_Delete_Click(object sender, RoutedEventArgs e)
         {
@@ -1891,7 +1877,7 @@ namespace Pickets
 
         // Right-click shows Windows' own menu for the selection (Open with, Send to, Properties…)
         // with "Remove from fence" on top; special items like This PC use our own menu.
-        private void Item_MouseRightButtonUp(object sender, MouseButtonEventArgs e)
+        private async void Item_MouseRightButtonUp(object sender, MouseButtonEventArgs e)
         {
             if (sender is not FrameworkElement fe || fe.DataContext is not FenceItem item) return;
             e.Handled = true;
@@ -1916,7 +1902,7 @@ namespace Pickets
                     extras.Add(new(Loc.Get("Fence_RemoveFromFence"), () => RequestRemoveSelected?.Invoke()));
 
                 var hwnd = new WindowInteropHelper(this).Handle;
-                if (Pickets.Services.ShellContextMenu.Show(hwnd, paths, extras, () => RenameItem(item)))
+                if (await Pickets.Services.ShellContextMenu.Show(hwnd, paths, extras, () => RenameItem(item)))
                     return;
             }
 

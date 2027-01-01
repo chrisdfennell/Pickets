@@ -136,10 +136,16 @@ namespace Pickets.Services
 
         // Nothing is read while a fullscreen game or app is in front, so monitors cost a game
         // nothing; graphs leave a gap for that time.
-        private static void Tick()
+        private static void Tick() => SampleNow(askFirst: true);
+
+        // The answer comes from Explorer, so it's asked off the UI thread (DESK-018); none counts as no.
+        private static async Task<bool> MayRead()
         {
-            if (FullscreenAppInFront()) { Skipped?.Invoke(); return; }
-            SampleNow();
+            var (done, fullscreen) = await DesktopHelper.Explorer.TryRun(FullscreenAppInFront);
+            if (_timer?.IsEnabled != true) return false; // stopped meanwhile
+            if (!done || !fullscreen) return true;
+            Skipped?.Invoke();
+            return false;
         }
 
         private static bool FullscreenAppInFront()
@@ -152,7 +158,9 @@ namespace Pickets.Services
 
         /// <param name="fresh">Asked for a newly shown kind: if a reading is running, another follows
         /// it (MON-156). The interval's own readings just skip a turn.</param>
-        private static async void SampleNow(bool fresh = false)
+        /// <param name="askFirst">Only when no fullscreen app is in front. Asking is part of the reading:
+        /// no other one starts meanwhile.</param>
+        private static async void SampleNow(bool fresh = false, bool askFirst = false)
         {
             if (_busy) // a slow reading (network adapters) is still running
             {
@@ -162,7 +170,9 @@ namespace Pickets.Services
             _busy = true;
             try
             {
+                if (askFirst && !await MayRead()) return;
                 var needs = _needs;
+                _again = false; // whatever was added while Explorer was asked is read now
                 var pdh = await ReadPdh(needs);
                 var snap = await Task.Run(() => Read(needs, pdh));
                 if (_fixed) return; // switched to made-up readings meanwhile
