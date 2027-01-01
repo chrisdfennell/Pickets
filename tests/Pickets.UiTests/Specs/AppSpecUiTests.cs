@@ -562,6 +562,44 @@ namespace Pickets.UiTests.Specs
             finally { Kill(app); Ui.DeleteTempFolders(); }
         }
 
+        [Theory]
+        [InlineData(true)]  // global shortcuts on: the unseen window has its handle since sign-in
+        [InlineData(false)]
+        public void A_window_first_opened_after_a_silent_sign_in_is_on_a_screen(bool hasHandle)
+        {
+            Ui.Run(() =>
+            {
+                var options = new AppOptions { MainLeft = 60, MainTop = 60, MainWidth = 320, MainHeight = 240 };
+                // Its place at sign-in, on a monitor that has been unplugged since.
+                var w = new Window { Left = -30000, Top = -30000, Width = 320, Height = 240, WindowStartupLocation = WindowStartupLocation.Manual, ShowActivated = false, ShowInTaskbar = false };
+                try
+                {
+                    if (hasHandle) new System.Windows.Interop.WindowInteropHelper(w).EnsureHandle();
+                    MainWindow.ShowOnScreen(w, options);
+                    Ui.Pump(150);
+                    Assert.True(w.IsVisible && Math.Abs(w.Left - 60) < 2 && Math.Abs(w.Top - 60) < 2,
+                                $"APP-013 it opens at the saved place, not where it was put at sign-in: {w.Left}, {w.Top}");
+
+                    w.Hide();
+                    w.Left = 90;
+                    MainWindow.ShowOnScreen(w, options);
+                    Ui.Pump(150);
+                    Assert.True(Math.Abs(w.Left - 90) < 2, $"APP-071 a window that was open before comes back where it was: {w.Left}");
+                }
+                finally { w.Close(); }
+
+                var gone = new AppOptions { MainLeft = -30000, MainTop = -30000, MainWidth = 320, MainHeight = 240 };
+                var lost = new Window { ShowActivated = false, ShowInTaskbar = false };
+                try
+                {
+                    MainWindow.ShowOnScreen(lost, gone);
+                    Ui.Pump(150);
+                    Assert.True(lost.Left > -10000 && lost.Top > -10000, $"APP-013 a saved place that is gone: the nearest screen, not {lost.Left}, {lost.Top}");
+                }
+                finally { lost.Close(); }
+            });
+        }
+
         [Fact]
         public void A_fence_can_be_renamed_before_the_main_window_opens_after_silent_sign_in()
         {
