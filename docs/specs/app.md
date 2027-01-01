@@ -32,6 +32,9 @@ UI captions in this spec use US English. Bundled translations can change the cap
   With no saved position it opens centered on the screen.
 - **APP-012** A saved position whose title bar is no longer on any screen (a monitor was unplugged) is moved onto
   the nearest screen before the window opens (LAYOUT).
+- **APP-013** A window that hasn't been open since a silent sign-in is placed when it first opens: at the saved
+  position, or, when its title bar is no longer on any screen by then (a monitor was unplugged since), moved
+  onto the nearest screen.
 
 ## Home
 - **APP-020** Home is titled `Your fences` with a summary `<n> fences · <m> desktop items` (`1 fence` for one),

@@ -88,16 +88,7 @@ namespace Pickets
         private void RestoreWindowPlacement()
         {
             var o = _config.Options;
-            if (o.MainWidth is double w && o.MainHeight is double h && o.MainLeft is double l && o.MainTop is double t)
-            {
-                var r = ScreenLayout.FitOnScreen(new Rect(l, t, Math.Max(MinWidth, w), Math.Max(MinHeight, h)));
-                WindowStartupLocation = WindowStartupLocation.Manual;
-                DesktopHelper.PlaceWindow(this, r);
-            }
-            else
-            {
-                WindowStartupLocation = WindowStartupLocation.CenterScreen;
-            }
+            if (!PlaceAsSaved(this, o)) WindowStartupLocation = WindowStartupLocation.CenterScreen;
             if (o.MainMaximized) WindowState = WindowState.Maximized;
 
             switch (o.MainPage)
@@ -105,6 +96,26 @@ namespace Pickets
                 case "Settings": NavSettings.IsChecked = true; break;
                 case "About": NavAbout.IsChecked = true; break;
             }
+        }
+
+        /// <summary>Puts a window at the saved place, or on the nearest screen when that place is gone
+        /// (APP-011, APP-012). False when no place is saved.</summary>
+        private static bool PlaceAsSaved(Window window, AppOptions o)
+        {
+            if (o.MainWidth is not double w || o.MainHeight is not double h || o.MainLeft is not double l || o.MainTop is not double t)
+                return false;
+            window.WindowStartupLocation = WindowStartupLocation.Manual;
+            DesktopHelper.PlaceWindow(window, ScreenLayout.FitOnScreen(
+                new Rect(l, t, Math.Max(window.MinWidth, w), Math.Max(window.MinHeight, h))));
+            return true;
+        }
+
+        /// <summary>Shows a window. One that was never open got its place at a silent sign-in, maybe hours
+        /// ago: it is placed again, on the screens there are now (APP-013).</summary>
+        internal static void ShowOnScreen(Window window, AppOptions o)
+        {
+            if (!window.IsLoaded) PlaceAsSaved(window, o);
+            window.Show();
         }
 
         // The window's state the last time it wasn't minimized: hidden in the tray it is minimized,
