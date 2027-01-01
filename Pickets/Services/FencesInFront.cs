@@ -35,7 +35,7 @@ namespace Pickets.Services
 
             IsActive = true;
             _onExit = onExit;
-            foreach (var f in shown) f.SetRaised(true);
+            ShowDesktopWatcher.Apply();
 
             // Activate a fence (the one under the mouse if any) so keyboard input goes to the
             // fences and the next click on another app is a foreground change we can see.
@@ -58,7 +58,7 @@ namespace Pickets.Services
             _hook = IntPtr.Zero;
             _proc = null;
 
-            foreach (var f in FenceWindow.AllFences.Where(f => f.IsVisible)) f.SetRaised(false);
+            ShowDesktopWatcher.Apply(); // back down, unless the desktop is shown
 
             var done = _onExit;
             _onExit = null;

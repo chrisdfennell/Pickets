@@ -726,17 +726,8 @@ namespace Pickets
 
         public void EnsureBottomZOrder()
         {
-            var hwnd = new WindowInteropHelper(this).Handle;
-            // While fences are in front of app windows, clicking or opening one keeps it there.
-            if (Pickets.Services.FencesInFront.IsActive) DesktopHelper.SetTopmost(hwnd, true);
-            // While "Show desktop" is on, the desktop window is on top: stay above it.
-            else if (Pickets.Services.ShowDesktopWatcher.Lifted) Pickets.Services.ShowDesktopWatcher.BringToTop(hwnd);
-            else
-            {
-                DesktopHelper.SendToDesktopLayer(hwnd);
-                // Shown (or clicked) while the desktop is shown on top: lift the fences after all.
-                Pickets.Services.ShowDesktopWatcher.CheckSoon();
-            }
+            // The desktop layer, unless fences are in front of app windows or above the shown desktop.
+            Pickets.Services.ShowDesktopWatcher.Place(new WindowInteropHelper(this).Handle);
         }
 
         /// <summary>Stack this fence above every other fence (still below normal app windows),
@@ -1480,11 +1471,12 @@ namespace Pickets
         /// <summary>While searching, fences come up above app windows so matches are visible.</summary>
         public void SetRaised(bool raised)
         {
-            if (!raised && Pickets.Services.FencesInFront.IsActive) return; // search closed; stay in front
-            var hwnd = new WindowInteropHelper(this).Handle;
-            DesktopHelper.SetTopmost(hwnd, raised);
-            if (!raised) EnsureBottomZOrder();
+            IsRaised = raised;
+            if (IsVisible) EnsureBottomZOrder();
         }
+
+        /// <summary>Asked to be above app windows: while searching, or while it shows where it is.</summary>
+        internal bool IsRaised { get; private set; }
 
         // ---------- Context menu ----------
         private FenceItem? MenuSenderToItem(object sender)
