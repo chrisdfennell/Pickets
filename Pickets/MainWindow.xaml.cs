@@ -509,7 +509,7 @@ namespace Pickets
 
         internal void RestoreFromTray()
         {
-            Show();
+            ShowOnScreen(this, _config.Options);
             // Back as it was before the tray; an open window keeps its state (APP-071).
             WindowState = ShownState(WindowState, _lastShownState);
             ShowInTaskbar = true;
