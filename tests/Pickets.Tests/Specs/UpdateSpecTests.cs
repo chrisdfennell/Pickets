@@ -49,6 +49,7 @@ namespace Pickets.Tests.Specs
     }
 
     // One class, so its tests (which share UpdateService's HttpClient) never run at the same time.
+    [Collection("Measures time")]
     public class UpdateSpecTests
     {
         private readonly UpdSpecFakeGitHub _github = UpdSpecFakeGitHub.Install();

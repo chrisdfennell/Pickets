@@ -13,6 +13,7 @@ namespace Pickets.Tests.Specs
 {
     /// <summary>docs/specs/items.md, ITEM-074 and ITEM-139: other programs' Explorer plug-ins can't freeze the fences.
     /// One waiting for a service that never answers did (issue #48).</summary>
+    [Collection("Measures time")]
     public class ForeignPluginSpecTests
     {
         // ----- ITEM-139: icons -----
