@@ -26,11 +26,21 @@ back. What each ending did:
 | Explorer restarted | stayed hidden | hidden again by a Pickets that responds |
 | Another user | not affected: setting and windows are each user's own | the same |
 
-**The freeze.** Moving items out of a fence redrew that fence, saved config.json and started a new thread loading all its
-icons, once for every item. For 115 items that is over a hundred threads, all asking the same shell plug-ins for the same
-thousands of icons at once, with every answer queued ahead of clicks and keys. A plug-in or driver that doesn't answer keeps such a
-thread inside Windows, and a process with a thread stuck there can't be ended. Which call was stuck on the reporter's
-PC can't be told from the report.
+**The freeze.** Other programs put plug-ins into Explorer: cloud drives, archive tools, virus scanners. Windows runs them
+inside any program that asks the shell for the same things, so inside Pickets. In a Windows Sandbox 1.19.1 froze in
+two ways with a test plug-in that asks its own service over a pipe and gets no answer:
+
+1. *Icons.* `SHGetFileInfo` for a web link (`.url`) or a shortcut loads every icon-overlay plug-in on the PC. One that waits
+   while it is being loaded holds Windows' loader lock, and the UI thread stops at the next library it needs
+   (`LdrpDrainWorkQueue`). No fences, no icons, until Pickets is killed.
+2. *The right-click menu.* `IContextMenu.QueryContextMenu` ran every menu plug-in on the UI thread.
+
+Issue #14 had the same symptoms with no monitor fence, a cloud drive's plug-in loaded into Pickets, and a kernel dump in
+the pipe driver. Which plug-in it was on the reporter's PC can't be told from the report. Not causes: 115 items by themselves
+(20 rounds), Explorer suspended or restarting.
+
+Besides, moving items out of a fence redrew that fence, saved config.json and started a new thread loading all its icons,
+once for every item: over a hundred threads for 115 items. It made Pickets slow, not frozen.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -51,6 +61,8 @@ PC can't be told from the report.
 1. **Given** 115 items, **When** they are sorted into six fences, **Then** at most three threads load icons and a click is handled at once.
 2. **Given** Explorer doesn't answer, **When** Pickets needs it, **Then** the fences go on working, and it catches up once Explorer is back.
 3. **Given** one item whose icon never comes, **Then** the others still get theirs.
+4. **Given** another program's Explorer plug-in that never answers, **When** the fences load or an item is right-clicked,
+   **Then** the fences go on working.
 
 ### Edge Cases
 
@@ -59,8 +71,11 @@ PC can't be told from the report.
 - `HideIcons` was set to 0 by hand but Explorer's own view still has no icons (issue #48).
 - After a kill without the note, an old leftover and an owner who hid the icons after quitting 1.19.1 look the same. Pickets then
   puts the icons back once, as every version up to 1.19.1 did when quitting.
-- An exit while a call is stuck inside Windows may still leave a process that can't be ended. Only loading icons in a
-  separate process would rule that out; that is not part of this change.
+- A process that can't even be killed (a call stuck in a driver) couldn't be produced in the sandbox: silent pipes, a silent
+  WebDAV server and plug-ins stuck while loading all ended at once when killed. It takes a driver that doesn't let go.
+  Only running plug-ins in a separate process would rule that out; that is not part of this change.
+- A right-click plug-in that gets stuck while it is being *loaded* still holds the loader lock, as do plug-ins for the icons
+  of one file type. The same separate process would be the only cure.
 
 ## Requirements *(mandatory)*
 
@@ -72,6 +87,8 @@ PC can't be told from the report.
 - **FR-004**: Explorer is asked off the UI thread, with a time limit (→ DESK-018, ITEM-152).
 - **FR-005**: One command gets the icons back for good (→ DESK-020, DESK-026, DESK-027).
 - **FR-006**: Icons load on few threads, once, and one that is stuck holds up nothing (→ ITEM-136, ITEM-137, ITEM-138).
+- **FR-007**: Other programs' plug-ins never run on the UI thread, and overlay plug-ins not at all (→ ITEM-074, ITEM-109,
+  ITEM-139, FIND-027).
 
 ## Living Spec Changes *(mandatory)*
 
@@ -93,11 +110,16 @@ PC can't be told from the report.
 | ITEM-137 | docs/specs/items.md | new | An item whose icon takes longer than about 10 seconds is given up until Pickets restarts, and written to the error log; the other icons still load. After three such items no new threads are started for icons. |
 | ITEM-138 | docs/specs/items.md | new | Items that leave a fence together (moved to another fence, or their files deleted) take it one redraw and one save, however many there are. |
 | ITEM-152 | docs/specs/items.md | new | A worker that recovers (the one for Explorer, DESK-018) works again as soon as the stuck item comes back; work whose caller had given up by then never runs. |
+| ITEM-074 | docs/specs/items.md | new | Windows' menu (ITEM-070) is built, shown and carried out on a thread and window of its own, so a menu entry of another program that never answers doesn't hold up the fences. Without a menu after 5 seconds Pickets' own (ITEM-071) shows instead, the late one never does, and until that entry is back Pickets' own menu shows at once. A newer right-click replaces an older one. When the menu closes, the fence has the keyboard again. |
+| ITEM-109 | docs/specs/items.md | new | Opening an item never holds up the fences, also when its target is on a network drive that is away. [manual] |
+| ITEM-139 | docs/specs/items.md | new | Getting an icon never loads other programs' icon-overlay plug-ins (the marks cloud drives put on files) into Pickets, for files, folders, shortcuts and web links alike. |
+| FIND-027 | docs/specs/find.md | changed | Anything else, and missing files, show the biggest thumbnail or icon Windows has with "No preview for this kind of file. Press Enter to open it."; special items say "Press Enter to open it." Until it has arrived the tile's icon shows; it loads like the tiles' icons (ITEM-136). |
 
 ## Success Criteria *(mandatory)*
 
 - **SC-001**: In every ending in the table above, the icons show at the latest after the next sign-in.
 - **SC-002**: Sorting 115 items into six fences adds no more than three icon threads.
+- **SC-003**: With a plug-in that never answers, the fences handle the next click.
 
 ## Assumptions
 

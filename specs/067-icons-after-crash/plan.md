@@ -12,6 +12,10 @@ icons when the UI thread stops responding. Everything that asks Explorer runs on
 `IconLoader` replaces the thread each redraw started: at most three threads for all fences, one list per fence, a watch
 that gives up on a stuck item. Items leaving a fence together are removed in one go.
 
+Other programs' plug-ins: `IconHelper` asks `IShellItemImageFactory` for the icon only, which loads no overlay plug-ins,
+instead of `SHGetFileInfo`. `ShellContextMenu` builds, shows and carries out Windows' menu on a `MenuThread` with a window of
+its own; after 5 seconds the fence shows Pickets' own menu. Opening items and Quick Look's picture leave the UI thread too.
+
 Rejected:
 
 - Keeping the saved toggle with a repair at sign-in. It needs an autostart entry that works without a healthy Pickets,
@@ -38,18 +42,19 @@ stand-in folders. Never the real desktop, setting or Explorer.
 - **IV. User's files and desktop**: this is what the change is for. Pass.
 - **V. Private and quiet**: no new process, autostart entry or network access. Pass.
 - **VI. Accessible and clear**: no new texts. Pass.
-- **VII. Simple**: four small classes, no dependency. Pass.
+- **VII. Simple**: five small classes, no dependency. Pass.
 
 ## Project Structure
 
 ```text
-Pickets/Services/DesktopIcons.cs, DesktopIconKeeper.cs, FreezeWatch.cs, IconLoader.cs   # new
+Pickets/Services/DesktopIcons.cs, DesktopIconKeeper.cs, FreezeWatch.cs, IconLoader.cs, MenuThread.cs   # new
+Pickets/Services/IconHelper.cs, ShellThumbnail.cs, ShellContextMenu.cs   # plug-ins kept away from the UI thread
 Pickets/Services/SerialWorker.cs                      # can recover
 Pickets/Services/DesktopHelper.cs                     # the Explorer worker; no toggle of its own
 Pickets/Services/Desktop*Monitor/Selector, SystemMonitor.cs, DesktopIconManager.cs      # ask on the worker
 Pickets/MainWindow.xaml.cs, FenceWindow.xaml.cs, App.xaml.cs, Models/AppConfig.cs
 docs/specs/desktop.md, items.md, README.md
-tests/Pickets.Tests/Specs/DesktopIconsSpecTests.cs, IconLoaderSpecTests.cs
+tests/Pickets.Tests/Specs/DesktopIconsSpecTests.cs, IconLoaderSpecTests.cs, ForeignPluginSpecTests.cs
 tests/Pickets.UiTests/Specs/ManyItemsUiTests.cs
 ```
 

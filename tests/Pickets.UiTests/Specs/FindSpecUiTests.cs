@@ -374,7 +374,7 @@ namespace Pickets.UiTests.ItemFindSpecs
                 q = Look(Spec.File(dir, "thing.xyz"));
                 Assert.True(Shown(q, "InfoView") == Visibility.Visible &&
                             Spec.Get<TextBlock>(q, "InfoText").Text == "No preview for this kind of file. Press Enter to open it.", "FIND-027 anything else: icon and details");
-                Assert.True(Spec.Get<System.Windows.Controls.Image>(q, "InfoImage").Source != null, "FIND-027 with Windows' biggest icon");
+                Assert.True(Ui.WaitUntil(() => Spec.Get<System.Windows.Controls.Image>(q, "InfoImage").Source is System.Windows.Media.Imaging.BitmapSource { PixelWidth: >= 128 }), "FIND-027 with Windows' biggest icon");
                 q.Close();
 
                 q = Look(Gone(dir, "missing.txt"));

@@ -381,6 +381,8 @@ namespace Pickets.Tests.Specs
         {
             using var explorer = new StandInExplorer(0);
             var worker = new SerialWorker("test", TimeSpan.FromMilliseconds(400), recovers: true);
+            int stalls = 0;
+            worker.HasStalled += () => stalls++; // it may be back before this test looks
             var keeper = Keeper(explorer, worker);
             keeper.Start(null, _ => { });
             explorer.StopAnswering();
@@ -389,7 +391,7 @@ namespace Pickets.Tests.Specs
             var hiding = keeper.TakeOver(firstTime: true);
             Assert.True(watch.ElapsedMilliseconds < 200, "DESK-018 the UI thread doesn't wait for Explorer");
             await hiding;
-            Assert.True(worker.Stalled && keeper.HiddenByPickets == null, "DESK-018 no answer in time counts as not done");
+            Assert.True(stalls == 1 && keeper.HiddenByPickets == null, "DESK-018 no answer in time counts as not done");
 
             explorer.AnswerAgain();
             Assert.True(Until(() => !worker.Stalled), "DESK-018 once Explorer is back it can be asked again");

@@ -790,13 +790,6 @@ namespace Pickets
 
         private IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
         {
-            // While Windows' item menu is open, let it fill submenus (Send to, Open with…).
-            if (Pickets.Services.ShellContextMenu.HandleMenuMessage(msg, wParam, lParam, out var menuResult))
-            {
-                handled = true;
-                return menuResult;
-            }
-
             switch (msg)
             {
                 // Alt+F4 (or Close from the window menu) would destroy the window while the fence
@@ -1506,8 +1499,9 @@ namespace Pickets
         }
 
         // Launch a desktop item: a real file/folder via ShellExecute, or a special item via its
-        // shell:::{CLSID} moniker (opened through Explorer).
-        internal static void LaunchPath(string path)
+        // shell:::{CLSID} moniker (opened through Explorer). On a thread of its own: a shortcut to a
+        // network drive that's away keeps Windows busy for a long time.
+        internal static void LaunchPath(string path) => System.Threading.Tasks.Task.Run(() =>
         {
             try
             {
@@ -1517,7 +1511,7 @@ namespace Pickets
                     Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
             }
             catch { /* ignore */ }
-        }
+        });
 
         private void Item_Delete_Click(object sender, RoutedEventArgs e)
         {
@@ -1891,7 +1885,7 @@ namespace Pickets
 
         // Right-click shows Windows' own menu for the selection (Open with, Send to, Properties…)
         // with "Remove from fence" on top; special items like This PC use our own menu.
-        private void Item_MouseRightButtonUp(object sender, MouseButtonEventArgs e)
+        private async void Item_MouseRightButtonUp(object sender, MouseButtonEventArgs e)
         {
             if (sender is not FrameworkElement fe || fe.DataContext is not FenceItem item) return;
             e.Handled = true;
@@ -1916,7 +1910,7 @@ namespace Pickets
                     extras.Add(new(Loc.Get("Fence_RemoveFromFence"), () => RequestRemoveSelected?.Invoke()));
 
                 var hwnd = new WindowInteropHelper(this).Handle;
-                if (Pickets.Services.ShellContextMenu.Show(hwnd, paths, extras, () => RenameItem(item)))
+                if (await Pickets.Services.ShellContextMenu.Show(hwnd, paths, extras, () => RenameItem(item)))
                     return;
             }
 
