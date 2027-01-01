@@ -77,6 +77,9 @@ UI captions in this spec use US English. Bundled translations can change the cap
   Layouts (LAYOUT). Updates: `Check for updates automatically` (`CheckForUpdates`, on) and `Check now` (UPD).
   Start over (APP-060).
 - **APP-035** Turning `Double-click the desktop to hide fences` off while the fences are hidden shows them again.
+- **APP-036** General shows `Start silently` (`StartSilently`) under `Start with Windows` only while the latter
+  is on. It defaults to on for new users and anyone enabling startup later. Existing startup users without a
+  saved choice keep it off. Turning the parent off preserves the saved choice.
 
 ## Hiding to the tray and closing
 - **APP-040** Minimizing the window (its minimize button, `Hide to tray`, or Windows) hides it and its taskbar
@@ -89,6 +92,11 @@ UI captions in this spec use US English. Bundled translations can change the cap
   `Exit` quits, and `Cancel` (or closing the dialog) leaves everything as it was.
 - **APP-043** Alt+F4 on the window quits straight away, without asking.
 - **APP-044** The tray menu's `Exit` quits straight away, without asking. [manual]
+- **APP-045** With both switches on, signing in starts the fences and tray icon without showing the Pickets window,
+  its taskbar button or the minimize hint. A first run, a manual launch or signing in with `Start silently` off
+  opens the window as usual.
+- **APP-046** After a silent sign-in, renaming a fence works before the main window has ever opened, even with
+  global shortcuts off. Input dialogs center on the screen when the main window is hidden.
 
 ## The tray icon
 - **APP-050** While Pickets runs it has a tray icon with the tooltip `Pickets` and the app's icon at Windows'
@@ -112,13 +120,14 @@ UI captions in this spec use US English. Bundled translations can change the cap
 
 ## One copy at a time
 - **APP-070** Only one Pickets runs per Windows session; a sandbox (CFG) counts on its own, one per sandbox folder.
-- **APP-071** Starting Pickets again while it runs brings the running copy's window back as it was before it was
+- **APP-071** Manually starting Pickets again while it runs brings the running copy's window back as it was before it was
   hidden (maximized again if it was): shown, no longer minimized, in the taskbar and activated; a window that is
   already open keeps its state (a maximized one stays maximized). The new copy quits at once without changing
   anything.
 - **APP-072** If the running copy doesn't answer within 5 seconds (it hangs), the new copy says
   `Another copy of Pickets is stuck and isn't responding.` (with what to do), brings the desktop icons back and
   quits. [manual]
+- **APP-073** A second launch by Windows at sign-in leaves the running copy's window as it is and quits.
 
 ## Welcome
 - **APP-080** On a first start (no `config.json` and no backup of it), the `Welcome to Pickets` dialog opens once

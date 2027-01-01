@@ -22,7 +22,9 @@
   <data name="Theme_Dark" xml:space="preserve"><value>Tối</value></data>
   <data name="Theme_System" xml:space="preserve"><value>Hệ thống</value></data>
   <data name="Startup_Label" xml:space="preserve"><value>Khởi động cùng Windows</value></data>
-  <data name="Startup_Hint" xml:space="preserve"><value>Mở Pickets khi bạn đăng nhập.</value></data>
+  <data name="Startup_Hint" xml:space="preserve"><value>Khởi chạy Pickets khi bạn đăng nhập.</value></data>
+  <data name="StartupSilent_Label" xml:space="preserve"><value>Khởi chạy trong nền</value></data>
+  <data name="StartupSilent_Hint" xml:space="preserve"><value>Hiện các khung và biểu tượng trên khay hệ thống mà không mở cửa sổ Pickets.</value></data>
   <data name="Peek_Label" xml:space="preserve"><value>Bấm đúp vào màn hình nền để ẩn khung</value></data>
   <data name="Peek_Hint" xml:space="preserve"><value>Bấm đúp vào chỗ trống trên màn hình nền để ẩn hoặc hiện tất cả khung.</value></data>
   <data name="Icons_Label" xml:space="preserve"><value>Bấm đúp vào màn hình nền để hiện biểu tượng</value></data>

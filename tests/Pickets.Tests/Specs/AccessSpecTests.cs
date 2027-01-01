@@ -226,7 +226,7 @@ namespace Pickets.Tests.Specs
             int plain = System.Text.RegularExpressions.Regex.Matches(xaml, @"<CheckBox\b[^>]*StaticResource Hub\.Toggle").Count;
             int switches = System.Text.RegularExpressions.Regex.Matches(xaml, @"<controls:SettingSwitch\b[^>]*StaticResource Hub\.Toggle").Count;
             Assert.True(plain == 0, $"A11Y-035 no switch is a plain CheckBox ({plain} are)");
-            Assert.True(switches == 18, $"A11Y-035 all 18 switches are SettingSwitches ({switches})");
+            Assert.True(switches == 19, $"A11Y-035 all 19 switches are SettingSwitches ({switches})");
         }
     }
 }

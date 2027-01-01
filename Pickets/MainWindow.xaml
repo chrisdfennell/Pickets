@@ -29,6 +29,7 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="Themes/HubStyles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
+            <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
         </ResourceDictionary>
     </Window.Resources>
 
@@ -233,10 +234,20 @@
                             </DockPanel>
                             <Border Style="{StaticResource Hub.RowDivider}"/>
                             <DockPanel Style="{StaticResource Hub.SettingRow}">
-                                <controls:SettingSwitch DockPanel.Dock="Right" Style="{StaticResource Hub.Toggle}" IsChecked="{Binding RunAtStartup}" Click="Setting_Changed"/>
+                                <controls:SettingSwitch x:Name="StartWithWindowsSwitch" DockPanel.Dock="Right" Style="{StaticResource Hub.Toggle}"
+                                                        IsChecked="{Binding RunAtStartup}" Click="Setting_Changed"/>
                                 <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="{controls:Tr Startup_Label}"/>
                                     <TextBlock Style="{StaticResource Hub.LocalizedRowText}" Text="{controls:Tr Startup_Hint}"/></StackPanel>
                             </DockPanel>
+                            <StackPanel Margin="24,0,0,0" Visibility="{Binding IsChecked, ElementName=StartWithWindowsSwitch, Converter={StaticResource BoolToVisibility}}">
+                                <Border Style="{StaticResource Hub.RowDivider}"/>
+                                <DockPanel Style="{StaticResource Hub.SettingRow}">
+                                    <controls:SettingSwitch DockPanel.Dock="Right" Style="{StaticResource Hub.Toggle}"
+                                                            IsChecked="{Binding StartSilently}" Click="Setting_Changed"/>
+                                    <StackPanel><TextBlock Style="{StaticResource Hub.RowTitle}" Text="{controls:Tr StartupSilent_Label}"/>
+                                        <TextBlock Style="{StaticResource Hub.LocalizedRowText}" Text="{controls:Tr StartupSilent_Hint}"/></StackPanel>
+                                </DockPanel>
+                            </StackPanel>
                             <Border Style="{StaticResource Hub.RowDivider}"/>
                             <DockPanel Style="{StaticResource Hub.SettingRow}">
                                 <controls:SettingSwitch DockPanel.Dock="Right" Style="{StaticResource Hub.Toggle}" IsChecked="{Binding DoubleClickPeekFences}" Click="Setting_Changed"/>

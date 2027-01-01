@@ -22,7 +22,9 @@
   <data name="Theme_Dark" xml:space="preserve"><value>Oscuro</value></data>
   <data name="Theme_System" xml:space="preserve"><value>Sistema</value></data>
   <data name="Startup_Label" xml:space="preserve"><value>Iniciar con Windows</value></data>
-  <data name="Startup_Hint" xml:space="preserve"><value>Abrir Pickets al iniciar sesión.</value></data>
+  <data name="Startup_Hint" xml:space="preserve"><value>Iniciar Pickets al iniciar sesión.</value></data>
+  <data name="StartupSilent_Label" xml:space="preserve"><value>Iniciar en segundo plano</value></data>
+  <data name="StartupSilent_Hint" xml:space="preserve"><value>Mostrar los recuadros y el ícono de la bandeja sin abrir la ventana de Pickets.</value></data>
   <data name="Peek_Label" xml:space="preserve"><value>Doble clic en el escritorio para ocultar los recuadros</value></data>
   <data name="Peek_Hint" xml:space="preserve"><value>Haz doble clic en un área vacía del escritorio para ocultar o mostrar todos los recuadros.</value></data>
   <data name="Icons_Label" xml:space="preserve"><value>Doble clic en el escritorio para mostrar sus íconos</value></data>

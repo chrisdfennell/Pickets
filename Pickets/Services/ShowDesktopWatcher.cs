@@ -14,11 +14,14 @@ namespace Pickets.Services
     /// desktop comes to the front above the fences, they're lifted just above it; as soon as
     /// anything else comes to the front, they go back down. A plain click on the desktop doesn't
     /// lift anything, since the desktop window stays at the bottom then.
+    /// This class notices when to look; <see cref="FenceLayer"/> decides and moves the fences.
     /// </summary>
     internal static class ShowDesktopWatcher
     {
+        private static readonly FenceLayer Layer = new(new Screen());
+
         /// <summary>Fences are lifted above the shown desktop right now.</summary>
-        public static bool Lifted { get; private set; }
+        public static bool Lifted => Layer.Lifted;
 
         private static IntPtr _hook;
         private static WinEventDelegate? _proc; // kept alive while the hook exists
@@ -30,6 +33,7 @@ namespace Pickets.Services
             // Out-of-context events arrive through this (the UI) thread's message loop.
             _hook = SetWinEventHook(EVENT_SYSTEM_FOREGROUND, EVENT_SYSTEM_FOREGROUND, IntPtr.Zero, _proc,
                                     0, 0, WINEVENT_OUTOFCONTEXT);
+            if (_hook == IntPtr.Zero) Log("Fences can't follow Show desktop: Windows refused the window hook", null);
         }
 
         public static void Stop()
@@ -38,81 +42,123 @@ namespace Pickets.Services
             if (_hook != IntPtr.Zero) UnhookWinEvent(_hook);
             _hook = IntPtr.Zero;
             _proc = null;
-            Lifted = false;
+            Layer.Reset();
         }
 
+        // Another window came to the front. The event can be late on a busy PC, so what counts is what is in
+        // front now. Any window but a fence or the desktop, ours too (the Pickets window, a dialog), puts the
+        // fences back down, or they'd cover it. Nothing to do and nothing lifted: no further looks.
         private static void OnForegroundChanged(IntPtr hook, uint evt, IntPtr hwnd, int idObject, int idChild,
                                                 uint thread, uint time)
         {
             try
             {
-                if (hwnd == IntPtr.Zero || IsFence(hwnd)) return; // clicking a fence keeps them up
-
-                // Any other window, ours too (the Pickets window, a dialog), puts them back
-                // down, or they'd cover it.
-                if (IsDesktop(hwnd)) CheckSoon();
-                else if (Lifted)
-                {
-                    Lifted = false;
-                    foreach (var f in FenceWindow.AllFences.Where(f => f.IsVisible))
-                    {
-                        DesktopHelper.SetTopmost(new WindowInteropHelper(f).Handle, false);
-                        f.EnsureBottomZOrder();
-                    }
-                }
+                if (!Layer.Look() || Lifted || IsDesktop(hwnd)) LookAgain();
             }
-            catch { /* never let a stray window event take the app down */ }
+            catch (Exception ex) { Log("Following the window in front", ex); } // never take the app down
         }
 
         /// <summary>
-        /// Lift the fences if the desktop is shown above them. Called when the desktop comes to
-        /// the front, and whenever a fence goes back to the desktop layer (shown again with
-        /// Ctrl+Alt+H, a new fence, a fence clicked), since that can happen while the desktop is
-        /// shown. The desktop becomes the foreground window a moment before Windows lifts it, so
-        /// this looks a few times over the next second.
+        /// Lift the fences if the desktop is shown above them, or put back what shouldn't be up. Called
+        /// whenever a fence goes back to the desktop layer (shown again with Ctrl+Alt+H, a new fence, a fence
+        /// clicked), since that can happen while the desktop is shown. The desktop becomes the foreground
+        /// window a moment before Windows lifts it, so this looks a few times over the next second.
         /// </summary>
         public static void CheckSoon()
         {
-            if (_hook == IntPtr.Zero || Lifted) return;
-            var fg = GetForegroundWindow();
-            if (!IsDesktop(fg) && !IsFence(fg)) return; // an app is in front: not "Show desktop"
-            _checksLeft = 8;
-            _check ??= CreateCheckTimer();
-            _check.Stop();
-            _check.Start();
-            CheckLift();
+            if (_hook == IntPtr.Zero) return;
+            Layer.Look();
+            LookAgain();
         }
 
-        private static bool IsFence(IntPtr hwnd) =>
-            FenceWindow.AllFences.Any(f => new WindowInteropHelper(f).Handle == hwnd);
+        /// <summary>Puts every shown fence where it belongs, after what the user asked for changed.</summary>
+        public static void Apply()
+        {
+            Layer.Apply();
+            CheckSoon();
+        }
 
+        /// <summary>Puts one fence that was shown or clicked where it belongs.</summary>
+        public static void Place(IntPtr fence)
+        {
+            Layer.Place(fence);
+            CheckSoon();
+        }
+
+        private static readonly TimeSpan Soon = TimeSpan.FromMilliseconds(125);
+        // Only while fences are lifted: a second chance if the event for the next window never comes.
+        private static readonly TimeSpan WhileLifted = TimeSpan.FromSeconds(2);
         private static System.Windows.Threading.DispatcherTimer? _check;
-        private static int _checksLeft;
+        private static int _looksLeft;
+
+        private static void LookAgain()
+        {
+            _looksLeft = FenceLayer.Looks;
+            _check ??= CreateCheckTimer();
+            _check.Stop();
+            _check.Interval = Soon;
+            _check.Start();
+        }
 
         private static System.Windows.Threading.DispatcherTimer CreateCheckTimer()
         {
-            var timer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(125) };
+            var timer = new System.Windows.Threading.DispatcherTimer();
             timer.Tick += (_, __) =>
             {
-                if (--_checksLeft <= 0 || Lifted) timer.Stop();
-                CheckLift();
+                bool wasLifted = Lifted;
+                Layer.Look();
+                if (wasLifted && !Lifted) LookAgain(); // just put back: see that it lasts
+                else if (--_looksLeft > 0) return;
+                else if (!Lifted) timer.Stop();
+                else if (timer.Interval != WhileLifted) timer.Interval = WhileLifted;
             };
             return timer;
         }
 
-        private static void CheckLift()
+        /// <summary>The real screen.</summary>
+        private sealed class Screen : IFenceScreen
         {
-            var fg = GetForegroundWindow();
-            if (Lifted || !(IsDesktop(fg) || IsFence(fg))) { _check?.Stop(); return; }
-            var fences = FenceWindow.AllFences.Where(f => f.IsVisible)
-                                              .Select(f => new WindowInteropHelper(f).Handle)
-                                              .Where(h => h != IntPtr.Zero).ToList();
-            if (fences.Count > 0 && DesktopIsAbove(fences))
+            public FrontWindow Front()
             {
-                Lift(fences);
-                _check?.Stop();
+                var hwnd = GetForegroundWindow();
+                return hwnd == IntPtr.Zero ? FrontWindow.None
+                     : IsDesktop(hwnd) ? FrontWindow.Desktop
+                     : FenceWindow.AllFences.Any(f => HandleOf(f) == hwnd) ? FrontWindow.Fence
+                     : FrontWindow.App;
             }
+
+            public IReadOnlyList<IntPtr> Fences()
+            {
+                var shown = FenceWindow.AllFences.Where(f => f.IsVisible).Select(HandleOf).Where(h => h != IntPtr.Zero).ToList();
+                // The z-order can change while it's walked: one that was missed still counts.
+                return ZOrder(shown).Union(shown).ToList();
+            }
+
+            public bool IsOnTop(IntPtr fence) => DesktopHelper.IsTopmost(fence);
+
+            public bool IsAskedFor(IntPtr fence) =>
+                FencesInFront.IsActive || FenceWindow.AllFences.Any(f => f.IsRaised && HandleOf(f) == fence);
+
+            public bool DesktopIsAbove(ICollection<IntPtr> fences) => ShowDesktopWatcher.DesktopIsAbove(fences);
+
+            /// <summary>Above the shown desktop, without activating it. Windows keeps the shown desktop above
+            /// every normal window (the top of them isn't enough), so this is "always on top".</summary>
+            public void PutOnTop(IntPtr fence) => Check(DesktopHelper.SetTopmost(fence, true));
+
+            public void PutBack(IntPtr fence) => Check(DesktopHelper.SendToDesktopLayer(fence));
+
+            public void Log(string what, Exception? error) => ShowDesktopWatcher.Log(what, error);
+
+            private static void Check(bool moved)
+            {
+                if (!moved) throw new System.ComponentModel.Win32Exception(); // the last Windows error
+            }
+
+            private static IntPtr HandleOf(FenceWindow f) => new WindowInteropHelper(f).Handle;
         }
+
+        private static void Log(string what, Exception? error) =>
+            (System.Windows.Application.Current as App)?.SafeLog(what, error);
 
         private static bool IsDesktop(IntPtr hwnd) => ClassOf(hwnd) is "Progman" or "WorkerW";
 
@@ -128,19 +174,8 @@ namespace Pickets.Services
             return false;
         }
 
-        /// <summary>Puts the fences above the shown desktop, keeping their order among themselves.</summary>
-        public static void Lift(IList<IntPtr> fences)
-        {
-            Lifted = true;
-            var order = ZOrder(fences);
-            for (int i = order.Count - 1; i >= 0; i--) BringToTop(order[i]); // lowest first, so the highest ends up on top
-        }
-
-        /// <summary>One fence above the shown desktop, without activating it. Windows keeps the
-        /// shown desktop above every normal window (the top of them isn't enough), so this is
-        /// "always on top", only while the desktop is shown: every app is minimized then.</summary>
-        public static void BringToTop(IntPtr hwnd) =>
-            SetWindowPos(hwnd, new IntPtr(-1) /*HWND_TOPMOST*/, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_NOOWNERZORDER);
+        /// <summary>Puts these windows above the shown desktop, keeping their order among themselves.</summary>
+        internal static void Lift(IList<IntPtr> fences) => Layer.Lift(ZOrder(fences));
 
         private static List<IntPtr> ZOrder(ICollection<IntPtr> windows)
         {
@@ -160,7 +195,6 @@ namespace Pickets.Services
         private const uint EVENT_SYSTEM_FOREGROUND = 0x0003;
         private const uint WINEVENT_OUTOFCONTEXT = 0x0000;
         private const uint GW_HWNDNEXT = 2;
-        private const uint SWP_NOSIZE = 0x0001, SWP_NOMOVE = 0x0002, SWP_NOACTIVATE = 0x0010, SWP_NOOWNERZORDER = 0x0200;
 
         private delegate void WinEventDelegate(IntPtr hWinEventHook, uint eventType, IntPtr hwnd, int idObject,
                                                int idChild, uint dwEventThread, uint dwmsEventTime);
@@ -170,13 +204,10 @@ namespace Pickets.Services
                                                      WinEventDelegate lpfnWinEventProc, uint idProcess,
                                                      uint idThread, uint dwFlags);
         [DllImport("user32.dll")] private static extern bool UnhookWinEvent(IntPtr hWinEventHook);
-        [DllImport("user32.dll")] private static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint lpdwProcessId);
         [DllImport("user32.dll")] private static extern IntPtr GetTopWindow(IntPtr hWnd);
         [DllImport("user32.dll")] private static extern IntPtr GetForegroundWindow();
         [DllImport("user32.dll")] private static extern IntPtr GetWindow(IntPtr hWnd, uint uCmd);
         [DllImport("user32.dll")] private static extern bool IsWindowVisible(IntPtr hWnd);
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int GetClassName(IntPtr hWnd, StringBuilder sb, int max);
-        [DllImport("user32.dll")]
-        private static extern bool SetWindowPos(IntPtr hWnd, IntPtr after, int x, int y, int cx, int cy, uint flags);
     }
 }

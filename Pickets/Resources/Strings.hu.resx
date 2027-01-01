@@ -22,7 +22,9 @@
   <data name="Theme_Dark" xml:space="preserve"><value>Sötét</value></data>
   <data name="Theme_System" xml:space="preserve"><value>Rendszer</value></data>
   <data name="Startup_Label" xml:space="preserve"><value>Indítás a Windowszal</value></data>
-  <data name="Startup_Hint" xml:space="preserve"><value>A Pickets megnyitása bejelentkezéskor.</value></data>
+  <data name="Startup_Hint" xml:space="preserve"><value>A Pickets indítása bejelentkezéskor.</value></data>
+  <data name="StartupSilent_Label" xml:space="preserve"><value>Indítás a háttérben</value></data>
+  <data name="StartupSilent_Hint" xml:space="preserve"><value>A keretek és az értesítési terület ikonjának megjelenítése a Pickets ablakának megnyitása nélkül.</value></data>
   <data name="Peek_Label" xml:space="preserve"><value>Keretek elrejtése dupla kattintással az asztalon</value></data>
   <data name="Peek_Hint" xml:space="preserve"><value>Kattintson duplán az asztal egy üres részére az összes keret elrejtéséhez vagy megjelenítéséhez.</value></data>
   <data name="Icons_Label" xml:space="preserve"><value>Asztali ikonok megjelenítése dupla kattintással az asztalon</value></data>

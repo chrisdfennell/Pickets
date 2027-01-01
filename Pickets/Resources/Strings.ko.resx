@@ -22,7 +22,9 @@
   <data name="Theme_Dark" xml:space="preserve"><value>어둡게</value></data>
   <data name="Theme_System" xml:space="preserve"><value>시스템</value></data>
   <data name="Startup_Label" xml:space="preserve"><value>Windows 시작 시 실행</value></data>
-  <data name="Startup_Hint" xml:space="preserve"><value>로그인하면 Pickets를 엽니다.</value></data>
+  <data name="Startup_Hint" xml:space="preserve"><value>로그인할 때 Pickets를 실행합니다.</value></data>
+  <data name="StartupSilent_Label" xml:space="preserve"><value>백그라운드에서 시작</value></data>
+  <data name="StartupSilent_Hint" xml:space="preserve"><value>Pickets 창을 열지 않고 펜스와 트레이 아이콘을 표시합니다.</value></data>
   <data name="Peek_Label" xml:space="preserve"><value>바탕 화면을 두 번 클릭하여 펜스 숨기기</value></data>
   <data name="Peek_Hint" xml:space="preserve"><value>바탕 화면의 빈 곳을 두 번 클릭하면 모든 펜스를 숨기거나 표시합니다.</value></data>
   <data name="Icons_Label" xml:space="preserve"><value>바탕 화면을 두 번 클릭하여 바탕 화면 아이콘 표시</value></data>

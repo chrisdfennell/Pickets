@@ -366,26 +366,37 @@ namespace Pickets
         [DllImport("user32.dll")] private static extern bool GetWindowRect(IntPtr hWnd, out RECT lpRect);
         [DllImport("user32.dll")] private static extern uint GetDpiForWindow(IntPtr hwnd);
 
-        public static void SendToDesktopLayer(IntPtr hwnd)
+        public static bool SendToDesktopLayer(IntPtr hwnd)
         {
             EnsureHandles();
 
             // Place directly above the WorkerW (or Progman if no WorkerW).
-            IntPtr insertAfter = (_workerW != IntPtr.Zero) ? _workerW : _progman;
-            if (insertAfter == IntPtr.Zero) return;
+            IntPtr desktop = (_workerW != IntPtr.Zero) ? _workerW : _progman;
+            return desktop == IntPtr.Zero || SendToDesktopLayer(hwnd, desktop);
+        }
 
-            SetWindowPos(hwnd, insertAfter, 0, 0, 0, 0,
+        internal static bool SendToDesktopLayer(IntPtr hwnd, IntPtr desktop)
+        {
+            // A window put right behind one that's always on top becomes always on top itself, and the shown
+            // desktop (Win+D) still is for a moment after an app came forward: the very bottom then, which
+            // is above the desktop too once that is back down. Either way this one stops being on top.
+            return SetWindowPos(hwnd, IsTopmost(desktop) ? HWND_BOTTOM : desktop, 0, 0, 0, 0,
                 SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_NOOWNERZORDER | SWP_NOSENDCHANGING | SWP_SHOWWINDOW);
         }
+
+        /// <summary>Whether Windows keeps this window above the normal ones.</summary>
+        public static bool IsTopmost(IntPtr hwnd) => (GetWindowLongPtr(hwnd, GWL_EXSTYLE).ToInt64() & WS_EX_TOPMOST) != 0;
+
+        private const long WS_EX_TOPMOST = 0x00000008;
 
         /// <summary>
         /// Lift a fence above normal app windows (while searching) or drop it back. Callers put
         /// it back in the desktop layer with SendToDesktopLayer afterwards.
         /// </summary>
-        public static void SetTopmost(IntPtr hwnd, bool topmost)
+        public static bool SetTopmost(IntPtr hwnd, bool topmost)
         {
-            if (hwnd == IntPtr.Zero) return;
-            SetWindowPos(hwnd, topmost ? new IntPtr(-1) /*HWND_TOPMOST*/ : new IntPtr(-2) /*HWND_NOTOPMOST*/,
+            if (hwnd == IntPtr.Zero) return true;
+            return SetWindowPos(hwnd, topmost ? new IntPtr(-1) /*HWND_TOPMOST*/ : new IntPtr(-2) /*HWND_NOTOPMOST*/,
                 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_NOOWNERZORDER);
         }
 
@@ -404,8 +415,13 @@ namespace Pickets
                 if (h == hwnd) return;
                 if (!others.Contains(h)) continue;
 
+                // Being put behind a window that's always on top would keep this one on top as well.
+                bool low = !IsTopmost(hwnd);
+                if (low && IsTopmost(h)) return; // that fence is on its way back down
+
                 // Insert right below whatever sits above that fence, i.e. just above the fence.
                 var above = GetWindow(h, GW_HWNDPREV);
+                if (low && above != IntPtr.Zero && IsTopmost(above)) above = IntPtr.Zero; // the top of the normal windows
                 SetWindowPos(hwnd, above == IntPtr.Zero ? IntPtr.Zero /*HWND_TOP*/ : above, 0, 0, 0, 0,
                     SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_NOOWNERZORDER);
                 return;
@@ -457,7 +473,7 @@ namespace Pickets
         [DllImport("user32.dll")]
         private static extern IntPtr WindowFromPoint(POINT Point);
 
-        [DllImport("user32.dll")]
+        [DllImport("user32.dll", SetLastError = true)]
         private static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int X, int Y, int cx, int cy, uint uFlags);
 
         // Extended-style access (Alt-Tab visibility)

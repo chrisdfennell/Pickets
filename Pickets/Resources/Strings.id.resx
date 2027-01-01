@@ -22,7 +22,9 @@
   <data name="Theme_Dark" xml:space="preserve"><value>Gelap</value></data>
   <data name="Theme_System" xml:space="preserve"><value>Sistem</value></data>
   <data name="Startup_Label" xml:space="preserve"><value>Mulai bersama Windows</value></data>
-  <data name="Startup_Hint" xml:space="preserve"><value>Buka Pickets saat Anda masuk.</value></data>
+  <data name="Startup_Hint" xml:space="preserve"><value>Jalankan Pickets saat Anda masuk.</value></data>
+  <data name="StartupSilent_Label" xml:space="preserve"><value>Mulai di latar belakang</value></data>
+  <data name="StartupSilent_Hint" xml:space="preserve"><value>Tampilkan kotak dan ikon baki sistem tanpa membuka jendela Pickets.</value></data>
   <data name="Peek_Label" xml:space="preserve"><value>Klik dua kali desktop untuk menyembunyikan kotak</value></data>
   <data name="Peek_Hint" xml:space="preserve"><value>Klik dua kali area kosong di desktop untuk menyembunyikan atau menampilkan semua kotak.</value></data>
   <data name="Icons_Label" xml:space="preserve"><value>Klik dua kali desktop untuk menampilkan ikon desktop</value></data>

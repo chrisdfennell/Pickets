@@ -22,7 +22,9 @@
   <data name="Theme_Dark" xml:space="preserve"><value>Dunkel</value></data>
   <data name="Theme_System" xml:space="preserve"><value>System</value></data>
   <data name="Startup_Label" xml:space="preserve"><value>Mit Windows starten</value></data>
-  <data name="Startup_Hint" xml:space="preserve"><value>Pickets beim Anmelden öffnen.</value></data>
+  <data name="Startup_Hint" xml:space="preserve"><value>Pickets bei der Anmeldung starten.</value></data>
+  <data name="StartupSilent_Label" xml:space="preserve"><value>Im Hintergrund starten</value></data>
+  <data name="StartupSilent_Hint" xml:space="preserve"><value>Bereiche und Symbol im Infobereich anzeigen, ohne das Pickets-Fenster zu öffnen.</value></data>
   <data name="Peek_Label" xml:space="preserve"><value>Bereiche per Doppelklick auf den Desktop ausblenden</value></data>
   <data name="Peek_Hint" xml:space="preserve"><value>Ein Doppelklick auf eine freie Stelle des Desktops blendet alle Bereiche aus oder wieder ein.</value></data>
   <data name="Icons_Label" xml:space="preserve"><value>Desktopsymbole per Doppelklick auf den Desktop anzeigen</value></data>

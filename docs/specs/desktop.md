@@ -198,8 +198,8 @@ and keeps fences in the desktop layer, sharp on every monitor.
 ## Show desktop (Win+D)
 - **DESK-100** On Show desktop (Win+D, or the far corner of the taskbar) the fences stay visible above the shown
   desktop. [manual]
-- **DESK-101** Fences are lifted only when a desktop window (Progman or WorkerW) sits above every fence, not after a
-  plain click on the desktop.
+- **DESK-101** Fences are lifted only when a desktop window (Progman or WorkerW) sits above every fence that isn't on
+  top already, not after a plain click on the desktop.
 - **DESK-102** After the desktop comes to the front, Pickets looks up to 8 times, 125 ms apart, since Windows lifts it
   a moment later. [manual]
 - **DESK-103** Lifted fences keep their order among themselves and don't take the focus.
@@ -208,6 +208,16 @@ and keeps fences in the desktop layer, sharp on every monitor.
 - **DESK-105** A fence shown, created or clicked while the fences are lifted goes above the shown desktop too, and
   back to the desktop layer otherwise.
 - **DESK-106** A fence never stays minimized: it goes back to normal at once.
+- **DESK-107** While a window that isn't a fence or the desktop is in front, no shown fence is above app windows, unless
+  the user asked for it (search, fences in front, finding a fence), whatever happened before. Pickets checks this each
+  time another window comes to the front; a fence that is still up is put back then, and Pickets looks up to 8 more
+  times, 125 ms apart, to see that it stayed down. One that can't be moved doesn't keep the others up.
+- **DESK-108** Show desktop lifts every shown fence or none: one that is left behind, or was up already, is put with the
+  others at the next look. While fences are lifted Pickets looks every 2 seconds; when they are down it doesn't look
+  until another window comes to the front or a fence is shown or clicked.
+- **DESK-109** When Windows refuses to move a fence, or some fences are still in the wrong place after 8 looks, that is
+  added to the error log (DIAG-020) with how many fences it concerns but not their names: one entry until all fences
+  are in place again.
 
 ## The desktop layer
 - **DESK-110** Fences sit in the desktop layer: just above the desktop window (WorkerW, or Progman), below every
@@ -218,6 +228,8 @@ and keeps fences in the desktop layer, sharp on every monitor.
 - **DESK-113** Search and fences in front lift fences above app windows and drop them back afterwards (see find.md).
 - **DESK-114** Dragging Windows' own desktop icons (when they show) doesn't move items between fences: Pickets
   doesn't follow those drags. [manual]
+- **DESK-115** A fence that goes back to the desktop layer while the shown desktop is still on top, or that is clicked
+  while a neighbor is, doesn't end up on top of app windows because of it.
 
 ## Sharp on every monitor
 - **DESK-120** Pickets is per-monitor DPI aware: its manifest asks for PerMonitorV2, falling back to PerMonitor, and

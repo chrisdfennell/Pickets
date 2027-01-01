@@ -1,8 +1,6 @@
 ﻿using Microsoft.Win32;
 using System;
-using System.Diagnostics;
 using System.IO;
-using System.Reflection;
 
 namespace Pickets
 {
@@ -10,6 +8,15 @@ namespace Pickets
     {
         private const string RUN_KEY = @"Software\Microsoft\Windows\CurrentVersion\Run";
         private const string VALUE_NAME = "Pickets";
+        private const string StartupArgument = "--startup";
+
+        internal static string StartupCommand(string exe) => $"\"{exe}\" {StartupArgument}";
+
+        internal static bool IsWindowsStartup(string[] args) =>
+            Array.Exists(args, arg => arg.Equals(StartupArgument, StringComparison.OrdinalIgnoreCase));
+
+        internal static bool ShouldStartSilently(bool windowsStartup, bool firstRun, AppOptions options) =>
+            windowsStartup && !firstRun && options.RunAtStartup && options.StartSilently == true;
 
         public static void SetRunAtStartup(bool enable)
         {
@@ -20,8 +27,9 @@ namespace Pickets
 
             if (enable)
             {
-                var exe = GetExecutablePath();
-                key.SetValue(VALUE_NAME, $"\"{exe}\"");
+                // ProcessPath also identifies a single-file portable exe under its actual name.
+                if (Environment.ProcessPath is { } exe)
+                    key.SetValue(VALUE_NAME, StartupCommand(exe));
             }
             else
             {
@@ -42,18 +50,24 @@ namespace Pickets
         internal static bool ShouldRefreshAtStart(bool settingOn, string? entry, string thisExe, Func<string, bool> exists)
         {
             if (string.IsNullOrWhiteSpace(entry)) return settingOn;
-            var target = entry.Trim().Trim('"');
+            // Both the old path-only entry and the current command can point at another copy.
+            var target = entry.Trim();
+            int endQuote = target.StartsWith('"') ? target.IndexOf('"', 1) : -1;
+            if (endQuote > 0)
+                target = target[1..endQuote];
+            else if (target.EndsWith(" " + StartupArgument, StringComparison.OrdinalIgnoreCase))
+                target = target[..^StartupArgument.Length].TrimEnd();
             return string.Equals(target, thisExe, StringComparison.OrdinalIgnoreCase) || !exists(target);
         }
 
         /// <summary>At start: write the entry again for this copy when it is this copy's (CFG-041).</summary>
         public static void RefreshAtStart(bool settingOn)
         {
-            if (Pickets.Services.Sandbox.IsActive) return;
+            if (Pickets.Services.Sandbox.IsActive || Environment.ProcessPath is not { } exe) return;
             string? entry;
             using (var key = Registry.CurrentUser.OpenSubKey(RUN_KEY, false))
                 entry = key?.GetValue(VALUE_NAME) as string;
-            if (ShouldRefreshAtStart(settingOn, entry, GetExecutablePath(), File.Exists))
+            if (ShouldRefreshAtStart(settingOn, entry, exe, File.Exists))
                 SetRunAtStartup(true);
         }
 
@@ -63,14 +77,6 @@ namespace Pickets
             using var key = Registry.CurrentUser.OpenSubKey(RUN_KEY, false);
             var val = key?.GetValue(VALUE_NAME) as string;
             return !string.IsNullOrEmpty(val);
-        }
-
-        private static string GetExecutablePath()
-        {
-            var exe = Process.GetCurrentProcess().MainModule?.FileName;
-            if (!string.IsNullOrEmpty(exe) && File.Exists(exe)) return exe!;
-            exe = Assembly.GetEntryAssembly()?.Location;
-            return exe ?? "";
         }
     }
 }

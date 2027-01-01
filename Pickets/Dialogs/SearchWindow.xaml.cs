@@ -41,7 +41,7 @@ namespace Pickets
                 foreach (var f in _fences)
                 {
                     f.ApplySearch(null);
-                    if (f.IsVisible) f.SetRaised(false);
+                    f.SetRaised(false); // hidden meanwhile: it mustn't come back raised
                 }
             };
             Loaded += (_, __) => { Activate(); QueryBox.Focus(); };

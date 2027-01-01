@@ -47,6 +47,7 @@ namespace Pickets
         {
             // The switch shows the real state (the registry), even if config disagrees.
             _config.Options.RunAtStartup = _config.Options.RunAtStartup || StartupHelper.IsRunAtStartupEnabled();
+            _config.Options.StartSilently ??= _firstRun || !_config.Options.RunAtStartup;
             _startupSwitchShown = _config.Options.RunAtStartup;
             SettingsPage.DataContext = _config.Options;
 
@@ -117,6 +118,7 @@ namespace Pickets
 
         private void RememberWindowPlacement()
         {
+            if (!IsLoaded) return; // Quit from the tray before the first Show: keep the saved placement.
             var o = _config.Options;
             var r = RestoreBounds.IsEmpty ? new Rect(Left, Top, Width, Height) : RestoreBounds;
             o.MainLeft = r.Left; o.MainTop = r.Top; o.MainWidth = r.Width; o.MainHeight = r.Height;

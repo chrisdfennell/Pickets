@@ -22,7 +22,9 @@
   <data name="Theme_Dark" xml:space="preserve"><value>Koyu</value></data>
   <data name="Theme_System" xml:space="preserve"><value>Sistem</value></data>
   <data name="Startup_Label" xml:space="preserve"><value>Windows ile başlat</value></data>
-  <data name="Startup_Hint" xml:space="preserve"><value>Oturum açtığınızda Pickets’i açar.</value></data>
+  <data name="Startup_Hint" xml:space="preserve"><value>Oturum açtığınızda Pickets’i başlatır.</value></data>
+  <data name="StartupSilent_Label" xml:space="preserve"><value>Arka planda başlat</value></data>
+  <data name="StartupSilent_Hint" xml:space="preserve"><value>Pickets penceresini açmadan çerçeveleri ve sistem tepsisi simgesini gösterir.</value></data>
   <data name="Peek_Label" xml:space="preserve"><value>Çerçeveleri gizlemek için masaüstüne çift tıkla</value></data>
   <data name="Peek_Hint" xml:space="preserve"><value>Tüm çerçeveleri gizlemek veya göstermek için masaüstünde boş bir yere çift tıklayın.</value></data>
   <data name="Icons_Label" xml:space="preserve"><value>Simgeleri göstermek için masaüstüne çift tıkla</value></data>
