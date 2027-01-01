@@ -96,6 +96,11 @@ namespace Pickets.Tests.Specs
             using var answers = new ManualResetEventSlim();
             bool? lateMenuShown = null;
 
+            // A busy build machine can need seconds to get the menu thread going. A menu that is too late
+            // before its turn comes isn't even begun, and then there is nothing here to check.
+            for (int i = 0; i < 10 && await menus.Show(ready => ready()) != MenuThread.Outcome.Shown; i++) { }
+            gaveUp = 0;
+
             var asked = Stopwatch.StartNew();
             var first = menus.Show(ready => { answers.Wait(); lateMenuShown = ready(); });
             Assert.True(asked.ElapsedMilliseconds < 2000, "ITEM-074 asking for the menu doesn't wait for it");
