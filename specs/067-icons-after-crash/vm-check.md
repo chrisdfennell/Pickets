@@ -1,7 +1,12 @@
 # By hand, in a throwaway virtual machine
 
 The tests use a stand-in Explorer. These steps show what a real one does. Use a virtual machine with a snapshot (Windows
-10 22H2, then Windows 11), never a PC somebody works on. Windows Sandbox can't restart, so it only fits steps 1 to 5.
+10 22H2, then Windows 11), never a PC somebody works on. Windows Sandbox fits every step
+that needs no restart or sign-out of Windows.
+
+Done in Windows Sandbox (Windows 11 build 26100) on 2026-12-31: steps 1, 3, 4, 5, 8, 9 and 10 (restarting Explorer, not
+Windows), 12 and 13 pass; step 2 passes for the click, F5, wallpaper, icon size and resolution. **Still to do:** 6, 7, 11, display
+scale, sleep and wake, and Windows 10.
 
 Prepare: fill the desktop with 80 shortcuts and the Public Desktop with 35 (PowerShell as administrator), then take a
 snapshot.
