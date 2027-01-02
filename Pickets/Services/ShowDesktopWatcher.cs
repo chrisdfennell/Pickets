@@ -12,7 +12,7 @@ namespace Pickets.Services
     /// that by lifting the desktop window above every other window, which covered the fences
     /// (they're ordinary windows kept low in the z-order, not part of the desktop). So: when the
     /// desktop comes to the front above the fences, they're lifted just above it; as soon as
-    /// anything else comes to the front, they go back down. A plain click on the desktop doesn't
+    /// anything else comes to the front, or app windows are above the desktop again, they go back down. A plain click on the desktop doesn't
     /// lift anything, since the desktop window stays at the bottom then.
     /// This class notices when to look; <see cref="FenceLayer"/> decides and moves the fences.
     /// </summary>
@@ -86,8 +86,8 @@ namespace Pickets.Services
         }
 
         private static readonly TimeSpan Soon = TimeSpan.FromMilliseconds(125);
-        // Only while fences are lifted: a second chance if the event for the next window never comes.
-        private static readonly TimeSpan WhileLifted = TimeSpan.FromSeconds(2);
+        // Only while fences are lifted: the windows can come back without one of them coming to the front.
+        private static readonly TimeSpan WhileLifted = TimeSpan.FromMilliseconds(250);
         private static System.Windows.Threading.DispatcherTimer? _check;
         private static int _looksLeft;
 
@@ -141,6 +141,10 @@ namespace Pickets.Services
 
             public bool DesktopIsAbove(ICollection<IntPtr> fences) => ShowDesktopWatcher.DesktopIsAbove(fences);
 
+            public bool AppIsAboveDesktop() => ShowDesktopWatcher.AppIsAboveDesktop();
+
+            public bool IsAboveApp(IntPtr fence) => ShowDesktopWatcher.IsAboveApp(fence);
+
             /// <summary>Above the shown desktop, without activating it. Windows keeps the shown desktop above
             /// every normal window (the top of them isn't enough), so this is "always on top".</summary>
             public void PutOnTop(IntPtr fence) => Check(DesktopHelper.SetTopmost(fence, true));
@@ -160,7 +164,7 @@ namespace Pickets.Services
         private static void Log(string what, Exception? error) =>
             (System.Windows.Application.Current as App)?.SafeLog(what, error);
 
-        private static bool IsDesktop(IntPtr hwnd) => ClassOf(hwnd) is "Progman" or "WorkerW";
+        internal static bool IsDesktop(IntPtr hwnd) => ClassOf(hwnd) is "Progman" or "WorkerW";
 
         /// <summary>Whether a desktop window sits above every fence: "Show desktop", not a plain
         /// click on the desktop (which leaves it at the bottom).</summary>
@@ -173,6 +177,33 @@ namespace Pickets.Services
             }
             return false;
         }
+
+        internal static bool AppIsAboveDesktop()
+        {
+            for (var h = GetTopWindow(IntPtr.Zero); h != IntPtr.Zero; h = GetWindow(h, GW_HWNDNEXT))
+            {
+                if (IsWindowVisible(h) && IsDesktop(h)) return false;
+                if (IsAppWindow(h)) return true;
+            }
+            return false;
+        }
+
+        internal static bool IsAboveApp(IntPtr fence)
+        {
+            for (var h = GetWindow(fence, GW_HWNDNEXT); h != IntPtr.Zero; h = GetWindow(h, GW_HWNDNEXT))
+                if (IsAppWindow(h)) return true;
+            return false;
+        }
+
+        /// <summary>A normal window the user can see. Always on top, tool and no-activate windows say nothing: they
+        /// can stay up while the desktop is shown. Windows cloaks those of other virtual desktops and of sleeping
+        /// Store apps.</summary>
+        internal static bool IsAppWindow(IntPtr h) =>
+            IsWindowVisible(h) && !IsIconic(h)
+            && (GetWindowLong(h, GWL_EXSTYLE) & (WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE)) == 0
+            && GetWindowRect(h, out var r) && r.Right > r.Left && r.Bottom > r.Top
+            && !IsDesktop(h)
+            && !(DwmGetWindowAttribute(h, DWMWA_CLOAKED, out int cloaked, sizeof(int)) == 0 && cloaked != 0);
 
         /// <summary>Puts these windows above the shown desktop, keeping their order among themselves.</summary>
         internal static void Lift(IList<IntPtr> fences) => Layer.Lift(ZOrder(fences));
@@ -195,6 +226,11 @@ namespace Pickets.Services
         private const uint EVENT_SYSTEM_FOREGROUND = 0x0003;
         private const uint WINEVENT_OUTOFCONTEXT = 0x0000;
         private const uint GW_HWNDNEXT = 2;
+        private const int GWL_EXSTYLE = -20, DWMWA_CLOAKED = 14;
+        private const int WS_EX_TOPMOST = 0x8, WS_EX_TOOLWINDOW = 0x80, WS_EX_NOACTIVATE = 0x08000000;
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct RECT { public int Left, Top, Right, Bottom; }
 
         private delegate void WinEventDelegate(IntPtr hWinEventHook, uint eventType, IntPtr hwnd, int idObject,
                                                int idChild, uint dwEventThread, uint dwmsEventTime);
@@ -208,6 +244,10 @@ namespace Pickets.Services
         [DllImport("user32.dll")] private static extern IntPtr GetForegroundWindow();
         [DllImport("user32.dll")] private static extern IntPtr GetWindow(IntPtr hWnd, uint uCmd);
         [DllImport("user32.dll")] private static extern bool IsWindowVisible(IntPtr hWnd);
+        [DllImport("user32.dll")] private static extern bool IsIconic(IntPtr hWnd);
+        [DllImport("user32.dll")] private static extern int GetWindowLong(IntPtr hWnd, int index);
+        [DllImport("user32.dll")] private static extern bool GetWindowRect(IntPtr hWnd, out RECT rect);
+        [DllImport("dwmapi.dll")] private static extern int DwmGetWindowAttribute(IntPtr hWnd, int attribute, out int value, int size);
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int GetClassName(IntPtr hWnd, StringBuilder sb, int max);
     }
 }

@@ -17,6 +17,10 @@ namespace Pickets.Services
         /// <summary>The user wants this one above app windows: fences in front, the search, finding a fence.</summary>
         bool IsAskedFor(IntPtr fence);
         bool DesktopIsAbove(ICollection<IntPtr> fences);
+        /// <summary>An app window is above the desktop window: the desktop isn't (or no longer) shown.</summary>
+        bool AppIsAboveDesktop();
+        /// <summary>This fence, not on top, is above an app window all the same.</summary>
+        bool IsAboveApp(IntPtr fence);
         void PutOnTop(IntPtr fence);
         void PutBack(IntPtr fence);
         void Log(string what, Exception? error);
@@ -73,11 +77,13 @@ namespace Pickets.Services
         {
             var front = _screen.Front();
             if (front == FrontWindow.App) Lifted = false;
-            else if (front != FrontWindow.None && !Lifted)
+            // The windows are back, but none of them came to the front (DESK-117).
+            else if (Lifted) Lifted = !_screen.AppIsAboveDesktop();
+            else if (front != FrontWindow.None)
             {
                 // One already on top is above the shown desktop anyway and says nothing about it.
                 var low = _screen.Fences().Where(f => !_screen.IsOnTop(f)).ToList();
-                if (low.Count > 0 && _screen.DesktopIsAbove(low)) Lifted = true;
+                Lifted = low.Count > 0 && _screen.DesktopIsAbove(low) && !_screen.AppIsAboveDesktop();
             }
         }
 
@@ -102,7 +108,11 @@ namespace Pickets.Services
             return false;
         }
 
-        private bool IsWrong(IntPtr fence) => _screen.IsOnTop(fence) != BelongsOnTop(fence);
+        private bool IsWrong(IntPtr fence)
+        {
+            bool up = BelongsOnTop(fence);
+            return _screen.IsOnTop(fence) != up || (!up && _screen.IsAboveApp(fence));
+        }
 
         /// <summary>One fence that was just shown or clicked, which Windows raised.</summary>
         public void Place(IntPtr fence)

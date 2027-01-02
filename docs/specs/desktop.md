@@ -213,7 +213,7 @@ and keeps fences in the desktop layer, sharp on every monitor.
   time another window comes to the front; a fence that is still up is put back then, and Pickets looks up to 8 more
   times, 125 ms apart, to see that it stayed down. One that can't be moved doesn't keep the others up.
 - **DESK-108** Show desktop lifts every shown fence or none: one that is left behind, or was up already, is put with the
-  others at the next look. While fences are lifted Pickets looks every 2 seconds; when they are down it doesn't look
+  others at the next look. While fences are lifted Pickets looks 4 times a second; when they are down it doesn't look
   until another window comes to the front or a fence is shown or clicked.
 - **DESK-109** When Windows refuses to move a fence, or some fences are still in the wrong place after 8 looks, that is
   added to the error log (DIAG-020) with how many fences it concerns but not their names: one entry until all fences
@@ -230,6 +230,15 @@ and keeps fences in the desktop layer, sharp on every monitor.
   doesn't follow those drags. [manual]
 - **DESK-115** A fence that goes back to the desktop layer while the shown desktop is still on top, or that is clicked
   while a neighbor is, doesn't end up on top of app windows because of it.
+- **DESK-116** When the desktop stops being shown (Win+D again, or a second click on the far corner of the taskbar), the
+  fences are behind the windows Windows brings back, as desktop icons are, also when none of those windows comes to the
+  front: a fence that goes back down goes below every app window, the minimized ones too, and one that is above an app
+  window at a later look (DESK-107) is put below it.
+- **DESK-117** While fences are lifted, an app window above the desktop window means the desktop is no longer shown: they
+  go back down at the next look (DESK-108), even when the desktop, or no window at all, is in front. They aren't lifted
+  either while there is one. App windows are those that are on screen: not minimized, not on another virtual desktop or
+  otherwise hidden by Windows, not always on top, and not a tool window or one that never takes the focus (the
+  taskbar, fences).
 
 ## Sharp on every monitor
 - **DESK-120** Pickets is per-monitor DPI aware: its manifest asks for PerMonitorV2, falling back to PerMonitor, and
