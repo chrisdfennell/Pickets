@@ -20,6 +20,8 @@ namespace Pickets.Tests.Specs
             public HashSet<IntPtr> OnTop = new(), Asked = new();
             public FrontWindow InFront = FrontWindow.App;
             public bool DesktopShown;
+            public bool AppAboveDesktop;
+            public HashSet<IntPtr> AboveApp = new();
             public List<IntPtr> Moves = new();
             public List<string> Log = new();
             public Action<IntPtr>? BeforeMove;      // throw here: the move fails
@@ -30,8 +32,10 @@ namespace Pickets.Tests.Specs
             public bool IsOnTop(IntPtr fence) => OnTop.Contains(fence);
             public bool IsAskedFor(IntPtr fence) => Asked.Contains(fence);
             public bool DesktopIsAbove(ICollection<IntPtr> fences) => DesktopShown && !fences.Any(OnTop.Contains);
+            public bool AppIsAboveDesktop() => AppAboveDesktop;
+            public bool IsAboveApp(IntPtr fence) => AboveApp.Contains(fence);
             public void PutOnTop(IntPtr fence) => Move(fence, () => OnTop.Add(fence));
-            public void PutBack(IntPtr fence) => Move(fence, () => OnTop.Remove(fence));
+            public void PutBack(IntPtr fence) => Move(fence, () => { OnTop.Remove(fence); AboveApp.Remove(fence); });
             void IFenceScreen.Log(string what, Exception? error) => Log.Add(what);
 
             private void Move(IntPtr fence, Action move)
@@ -144,6 +148,76 @@ namespace Pickets.Tests.Specs
             Assert.True(layer.Lifted && s.OnTop.Count == 4 && s.Moves.Count == 0, "DESK-104 only another window puts them back");
         }
 
+        /// <summary>Click the far corner of the taskbar, click it again. The steps are those measured on
+        /// Windows 11 (specs/069-show-desktop-corner/plan.md).</summary>
+        [Fact]
+        public void Show_desktop_clicked_twice_leaves_the_fences_behind_the_windows_that_come_back()
+        {
+            var s = new FakeScreen { InFront = FrontWindow.App };
+            var layer = new FenceLayer(s);
+            for (int round = 1; round <= 2; round++)
+            {
+                // First click: the taskbar is in front for a moment, then the desktop goes above everything.
+                layer.Look();
+                s.InFront = FrontWindow.Desktop;
+                s.DesktopShown = true;
+                layer.Look();
+                Assert.True(layer.Lifted && s.OnTop.Count == 4, "DESK-100 DESK-108 first click: every fence shows");
+
+                // Second click: the taskbar is in front again and stays there. The desktop is still shown.
+                s.InFront = FrontWindow.App;
+                layer.Look();
+                Assert.True(!layer.Lifted && s.OnTop.Count == 0, "DESK-104 second click: the fences go down");
+
+                // Then the windows come back where they were in the order, which can be under the fences.
+                s.DesktopShown = false;
+                s.AboveApp.UnionWith(s.Order);
+                Assert.False(layer.Look(), "DESK-116 a fence was above a window that came back: look again");
+                Assert.True(s.AboveApp.Count == 0 && s.OnTop.Count == 0, "DESK-116 second click: no fence is above a window that came back");
+                s.Moves.Clear();
+                Assert.True(layer.Look() && s.Moves.Count == 0, "DESK-116 and nothing moves after that");
+            }
+        }
+
+        [Theory]
+        [InlineData(FrontWindow.Desktop)]
+        [InlineData(FrontWindow.None)]
+        [InlineData(FrontWindow.Fence)]
+        internal void Windows_that_come_back_without_coming_to_the_front_put_the_fences_back(FrontWindow front)
+        {
+            var (s, layer) = Lifted();
+            s.InFront = front;
+            s.DesktopShown = false;
+            s.AppAboveDesktop = true;
+            layer.Look();
+            Assert.True(!layer.Lifted && s.OnTop.Count == 0, "DESK-117 an app window above the desktop: it isn't shown anymore");
+            s.Moves.Clear();
+            Assert.True(layer.Look() && s.Moves.Count == 0, "DESK-117 down stays down: no flicker");
+        }
+
+        [Fact]
+        public void Nothing_is_lifted_while_a_window_is_still_above_the_desktop()
+        {
+            var s = new FakeScreen { InFront = FrontWindow.Desktop, DesktopShown = true, AppAboveDesktop = true };
+            var layer = new FenceLayer(s);
+            layer.Look();
+            Assert.True(!layer.Lifted && s.Moves.Count == 0, "DESK-117 never up and down again");
+            s.AppAboveDesktop = false; // Windows is done minimizing
+            layer.Look();
+            Assert.True(layer.Lifted && s.OnTop.Count == 4, "DESK-108 lifted once the desktop is above all of them");
+        }
+
+        [Fact]
+        public void Fences_the_user_asked_for_stay_above_the_windows_that_come_back()
+        {
+            var (s, layer) = Lifted();
+            s.Asked.Add(A);
+            s.AppAboveDesktop = true;
+            s.AboveApp.UnionWith(s.Order);
+            layer.Look();
+            Assert.Equal(new[] { A }, s.OnTop); // DESK-107 asked for stays up, DESK-117 the others go down
+        }
+
         [Fact]
         public void Fences_the_user_asked_for_stay_up()
         {
@@ -190,6 +264,23 @@ namespace Pickets.Tests.Specs
         }
 
         [Fact]
+        public void Going_back_while_the_desktop_is_shown_goes_below_the_minimized_apps()
+        {
+            using var w = new TinyWindows();
+            IntPtr app = w.New(), desktop = w.New(), high = w.New(), low = w.New();
+            // The desktop is shown: above the app, and not always on top itself (Windows 11).
+            foreach (var h in new[] { app, desktop, low, high }) DesktopHelper.SetTopmost(h, true);
+            foreach (var h in new[] { app, desktop }) DesktopHelper.SetTopmost(h, false);
+            Assert.Equal(new[] { high, low, desktop, app }, w.Order());
+
+            DesktopHelper.SendToDesktopLayer(high, desktop);
+            DesktopHelper.SendToDesktopLayer(low, desktop);
+            // DESK-116 below the app, which is brought back in its place; DESK-103 in the same order
+            Assert.Equal(new[] { desktop, app, high, low }, w.Order());
+            Assert.False(DesktopHelper.IsTopmost(high) || DesktopHelper.IsTopmost(low), "DESK-115 and not on top");
+        }
+
+        [Fact]
         public void A_clicked_fence_does_not_go_on_top_with_its_neighbor()
         {
             using var w = new TinyWindows();
@@ -217,12 +308,23 @@ namespace Pickets.Tests.Specs
                 return h;
             }
 
+            /// <summary>Ours, top first.</summary>
+            public List<IntPtr> Order()
+            {
+                var list = new List<IntPtr>();
+                for (var h = GetTopWindow(IntPtr.Zero); h != IntPtr.Zero; h = GetWindow(h, 2))
+                    if (_all.Contains(h)) list.Add(h);
+                return list;
+            }
+
             public void Dispose() { foreach (var h in _all) DestroyWindow(h); }
 
             [DllImport("user32.dll", CharSet = CharSet.Unicode)]
             private static extern IntPtr CreateWindowEx(int ex, string cls, string name, uint style, int x, int y, int w, int h,
                                                         IntPtr parent, IntPtr menu, IntPtr instance, IntPtr param);
             [DllImport("user32.dll")] private static extern bool DestroyWindow(IntPtr hWnd);
+            [DllImport("user32.dll")] private static extern IntPtr GetTopWindow(IntPtr hWnd);
+            [DllImport("user32.dll")] private static extern IntPtr GetWindow(IntPtr hWnd, uint cmd);
         }
     }
 }

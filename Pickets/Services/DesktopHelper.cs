@@ -377,11 +377,26 @@ namespace Pickets
 
         internal static bool SendToDesktopLayer(IntPtr hwnd, IntPtr desktop)
         {
-            // A window put right behind one that's always on top becomes always on top itself, and the shown
-            // desktop (Win+D) still is for a moment after an app came forward: the very bottom then, which
-            // is above the desktop too once that is back down. Either way this one stops being on top.
-            return SetWindowPos(hwnd, IsTopmost(desktop) ? HWND_BOTTOM : desktop, 0, 0, 0, 0,
+            // The shown desktop (Win+D) is above the minimized apps, and still is for a moment after one came
+            // forward. Right behind it a fence would be above those apps when Windows brings them back, and
+            // always on top if the desktop is. So: the very bottom then, which is above the desktop too once
+            // that is back down. Either way this one stops being on top.
+            return SetWindowPos(hwnd, IsShown(desktop) ? HWND_BOTTOM : desktop, 0, 0, 0, 0,
                 SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_NOOWNERZORDER | SWP_NOSENDCHANGING | SWP_SHOWWINDOW);
+        }
+
+        // At rest only other desktop windows are below the desktop.
+        private static bool IsShown(IntPtr desktop)
+        {
+            if (IsTopmost(desktop)) return true;
+            bool below = false;
+            for (var h = GetTopWindow(IntPtr.Zero); h != IntPtr.Zero; h = GetWindow(h, GW_HWNDNEXT))
+            {
+                if (!IsWindowVisible(h)) continue;
+                if (h == desktop || Services.ShowDesktopWatcher.IsDesktop(h)) below = true;
+                else if (below) return true;
+            }
+            return false;
         }
 
         /// <summary>Whether Windows keeps this window above the normal ones.</summary>

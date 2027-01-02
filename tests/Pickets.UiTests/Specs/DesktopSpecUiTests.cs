@@ -885,6 +885,47 @@ namespace Pickets.UiTests.Specs
         }
 
         [Fact]
+        public void A_fence_above_an_app_window_goes_below_it_without_anything_coming_to_the_front()
+        {
+            Ui.Run(() =>
+            {
+                var app = Plain(200, 200);
+                var fence = new FenceWindow(new FenceModel { Name = "Corner", Left = 200, Top = 200, Width = 300, Height = 200 });
+                fence.Show();
+                Ui.Pump(300);
+                try
+                {
+                    var h = Handle(app);
+                    Assert.True(ShowDesktopWatcher.IsAppWindow(h), "DESK-117 a normal window counts");
+                    Assert.False(ShowDesktopWatcher.IsAppWindow(Handle(fence)), "DESK-117 a fence doesn't");
+                    DesktopHelper.SetTopmost(h, true);
+                    Assert.False(ShowDesktopWatcher.IsAppWindow(h), "DESK-117 nor one that's always on top");
+                    DesktopHelper.SetTopmost(h, false);
+                    app.WindowState = WindowState.Minimized;
+                    Ui.Pump(300);
+                    Assert.False(ShowDesktopWatcher.IsAppWindow(h), "DESK-117 nor a minimized one");
+
+                    // What the second click on the corner of the taskbar does: the window is back, under the fence.
+                    ShowDesktopWatcher.Start();
+                    app.WindowState = WindowState.Normal;
+                    ToTop(app);
+                    ToTop(fence);
+                    Assert.True(ShowDesktopWatcher.IsAboveApp(Handle(fence)), "the fence is above the window");
+                    ShowDesktopWatcher.CheckSoon();
+                    Ui.Pump(300);
+                    Assert.Equal(new[] { h, Handle(fence) }, Order(app, fence)); // DESK-116 the fence went below the window
+                    Assert.True(ShowDesktopWatcher.AppIsAboveDesktop(), "DESK-117 and that window is above the desktop");
+                }
+                finally
+                {
+                    ShowDesktopWatcher.Stop();
+                    fence.Close();
+                    app.Close();
+                }
+            });
+        }
+
+        [Fact]
         public void A_fence_shown_while_lifted_goes_above_the_desktop_and_is_never_minimized()
         {
             Ui.Run(() =>
